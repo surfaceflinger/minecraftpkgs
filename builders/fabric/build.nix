@@ -11,6 +11,8 @@
 {
   pname,
   version,
+  license,
+  purpose,
   src,
   lockFile,
   minecraftVersion,
@@ -23,16 +25,13 @@
   postPatch ? "",
   postInstall ? ''
     mkdir -p $out/share/java
-    cp build/libs/*.jar $out/share/java/
+    find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
   '',
 }:
 
 let
   neoformArtifacts =
-    if withNeoFormCache then
-      callPackage ../neoforge/caches.nix { inherit minecraftVersion; }
-    else
-      null;
+    if withNeoFormCache then callPackage ../neoforge/caches.nix { inherit minecraftVersion; } else null;
 in
 buildGradlePackage {
   inherit
@@ -47,6 +46,8 @@ buildGradlePackage {
     postPatch
     neoformArtifacts
     ;
+
+  meta = { inherit license purpose; };
 
   gradleFlags = [
     "--offline"

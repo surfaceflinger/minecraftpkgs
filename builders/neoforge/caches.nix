@@ -17,18 +17,25 @@ let
       true
     else
       lib.foldl' (
-        acc: rule:
-        if !(rule ? os) || (rule.os.name or null) == osName then rule.action == "allow" else acc
+        acc: rule: if !(rule ? os) || (rule.os.name or null) == osName then rule.action == "allow" else acc
       ) false library.rules;
 
   libraryArtifacts = builtins.listToAttrs (
-    map (
-      library:
-      let
-        art = library.downloads.artifact;
-      in
-      lib.nameValuePair art.path (fetchurl { inherit (art) url sha1; })
-    ) (builtins.filter (l: libraryAllowed l && lib.hasAttrByPath [ "downloads" "artifact" ] l) mc.manifest.libraries)
+    map
+      (
+        library:
+        let
+          art = library.downloads.artifact;
+        in
+        lib.nameValuePair art.path (fetchurl {
+          inherit (art) url sha1;
+        })
+      )
+      (
+        builtins.filter (
+          l: libraryAllowed l && lib.hasAttrByPath [ "downloads" "artifact" ] l
+        ) mc.manifest.libraries
+      )
   );
 in
 linkFarm "neoform-runtime-artifacts-${minecraftVersion}" (

@@ -1,6 +1,14 @@
-{ fetchFromGitHub }:
+{ fetchFromGitHub, lib }:
 
 {
+  common = {
+    license = lib.licenses.asl20;
+    purpose = [
+      "client"
+      "server"
+    ];
+  };
+
   versions."26.3".loaders.fabric = {
     version = "0.169.0+26.3";
     src = fetchFromGitHub {
@@ -11,7 +19,7 @@
     };
     postInstall = ''
       mkdir -p $out/share/java
-      find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -path './build-logic/*' -exec cp {} $out/share/java/ \;
+      find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -path './build-logic/*' -exec cp {} $out/share/java/ \;
     '';
   };
 }

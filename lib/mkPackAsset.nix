@@ -24,8 +24,8 @@ let
         let
           merged = globalCommon // cfg;
           mcSlug = builtins.replaceStrings [ "." ] [ "_" ] minecraftVersion;
-          version = merged.version;
-          src = merged.src;
+          inherit (merged) version;
+          inherit (merged) src;
           subdir = merged.subdir or ".";
           postPatch = merged.postPatch or "";
           drv =
@@ -33,7 +33,10 @@ let
               {
                 inherit pname version;
                 nativeBuildInputs = [ zip ];
-                meta.description = "${pname} ${kindSingular} for Minecraft ${minecraftVersion}";
+                meta = {
+                  description = "${pname} ${kindSingular} for Minecraft ${minecraftVersion}";
+                  inherit (merged) license;
+                };
               }
               ''
                 if [ -d "${src}" ]; then

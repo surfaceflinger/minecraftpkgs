@@ -1,7 +1,4 @@
-{
-  callPackage,
-  gradleJdk25,
-}:
+{ callPackage, gradleJdk25 }:
 
 let
   # Keep in sync with the neoform-runtime entry in locks/neoforge-26_3.lock.
@@ -13,8 +10,6 @@ in
     src:
     callPackage ./nfrt-offline.nix { jdk = gradleJdk25; } {
       inherit src sourcesHash version;
-      launcherManifest = callPackage ../../../builders/neoforge/caches.nix {
-        minecraftVersion = "26.3";
-      };
+      launcherManifest = callPackage ../../../builders/neoforge/caches.nix { minecraftVersion = "26.3"; };
     };
 }

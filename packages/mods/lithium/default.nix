@@ -1,6 +1,14 @@
-{ fetchFromGitHub }:
+{ fetchFromGitHub, lib }:
 
 {
+  common = {
+    license = lib.licenses.lgpl3Only;
+    purpose = [
+      "client"
+      "server"
+    ];
+  };
+
   versions."26.3" = {
     common = {
       version = "0.26.5+26.3";
@@ -17,7 +25,7 @@
       fabric = {
         gradleInstallFlags = [ ":fabric:assemble" ];
         postPatch = ''
-          sed -i '/include("neoforge")/d' settings.gradle.kts
+          sed -i '/^include("neoforge")$/d' settings.gradle.kts
         '';
       };
 
@@ -25,7 +33,7 @@
         withLoomCache = true;
         gradleInstallFlags = [ ":neoforge:assemble" ];
         postPatch = ''
-          sed -i '/include("fabric")/d' settings.gradle.kts
+          sed -i '/^include("fabric")$/d' settings.gradle.kts
         '';
       };
     };

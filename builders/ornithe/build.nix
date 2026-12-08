@@ -1,5 +1,4 @@
 {
-  lib,
   buildGradlePackage,
   callPackage,
   jdk17,
@@ -9,6 +8,8 @@
 {
   pname,
   version,
+  license,
+  purpose,
   src,
   lockFile,
   minecraftVersion,
@@ -19,7 +20,7 @@
   postPatch ? "",
   postInstall ? ''
     mkdir -p $out/share/java
-    cp build/libs/*.jar $out/share/java/
+    find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
   '',
 }:
 
@@ -35,6 +36,8 @@ buildGradlePackage {
     postPatch
     postInstall
     ;
+
+  meta = { inherit license purpose; };
 
   gradleFlags = [ "--offline" ] ++ gradleFlags;
 

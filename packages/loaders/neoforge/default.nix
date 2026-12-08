@@ -18,7 +18,7 @@ buildGradlePackage {
   src = fetchFromGitHub {
     owner = "neoforged";
     repo = "NeoForge";
-    rev = "4dfee609dfebecf1200c29d5ef34674714955fb4";
+    rev = "4dfee609dfebecf1200c29d5ef34674714955fb4"; # 26.3.0.119: NeoForge source
     hash = "sha256-q85t8UyxkuPwhL1zVU67v35fE83avXOm32CFeVPoYaQ=";
   };
 
@@ -49,7 +49,7 @@ buildGradlePackage {
       buildSrc/build.gradle
   '';
 
-  neoformArtifacts = neoformArtifacts;
+  inherit neoformArtifacts;
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
     cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"

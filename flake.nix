@@ -38,7 +38,8 @@
           );
           mods = scope.callPackage ./lib/mkMod.nix { inherit loaders; } ./packages/mods;
           resourcepacks =
-            scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks" ./packages/resourcepacks;
+            scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
+              ./packages/resourcepacks;
           datapacks = scope.callPackage ./lib/mkPackAsset.nix { } "datapacks" ./packages/datapacks;
         in
         {
@@ -49,9 +50,7 @@
               neoformArtifacts = scope.callPackage ./builders/neoforge/caches.nix { };
             };
             fabric-loader = scope.callPackage ./packages/loaders/fabric-loader {
-              loomCache = scope.callPackage ./builders/fabric/caches.nix { } {
-                minecraftVersion = "1.20.2";
-              };
+              loomCache = scope.callPackage ./builders/fabric/caches.nix { } { minecraftVersion = "1.20.2"; };
             };
           }
           // mods.packages

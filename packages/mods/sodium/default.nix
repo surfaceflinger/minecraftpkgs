@@ -1,6 +1,16 @@
 { fetchFromGitHub }:
 
 {
+  common = {
+    license = {
+      fullName = "PolyForm Shield License 1.0.0";
+      shortName = "PolyForm-Shield-1.0.0";
+      url = "https://polyformproject.org/licenses/shield/1.0.0/";
+      free = false;
+    };
+    purpose = [ "client" ];
+  };
+
   versions."26.3" = {
     common = {
       version = "0.9.4+26.3";
@@ -13,7 +23,7 @@
       fabricApiVersion = "0.166.2+26.3";
       postInstall = ''
         mkdir -p $out/share/java
-        cp build/mods/*.jar $out/share/java/
+        find build/mods -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
       '';
     };
 

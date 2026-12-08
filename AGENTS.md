@@ -22,13 +22,28 @@ docs/TODO.md               # Fabulously Optimized 26.3 packaging checklist
 
 New files must be `git add -N` before nix sees them (flake requires tracked files).
 
+## Mod packaging conventions
+
+- Single loader: `versions."<mc>".loaders.<loader> = { ... };`.
+- Multiple loaders: one `versions."<mc>" = { common = ...; loaders = { ... }; };` block. Use `common` only for values shared by every loader; differing `version`/`src` stays per loader.
+- Loader fields in this order: `withLoomCache`/`withNeoFormCache`, `gradleFlags`, `gradleBuildFlags`, `gradleInstallFlags`, `overrides`, `postPatch`, `postInstall`.
+- Prefer upstream tags for `rev`. Use a commit SHA only when the required source has no useful tag, and append `# <version or ref>: <reason>` to the `rev` line. Tags do not need a comment.
+- The builders' default `postInstall` copies `build/libs/*.jar` except `*-sources.jar`, `*-javadoc.jar` and `*-raw.jar`. Do not repeat it. Override only for a different path or classifier, and keep the same three exclusions.
+- Write `sed` patterns with single quotes unless they contain a single quote. Escape dots in version strings. Anchor whole-line patterns with `^...$` or `^[[:space:]]*...` when the file format allows it.
+- Package-specific workarounds (patches, artifact overrides, helper files) live under `packages/mods/<mod>/`; builders expose only generic hooks.
+- `common.postInstall` is only for identical loader output paths (e.g. Sodium `build/mods`).
+- Every mod and pack asset sets a mod-level `common.license` from `lib.licenses`; loaders set `meta.license` directly. Sodium defines PolyForm Shield inline because nixpkgs lacks it. Do not add unfree allowances or predicates to the flake: unfree packages (Argentum, the CC BY-NC-SA Matcha packs) are declared in `meta.license` and users must allow them explicitly. Local verification needs `NIXPKGS_ALLOW_UNFREE=1 nix flake check --no-build --impure`.
+- Every mod sets `common.purpose` to the side(s) its jar supports: read `environment` from `fabric.mod.json` and `side`/`clientSideOnly` from `neoforge.mods.toml`. Currently only Sodium and Argentum are client-only; everything else supports both. Builders map it to `meta.purpose`.
+
+Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugin, per-loader `version`/`src` when upstream sources differ, upstream subproject names and version suffixes, and non-`build/libs` output paths.
+
 ## Decisions (do not relitigate without new evidence)
 
 - Build mods from source with `github:surfaceflinger/gradle2nix` (our fork). Do NOT use the `fabric2nix` fork; it is stale (Oct 2024, Gradle 8.10) and upstream has moved on.
 - No Kotlin fork of the tool. Pass `minecraftVersion` explicitly from the env table instead of extracting it via a patched plugin.
 - Nested `version.loader.mod` access via `legacyPackages.<system>` (e.g. `nix build .#"26.3".fabric.sodium`), alongside flat `<mod>-<loader>-<mc_slug>` names in `packages.<system>` (`sodium-fabric-26_3`) so `nix flake check` stays valid.
 - `packages/mods/<mod>/default.nix` is an auto-discovered spec (`versions.<mc>.loaders.<loader>`, optional `common` at mod or MC level), not a derivation; defaults for JDK/Gradle/postInstall live in each loader builder (`builders/<loader>/build.nix`). One `gradle.lock` checked in per (mod x loader x mc) under `locks/<loader>-<mc_slug>.lock`.
-- Builders always pass `--offline`, copy caches (`cp -r`/`chmod -R u+w`, never symlinks because 1970 mtimes trigger re-downloads and Loom writes lock/hash files next to store files), and default `postInstall` to copying `build/libs/*.jar`.
+- Builders always pass `--offline`, copy caches (`cp -r`/`chmod -R u+w`, never symlinks because 1970 mtimes trigger re-downloads and Loom writes lock/hash files next to store files), and default `postInstall` to copying `build/libs/*.jar` minus sources/javadoc/raw jars.
 - `packages/devel/gradle-jdk` copies the JDK `release` file to `$out/release` (with `JAVA_VERSION`) because nixpkgs JDKs place it under `lib/openjdk` and Gradle toolchain discovery misses it.
 - Loaders (`packages/loaders/*`) are plain versioned packages, no env matrix. Fabric API is a mod (goes through `mkMod`), not loader infra.
 - Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps).
@@ -97,6 +112,7 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 
 ## Workflow
 
+- Before committing, run `nixfmt -s .`, `deadnix -e .`, then `statix fix .`; review the diff and rebuild affected packages.
 - Long builds/downloads: run in background, never poll.
 - Never run two Loom lock runs for the same MC version in parallel (`~/.gradle/caches/fabric-loom/<ver>/` races and corrupts split jars); parallelize across different MC versions instead.
 - Keep temp lock workspaces under `~/.cache/` (not `/tmp`, which is a small 2G tmpfs that fills up on `fabric-api`), and preserve `~/.gradle` and `/nix/store` caches.
