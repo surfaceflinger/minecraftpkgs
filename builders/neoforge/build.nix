@@ -20,6 +20,7 @@
   gradleBuildFlags ? [ ],
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
+  overrides ? { },
   postPatch ? "",
   postInstall ? ''
     mkdir -p $out/share/java
@@ -49,6 +50,7 @@ buildGradlePackage {
     postInstall
     neoformArtifacts
     loomDependencies
+    overrides
     ;
 
   gradleFlags = [
@@ -56,7 +58,8 @@ buildGradlePackage {
     "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
     "-Porg.gradle.java.installations.auto-detect=false"
     "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
-  ] ++ gradleFlags;
+  ]
+  ++ gradleFlags;
 
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"

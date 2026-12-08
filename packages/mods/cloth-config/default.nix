@@ -13,16 +13,31 @@
       fabricApiVersion = "0.160.5+26.3";
     };
 
-    loaders.fabric = {
-      gradleInstallFlags = [ ":fabric:assemble" ];
-      postPatch = ''
-        sed -i '/include("neoforge")/d' settings.gradle
-        sed -i 's/"9999"/"161"/' build.gradle
-      '';
-      postInstall = ''
-        mkdir -p $out/share/java
-        find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-      '';
+    loaders = {
+      fabric = {
+        gradleInstallFlags = [ ":fabric:assemble" ];
+        postPatch = ''
+          sed -i '/include("neoforge")/d' settings.gradle
+          sed -i 's/"9999"/"161"/' build.gradle
+        '';
+        postInstall = ''
+          mkdir -p $out/share/java
+          find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
+        '';
+      };
+
+      neoforge = {
+        withLoomCache = true;
+        gradleInstallFlags = [ ":neoforge:assemble" ];
+        postPatch = ''
+          sed -i '/include("fabric")/d' settings.gradle
+          sed -i 's/"9999"/"161"/' build.gradle
+        '';
+        postInstall = ''
+          mkdir -p $out/share/java
+          find neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
+        '';
+      };
     };
   };
 }

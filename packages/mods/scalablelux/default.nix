@@ -1,4 +1,7 @@
-{ fetchFromGitHub }:
+{
+  callPackage,
+  fetchFromGitHub,
+}:
 
 {
   versions."26.3".loaders.fabric = {
@@ -12,6 +15,31 @@
     };
     postPatch = ''
       sed -i 's/version = project.mod_version + "." + getVersionSuffix()/version = project.mod_version + ".7"/' build.gradle
+    '';
+    postInstall = ''
+      mkdir -p $out/share/java
+      cp build/libs/*-all.jar $out/share/java/
+    '';
+  };
+
+  versions."26.3".loaders.neoforge = {
+    version = "0.3.0-alpha.0.17+26.3";
+    src = fetchFromGitHub {
+      owner = "RelativityMC";
+      repo = "ScalableLux";
+      rev = "79512f5712d749496e83059314a186d310cffaf0";
+      hash = "sha256-7CEb8jEqBgHxIAiw9j/z+EXZRLmZ5+fnm+VEQ9EAW5M=";
+      fetchSubmodules = true;
+    };
+    withLoomCache = true;
+    overrides = callPackage ./nfrt-overrides.nix { };
+    postPatch = ''
+      patch -p1 -d ScalableLux < patches/main/0001-Buildscript-setup.patch
+      patch -p1 -d ScalableLux < patches/main/0002-Port-to-NeoForge.patch
+      find ScalableLux -mindepth 1 -maxdepth 1 ! -name FlowSched -exec cp -r {} . \;
+      sed -i "s|includeBuild('../FlowSched')|includeBuild('FlowSched')|" settings.gradle
+      sed -i 's/^forge_version=.*/forge_version=26.3.0.119/' gradle.properties
+      sed -i 's/version = project.mod_version + "." + getVersionSuffix()/version = project.mod_version + ".17"/' build.gradle
     '';
     postInstall = ''
       mkdir -p $out/share/java

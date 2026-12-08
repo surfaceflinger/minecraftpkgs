@@ -31,11 +31,6 @@ are minimum-version floors, not ceilings — do not rename.
 - [x] One `gradle.lock` checked in per (mod × loader × mc), at `packages/mods/<mod>/locks/<env>.lock`
 - [ ] Test matrix: 1.8.9 Ornithe × 1.12.2 Cleanroom × 26.3 Fabric, all three green before adding more mods
 
-## Skipped NeoForge variants (26.3)
-
-- `cloth-config` (`v26.3`): Architectury Loom (`dev.architectury.loom-no-remap:1.17-SNAPSHOT`) timed out resolving plugins from `maven.architectury.dev` and stalled 12m+ during NeoForge configuration under `--refresh-dependencies`.
-- `scalablelux` (`port/neoforge/26.3.0`): uses `org.relativitymc.neo-loom` (`1.17.12`) with ephemeral PR artifact `26.2.0.200-pr-3403-port-26.3`, which failed after 3 download attempts.
-
 ## Loaders (plain versioned packages, no env matrix)
 
 Loaders run across MC versions, so no matrix: `version + src + lock`.

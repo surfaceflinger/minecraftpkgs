@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i bash -p nix coreutils gnused jq git
+#!nix-shell -i bash -p nix coreutils gnused jq git patch
 set -euo pipefail
 
 usage() {
