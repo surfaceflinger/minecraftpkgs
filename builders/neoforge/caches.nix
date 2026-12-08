@@ -38,5 +38,10 @@ linkFarm "neoform-runtime-artifacts-${minecraftVersion}" (
     "minecraft_${minecraftVersion}_version_manifest.json" = mc.manifestFile;
     "minecraft_${minecraftVersion}_client.jar" = mc.clientJar;
     "minecraft_${minecraftVersion}_server.jar" = mc.serverJar;
+    # MDG omits the :fatjar classifier from nfrt_artifact_manifest.properties when isDisableRecompilation = true.
+    "net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17-fatjar.jar" = fetchurl {
+      url = "https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17-fatjar.jar";
+      hash = "sha256-O5nBA5r7sZECCtXfeMANAaV5o7IDPrgnHqnV40C7nIE=";
+    };
   }
 )

@@ -37,6 +37,9 @@
             name: scope.callPackage (./builders + "/${name}/build.nix") { }
           );
           mods = scope.callPackage ./lib/mkMod.nix { inherit loaders; } ./packages/mods;
+          resourcepacks =
+            scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks" ./packages/resourcepacks;
+          datapacks = scope.callPackage ./lib/mkPackAsset.nix { } "datapacks" ./packages/datapacks;
         in
         {
           packages = {
@@ -51,9 +54,15 @@
               };
             };
           }
-          // mods.packages;
+          // mods.packages
+          // resourcepacks.packages
+          // datapacks.packages;
 
-          legacyPackages = mods.legacyPackages;
+          legacyPackages = pkgs.lib.foldl' pkgs.lib.recursiveUpdate { } [
+            mods.legacyPackages
+            resourcepacks.legacyPackages
+            datapacks.legacyPackages
+          ];
         };
     };
 }

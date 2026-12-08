@@ -10,12 +10,14 @@ builders/mojang.nix          # pinned Mojang launcher + per-MC version manifests
 builders/<loader>/caches.nix # offline Loom/NFRT cache derivations via linkFarm + loader versions.json
 builders/<loader>/build.nix  # loader env builders: buildGradlePackage + cache wiring + --offline + defaults
 lib/mkMod.nix                # matrix: auto-discovers packages/mods/* into flat packages + nested legacyPackages
+lib/mkPackAsset.nix          # packs: auto-discovers packages/{resourcepacks,datapacks}/* into reproducible zips
 packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); locks in locks/<loader>-<mc>.lock
-packages/loaders/<name>/      # plain versioned loader packages (fabric-loader done)
-packages/datapacks/<name>/ # plain fetchers (PLANNED)
-packages/resourcepacks/<name>/  # MC-version table via lib.mkPackAsset (PLANNED)
+packages/loaders/<name>/      # plain versioned loader packages (fabric-loader, neoforge)
+packages/{resourcepacks,datapacks}/<name>/  # MC-version table via lib/mkPackAsset.nix
 packages/packs/<pack>/     # assembly only: .mrpack / instance zips (PLANNED)
+scripts/                     # nix-shell maintenance scripts (lock-mod.sh, update-mojang.sh, check-updates.sh)
 docs/DEBT.md               # ordered checklist: Ornithe 1.8.9, Cleanroom 1.12.2, shared items
+docs/TODO.md               # Fabulously Optimized 26.3 packaging checklist
 ```
 
 New files must be `git add -N` before nix sees them (flake requires tracked files).
@@ -80,6 +82,14 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 - **NeoForge 26.3:** Gradle 9.x, ModDevGradle / NFRT, JDK 21 + 25 toolchains (`neoforge` loader, `sodium` verified offline).
 - **OrnitheMC / Ploceus 1.8.9:** `ornithe-loom` on Gradle 7.6.6 / JDK 17 (`ornithe-example-mod`), and `ploceus` + Loom 1.17 on Gradle 9.x / JDK 25 (`argentum`, OSL `0.22.0`), all verified offline.
 - **CleanroomMC 1.12.2:** CleanroomGradle (modern ForgeGradle rewrite), Gradle 9.8.1, JDK 17+ to run while targeting Java 8 bytecode. Template needs `tokens.properties` stubbed for lock runs. Unknown whether its MC/MCP artifacts ride Maven (lock covers it) or need a cache layer like Loom. See `docs/DEBT.md`.
+
+## Scripts
+
+Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
+
+- `./scripts/lock-mod.sh <mod> <mc> <loader> [--gradle-wrapper <ver>]`: evaluates `src`, `postPatch`, JDK/toolchains, tasks, and filtered `gradleFlags` from the flake, runs `gradle2nix` under `~/.cache/minecraftpkgs-lock/`, writes `packages/mods/<mod>/locks/<loader>-<mc_slug>.lock`, and runs `git add -N` (note: still avoid running two Loom locks for the same MC version in parallel).
+- `./scripts/update-mojang.sh [--write] [mc-version ...]`: fetches `version_manifest_v2.json` and per-MC manifests, computes SRI hashes via `nix hash file --sri`, and prints or updates `--write` `builders/mojang.nix`.
+- `./scripts/check-updates.sh [mc-version]`: compares evaluated flake packages (default `26.3`) against latest Modrinth versions.
 
 ## Workflow
 

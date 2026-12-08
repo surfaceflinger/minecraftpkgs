@@ -31,6 +31,11 @@ are minimum-version floors, not ceilings — do not rename.
 - [x] One `gradle.lock` checked in per (mod × loader × mc), at `packages/mods/<mod>/locks/<env>.lock`
 - [ ] Test matrix: 1.8.9 Ornithe × 1.12.2 Cleanroom × 26.3 Fabric, all three green before adding more mods
 
+## Skipped NeoForge variants (26.3)
+
+- `scalablelux` (`port/neoforge/26.3.0`): uses `org.relativitymc.neo-loom` (`1.17.12`) with ephemeral PR artifact `26.2.0.200-pr-3403-port-26.3`, which failed after 3 download attempts.
+- `yacl` (`main`): Stonecutter ships with `26.3-fabric` active so switching evaluates Loom `1.18.4` alongside MDG (stalled 9m+ under `--refresh-dependencies`) and pins `26.3.0.7-beta` from `prmaven.neoforged.net/NeoForge/pr3198`.
+
 ## Loaders (plain versioned packages, no env matrix)
 
 Loaders run across MC versions, so no matrix: `version + src + lock`.
@@ -69,7 +74,8 @@ JDK, just fetch/unzip:
 }
 ```
 
-- [ ] `lib/mkPackAsset { versions }` (fetch + unpack only)
+- [x] `lib/mkPackAsset { versions }` (fetch + unpack/zip only)
+- [x] `packages/resourcepacks/matcha-flavoured/`, `packages/datapacks/matcha-flavoured/` (first packaged instances)
 - [ ] `packages/resourcepacks/faithful/`, `packages/datapacks/terralith/` as first instances
 
 ## Packs (assemble, never build)

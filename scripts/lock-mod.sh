@@ -1,0 +1,84 @@
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p nix coreutils gnused jq git
+set -euo pipefail
+
+usage() {
+  echo "Usage: $0 <mod> <mc-version> <loader> [--gradle-wrapper <ver>]" >&2
+  exit 2
+}
+
+[ "$#" -lt 3 ] && usage
+mod="$1"; mc="$2"; loader="$3"; shift 3
+wrapper="9.9.1"
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --gradle-wrapper) wrapper="${2:?missing wrapper version}"; shift 2 ;;
+    *) usage ;;
+  esac
+done
+
+repo=$(git rev-parse --show-toplevel)
+system=$(nix eval --raw --impure --expr builtins.currentSystem)
+mc_slug=${mc//./_}
+attr="${repo}#legacyPackages.${system}.\"${mc}\".${loader}.${mod}"
+
+g2n=$(nix build --no-link --print-out-paths "${repo}#gradle2nix")
+src=$(nix build --no-link --print-out-paths "${attr}.src")
+
+jdk=""
+if nix eval --raw "${attr}.jdk.outPath" >/dev/null 2>&1; then
+  jdk=$(nix build --no-link --print-out-paths "${attr}.jdk")
+elif nix eval --raw "${attr}.buildJdk.outPath" >/dev/null 2>&1; then
+  jdk=$(nix build --no-link --print-out-paths "${attr}.buildJdk")
+fi
+
+work="${XDG_CACHE_HOME:-$HOME/.cache}/minecraftpkgs-lock/${mod}-${loader}-${mc_slug}"
+rm -rf "$work"
+mkdir -p "$work"
+cp -r "$src/." "$work/"
+chmod -R u+w "$work"
+
+post_patch=$(nix eval --raw "${attr}.postPatch" 2>/dev/null || true)
+if [ -n "$post_patch" ]; then
+  (cd "$work" && eval "$post_patch")
+fi
+
+mapfile -t tasks < <(nix eval --json "${attr}" --apply 'd: (d.gradleBuildFlags or []) ++ (d.gradleInstallFlags or [])' | jq -r '.[]')
+mapfile -t raw_flags < <(nix eval --json "${attr}.gradleFlags" 2>/dev/null | jq -r '.[]' || true)
+
+gradle_args=()
+for flag in "${raw_flags[@]}"; do
+  case "$flag" in
+    --offline|-PneoForge.neoFormRuntime.launcherManifestUrl=*) continue ;;
+    -Porg.gradle.java.installations.paths=*)
+      IFS=',' read -ra jdk_paths <<< "${flag#*=}"
+      for jp in "${jdk_paths[@]}"; do
+        [ -e "$jp" ] || nix-store --realize "$jp" >/dev/null
+      done
+      gradle_args+=("$flag")
+      ;;
+    *) gradle_args+=("$flag") ;;
+  esac
+done
+
+cmd=("$g2n/bin/gradle2nix" --gradle-wrapper "$wrapper")
+for t in "${tasks[@]}"; do
+  cmd+=(-t "$t")
+done
+if [ "${#gradle_args[@]}" -gt 0 ]; then
+  cmd+=(-- "${gradle_args[@]}")
+fi
+
+echo "Locking ${mod} (${loader} ${mc}) in ${work}..."
+(
+  cd "$work"
+  [ -n "$jdk" ] && export JAVA_HOME="$jdk"
+  "${cmd[@]}"
+)
+
+lock_dest="${repo}/packages/mods/${mod}/locks/${loader}-${mc_slug}.lock"
+mkdir -p "$(dirname "$lock_dest")"
+cp "$work/gradle.lock" "$lock_dest"
+git -C "$repo" add -N "packages/mods/${mod}/locks/${loader}-${mc_slug}.lock"
+rm -rf "$work"
+echo "Updated ${lock_dest}"
