@@ -5,12 +5,12 @@ Nix-built Minecraft mods, pack assets, and (later) modpacks. Source builds via o
 ## Layout
 
 ```
-flake.nix                  # nixpkgs-nixos-unstable-small, flake-parts, gradle2nix (nixpkgs follows ours)
-builders/fabric/caches.nix  # Loom offline cache derivation, takes { minecraftVersion }
-builders/fabric/versions.json  # pinned Mojang/Fabric URLs+hashes per MC version
-builders/fabric/build.nix     # fabric env builder: buildGradlePackage + loom cache + --offline
-lib/mkMod.nix                # matrix: { pname, envs } -> { "<pname>-<env>" = drv; }, dispatches on env.loader
-packages/mods/<mod>/default.nix  # spec only; locks live in locks/<env>.lock
+flake.nix                    # nixpkgs-nixos-unstable-small, flake-parts, gradle2nix (nixpkgs follows ours)
+builders/mojang.nix          # pinned Mojang launcher + per-MC version manifests, client/server jars
+builders/<loader>/caches.nix # offline Loom/NFRT cache derivations via linkFarm + loader versions.json
+builders/<loader>/build.nix  # loader env builders: buildGradlePackage + cache wiring + --offline + defaults
+lib/mkMod.nix                # matrix: auto-discovers packages/mods/* into flat packages + nested legacyPackages
+packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); locks in locks/<loader>-<mc>.lock
 packages/loaders/<name>/      # plain versioned loader packages (fabric-loader done)
 packages/datapacks/<name>/ # plain fetchers (PLANNED)
 packages/resourcepacks/<name>/  # MC-version table via lib.mkPackAsset (PLANNED)
@@ -24,8 +24,10 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 
 - Build mods from source with `github:surfaceflinger/gradle2nix` (our fork). Do NOT use the `fabric2nix` fork; it is stale (Oct 2024, Gradle 8.10) and upstream has moved on.
 - No Kotlin fork of the tool. Pass `minecraftVersion` explicitly from the env table instead of extracting it via a patched plugin.
-- Loader-first, flat package names: `sodium-fabric-26_3`. Underscores because dotted versions parse as nested nix paths. `fabric."26.3".sodium` nesting is rejected.
-- `packages/mods/<mod>/default.nix` is a spec (`pname` + `envs` table), not a derivation. Columns per env: `loader`, `minecraft`, `src`, `lockFile`, `jdk`. One `gradle.lock` checked in per (mod x loader x mc).
+- Nested `version.loader.mod` access via `legacyPackages.<system>` (e.g. `nix build .#"26.3".fabric.sodium`), alongside flat `<mod>-<loader>-<mc_slug>` names in `packages.<system>` (`sodium-fabric-26_3`) so `nix flake check` stays valid.
+- `packages/mods/<mod>/default.nix` is an auto-discovered spec (`versions.<mc>.loaders.<loader>`, optional `common` at mod or MC level), not a derivation; defaults for JDK/Gradle/postInstall live in each loader builder (`builders/<loader>/build.nix`). One `gradle.lock` checked in per (mod x loader x mc) under `locks/<loader>-<mc_slug>.lock`.
+- Builders always pass `--offline`, copy caches (`cp -r`/`chmod -R u+w`, never symlinks because 1970 mtimes trigger re-downloads and Loom writes lock/hash files next to store files), and default `postInstall` to copying `build/libs/*.jar`.
+- `packages/devel/gradle-jdk` copies the JDK `release` file to `$out/release` (with `JAVA_VERSION`) because nixpkgs JDKs place it under `lib/openjdk` and Gradle toolchain discovery misses it.
 - Loaders (`packages/loaders/*`) are plain versioned packages, no env matrix. Fabric API is a mod (goes through `mkMod`), not loader infra.
 - Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps).
 - Packs only assemble (jars into `overrides/mods/`); they are leaf derivations, never dependencies of mods. No installers, no launcher integration.
@@ -40,6 +42,16 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Our fork's `nix/init.gradle` carries two generic extras: skip redirecting `file://` repos (toolchain caches) and reproducible archive flags. Keep them loader-agnostic; anything naming "loom" belongs in minecraftpkgs.
 - Mods' Gradle must match the wrapper's major line: pin `gradle_8`/`gradle_9` per env (nixpkgs), never the default `pkgs.gradle`. Loom 1.17+ plugins declare `org.gradle.plugin.api-version` 9.5+ and fail variant resolution on Gradle 8.
 - Drop unrelated loader subprojects via `postPatch` (e.g. sodium's `include("neoforge")`): the recipe builds one loader, and other loaders' subprojects can break configuration under our Gradle.
+- `--refresh-dependencies` is mandatory during lock generation (`DependencyExtractor` only captures `ExternalResourceRead*` operations; skipping it omits already-cached modules from `gradle.lock`).
+- Our fork (`a61d3d3+`) sets 30s JVM HTTP connect/read timeouts (prevents infinite hangs on Ploceus `URL.openStream()`), accepts repeatable/comma-separated `-t`/`--task` args, registers `AbstractArchiveTask` via `.configureEach`, and symlinks artifacts in `build-maven-repo.nix`.
+
+## NeoForge / NeoFormRuntime (NFRT) knowledge
+
+- `builders/neoforge/caches.nix` derives `client.jar`, `server.jar`, and all OS-allowed libraries directly from `builders/mojang.nix` (`mc.manifest.libraries`) via pure `builtins.fetchurl` + `builtins.fromJSON` (no IFD); never hand-add `libraries.minecraft.net` jars.
+- NFRT downloads outside Gradle (`java.net.http.HttpClient`), so offline builds copy `neoformArtifacts` (`cp -rL` + `chmod -R u+w`) to `$GRADLE_USER_HOME/caches/neoformruntime/artifacts` and pass `-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json`.
+- Toolchain paths must be comma-separated (`-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}`) with `-Porg.gradle.java.installations.auto-detect=false`.
+- NeoForge loader runs `:neoforge:setup` (`gradleBuildFlags`) before `:neoforge:universalJar` (`gradleInstallFlags`) with `--no-configuration-cache`.
+- Multi-loader NeoForge mods (e.g. Sodium) set `withLoomCache = true` (+ `fabricApiVersion`) when the root build still evaluates Loom metadata, while stripping the other loader subproject in `postPatch`.
 
 ## Legacy Minecraft via ploceus (modern Loom)
 
@@ -59,19 +71,25 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 - MC 26.x is unobfuscated (no `client_mappings` in Mojang manifest, no `intermediary` on Fabric maven). Loom 1.19 needs no mappings download.
 - Observed offline input set (from a real Loom 1.19 + 26.3 cache): `mojang_versions_manifest.json`, `<ver>/minecraft-client.jar`, `<ver>/minecraft-server.jar`, `<ver>/mojang_minecraft_info.json`, plus per-mod `fabric-api/fabric-api-<fapi-ver>.pom` when the build maps FAPI module versions through loom (e.g. sodium). Everything under `minecraftMaven/` and the processed jars are Loom outputs, regenerated offline.
 - `caches.nix` output is copied (plain `cp -r`, then `chmod -R u+w`) into `$GRADLE_USER_HOME/caches/fabric-loom` at build time. No symlinks: store files carry 1970 mtimes and read-only modes, and loom re-downloads "outdated" files and writes hashes/lock files next to them. Planned wiring lives in `mkMod` as a `postConfigure` snippet; `loomDependencies` passed through `buildGradlePackage` (it forwards unknown attrs to the derivation).
-- `versions.json` pins: live Mojang `version_manifest_v2.json` (moving snapshot, re-pin when adding versions), per-version manifest/client/server/intermediary URLs+hashes, plus a `fabricApi` map of version→POM for mods that map FAPI modules through loom. No generator script yet; see DEBT.md.
+- `versions.json` per loader only pins loader-specific extras (`fabricApi` POMs for mods mapping module versions through Loom, `intermediary`, `calamus`, `osl`); Mojang manifests, client/server jars, and `libraries` live centrally in `builders/mojang.nix`.
+- Ornithe caches touch an empty `<ver>/calamus-v2.nest` file because Ornithe Loom checks existence and tries downloading if absent even though calamus ships no nests.
 
 ## Target environments
 
-- **Fabric 26.3 (focus):** Gradle 9.8.x, Loom 1.17/1.19, JDK 25 to run. Locking proven green; loom cache ready; first full offline mod build green (`fabric-api-fabric-26_3`, 0.166.2).
-- **OrnitheMC 1.8.9:** `ornithe-loom` 1.0+, Gradle 7.5.1, JDK 8-18. Covered by the `gradle75` shim for locking; loom cache layer still TBD (needs a normal build + cache inspection; old era likely still uses intermediary mappings, unlike 26.x).
-- **CleanroomMC 1.12.2:** CleanroomGradle (modern ForgeGradle rewrite), Gradle 9.8.1, JDK 17+ to run while targeting Java 8 bytecode. Template needs `tokens.properties` stubbed for lock runs. Unknown whether its MC/MCP artifacts ride Maven (lock covers it) or need a cache layer like Loom. See `docs/DEBT.md` for both checklists.
+- **Fabric 26.3:** Gradle 9.x, Loom 1.17/1.19, JDK 25 (`fabric-api`, `sodium` verified offline).
+- **NeoForge 26.3:** Gradle 9.x, ModDevGradle / NFRT, JDK 21 + 25 toolchains (`neoforge` loader, `sodium` verified offline).
+- **OrnitheMC / Ploceus 1.8.9:** `ornithe-loom` on Gradle 7.6.6 / JDK 17 (`ornithe-example-mod`), and `ploceus` + Loom 1.17 on Gradle 9.x / JDK 25 (`argentum`, OSL `0.22.0`), all verified offline.
+- **CleanroomMC 1.12.2:** CleanroomGradle (modern ForgeGradle rewrite), Gradle 9.8.1, JDK 17+ to run while targeting Java 8 bytecode. Template needs `tokens.properties` stubbed for lock runs. Unknown whether its MC/MCP artifacts ride Maven (lock covers it) or need a cache layer like Loom. See `docs/DEBT.md`.
 
 ## Workflow
 
 - Long builds/downloads: run in background, never poll.
+- Never run two Loom lock runs for the same MC version in parallel (`~/.gradle/caches/fabric-loom/<ver>/` races and corrupts split jars); parallelize across different MC versions instead.
+- Keep temp lock workspaces under `~/.cache/` (not `/tmp`, which is a small 2G tmpfs that fills up on `fabric-api`), and preserve `~/.gradle` and `/nix/store` caches.
+- If Loom throws `ClosedFileSystemException` in `MinecraftJarSplitter`, run `<wrapper>/gradle --stop` and clear `~/.gradle/caches/fabric-loom/.*.lock` plus split jars (`minecraft-{client-only,common,extracted_server}.jar`).
+- Loom 1.17.19 (`argentum`) has a `HashMap` ordering bug in `layeredMappingFactories` sensitive to project path hash; if locking fails with `Could not find loom:mappings:layered+hash...`, retry from a different directory name.
+- Use `--max-jobs 4` if `libraries.minecraft.net` resets connections during parallel Nix fetches.
 - Lock runs: reuse one Gradle via `gradle2nix --gradle-wrapper <version>` (newest already in `~/.gradle/wrapper/dists`) instead of each project's wrapper dist. Patch-version drift doesn't change resolution; the sandbox builds with nixpkgs `gradle_9` anyway, so lock-run and sandbox Gradle already differ by design. New distinct versions download once (~140MB) then cache forever. (`--gradle-home` with nixpkgs Gradle is broken — `ClassNotFoundException: WrapUtil` — don't use it.)
 - Verify with real builds (`nix build`, lock runs against example mods), not reasoning.
-- Commit messages: short upstream-style subject, body wrapped at 72 cols, footer `Assisted-by: OpenCode:muse-spark-1.3-contributor`.
 - Never push; the human pushes.
 - Keep it simple: smallest complete diff, no abstraction for later, `shortcut:` comments for known limits.

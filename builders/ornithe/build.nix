@@ -2,6 +2,8 @@
   lib,
   buildGradlePackage,
   callPackage,
+  jdk17,
+  gradle_7,
 }:
 
 {
@@ -10,12 +12,15 @@
   src,
   lockFile,
   minecraftVersion,
-  buildJdk ? null,
-  gradle ? null,
+  buildJdk ? jdk17,
+  gradle ? gradle_7,
   gradleInstallFlags ? [ "build" ],
   gradleFlags ? [ ],
   postPatch ? "",
-  postInstall,
+  postInstall ? ''
+    mkdir -p $out/share/java
+    cp build/libs/*.jar $out/share/java/
+  '',
 }:
 
 buildGradlePackage {
@@ -31,10 +36,8 @@ buildGradlePackage {
     postInstall
     ;
 
-  # Everything (deps + MC files) is vendored; the sandbox has no network.
   gradleFlags = [ "--offline" ] ++ gradleFlags;
 
-  # Ornithe downloads MC files and calamus mappings outside Maven.
   loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion; };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"

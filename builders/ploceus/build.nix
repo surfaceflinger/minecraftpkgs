@@ -2,6 +2,8 @@
   lib,
   buildGradlePackage,
   callPackage,
+  jdk25,
+  gradle_9,
 }:
 
 {
@@ -11,12 +13,15 @@
   lockFile,
   minecraftVersion,
   oslVersion,
-  buildJdk ? null,
-  gradle ? null,
+  buildJdk ? jdk25,
+  gradle ? gradle_9,
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
   postPatch ? "",
-  postInstall,
+  postInstall ? ''
+    mkdir -p $out/share/java
+    cp build/libs/*.jar $out/share/java/
+  '',
 }:
 
 buildGradlePackage {
@@ -34,8 +39,6 @@ buildGradlePackage {
 
   gradleFlags = [ "--offline" ] ++ gradleFlags;
 
-  # Ploceus teaches modern Loom about legacy versions; it reads Ornithe's
-  # gen2 manifest, calamus mappings and OSL metadata from Loom's cache.
   loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion oslVersion; };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"

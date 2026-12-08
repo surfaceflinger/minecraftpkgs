@@ -1,10 +1,47 @@
-{ lib, loaders }:
+{
+  lib,
+  callPackage,
+  loaders,
+}:
+modsDir:
 
-{ pname, envs }:
+let
+  modDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir modsDir);
 
-lib.mapAttrs' (
-  envName: cfg:
-  lib.nameValuePair "${pname}-${envName}" (
-    loaders.${cfg.loader} (removeAttrs cfg [ "loader" ] // { inherit pname; })
-  )
-) envs
+  entries = lib.concatLists (
+    lib.mapAttrsToList (
+      modName: _:
+      let
+        modDir = modsDir + "/${modName}";
+        spec = callPackage modDir { };
+        pname = spec.pname or modName;
+        globalCommon = spec.common or { };
+      in
+      lib.concatLists (
+        lib.mapAttrsToList (
+          minecraftVersion: mcCfg:
+          let
+            mcCommon = mcCfg.common or { };
+            mcSlug = builtins.replaceStrings [ "." ] [ "_" ] minecraftVersion;
+          in
+          lib.mapAttrsToList (
+            loader: loaderCfg:
+            let
+              merged = globalCommon // mcCommon // loaderCfg;
+              lockFile = merged.lockFile or (modDir + "/locks/${loader}-${mcSlug}.lock");
+              drv = loaders.${loader} (merged // { inherit pname minecraftVersion lockFile; });
+            in
+            {
+              flat = lib.nameValuePair "${pname}-${loader}-${mcSlug}" drv;
+              nested.${minecraftVersion}.${loader}.${pname} = drv;
+            }
+          ) mcCfg.loaders
+        ) spec.versions
+      )
+    ) modDirs
+  );
+in
+{
+  packages = builtins.listToAttrs (map (e: e.flat) entries);
+  legacyPackages = lib.foldl' lib.recursiveUpdate { } (map (e: e.nested) entries);
+}

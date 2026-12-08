@@ -1,34 +1,18 @@
-{
-  fetchFromGitHub,
-  jdk25,
-  gradle_9,
-  mkMod,
-}:
+{ fetchFromGitHub }:
 
 {
-  packages = mkMod {
-    pname = "argentum";
-    envs = {
-      "ploceus-1_8_9" = {
-        loader = "ploceus";
-        version = "1.0.2";
-        minecraftVersion = "1.8.9";
-        oslVersion = "0.22.0";
-        src = fetchFromGitHub {
-          owner = "QuicksilverMC";
-          repo = "Argentum";
-          rev = "f2a96a5895bc68651f466638f6a1ededd46e52b8";
-          hash = "sha256-y9nOZs8eYSC3sp4iY4cxzJo3yTnYQaBoDMKEjQY7AJw=";
-        };
-        lockFile = ./locks/ploceus-1_8_9.lock;
-        # Modern Loom + ploceus: Gradle 9, Java 25.
-        gradle = gradle_9;
-        buildJdk = jdk25;
-        postInstall = ''
-          mkdir -p $out/share/java
-          find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -path './buildSrc/*' -exec cp {} $out/share/java/ \;
-        '';
-      };
+  versions."1.8.9".loaders.ploceus = {
+    version = "1.1.1";
+    oslVersion = "0.22.0";
+    src = fetchFromGitHub {
+      owner = "QuicksilverMC";
+      repo = "Argentum";
+      rev = "5c5fa56e589ca7f62885baa2ed518a8e8b8a0299";
+      hash = "sha256-JCQYF0e71cfpYM+H8uzux4AT8ZZSQSfSfeOAWaVZ1t8=";
     };
+    postInstall = ''
+      mkdir -p $out/share/java
+      find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -path './buildSrc/*' -exec cp {} $out/share/java/ \;
+    '';
   };
 }

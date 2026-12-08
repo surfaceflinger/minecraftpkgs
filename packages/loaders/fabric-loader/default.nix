@@ -22,16 +22,11 @@ buildGradlePackage {
   # :jar is disabled upstream; the deliverable chain is fatJar -> proguardJar -> finalJar.
   gradleInstallFlags = [ ":finalJar" ];
 
-  # Toolchain JDK, nix-provided: the sandbox has no network for auto-provisioning.
   gradleFlags = [
     "-Porg.gradle.java.installations.paths=${jdk8}"
     "--offline"
   ];
 
-  # The build includes a loom-based minecraft test subproject; feed it the
-  # offline loom cache. Plain cp (not -rs): store files carry 1970 mtimes
-  # and read-only modes, and loom re-downloads "outdated" files and writes
-  # hashes/lock files next to them.
   loomDependencies = loomCache;
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"

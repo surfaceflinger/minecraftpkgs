@@ -10,12 +10,12 @@ are minimum-version floors, not ceilings — do not rename.
 
 ## OrnitheMC (1.8.9)
 
-- [ ] Lock run: our `gradle2nix` vs `ornithe-example-mod` (Gradle 7.5.1, JDK 8–18) — expect green, confirm
-- [ ] Normal (non-nix) build once, inspect `~/.gradle/caches` — list everything ornithe-loom fetches outside Maven (MC jars, intermediary/feather mappings, manifest)
-- [ ] Vendor `builders/ornithe/caches.nix` mirroring `fabric2nix`'s `build-loom-caches.nix`, fed by explicit `minecraftVersion` (no Kotlin fork)
-- [ ] Setup-hook snippet symlinking the cache into `GRADLE_USER_HOME` (check dir name ornithe-loom expects — likely same `fabric-loom`)
-- [ ] Pin `buildJdk` for the 1.8.9 era (Gradle 7.5 runs 8–18; game wants 8 — verify which actually survives Loom's decompile steps)
-- [ ] Sandboxed `nix build` of the example mod, then one real 1.8.9 mod
+- [x] Lock run: our `gradle2nix` vs `ornithe-example-mod` (Gradle 7.5.1, JDK 8–18) — expect green, confirm
+- [x] Normal (non-nix) build once, inspect `~/.gradle/caches` — list everything ornithe-loom fetches outside Maven (MC jars, intermediary/feather mappings, manifest)
+- [x] Vendor `builders/ornithe/caches.nix` mirroring `fabric2nix`'s `build-loom-caches.nix`, fed by explicit `minecraftVersion` (no Kotlin fork)
+- [x] Setup-hook snippet symlinking the cache into `GRADLE_USER_HOME` (check dir name ornithe-loom expects — likely same `fabric-loom`)
+- [x] Pin `buildJdk` for the 1.8.9 era (Gradle 7.5 runs 8–18; game wants 8 — verify which actually survives Loom's decompile steps)
+- [x] Sandboxed `nix build` of the example mod, then one real 1.8.9 mod
 
 ## CleanroomMC (1.12.2)
 
@@ -28,7 +28,7 @@ are minimum-version floors, not ceilings — do not rename.
 ## Shared (`minecraftpkgs`)
 
 - [x] `lib/mkMod { pname, envs }` dispatching to `loaders/<loader>/build.nix`; flake merges per-mod maps into `packages`
-- [ ] One `gradle.lock` checked in per (mod × loader × mc), at `packages/mods/<mod>/locks/<env>.lock`
+- [x] One `gradle.lock` checked in per (mod × loader × mc), at `packages/mods/<mod>/locks/<env>.lock`
 - [ ] Test matrix: 1.8.9 Ornithe × 1.12.2 Cleanroom × 26.3 Fabric, all three green before adding more mods
 
 ## Loaders (plain versioned packages, no env matrix)

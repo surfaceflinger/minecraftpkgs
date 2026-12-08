@@ -8,12 +8,8 @@
   neoformArtifacts,
 }:
 
-# NeoForge is built from source with NeoForm: it downloads Minecraft, applies
-# the patch set, decompiles and compiles. The installer jar is intentionally
-# not built.
 let
-  version = "26.3.0.110";
-  javaVersion = "25";
+  version = "26.3.0.119";
 in
 buildGradlePackage {
   pname = "neoforge";
@@ -22,20 +18,21 @@ buildGradlePackage {
   src = fetchFromGitHub {
     owner = "neoforged";
     repo = "NeoForge";
-    rev = "b404a2d93a533984ac5acbdefb82213cb3d51365";
-    hash = "sha256-FOWF3rtU50JjvhrCYnBsFjWRZkH3aRoSvw1Z5BrTM8M=";
+    rev = "4dfee609dfebecf1200c29d5ef34674714955fb4";
+    hash = "sha256-q85t8UyxkuPwhL1zVU67v35fE83avXOm32CFeVPoYaQ=";
   };
 
   lockFile = ./gradle.lock;
 
-  # Project pins Gradle 9.8.x; the 9.x line is what its plugins expect.
   gradle = gradle_9;
-  # NeoForm asks for a 21 toolchain for source artifacts and 25 for compiling.
   buildJdk = gradleJdk25;
 
   gradleFlags = [
     "-Pversion=${version}"
-    "-Porg.gradle.java.installations.paths=${gradleJdk21}:${gradleJdk25}"
+    "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
+    "-Porg.gradle.java.installations.auto-detect=false"
+    "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
+    "--offline"
     # NeoForge enables the configuration cache; it caches toolchain failures
     # and breaks locking when the JDK set changes.
     "--no-configuration-cache"
@@ -52,17 +49,14 @@ buildGradlePackage {
       buildSrc/build.gradle
   '';
 
-  # NeoForm Runtime reads Minecraft jars/libraries from this cache; it is
-  # outside Gradle's dependency engine, so it is not in gradle.lock.
   neoformArtifacts = neoformArtifacts;
   postConfigure = ''
-    mkdir -p "$GRADLE_USER_HOME/caches"
-    cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime-artifacts"
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
     cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
     chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
   '';
 
+  gradleBuildFlags = [ ":neoforge:setup" ];
   gradleInstallFlags = [ ":neoforge:universalJar" ];
 
   postInstall = ''
