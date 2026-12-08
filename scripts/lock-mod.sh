@@ -46,7 +46,7 @@ fi
 mapfile -t tasks < <(nix eval --json "${attr}" --apply 'd: (d.gradleBuildFlags or []) ++ (d.gradleInstallFlags or [])' | jq -r '.[]')
 mapfile -t raw_flags < <(nix eval --json "${attr}.gradleFlags" 2>/dev/null | jq -r '.[]' || true)
 
-gradle_args=()
+gradle_args=("-Djava.net.preferIPv4Stack=true")
 for flag in "${raw_flags[@]}"; do
   case "$flag" in
     --offline|-PneoForge.neoFormRuntime.launcherManifestUrl=*) continue ;;

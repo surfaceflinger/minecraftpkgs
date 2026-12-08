@@ -3,6 +3,8 @@
   buildGradlePackage,
   callPackage,
   jdk25,
+  gradleJdk21,
+  gradleJdk25,
   gradle_9,
 }:
 
@@ -12,8 +14,9 @@
   src,
   lockFile,
   minecraftVersion,
+  withNeoFormCache ? false,
   fabricApiVersion ? null,
-  buildJdk ? jdk25,
+  buildJdk ? if withNeoFormCache then gradleJdk25 else jdk25,
   gradle ? gradle_9,
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
@@ -24,6 +27,13 @@
   '',
 }:
 
+let
+  neoformArtifacts =
+    if withNeoFormCache then
+      callPackage ../neoforge/caches.nix { inherit minecraftVersion; }
+    else
+      null;
+in
 buildGradlePackage {
   inherit
     pname
@@ -35,14 +45,28 @@ buildGradlePackage {
     gradle
     postInstall
     postPatch
+    neoformArtifacts
     ;
 
-  gradleFlags = [ "--offline" ] ++ gradleFlags;
+  gradleFlags = [
+    "--offline"
+  ]
+  ++ lib.optionals withNeoFormCache [
+    "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
+    "-Porg.gradle.java.installations.auto-detect=false"
+    "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
+  ]
+  ++ gradleFlags;
 
   loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion fabricApiVersion; };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"
     cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
     chmod -R u+w "$GRADLE_USER_HOME/caches/fabric-loom"
+  ''
+  + lib.optionalString (neoformArtifacts != null) ''
+    mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
+    cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
+    chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
   '';
 }

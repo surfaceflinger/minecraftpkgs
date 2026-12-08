@@ -54,6 +54,9 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Toolchain paths must be comma-separated (`-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}`) with `-Porg.gradle.java.installations.auto-detect=false`.
 - NeoForge loader runs `:neoforge:setup` (`gradleBuildFlags`) before `:neoforge:universalJar` (`gradleInstallFlags`) with `--no-configuration-cache`.
 - Multi-loader NeoForge mods (e.g. Sodium) set `withLoomCache = true` (+ `fabricApiVersion`) when the root build still evaluates Loom metadata, while stripping the other loader subproject in `postPatch`.
+- Multi-loader Fabric mods whose `:Common` subproject uses ModDevGradle/NFRT (e.g. `ferrite-core`) set `withNeoFormCache = true` in `builders/fabric/build.nix`, which mirrors `withLoomCache` by copying `neoformArtifacts`, wiring `launcherManifestUrl`, and passing JDK 21/25 toolchain paths (`scripts/lock-mod.sh` automatically forwards and realizes these flags).
+- Bumping MC `26.1` MultiLoader mods onto `26.3` may require `mdg_version >= 2.0.147` (older MDG `2.0.141` / `jst-cli-bundle:2.0.6` fails `HolderSet$1.contents()` recompile on `neoforge:26.3.0.23-beta`).
+- Stonecutter multi-loader mods (e.g. `yacl`): passing `Set active project to <ver>` and `assemble` in the same Gradle invocation triggers an implicit dependency error between `stonecutterMerge` and `stonecutterGenerate`, and keeping the other loader in `settings.gradle.kts` evaluates Loom during `--refresh-dependencies`. Switch once during setup, capture the small switched diff (`src/` + `versions/current`) as a checked-in patch in `postPatch`, and strip the other loader from `settings.gradle.kts` so `scripts/lock-mod.sh` and offline Nix builds stay clean.
 
 ## Legacy Minecraft via ploceus (modern Loom)
 
@@ -98,7 +101,8 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 - Keep temp lock workspaces under `~/.cache/` (not `/tmp`, which is a small 2G tmpfs that fills up on `fabric-api`), and preserve `~/.gradle` and `/nix/store` caches.
 - If Loom throws `ClosedFileSystemException` in `MinecraftJarSplitter`, run `<wrapper>/gradle --stop` and clear `~/.gradle/caches/fabric-loom/.*.lock` plus split jars (`minecraft-{client-only,common,extracted_server}.jar`).
 - Loom 1.17.19 (`argentum`) has a `HashMap` ordering bug in `layeredMappingFactories` sensitive to project path hash; if locking fails with `Could not find loom:mappings:layered+hash...`, retry from a different directory name.
-- Use `--max-jobs 4` if `libraries.minecraft.net` resets connections during parallel Nix fetches.
+- Use `--max-jobs 4` (or `--max-jobs 2` on slow connections) if `libraries.minecraft.net` resets connections during parallel Nix fetches.
+- Connection issues: run one lock/build at a time, and pass `-Djava.net.preferIPv4Stack=true` to Gradle/Loom (`scripts/lock-mod.sh` sets this by default) since IPv6 to `maven.fabricmc.net` / Cloudflare edges can fail or time out.
 - Lock runs: reuse one Gradle via `gradle2nix --gradle-wrapper <version>` (newest already in `~/.gradle/wrapper/dists`) instead of each project's wrapper dist. Patch-version drift doesn't change resolution; the sandbox builds with nixpkgs `gradle_9` anyway, so lock-run and sandbox Gradle already differ by design. New distinct versions download once (~140MB) then cache forever. (`--gradle-home` with nixpkgs Gradle is broken — `ClassNotFoundException: WrapUtil` — don't use it.)
 - Verify with real builds (`nix build`, lock runs against example mods), not reasoning.
 - Never push; the human pushes.

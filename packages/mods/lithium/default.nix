@@ -1,0 +1,33 @@
+{ fetchFromGitHub }:
+
+{
+  versions."26.3" = {
+    common = {
+      version = "0.26.5+26.3";
+      src = fetchFromGitHub {
+        owner = "caffeinemc";
+        repo = "lithium-fabric";
+        rev = "mc26.3-0.26.5";
+        hash = "sha256-pqywJwjO/VZEClflA/YWWJjYaqBvQ+Xni7v+gWJFSPU=";
+      };
+      fabricApiVersion = "0.160.5+26.3";
+    };
+
+    loaders = {
+      fabric = {
+        gradleInstallFlags = [ ":fabric:assemble" ];
+        postPatch = ''
+          sed -i '/include("neoforge")/d' settings.gradle.kts
+        '';
+      };
+
+      neoforge = {
+        withLoomCache = true;
+        gradleInstallFlags = [ ":neoforge:assemble" ];
+        postPatch = ''
+          sed -i '/include("fabric")/d' settings.gradle.kts
+        '';
+      };
+    };
+  };
+}

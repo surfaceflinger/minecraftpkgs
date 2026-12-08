@@ -1,0 +1,28 @@
+{ fetchFromGitHub }:
+
+{
+  versions."26.3" = {
+    common = {
+      version = "26.3.161";
+      src = fetchFromGitHub {
+        owner = "shedaniel";
+        repo = "ClothConfig";
+        rev = "dc5423f3e3e9009c2e6e3e0758a7919bc3de068e";
+        hash = "sha256-wW1pxmvHzQVZUBvo6QeZxyw80i8e+aZIiygLavEugiY=";
+      };
+      fabricApiVersion = "0.160.5+26.3";
+    };
+
+    loaders.fabric = {
+      gradleInstallFlags = [ ":fabric:assemble" ];
+      postPatch = ''
+        sed -i '/include("neoforge")/d' settings.gradle
+        sed -i 's/"9999"/"161"/' build.gradle
+      '';
+      postInstall = ''
+        mkdir -p $out/share/java
+        find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
+      '';
+    };
+  };
+}

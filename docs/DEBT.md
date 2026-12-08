@@ -33,8 +33,8 @@ are minimum-version floors, not ceilings — do not rename.
 
 ## Skipped NeoForge variants (26.3)
 
+- `cloth-config` (`v26.3`): Architectury Loom (`dev.architectury.loom-no-remap:1.17-SNAPSHOT`) timed out resolving plugins from `maven.architectury.dev` and stalled 12m+ during NeoForge configuration under `--refresh-dependencies`.
 - `scalablelux` (`port/neoforge/26.3.0`): uses `org.relativitymc.neo-loom` (`1.17.12`) with ephemeral PR artifact `26.2.0.200-pr-3403-port-26.3`, which failed after 3 download attempts.
-- `yacl` (`main`): Stonecutter ships with `26.3-fabric` active so switching evaluates Loom `1.18.4` alongside MDG (stalled 9m+ under `--refresh-dependencies`) and pins `26.3.0.7-beta` from `prmaven.neoforged.net/NeoForge/pr3198`.
 
 ## Loaders (plain versioned packages, no env matrix)
 

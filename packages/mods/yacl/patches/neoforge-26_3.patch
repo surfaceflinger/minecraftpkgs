@@ -1,0 +1,129 @@
+--- a/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java	1970-01-01 01:00:01.000000000 +0100
++++ b/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java	2026-12-08 17:40:49.545541963 +0100
+@@ -3,7 +3,7 @@
+ import dev.isxander.yacl3.gui.image.YACLImageReloadListener;
+ 
+ /*? if fabric {*/
+-import net.fabricmc.api.ClientModInitializer;
++/*import net.fabricmc.api.ClientModInitializer;
+ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+ import net.minecraft.server.packs.PackType;
+ 
+@@ -14,8 +14,8 @@
+         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(YACLImageReloadListener.getId(), new YACLImageReloadListener());
+     }
+ }
+-/*?} elif neoforge {*/
+-/*import net.neoforged.bus.api.IEventBus;
++*//*?} elif neoforge {*/
++import net.neoforged.bus.api.IEventBus;
+ import net.neoforged.fml.common.Mod;
+ import net.neoforged.neoforge.client.event.*;
+ 
+@@ -28,7 +28,7 @@
+         });
+     }
+ }
+-*//*?} elif forge {*/
++/*?} elif forge {*/
+ /*import net.minecraftforge.fml.common.Mod;
+ import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+--- a/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java	1970-01-01 01:00:01.000000000 +0100
++++ b/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java	2026-12-08 17:40:49.545541963 +0100
+@@ -1,11 +1,11 @@
+ package dev.isxander.yacl3.platform;
+ 
+ /*? if fabric {*/
+-import net.fabricmc.loader.api.FabricLoader;
+-/*?} elif neoforge {*/
+-/*import net.neoforged.fml.loading.FMLEnvironment;
++/*import net.fabricmc.loader.api.FabricLoader;
++*//*?} elif neoforge {*/
++import net.neoforged.fml.loading.FMLEnvironment;
+ import net.neoforged.fml.loading.FMLPaths;
+-*//*?} elif forge {*/
++/*?} elif forge {*/
+ /*import net.minecraftforge.fml.loading.FMLEnvironment;
+ import net.minecraftforge.fml.loading.FMLPaths;
+ *//*?}*/
+@@ -32,32 +32,32 @@
+ 
+     public static Env getEnvironment() {
+         /*? if fabric {*/
+-        return switch (FabricLoader.getInstance().getEnvironmentType()) {
++        /*return switch (FabricLoader.getInstance().getEnvironmentType()) {
+             case CLIENT -> Env.CLIENT;
+             case SERVER -> Env.SERVER;
+         };
+-        /*?} elif forgelike {*/
+-        /*var dist = FMLEnvironment.getDist();
++        *//*?} elif forgelike {*/
++        var dist = FMLEnvironment.getDist();
+         return switch (dist) {
+             case CLIENT -> Env.CLIENT;
+             case DEDICATED_SERVER -> Env.SERVER;
+         };
+-        *//*?}*/
++        /*?}*/
+     }
+ 
+     public static Path getConfigDir() {
+         /*? if fabric {*/
+-        return FabricLoader.getInstance().getConfigDir();
+-        /*?} elif forgelike {*/
+-        /*return FMLPaths.CONFIGDIR.get();
+-        *//*?}*/
++        /*return FabricLoader.getInstance().getConfigDir();
++        *//*?} elif forgelike {*/
++        return FMLPaths.CONFIGDIR.get();
++        /*?}*/
+     }
+ 
+     public static boolean isDevelopmentEnv() {
+         //? if fabric {
+-        return FabricLoader.getInstance().isDevelopmentEnvironment();
+-        //?} elif forgelike {
+-        /*return !FMLEnvironment.isProduction();
+-        *///?}
++        /*return FabricLoader.getInstance().isDevelopmentEnvironment();
++        *///?} elif forgelike {
++        return !FMLEnvironment.isProduction();
++        //?}
+     }
+ }
+--- a/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java	1970-01-01 01:00:01.000000000 +0100
++++ b/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java	2026-12-08 17:40:49.591542583 +0100
+@@ -1,7 +1,7 @@
+ package dev.isxander.yacl3.test;
+ 
+ //? if fabric {
+-import net.fabricmc.api.ClientModInitializer;
++/*import net.fabricmc.api.ClientModInitializer;
+ 
+ public class Entrypoint implements ClientModInitializer {
+ 	@Override
+@@ -9,8 +9,8 @@
+ 
+ 	}
+ }
+-//?} elif neoforge {
+-/*import net.neoforged.fml.common.Mod;
++*///?} elif neoforge {
++import net.neoforged.fml.common.Mod;
+ 
+ @Mod("yacl_test")
+ public class Entrypoint {
+@@ -18,4 +18,4 @@
+ 
+     }
+ }
+-*///?}
++//?}
+--- a/versions/current	1970-01-01 01:00:01.000000000 +0100
++++ b/versions/current	2026-12-08 17:40:49.596542651 +0100
+@@ -1 +1 @@
+-26.3-fabric
+\ No newline at end of file
++26.3-neoforge
+\ No newline at end of file

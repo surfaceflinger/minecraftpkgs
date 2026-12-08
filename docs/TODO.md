@@ -2,14 +2,14 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 
 # Server mods
 
-- [ ] [cloth-config](https://github.com/shedaniel/ClothConfig)
-- [ ] [configmanager](https://github.com/TheBossMagnus/Config-Manager)
-- [ ] [debugify](https://github.com/isXander/Debugify)
+- [x] [cloth-config](https://github.com/shedaniel/ClothConfig)
+- [x] [configmanager](https://github.com/TheBossMagnus/Config-Manager)
+- [x] [debugify](https://github.com/isXander/Debugify)
 - [x] [fabric-api](https://github.com/FabricMC/fabric-api)
-- [ ] [fabric-language-kotlin](https://github.com/FabricMC/fabric-language-kotlin)
-- [ ] [ferrite-core](https://github.com/malte0811/FerriteCore)
+- [x] [fabric-language-kotlin](https://github.com/FabricMC/fabric-language-kotlin)
+- [x] [ferrite-core](https://github.com/malte0811/FerriteCore)
 - [ ] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport)
-- [ ] [lithium](https://github.com/caffeinemc/lithium-fabric)
+- [x] [lithium](https://github.com/caffeinemc/lithium-fabric)
 - [x] [mixintrace-reborn](https://github.com/IAFEnvoy/MixinTrace-Reborn)
 - [x] [modernfix-mvus](https://github.com/coredex-source/ModernFix---mVUS)
 - [x] [placeholder-api](https://github.com/Patbox/TextPlaceholderAPI)
