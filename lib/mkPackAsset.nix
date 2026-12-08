@@ -2,6 +2,7 @@
   lib,
   callPackage,
   runCommand,
+  unzip,
   zip,
 }:
 kind: assetsDir:
@@ -29,27 +30,32 @@ let
           subdir = merged.subdir or ".";
           postPatch = merged.postPatch or "";
           drv =
-            runCommand "${pname}-${kindSingular}-${version}.zip"
+            runCommand "${pname}-${kindSingular}-${version}"
               {
                 inherit pname version;
-                nativeBuildInputs = [ zip ];
+                nativeBuildInputs = [
+                  unzip
+                  zip
+                ];
                 meta = {
                   description = "${pname} ${kindSingular} for Minecraft ${minecraftVersion}";
                   inherit (merged) license;
                 };
               }
               ''
+                work=$(mktemp -d)
                 if [ -d "${src}" ]; then
-                  work=$(mktemp -d)
                   cp -r "${src}/${subdir}/." "$work/"
-                  chmod -R u+w "$work"
-                  cd "$work"
-                  ${postPatch}
-                  find . -exec touch -d '@315532800' {} +
-                  TZ=UTC find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -@ "$out"
                 else
-                  cp "${src}" "$out"
+                  unzip -q "${src}" -d "$work"
                 fi
+                chmod -R u+w "$work"
+                cd "$work"
+                ${postPatch}
+                find . -exec touch -d '@315532800' {} +
+                outFile="$out/share/minecraft/${kind}/${pname}-${version}.zip"
+                mkdir -p "$(dirname "$outFile")"
+                TZ=UTC find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -@ "$outFile"
               '';
         in
         {

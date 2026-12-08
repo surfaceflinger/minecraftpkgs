@@ -46,7 +46,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - Builders always pass `--offline`, copy caches (`cp -r`/`chmod -R u+w`, never symlinks because 1970 mtimes trigger re-downloads and Loom writes lock/hash files next to store files), and default `postInstall` to copying `build/libs/*.jar` minus sources/javadoc/raw jars.
 - `packages/devel/gradle-jdk` copies the JDK `release` file to `$out/release` (with `JAVA_VERSION`) because nixpkgs JDKs place it under `lib/openjdk` and Gradle toolchain discovery misses it.
 - Loaders (`packages/loaders/*`) are plain versioned packages, no env matrix. Fabric API is a mod (goes through `mkMod`), not loader infra.
-- Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps).
+- Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps), and output `$out/share/minecraft/{resourcepacks,datapacks}/<pname>-<version>.zip` (source zips are unpacked and repacked for reproducibility).
 - Packs only assemble (jars into `overrides/mods/`); they are leaf derivations, never dependencies of mods. No installers, no launcher integration.
 - `nix-fabric` is dead (last push Oct 2024, static 1.21-era snapshot). Its URL/hashes live in our own `builders/fabric/versions.json`. No extra flake input for MC jars.
 
@@ -109,6 +109,7 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 - `./scripts/lock-mod.sh <mod> <mc> <loader> [--gradle-wrapper <ver>]`: evaluates `src`, `postPatch`, JDK/toolchains, tasks, and filtered `gradleFlags` from the flake, runs `gradle2nix` under `~/.cache/minecraftpkgs-lock/`, writes `packages/mods/<mod>/locks/<loader>-<mc_slug>.lock`, and runs `git add -N` (note: still avoid running two Loom locks for the same MC version in parallel).
 - `./scripts/update-mojang.sh [--write] [mc-version ...]`: fetches `version_manifest_v2.json` and per-MC manifests, computes SRI hashes via `nix hash file --sri`, and prints or updates `--write` `builders/mojang.nix`.
 - `./scripts/check-updates.sh [mc-version]`: compares evaluated flake packages (default `26.3`) against latest Modrinth versions.
+- `./scripts/modrinth-utils.sh <mod|sides|source|body|versions|collection|search|url> ...`: queries the Modrinth API (v2 projects/versions, v3 collections) for metadata, supported sides, source URLs, descriptions, versions, collections, and URL resolution.
 
 ## Workflow
 

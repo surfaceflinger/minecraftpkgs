@@ -56,5 +56,44 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 
 ## Resourcepacks
 
-- [ ] [chat-reporting-helper](https://github.com/Fabulously-Optimized/fabulously-optimized/tree/main/Resource%20Packs/Chat%20Reporting%20Helper)
-- [ ] [translations-for-sodium](https://github.com/Madis0/sodium-fabric-translations)
+- [x] [chat-reporting-helper](https://github.com/Fabulously-Optimized/fabulously-optimized/tree/main/Resource%20Packs/Chat%20Reporting%20Helper)
+- [x] [translations-for-sodium](https://github.com/Madis0/sodium-fabric-translations)
+- [x] [matcha-flavoured-mod-tweaks](https://modrinth.com/resourcepack/syneks-compat-mods-resource-pack)
+
+# Requested 26.3 mods
+
+- [ ] [No Chat Reports](https://github.com/Aizistral-Studios/No-Chat-Reports) (client + server; fabric, neoforge)
+- [ ] [No Chat Restrictions](https://github.com/Aizistral-Studios/No-Chat-Restrictions) (client; fabric, neoforge)
+- [ ] [Krypton](https://github.com/astei/krypton) (client + server; fabric only)
+- [ ] [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) (client + server; fabric, neoforge)
+- [ ] [Continents](https://modrinth.com/mod/continents) (mod variant, not datapack; client + server; fabric, neoforge)
+- [ ] [Particle Rain](https://modrinth.com/mod/particle-rain) (client; fabric, neoforge)
+- [ ] [Cosy Critters & Creepy Crawlies](https://modrinth.com/mod/cosy-critters) (client; fabric only for 26.3)
+- [ ] [Better Advancements](https://modrinth.com/mod/better-advancements) (client; fabric, neoforge)
+- [ ] [Better Clouds](https://modrinth.com/mod/better-clouds) (client; fabric, neoforge)
+- [ ] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)
+- [ ] [AmbientSounds](https://modrinth.com/mod/ambientsounds) (client; fabric, neoforge)
+- [ ] [Delight Lib](https://modrinth.com/mod/delight-lib) (fabric only for 26.3; required by More Delight)
+- [ ] [AppleSkin](https://modrinth.com/mod/appleskin) (client; fabric, neoforge)
+
+# Matcha Flavoured compat datapacks (datapack variants only)
+
+- [x] [Rustic Matcha](https://modrinth.com/datapack/rustic-matcha) (datapack only) for Rustic Delight
+- [x] [Naturalist x Matcha Flavoured](https://modrinth.com/datapack/natural-matcha-matcha-flavoured-compat-x-naturalist) (datapack only) for Naturalist
+- [x] [Matchologics](https://modrinth.com/datapack/matchologics-matcha-flavoured-x-ecologics-compat) (datapack only) for Ecologics
+- [x] [Matcha's Delight](https://modrinth.com/datapack/matcha-flavoured-x-farmers-delight-compat) (datapack only) for Farmer's Delight Refabricated
+- [x] [Ube's Matcha](https://modrinth.com/datapack/ubes-matcha) (datapack only) for Ube's Delight
+- [x] [More Matcha's Delight](https://modrinth.com/datapack/more-matchas-delight-matcha-flavoured-x-more-delight-compat) (datapack only) for More Delight
+- [x] [Cultural Matcha](https://modrinth.com/datapack/cultural-matcha) (datapack only) for Cultural Delights
+
+# Matcha Flavoured compat targets
+
+Both Fabric and NeoForge variants are wanted unless marked otherwise.
+
+- [ ] [Farmer's Delight Refabricated](https://modrinth.com/mod/farmers-delight-refabricated) (fabric only for 26.3)
+- [ ] [Rustic Delight](https://modrinth.com/mod/rustic-delight) (fabric only for 26.3)
+- [ ] [Ube's Delight](https://modrinth.com/mod/ubes-delight) (fabric only for 26.3)
+- [ ] [More Delight](https://modrinth.com/mod/more-delight) (fabric only for 26.3)
+- [ ] [Cultural Delights](https://modrinth.com/mod/cultural-delights) (fabric only for 26.3)
+- [ ] [Naturalist](https://modrinth.com/mod/naturalist)
+- [ ] [Ecologics](https://modrinth.com/mod/ecologics)
