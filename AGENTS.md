@@ -67,12 +67,22 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - `builders/neoforge/caches.nix` derives `client.jar`, `server.jar`, and all OS-allowed libraries directly from `builders/mojang.nix` (`mc.manifest.libraries`) via pure `builtins.fetchurl` + `builtins.fromJSON` (no IFD); never hand-add `libraries.minecraft.net` jars.
 - NFRT downloads outside Gradle (`java.net.http.HttpClient`), so offline builds copy `neoformArtifacts` (`cp -rL` + `chmod -R u+w`) to `$GRADLE_USER_HOME/caches/neoformruntime/artifacts` and pass `-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json`.
 - `neo-loom` (ScalableLux's NeoForge port) does not pass `--launcher-meta-uri` to NFRT; the package supplies `overrides` that compile NFRT's default URL to the cached `file://` manifest (`packages/mods/scalablelux/nfrt-overrides.nix`; details in `docs/NFRT.md`).
+- NeoGradle 7.1 `userdev` (No Chat Reports/Restrictions) has its own Minecraft cache outside Gradle: seed `$GRADLE_USER_HOME/caches/minecraft` and each project's `.gradle/caches/minecraft` with the version manifest, per-version JSON and client/server jars, then disable `cacheVersionExecutable*` (they always download). Opt in with `withNeoGradleCache = true`; details in `docs/NeoGradle.md`. MDG/NFRT mods do not need it.
 - Toolchain paths must be comma-separated (`-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}`) with `-Porg.gradle.java.installations.auto-detect=false`.
 - NeoForge loader runs `:neoforge:setup` (`gradleBuildFlags`) before `:neoforge:universalJar` (`gradleInstallFlags`) with `--no-configuration-cache`.
 - Multi-loader NeoForge mods (e.g. Sodium) set `withLoomCache = true` (+ `fabricApiVersion`) when the root build still evaluates Loom metadata, while stripping the other loader subproject in `postPatch`.
 - Multi-loader Fabric mods whose `:Common` subproject uses ModDevGradle/NFRT (e.g. `ferrite-core`) set `withNeoFormCache = true` in `builders/fabric/build.nix`, which mirrors `withLoomCache` by copying `neoformArtifacts`, wiring `launcherManifestUrl`, and passing JDK 21/25 toolchain paths (`scripts/lock-mod.sh` automatically forwards and realizes these flags).
 - Bumping MC `26.1` MultiLoader mods onto `26.3` may require `mdg_version >= 2.0.147` (older MDG `2.0.141` / `jst-cli-bundle:2.0.6` fails `HolderSet$1.contents()` recompile on `neoforge:26.3.0.23-beta`).
 - Stonecutter multi-loader mods (e.g. `yacl`): passing `Set active project to <ver>` and `assemble` in the same Gradle invocation triggers an implicit dependency error between `stonecutterMerge` and `stonecutterGenerate`, and keeping the other loader in `settings.gradle.kts` evaluates Loom during `--refresh-dependencies`. Switch once during setup, capture the small switched diff (`src/` + `versions/current`) as a checked-in patch in `postPatch`, and strip the other loader from `settings.gradle.kts` so `scripts/lock-mod.sh` and offline Nix builds stay clean.
+
+## Fuzs multiloader conventions
+
+Forge Config API Port uses Fuzs's convention plugins; details in `docs/Fuzs.md`.
+
+- `project.libs` points at the moving `fuzs.sharedcatalogs:sharedcatalogs` snapshot. Pin it to a release-era catalog (`26.3-v4`/`26.3-v5` for FCAP 26.3.1) so old tags keep resolving; later catalogs use FML 12.0.17, where `ModConfig.Type.SERVER` is `SYNCED`.
+- The settings plugin's `version providers.gradleProperty("project.plugins")` is rejected by Gradle 9.9; pin `version "1.1-SNAPSHOT"` on the active line.
+- The conventions request Eclipse Temurin; Gradle probes `java.vendor` (nixpkgs reports `N/A`), so a package-local init script must rewrite `java.toolchain.vendor`. Changing the `release` file's `IMPLEMENTOR` does not affect the probe.
+- Restrict `project.platforms` to `Common`, both `Common-*Api` modules and the target loader; including `Forge` evaluates ForgeGradle. Fabric builds still need `withNeoFormCache` for the Common NeoForm modules.
 
 ## Legacy Minecraft via ploceus (modern Loom)
 
@@ -91,6 +101,7 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 
 - MC 26.x is unobfuscated (no `client_mappings` in Mojang manifest, no `intermediary` on Fabric maven). Loom 1.19 needs no mappings download.
 - Observed offline input set (from a real Loom 1.19 + 26.3 cache): `mojang_versions_manifest.json`, `<ver>/minecraft-client.jar`, `<ver>/minecraft-server.jar`, `<ver>/mojang_minecraft_info.json`, plus per-mod `fabric-api/fabric-api-<fapi-ver>.pom` when the build maps FAPI module versions through loom (e.g. sodium). Everything under `minecraftMaven/` and the processed jars are Loom outputs, regenerated offline.
+- `fabricApiVersion` must match the version the build resolves when it calls `fabricApi.module(...)`; Loom reads that exact POM from the cache. All 26.3 mods now use `0.166.2+26.3`; bump the build property and re-lock instead of adding a cache entry when compatible.
 - `caches.nix` output is copied (plain `cp -r`, then `chmod -R u+w`) into `$GRADLE_USER_HOME/caches/fabric-loom` at build time. No symlinks: store files carry 1970 mtimes and read-only modes, and loom re-downloads "outdated" files and writes hashes/lock files next to them. Planned wiring lives in `mkMod` as a `postConfigure` snippet; `loomDependencies` passed through `buildGradlePackage` (it forwards unknown attrs to the derivation).
 - `versions.json` per loader only pins loader-specific extras (`fabricApi` POMs for mods mapping module versions through Loom, `intermediary`, `calamus`, `osl`); Mojang manifests, client/server jars, and `libraries` live centrally in `builders/mojang.nix`.
 - Ornithe caches touch an empty `<ver>/calamus-v2.nest` file because Ornithe Loom checks existence and tries downloading if absent even though calamus ships no nests.
@@ -98,7 +109,7 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 ## Target environments
 
 - **Fabric 26.3:** Gradle 9.x, Loom 1.17/1.19, JDK 25 (`fabric-api`, `sodium` verified offline).
-- **NeoForge 26.3:** Gradle 9.x, ModDevGradle / NFRT, JDK 21 + 25 toolchains (`neoforge` loader, `sodium` verified offline).
+- **NeoForge 26.3:** Gradle 9.x, ModDevGradle / NFRT or NeoGradle 7.1 userdev (`withNeoGradleCache`), JDK 21 + 25 toolchains (`neoforge` loader and `sodium` verified offline).
 - **OrnitheMC / Ploceus 1.8.9:** `ornithe-loom` on Gradle 7.6.6 / JDK 17 (`ornithe-example-mod`), and `ploceus` + Loom 1.17 on Gradle 9.x / JDK 25 (`argentum`, OSL `0.22.0`), all verified offline.
 - **CleanroomMC 1.12.2:** CleanroomGradle (modern ForgeGradle rewrite), Gradle 9.8.1, JDK 17+ to run while targeting Java 8 bytecode. Template needs `tokens.properties` stubbed for lock runs. Unknown whether its MC/MCP artifacts ride Maven (lock covers it) or need a cache layer like Loom. See `docs/DEBT.md`.
 
@@ -106,7 +117,7 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 
 Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 
-- `./scripts/lock-mod.sh <mod> <mc> <loader> [--gradle-wrapper <ver>]`: evaluates `src`, `postPatch`, JDK/toolchains, tasks, and filtered `gradleFlags` from the flake, runs `gradle2nix` under `~/.cache/minecraftpkgs-lock/`, writes `packages/mods/<mod>/locks/<loader>-<mc_slug>.lock`, and runs `git add -N` (note: still avoid running two Loom locks for the same MC version in parallel).
+- `./scripts/lock-mod.sh <mod> <mc> <loader> [--gradle-wrapper <ver>]`: evaluates `src`, `postPatch`, JDK/toolchains, tasks, and filtered `gradleFlags` from the flake, runs `gradle2nix` under `~/.cache/minecraftpkgs-lock/`, writes `packages/mods/<mod>/locks/<loader>-<mc_slug>.lock`, and runs `git add -N` (note: still avoid running two Loom locks for the same MC version in parallel). It only `nix-store --realize`s the toolchain paths from `gradleFlags`; the custom `gradle-jdk-*` wrappers are not substitutable, so build them first on a fresh store.
 - `./scripts/update-mojang.sh [--write] [mc-version ...]`: fetches `version_manifest_v2.json` and per-MC manifests, computes SRI hashes via `nix hash file --sri`, and prints or updates `--write` `builders/mojang.nix`.
 - `./scripts/check-updates.sh [mc-version]`: compares evaluated flake packages (default `26.3`) against latest Modrinth versions.
 - `./scripts/modrinth-utils.sh <mod|sides|source|body|versions|collection|search|url> ...`: queries the Modrinth API (v2 projects/versions, v3 collections) for metadata, supported sides, source URLs, descriptions, versions, collections, and URL resolution.
