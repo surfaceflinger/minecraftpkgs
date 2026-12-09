@@ -2,6 +2,7 @@
   lib,
   callPackage,
   loaders,
+  prebuiltBuilder,
 }:
 modsDir:
 
@@ -29,7 +30,11 @@ let
             let
               merged = globalCommon // mcCommon // loaderCfg;
               lockFile = merged.lockFile or (modDir + "/locks/${loader}-${mcSlug}.lock");
-              drv = loaders.${loader} (merged // { inherit pname minecraftVersion lockFile; });
+              drv =
+                if merged ? prebuilt then
+                  prebuiltBuilder (merged // { inherit pname; })
+                else
+                  loaders.${loader} (merged // { inherit pname minecraftVersion lockFile; });
             in
             {
               flat = lib.nameValuePair "${pname}-${loader}-${mcSlug}" drv;

@@ -36,7 +36,10 @@
           loaders = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
             name: scope.callPackage (./builders + "/${name}/build.nix") { }
           );
-          mods = scope.callPackage ./lib/mkMod.nix { inherit loaders; } ./packages/mods;
+          mods = scope.callPackage ./lib/mkMod.nix {
+            inherit loaders;
+            prebuiltBuilder = scope.callPackage ./builders/prebuilt.nix { };
+          } ./packages/mods;
           resourcepacks =
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
               ./packages/resourcepacks;
