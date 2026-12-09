@@ -1,8 +1,9 @@
 # Building Stonecutter targets offline
 
-Particle Rain and Cosy Critters use Stonecutter to generate per-MC/per-loader
-projects from one `src` tree. Building a single target with Nix needs the source
-switched to that target and the other version projects removed.
+Particle Rain, Cosy Critters, BetterGrassify and Animatica Refabricated use
+Stonecutter to generate per-MC/per-loader projects from one `src` tree. Building
+a single target with Nix needs the source switched to that target and the other
+version projects removed.
 
 ## Why the direct build fails
 
@@ -11,8 +12,9 @@ switched to that target and the other version projects removed.
   the builder does not have:
   `NoSuchFileException .../fabric-loom/1.21.1/minecraft-client.jar`.
 - `./gradlew "Set active project to <target>"` mutates `src/` and
-  `stonecutter.gradle.kts`. It cannot run as part of the normal lock or build
-  steps.
+  `stonecutter.gradle.kts`. As a separate manual step it does not fit the
+  lock/build workflow; use the merge-task dependency in "Switching inside the
+  build" where that Stonecutter version supports it.
 - The gradle2nix reproducibility init runs at `gradle.projectsLoaded` and
   realizes Stonecutter's root tasks before their flags are initialized:
   `Flags for ':' are not initialized`.
@@ -90,6 +92,37 @@ switched to that target and the other version projects removed.
    ./scripts/lock-mod.sh particle-rain 26.3 fabric --gradle-wrapper 9.7.0
    nix build .#particle-rain-fabric-26_3
    ```
+
+## Switching inside the build
+
+Animatica Refabricated (Stonecutter 0.9.8 + ModStitch) switches the target
+inside the normal build instead of checking in a switched-source patch:
+
+1. Strip the settings and set the active target in `postPatch` as above.
+2. Append these lines to the central build script:
+
+   ```sh
+   echo 'tasks.named("build") { dependsOn("stonecutterMerge") }' >> build.gradle.kts
+   echo 'tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }' >> build.gradle.kts
+   ```
+
+`stonecutterMerge` rewrites `src/`, so every other task must run after it. The
+`build` dependency keeps the merge in the graph, and `lock-mod.sh` needs no
+change: its `:target:build` invocation pulls the merge task in before
+compilation.
+
+Checked-in patches remain the fallback for Stonecutter 0.10 (Particle Rain,
+Cosy Critters), where the root tasks trip the gradle2nix init at
+`projectsLoaded`.
+
+## BetterGrassify
+
+Stonecutter 0.8.3 with only the `26.3` project registered, so the settings need
+no version rewrite. Its Fletching Table plugin resolves Modrinth projects at
+configuration time and exposes a `-api` jar that gradle2nix does not lock.
+Remove the plugin and replace its lookups with pinned Modrinth maven
+coordinates. The mod manifest already lists `bettergrass.mixins.json`, so the
+plugin's mixin block is not needed.
 
 ## Files
 

@@ -10,17 +10,17 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 - [x] [ferrite-core](https://github.com/malte0811/FerriteCore)
 - [x] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport)
 - [x] [lithium](https://github.com/caffeinemc/lithium-fabric)
-- [x] [mixintrace-reborn](https://github.com/IAFEnvoy/MixinTrace-Reborn)
+- [x] [mixintrace-reborn](https://github.com/IAFEnvoy/MixinTrace-Reborn) (client + server; universal fabric/neoforge jar)
 - [x] [modernfix-mvus](https://github.com/coredex-source/ModernFix---mVUS)
 - [x] [placeholder-api](https://github.com/Patbox/TextPlaceholderAPI)
 - [x] [yacl](https://github.com/isXander/YetAnotherConfigLib)
 
 # Client mods
 
-- [ ] [animaticarefabricated](https://github.com/coredex-source/AnimaticaRefabricated)
-- [ ] [better-block-entities](https://github.com/ceeden/betterblockentities)
-- [ ] [better-mount-hud](https://github.com/Lortseam/better-mount-hud)
-- [ ] [bettergrassify](https://github.com/UltimatChamp/BetterGrassify)
+- [x] [animaticarefabricated](https://github.com/coredex-source/AnimaticaRefabricated) (client; fabric, neoforge)
+- [x] [better-block-entities](https://github.com/ceeden/betterblockentities) (client; fabric, neoforge)
+- [x] [better-mount-hud](https://github.com/Lortseam/better-mount-hud) (client; fabric; 26.3 reuses the 26.2 source)
+- [x] [bettergrassify](https://github.com/UltimatChamp/BetterGrassify) (client; fabric)
 - [ ] [cape-provider](https://github.com/litetex-oss/mcm-cape-provider)
 - [ ] [continuity](https://github.com/PepperCode1/Continuity)
 - [ ] [controlify](https://github.com/isXander/Controlify) (optional server sync)
