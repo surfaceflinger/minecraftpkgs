@@ -78,9 +78,9 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 - [x] [Cosy Critters & Creepy Crawlies](https://modrinth.com/mod/cosy-critters) (client; fabric only for 26.3)
 - [x] [Better Advancements](https://modrinth.com/mod/better-advancements) (client; fabric, neoforge)
 - [x] [Better Clouds](https://modrinth.com/mod/better-clouds) (client; fabric, neoforge)
-- [ ] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)
-- [ ] [AmbientSounds](https://modrinth.com/mod/ambientsounds) (client; fabric, neoforge)
-- [ ] [AppleSkin](https://modrinth.com/mod/appleskin) (client; fabric, neoforge)
+- [x] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)
+- [x] [AmbientSounds](https://modrinth.com/mod/ambientsounds) (client; fabric, neoforge; prebuilt)
+- [x] [AppleSkin](https://modrinth.com/mod/appleskin) (client; fabric, neoforge)
 
 ## Resourcepacks
 
