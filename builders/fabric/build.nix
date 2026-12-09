@@ -23,6 +23,7 @@
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
   postPatch ? "",
+  postConfigureExtra ? "",
   postInstall ? ''
     mkdir -p $out/share/java
     find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
@@ -69,5 +70,6 @@ buildGradlePackage {
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
     cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
     chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
-  '';
+  ''
+  + postConfigureExtra;
 }

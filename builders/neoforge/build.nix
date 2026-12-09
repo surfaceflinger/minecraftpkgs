@@ -25,6 +25,7 @@
   gradleFlags ? [ ],
   overrides ? { },
   postPatch ? "",
+  postConfigureExtra ? "",
   postInstall ? ''
     mkdir -p $out/share/java
     find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
@@ -94,5 +95,6 @@ buildGradlePackage {
   + lib.optionalString (loomDependencies != null) ''
     cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
     chmod -R u+w "$GRADLE_USER_HOME/caches/fabric-loom"
-  '';
+  ''
+  + postConfigureExtra;
 }

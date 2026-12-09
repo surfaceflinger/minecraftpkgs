@@ -74,8 +74,8 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 # Additional 26.3 client mods
 
 - [x] [No Chat Restrictions](https://github.com/Aizistral-Studios/No-Chat-Restrictions) (client; fabric, neoforge)
-- [ ] [Particle Rain](https://modrinth.com/mod/particle-rain) (client; fabric, neoforge)
-- [ ] [Cosy Critters & Creepy Crawlies](https://modrinth.com/mod/cosy-critters) (client; fabric only for 26.3)
+- [x] [Particle Rain](https://modrinth.com/mod/particle-rain) (client; fabric, neoforge)
+- [x] [Cosy Critters & Creepy Crawlies](https://modrinth.com/mod/cosy-critters) (client; fabric only for 26.3)
 - [ ] [Better Advancements](https://modrinth.com/mod/better-advancements) (client; fabric, neoforge)
 - [ ] [Better Clouds](https://modrinth.com/mod/better-clouds) (client; fabric, neoforge)
 - [ ] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)

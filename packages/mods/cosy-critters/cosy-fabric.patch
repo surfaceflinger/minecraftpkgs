@@ -1,0 +1,920 @@
+diff --git i/settings.gradle.kts w/settings.gradle.kts
+index 56521f5..68dacc7 100644
+--- i/settings.gradle.kts
++++ w/settings.gradle.kts
+@@ -25,14 +25,8 @@ stonecutter {
+                 }
+             }
+ 
+-        mc("26.2", "fabric")
+-        mc("26.1", "fabric")
+-        mc("1.21.11","fabric")
+-        mc("1.21.9", "fabric")
+-        mc("1.21.4", "fabric", "neoforge")
+-        mc("1.21.1", "fabric", "neoforge")
+-        mc("1.20.1", "fabric", "forge")
++        mc("26.3", "fabric")
+ 
+-        vcsVersion = "1.20.1-fabric"
++        vcsVersion = "26.3-fabric"
+     }
+ }
+\ No newline at end of file
+diff --git i/src/main/java/pigcart/cosycritters/CosyCritters.java w/src/main/java/pigcart/cosycritters/CosyCritters.java
+index 5217208..80c803c 100644
+--- i/src/main/java/pigcart/cosycritters/CosyCritters.java
++++ w/src/main/java/pigcart/cosycritters/CosyCritters.java
+@@ -58,12 +58,12 @@ public class CosyCritters {
+         ConfigManager.load();
+ 
+         //? if >= 1.21.9 {
+-        /*net.minecraft.client.gui.components.debug.DebugScreenEntries.register(
++        net.minecraft.client.gui.components.debug.DebugScreenEntries.register(
+                 Util.getId("a_stats"),
+                 (display, level, levelChunk, levelChunk2) ->
+                         display.addToGroup(Util.getId("particle_tracking"), getDebugStrings())
+         );
+-        *///?}
++        //?}
+     }
+ 
+     @SuppressWarnings("unchecked")
+@@ -72,7 +72,7 @@ public class CosyCritters {
+                 .executes(ctx -> {
+                     // schedule set screen so chat screen can close first
+                     Util.schedule(() ->
+-                            Minecraft.getInstance().setScreen(ConfigScreen.screenPlease(null)));
++                            Minecraft.getInstance().setScreenAndShow(ConfigScreen.screenPlease(null)));
+                     return 0;
+                 })
+                 .then(LiteralArgumentBuilder.literal("debug")
+@@ -137,7 +137,7 @@ public class CosyCritters {
+             final BlockPos blockPos = BlockPos.containing(x, y - 1, z);
+             if (    Vector3d.distance(x, y, z, player.x, player.y, player.z) > config.bird.reactionDistance
+                     && config.bird.biomeList.contains(level.getBiome(blockPos))
+-                    && config.bird.blockList.contains(level.getBlockState(blockPos).getBlockHolder())
++                    && config.bird.blockList.contains(level.getBlockState(blockPos).typeHolder())
+             ) {
+                 Minecraft.getInstance().particleEngine.add(new BirdParticle(level, x + 0.5F, y + 0.5F, z + 0.5F));
+             }
+diff --git i/src/main/java/pigcart/cosycritters/Util.java w/src/main/java/pigcart/cosycritters/Util.java
+index 8fede76..00047ad 100644
+--- i/src/main/java/pigcart/cosycritters/Util.java
++++ w/src/main/java/pigcart/cosycritters/Util.java
+@@ -1,6 +1,6 @@
+ package pigcart.cosycritters;
+ 
+-import net.minecraft.ResourceLocationException;
++import net.minecraft.IdentifierException;
+ import net.minecraft.client.Camera;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.multiplayer.ClientLevel;
+@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.levelgen.Heightmap;
+ import net.minecraft.world.phys.Vec3;
+ import net.minecraft.world.phys.shapes.CollisionContext;
+-import net.minecraft.resources.ResourceLocation;
++import net.minecraft.resources.Identifier;
+ 
+ import pigcart.cosycritters.mixin.access.ParticleEngineAccessor;
+ 
+@@ -27,22 +27,22 @@ import java.net.URI;
+ public class Util {
+ 
+ 
+-    public static ResourceLocation getId(String path) {
++    public static Identifier getId(String path) {
+         //? if <=1.20.1 {
+-        return new ResourceLocation(CosyCritters.MOD_ID, path);
+-         //?} else {
+-        /*return ResourceLocation.fromNamespaceAndPath(CosyCritters.MOD_ID, path);
+-        *///?}
++        /*return new Identifier(CosyCritters.MOD_ID, path);
++         *///?} else {
++        return Identifier.fromNamespaceAndPath(CosyCritters.MOD_ID, path);
++        //?}
+     }
+ 
+-    public static ResourceLocation parseId(String string) {
++    public static Identifier parseId(String string) {
+         try {
+             //? if <=1.20.1 {
+-            return ResourceLocation.tryParse(string);
+-             //?} else {
+-            /*return ResourceLocation.parse(string);
+-            *///?}
+-        } catch (ResourceLocationException e) {
++            /*return Identifier.tryParse(string);
++             *///?} else {
++            return Identifier.parse(string);
++            //?}
++        } catch (IdentifierException e) {
+             return null;
+         }
+     }
+@@ -69,40 +69,40 @@ public class Util {
+     }
+ 
+     //? if <=1.20.1 {
+-    public static Entity getCollisionContext() {
++    /*public static Entity getCollisionContext() {
+         return Minecraft.getInstance().cameraEntity;
+     }
+-    //?} else {
+-    /*public static CollisionContext getCollisionContext() {
++    *///?} else {
++    public static CollisionContext getCollisionContext() {
+         return CollisionContext.empty();
+     }
+-    *///?}
++    //?}
+ 
+     public static TextureAtlasSprite getSprite(String path) {
+         //? if >= 1.21.9 {
+-        /*return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES).getSprite(getId(path));
+-        *///?} else {
+-        return ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(getId(path));
+-         //?}
++        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES).getSprite(getId(path));
++        //?} else {
++        /*return ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(getId(path));
++         *///?}
+     }
+ 
+     public static void schedule(Runnable task) {
+         //? if >=1.21.4 {
+-        /*Minecraft.getInstance().schedule(task);
+-        *///?} else {
+-        Minecraft.getInstance().tell(task);
+-         //?}
++        Minecraft.getInstance().schedule(task);
++        //?} else {
++        /*Minecraft.getInstance().tell(task);
++         *///?}
+     }
+ 
+     public static boolean isDay(Level level) {
+         //? >=26.1 {
+-        /*return level.isBrightOutside();
+-        *///?} >=1.21.11 {
++        return level.isBrightOutside();
++        //?} >=1.21.11 {
+         /*return level.getDayTime() % 24000 < 13000;
+         *///?} else {
+-        // level.isDay always returns true in 1.21.0
++        /*// level.isDay always returns true in 1.21.0
+         return level.dayTime() % 24000 < 13000;
+-        //?}
++        *///?}
+     }
+ 
+     public static boolean isExposed(Level level, int x, int y, int z) {
+@@ -111,48 +111,41 @@ public class Util {
+ 
+     public static Vec3 getCameraPos() {
+         //? >=26.2 {
+-        /*return getCameraPos(Minecraft.getInstance().gameRenderer.mainCamera());
+-        *///?} else {
+-        return getCameraPos(Minecraft.getInstance().gameRenderer.getMainCamera());
+-        //?}
++        return getCameraPos(Minecraft.getInstance().gameRenderer.mainCamera());
++        //?} else {
++        /*return getCameraPos(Minecraft.getInstance().gameRenderer.getMainCamera());
++        *///?}
+     }
+ 
+     public static Vec3 getCameraPos(Camera camera) {
+         //? if >= 1.21.9 {
+-        /*return camera.position();
+-        *///?} else {
+-        return camera.getPosition();
+-         //?}
++        return camera.position();
++        //?} else {
++        /*return camera.getPosition();
++         *///?}
+     }
+ 
+     public static boolean isNewMoon(ClientLevel level) {
+         //? >=26.2 {
+-        /*return Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.skyRenderState.moonPhase.equals(net.minecraft.world.level.MoonPhase.NEW_MOON);
+-        *///?} >=26.1 {
++        return Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.skyRenderState.moonPhase.equals(net.minecraft.world.level.MoonPhase.NEW_MOON);
++        //?} >=26.1 {
+         /*return Minecraft.getInstance().gameRenderer.getGameRenderState().levelRenderState.skyRenderState.moonPhase.equals(net.minecraft.world.level.MoonPhase.NEW_MOON);
+         *///?} >=1.21.11 {
+         /*return Minecraft.getInstance().gameRenderer.getLevelRenderState().skyRenderState.moonPhase.equals(net.minecraft.world.level.MoonPhase.NEW_MOON);
+         *///?} else {
+-        return level.dimensionType().moonPhase(level.dayTime()) == 4;
+-        //?}
++        /*return level.dimensionType().moonPhase(level.dayTime()) == 4;
++        *///?}
+     }
+ 
+-    public static void openUri(URI uri) {
+-        //? >=1.21.11 {
+-        /*net.minecraft.util.Util.getPlatform().openUri(uri);
+-        *///?} else {
+-        net.minecraft.Util.getPlatform().openUri(uri);
+-        //?}
+-    }
+ 
+     public static void addChatMsg(String message) {
+         //? >=26.2 {
+-        /*Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal(message));
+-        *///?} >=26.1 {
++        Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal(message));
++        //?} >=26.1 {
+         /*Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.literal(message));
+         *///?} else {
+-        Minecraft.getInstance().gui.getChat().addMessage(Component.literal(message));
+-        //?}
++        /*Minecraft.getInstance().gui.getChat().addMessage(Component.literal(message));
++        *///?}
+     }
+ 
+     // BlockPos.getCenter removed 26.2
+diff --git i/src/main/java/pigcart/cosycritters/config/Whitelist.java w/src/main/java/pigcart/cosycritters/config/Whitelist.java
+index 682a391..edf62f6 100644
+--- i/src/main/java/pigcart/cosycritters/config/Whitelist.java
++++ w/src/main/java/pigcart/cosycritters/config/Whitelist.java
+@@ -4,7 +4,7 @@ import net.minecraft.core.Holder;
+ import net.minecraft.core.Registry;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.resources.ResourceKey;
+-import net.minecraft.resources.ResourceLocation;
++import net.minecraft.resources.Identifier;
+ import net.minecraft.tags.TagKey;
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.block.Block;
+@@ -21,7 +21,7 @@ public abstract class Whitelist<T> {
+ 
+     @NoGUI private transient final ResourceKey<Registry<T>> registry;
+     @NoGUI public transient ArrayList<TagKey<T>> tags = new ArrayList<>();
+-    @NoGUI public transient ArrayList<ResourceLocation> ids = new ArrayList<>();
++    @NoGUI public transient ArrayList<Identifier> ids = new ArrayList<>();
+     @BooleanFormat(t="whitelist", f="blacklist")
+     public boolean isWhitelist;
+     Whitelist(ResourceKey<Registry<T>> registry, boolean isWhitelist) {
+@@ -45,10 +45,10 @@ public abstract class Whitelist<T> {
+         tags.clear();
+         for (String string : getEntries()) {
+             if (string.startsWith("#")) {
+-                ResourceLocation id = Util.parseId(string.substring(1));
++                Identifier id = Util.parseId(string.substring(1));
+                 if (id != null) tags.add(TagKey.create(registry, id));
+             } else {
+-                ResourceLocation id = Util.parseId(string);
++                Identifier id = Util.parseId(string);
+                 if (id != null) ids.add(id);
+             }
+         }
+@@ -63,7 +63,7 @@ public abstract class Whitelist<T> {
+                     return false;
+                 }
+             }
+-            for (ResourceLocation id : ids) {
++            for (Identifier id : ids) {
+                 boolean hasMatch = (holder.is(id));
+                 if (isWhitelist && hasMatch) {
+                     return true;
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/ConfigResponders.java w/src/main/java/pigcart/cosycritters/config/gui/ConfigResponders.java
+index f9bcc96..3fd9b1a 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/ConfigResponders.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/ConfigResponders.java
+@@ -20,10 +20,10 @@ public class ConfigResponders {
+     public static abstract class RegistrySupplier implements Supplier<List<String>> {
+         public static <T> Stream<TagKey<T>> getTagIds(Registry<T> registry) {
+             //? if >=1.21.4 {
+-            /*return registry.listTagIds();
+-            *///?} else {
+-            return registry.getTagNames();
+-             //?}
++            return registry.listTagIds();
++            //?} else {
++            /*return registry.getTagNames();
++             *///?}
+         }
+ 
+         public static List<String> getRegistryEntries(Registry<?> registry) {
+@@ -48,10 +48,10 @@ public class ConfigResponders {
+         }
+         public static <T> Registry<T> getRegistry(ResourceKey<Registry<T>> key) {
+             //? if >=1.21.4 {
+-            /*return Minecraft.getInstance().level.registryAccess().lookupOrThrow(key);
+-            *///?} else {
+-            return Minecraft.getInstance().level.registryAccess().registryOrThrow(key);
+-             //?}
++            return Minecraft.getInstance().level.registryAccess().lookupOrThrow(key);
++            //?} else {
++            /*return Minecraft.getInstance().level.registryAccess().registryOrThrow(key);
++             *///?}
+         }
+     }
+ 
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/ConfigScreen.java w/src/main/java/pigcart/cosycritters/config/gui/ConfigScreen.java
+index 2ee5998..c87374f 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/ConfigScreen.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/ConfigScreen.java
+@@ -11,8 +11,8 @@ import net.minecraft.network.chat.Component;
+ import pigcart.cosycritters.CosyCritters;
+ import pigcart.cosycritters.config.ConfigManager;
+ //? <=1.20.1 {
+-import net.minecraft.client.gui.GuiGraphics;
+-//?}
++/*import net.minecraft.client.gui.GuiGraphics;
++*///?}
+ 
+ import java.lang.reflect.Field;
+ 
+@@ -50,10 +50,10 @@ public class ConfigScreen extends Screen {
+         addFooter();
+ 
+         //? >=1.21.1 {
+-        /*repositionElements();
+-        *///?} else {
+-        layout.arrangeElements();
+-        //?}
++        repositionElements();
++        //?} else {
++        /*layout.arrangeElements();
++        *///?}
+         layout.visitWidgets(this::addRenderableWidget);
+     }
+ 
+@@ -63,15 +63,15 @@ public class ConfigScreen extends Screen {
+ 
+     protected void addContents() {
+         list = new WidgetList(minecraft, width,
+-                /*? >=1.21.1 {*//*layout.getContentHeight()*//*?} else {*/height/*?}*/,
++                /*? >=1.21.1 {*/layout.getContentHeight()/*?} else {*//*height*//*?}*/,
+                 32, height - 32, 25);
+         pigcart.cosycritters.config.gui.Widgets.addOptionWidgets(this);
+ 
+         //? <=1.20.1 {
+-        addWidget(list);
+-        //?} else {
+-        /*layout.addToContents(list);
+-         *///?}
++        /*addWidget(list);
++        *///?} else {
++        layout.addToContents(list);
++         //?}
+     }
+ 
+     protected void addFooter() {
+@@ -103,21 +103,21 @@ public class ConfigScreen extends Screen {
+     }
+ 
+     //? >=1.21.1 {
+-    /*@Override
++    @Override
+     protected void repositionElements() {
+         layout.arrangeElements();
+         if (list != null) list.updateSize(width, layout);
+     }
+-    *///?}
++    //?}
+ 
+     //? <=1.20.1 {
+-    @Override
++    /*@Override
+     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+         renderBackground(guiGraphics);
+         list.render(guiGraphics, mouseX, mouseY, partialTick);
+         super.render(guiGraphics, mouseX, mouseY, partialTick);
+     }
+-    //?}
++    *///?}
+ 
+     @Override
+     public void removed() {
+@@ -126,7 +126,7 @@ public class ConfigScreen extends Screen {
+ 
+     @Override
+     public void onClose() {
+-        minecraft.setScreen(lastScreen);
++        minecraft.setScreenAndShow(lastScreen);
+     }
+ 
+     public Screen getFreshScreen() {
+@@ -135,13 +135,13 @@ public class ConfigScreen extends Screen {
+ 
+     public void refresh() {
+         final ConfigScreen freshScreen = new ConfigScreen(this.lastScreen, this.config, this.configDefault, this.configGenericType, this.title);
+-        minecraft.setScreen(freshScreen);
++        minecraft.setScreenAndShow(freshScreen);
+         freshScreen.list.setScrollAmount(
+                 //? >=1.21.4 {
+-                /*this.list.scrollAmount()
+-                *///?} else {
+-                this.list.getScrollAmount()
+-                 //?}
++                this.list.scrollAmount()
++                //?} else {
++                /*this.list.getScrollAmount()
++                 *///?}
+         );
+     }
+ 
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/InputWidget.java w/src/main/java/pigcart/cosycritters/config/gui/InputWidget.java
+index 2365c79..8b68008 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/InputWidget.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/InputWidget.java
+@@ -3,7 +3,7 @@ package pigcart.cosycritters.config.gui;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.gui.Font;
+ //~ if >=26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
+-import net.minecraft.client.gui.GuiGraphics;
++import net.minecraft.client.gui.GuiGraphicsExtractor;
+ //~}
+ import net.minecraft.client.gui.components.EditBox;
+ import net.minecraft.network.chat.Component;
+@@ -71,20 +71,20 @@ public class InputWidget extends EditBox {
+ 
+     @Override
+     //? >=26.1 {
+-    /*public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
++    public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
+         super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, a);
+-    *///?} else {
+-    public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
++    //?} else {
++    /*public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+         super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+-    //?}
++    *///?}
+         if (formattedValue.isEmpty()) return;
+         final Font font = Minecraft.getInstance().font;
+         final int x = this.getX() + 4;
+         final int y = this.getY() + (this.height - 8) / 2;
+         //~ if >=26.1 'drawString' -> 'text' {
+-        guiGraphics.drawString(font, formattedValue, x, y, formattedColor);
++        guiGraphics.text(font, formattedValue, x, y, formattedColor);
+         if (isFocused()) {
+-            guiGraphics.drawString(font, this.getValue(), x, y, EditBox.DEFAULT_TEXT_COLOR);
++            guiGraphics.text(font, this.getValue(), x, y, EditBox.DEFAULT_TEXT_COLOR);
+         }
+         //~}
+     }
+@@ -94,11 +94,11 @@ public class InputWidget extends EditBox {
+     public void setFilter(Pattern pattern) {
+         filteredChars = pattern;
+         //? <26.1 {
+-        if (filteredChars != null) {
++        /*if (filteredChars != null) {
+             setFilter((string) -> !filteredChars.matcher(string).find());
+         } else {
+             this.setFilter(Objects::nonNull);
+         }
+-        //?}
++        *///?}
+     }
+ }
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/LabelWidget.java w/src/main/java/pigcart/cosycritters/config/gui/LabelWidget.java
+index 3527763..437e160 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/LabelWidget.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/LabelWidget.java
+@@ -5,13 +5,13 @@ import net.minecraft.client.gui.Font;
+ import net.minecraft.client.gui.components.AbstractStringWidget;
+ import net.minecraft.network.chat.Component;
+ //? if >=1.21.11 {
+-/*import net.minecraft.client.gui.ActiveTextCollector;
+-*///?}
+-//? >=26.1 {
+-/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+-*///?} else {
+-import net.minecraft.client.gui.GuiGraphics;
++import net.minecraft.client.gui.ActiveTextCollector;
+ //?}
++//? >=26.1 {
++import net.minecraft.client.gui.GuiGraphicsExtractor;
++//?} else {
++/*import net.minecraft.client.gui.GuiGraphics;
++*///?}
+ 
+ /// Based on the 1.20.1 version of [net.minecraft.client.gui.components.StringWidget], as the alignment functionality was later removed.
+ public class LabelWidget extends AbstractStringWidget {
+@@ -37,16 +37,16 @@ public class LabelWidget extends AbstractStringWidget {
+     }
+ 
+     //? if >=1.21.11 {
+-    /*public void visitLines(ActiveTextCollector activeTextCollector) {
++    public void visitLines(ActiveTextCollector activeTextCollector) {
+         // abstract method unused due to overriding renderWidget
+     }
+-    *///?}
++    //?}
+ 
+-    public void /*?>=26.1{*//*extractWidgetRenderState(GuiGraphicsExtractor*//*?}else{*/renderWidget(GuiGraphics/*?}*/ guiGraphics, int mouseX, int mouseY, float partialTick) {
++    public void /*?>=26.1{*/extractWidgetRenderState(GuiGraphicsExtractor/*?}else{*//*renderWidget(GuiGraphics*//*?}*/ guiGraphics, int mouseX, int mouseY, float partialTick) {
+         Component component = this.getMessage();
+         Font font = this.getFont();
+         int x = this.getX() + Math.round(this.alignX * (float)(this.getWidth() - font.width(component)));
+         int y = this.getY() + (getHeight() - 9) / 2;
+-        guiGraphics./*?>=26.1{*//*text*//*?}else{*/drawString/*?}*/(font, component, x, y, 0xFFFFFFFF);
++        guiGraphics./*?>=26.1{*/text/*?}else{*//*drawString*//*?}*/(font, component, x, y, 0xFFFFFFFF);
+     }
+ }
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/WidgetList.java w/src/main/java/pigcart/cosycritters/config/gui/WidgetList.java
+index ac7c4a0..32076f4 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/WidgetList.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/WidgetList.java
+@@ -10,13 +10,13 @@ import net.minecraft.client.gui.components.ContainerObjectSelectionList;
+ import net.minecraft.client.gui.components.events.GuiEventListener;
+ import net.minecraft.client.gui.narration.NarratableEntry;
+ //~ if >=26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
+-import net.minecraft.client.gui.GuiGraphics;
++import net.minecraft.client.gui.GuiGraphicsExtractor;
+ //~}
+ 
+ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
+ 
+     public WidgetList(Minecraft minecraft, int width, int height, int topY, int bottomY, int itemHeight) {
+-        super(minecraft, width, height, topY,/*? <=1.20.1 {*/bottomY,/*?}*/ itemHeight);
++        super(minecraft, width, height, topY,/*? <=1.20.1 {*//*bottomY,*//*?}*/ itemHeight);
+         this.centerListVertically = false;
+     }
+ 
+@@ -29,10 +29,10 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
+     }
+ 
+     //? <=1.20.1 {
+-    protected int getScrollbarPosition() {
++    /*protected int getScrollbarPosition() {
+         return super.getScrollbarPosition() + 32;
+     }
+-    //?}
++    *///?}
+ 
+     protected static class Row extends ContainerObjectSelectionList.Entry<Row> {
+         private final List<AbstractWidget> widgets;
+@@ -42,30 +42,30 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
+         }
+ 
+         //? >=26.1 {
+-        /*@Override
++        @Override
+         public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+             renderEntryWidgets(guiGraphics, this.getContentY(), mouseX, mouseY, partialTick);
+         }
+-        *///?} >=1.21.9 {
++        //?} >=1.21.9 {
+         /*public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+ 			renderEntryWidgets(guiGraphics, this.getContentY(), mouseX, mouseY, partialTick);
+         }
+         *///?} else {
+-        public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovering, float partialTick) {
++        /*public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovering, float partialTick) {
+             renderEntryWidgets(guiGraphics, top, mouseX, mouseY, partialTick);
+         }
+-        //?}
++        *///?}
+ 
+-        private void renderEntryWidgets(/*?>=26.1{*//*GuiGraphicsExtractor*//*?}else{*/GuiGraphics/*?}*/ guiGraphics, int contentY, int mouseX, int mouseY, float partialTick) {
++        private void renderEntryWidgets(/*?>=26.1{*/GuiGraphicsExtractor/*?}else{*//*GuiGraphics*//*?}*/ guiGraphics, int contentY, int mouseX, int mouseY, float partialTick) {
+             //? >=26.2 {
+-            /*int padding = Minecraft.getInstance().gui.screen().width / 2 - 155;
+-            *///?} else {
+-            int padding = Minecraft.getInstance().screen.width / 2 - 155;
+-            //?}
++            int padding = Minecraft.getInstance().gui.screen().width / 2 - 155;
++            //?} else {
++            /*int padding = Minecraft.getInstance().screen.width / 2 - 155;
++            *///?}
+             for (AbstractWidget widget : this.widgets) {
+                 widget.setY(contentY);
+                 widget.setX(((AbstractWidgetAccess)widget).particle_rain$getOffset() + padding);
+-                widget./*?>=26.1{*//*extractRenderState*//*?}else{*/render/*?}*/(guiGraphics, mouseX, mouseY, partialTick);
++                widget./*?>=26.1{*/extractRenderState/*?}else{*//*render*//*?}*/(guiGraphics, mouseX, mouseY, partialTick);
+             }
+         }
+ 
+diff --git i/src/main/java/pigcart/cosycritters/config/gui/Widgets.java w/src/main/java/pigcart/cosycritters/config/gui/Widgets.java
+index d51eba1..8ed0559 100644
+--- i/src/main/java/pigcart/cosycritters/config/gui/Widgets.java
++++ w/src/main/java/pigcart/cosycritters/config/gui/Widgets.java
+@@ -45,10 +45,10 @@ public class Widgets {
+         return new CycleButton.Builder<>(
+                 valueFormatter
+                 //? if >=1.21.11 {
+-                /*,()-> initialValue)
+-                 *///?} else {
+-        ).withInitialValue(initialValue)
+-                //?}
++                ,()-> initialValue)
++                 //?} else {
++        /*).withInitialValue(initialValue)
++                *///?}
+                 .withValues(initialValue, !initialValue)
+                 .create(0, 0, BIG_BUTTON_WIDTH, BUTTON_HEIGHT,
+                         Component.translatable(name),
+@@ -70,10 +70,10 @@ public class Widgets {
+                     return Component.translatable(MOD_ID + "." + className + "." + value);
+                 }
+                 //? if >=1.21.11 {
+-                /*,()-> initialValue)
+-                 *///?} else {
+-        ).withInitialValue(initialValue)
+-                //?}
++                ,()-> initialValue)
++                 //?} else {
++        /*).withInitialValue(initialValue)
++                *///?}
+                 .withValues(values);
+         if (displayOnlyValue) {
+             builder.displayOnlyValue(/*? >=1.21.9 <1.21.11 {*//*true*//*?}*/);
+@@ -210,7 +210,7 @@ public class Widgets {
+                     continue; // skip adding sub-menu
+                 }
+                 AbstractWidget[] widgets = new AbstractWidget[]{Widgets.getButton(Component.translatable(name).append("..."), (bttn) ->
+-                        Minecraft.getInstance().setScreen(new ConfigScreen(
++                        Minecraft.getInstance().setScreenAndShow(new ConfigScreen(
+                                 screen.getFreshScreen(),
+                                 currentValue,
+                                 defaultValue,
+@@ -264,18 +264,17 @@ public class Widgets {
+                     Widgets.getEnum(name, false, currentValue, onValueChange)};
+         } else if (type.equals(URI.class)) {
+             return new AbstractWidget[]{
+-                    Widgets.getButton(Component.translatable(name), (bttn)-> Minecraft.getInstance().setScreen(new ConfirmLinkScreen(
++                    Widgets.getButton(Component.translatable(name), (bttn)-> Minecraft.getInstance().setScreenAndShow(new ConfirmLinkScreen(
+                             (result) -> {
+-                                if (result) Util.openUri((URI) currentValue);
+-                                Minecraft.getInstance().setScreen(screen);
++                                Minecraft.getInstance().setScreenAndShow(screen);
+                                 },
+-                            currentValue.toString(),
++                            (URI) currentValue,
+                             true
+             )))};
+         } else if (type.getFields().length > 0) {
+             return new AbstractWidget[]{
+                     Widgets.getButton(Component.translatable(name).append("..."), (bttn)->
+-                            Minecraft.getInstance().setScreen(new ConfigScreen(
++                            Minecraft.getInstance().setScreenAndShow(new ConfigScreen(
+                                     screen,
+                                     currentValue,
+                                     defaultValue,
+diff --git i/src/main/java/pigcart/cosycritters/loaders/fabric/FabricEntrypoint.java w/src/main/java/pigcart/cosycritters/loaders/fabric/FabricEntrypoint.java
+index 153846b..762ad7e 100644
+--- i/src/main/java/pigcart/cosycritters/loaders/fabric/FabricEntrypoint.java
++++ w/src/main/java/pigcart/cosycritters/loaders/fabric/FabricEntrypoint.java
+@@ -5,7 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
+ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+ //~ if >=26.1 'ParticleFactoryRegistry' -> 'ParticleProviderRegistry' {
+-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
++import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+ //~}
+ import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+ import net.minecraft.core.Registry;
+@@ -27,10 +27,10 @@ public class FabricEntrypoint implements ClientModInitializer {
+         CosyCritters.onInitializeClient();
+ 
+         //~ if >=26.1 'ParticleFactoryRegistry' -> 'ParticleProviderRegistry' {
+-        ParticleFactoryRegistry.getInstance().register(CosyCritters.BIRD   ,   BirdParticle.Provider::new);
+-        ParticleFactoryRegistry.getInstance().register(CosyCritters.HAT_MAN, HatManParticle.Provider::new);
+-        ParticleFactoryRegistry.getInstance().register(CosyCritters.MOTH   ,   MothParticle.Provider::new);
+-        ParticleFactoryRegistry.getInstance().register(CosyCritters.SPIDER , SpiderParticle.Provider::new);
++        ParticleProviderRegistry.getInstance().register(CosyCritters.BIRD   ,   BirdParticle.Provider::new);
++        ParticleProviderRegistry.getInstance().register(CosyCritters.HAT_MAN, HatManParticle.Provider::new);
++        ParticleProviderRegistry.getInstance().register(CosyCritters.MOTH   ,   MothParticle.Provider::new);
++        ParticleProviderRegistry.getInstance().register(CosyCritters.SPIDER , SpiderParticle.Provider::new);
+         //~}
+ 
+ 
+diff --git i/src/main/java/pigcart/cosycritters/mixin/access/ParticleEngineAccessor.java w/src/main/java/pigcart/cosycritters/mixin/access/ParticleEngineAccessor.java
+index 7150ccc..837a55f 100644
+--- i/src/main/java/pigcart/cosycritters/mixin/access/ParticleEngineAccessor.java
++++ w/src/main/java/pigcart/cosycritters/mixin/access/ParticleEngineAccessor.java
+@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.gen.Invoker;
+ public interface ParticleEngineAccessor {
+ 
+     //? < 1.21.9 {
+-    @Accessor
++    /*@Accessor
+     net.minecraft.client.renderer.texture.TextureAtlas getTextureAtlas();
+-    //?}
++    *///?}
+ 
+     //? forge {
+     /*@Accessor
+-    java.util.Map<net.minecraft.resources.ResourceLocation, net.minecraft.client.particle.ParticleProvider<?>> getProviders();
++    java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.particle.ParticleProvider<?>> getProviders();
+     *///?}
+ 
+     @Invoker
+diff --git i/src/main/java/pigcart/cosycritters/particle/ComplexCritterParticle.java w/src/main/java/pigcart/cosycritters/particle/ComplexCritterParticle.java
+index 8185429..c3ae3e6 100644
+--- i/src/main/java/pigcart/cosycritters/particle/ComplexCritterParticle.java
++++ w/src/main/java/pigcart/cosycritters/particle/ComplexCritterParticle.java
+@@ -1,10 +1,10 @@
+ package pigcart.cosycritters.particle;
+ 
+ //? if >=1.21.9 {
+-/*import net.minecraft.client.renderer.state./^?>=26.1{^//^level.^//^?}^/QuadParticleRenderState;
+-*///?} else {
+-import com.mojang.blaze3d.vertex.VertexConsumer;
+-//?}
++import net.minecraft.client.renderer.state./*?>=26.1{*/level./*?}*/QuadParticleRenderState;
++//?} else {
++/*import com.mojang.blaze3d.vertex.VertexConsumer;
++*///?}
+ import net.minecraft.client.Camera;
+ import net.minecraft.client.multiplayer.ClientLevel;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+@@ -18,26 +18,26 @@ public abstract class ComplexCritterParticle extends CritterParticle {
+     }
+     @Override
+     //? if >= 1.21.9 {
+-    /*public void extract(QuadParticleRenderState renderInfo, Camera camera, float tickPercent) {
++    public void extract(QuadParticleRenderState renderInfo, Camera camera, float tickPercent) {
+         renderCustom(renderInfo, camera, tickPercent);
+     }
+-    *///?} else {
+-    public void render(VertexConsumer renderInfo, Camera camera, float tickPercent) {
++    //?} else {
++    /*public void render(VertexConsumer renderInfo, Camera camera, float tickPercent) {
+         renderCustom(renderInfo, camera, tickPercent);
+     }
+-     //?}
++     *///?}
+ 
+     public abstract <T> void renderCustom(T renderInfo, Camera camera, float tickPercent);
+ 
+     protected <T> void renderCustomQuad(T renderInfo, Quaternionf quaternion, float x, float y, float z, float tickPercent) {
+         //? if >= 1.21.9 {
+-        /*this.extractRotatedQuad((QuadParticleRenderState) renderInfo, quaternion, x, y, z, tickPercent);
+-        *///?} else {
+-        this.renderRotatedQuad((VertexConsumer) renderInfo, quaternion, x, y, z, tickPercent);
+-        //?}
++        this.extractRotatedQuad((QuadParticleRenderState) renderInfo, quaternion, x, y, z, tickPercent);
++        //?} else {
++        /*this.renderRotatedQuad((VertexConsumer) renderInfo, quaternion, x, y, z, tickPercent);
++        *///?}
+     }
+     //? if <=1.20.1 {
+-    protected void renderRotatedQuad(VertexConsumer vertexConsumer, Quaternionf quaternionf, float x, float y, float z, float tickPercent) {
++    /*protected void renderRotatedQuad(VertexConsumer vertexConsumer, Quaternionf quaternionf, float x, float y, float z, float tickPercent) {
+         quaternionf.rotateY(Mth.PI);
+         float size = this.getQuadSize(tickPercent);
+         float u0 = this.getU0();
+@@ -65,5 +65,5 @@ public abstract class ComplexCritterParticle extends CritterParticle {
+         vertexConsumer.vertex(vector3fs[3].x(), vector3fs[3].y(), vector3fs[3].z()).uv(u0, v1).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(lightColor).endVertex();
+ 
+     }
+-    //?}
++    *///?}
+ }
+diff --git i/src/main/java/pigcart/cosycritters/particle/CritterParticle.java w/src/main/java/pigcart/cosycritters/particle/CritterParticle.java
+index 28536a8..8bec020 100644
+--- i/src/main/java/pigcart/cosycritters/particle/CritterParticle.java
++++ w/src/main/java/pigcart/cosycritters/particle/CritterParticle.java
+@@ -3,14 +3,14 @@ package pigcart.cosycritters.particle;
+ import net.minecraft.client.multiplayer.ClientLevel;
+ import net.minecraft.client.particle.Particle;
+ //? if >= 1.21.9 {
+-/*import net.minecraft.client.particle.ParticleProvider;
++import net.minecraft.client.particle.ParticleProvider;
+ import net.minecraft.client.particle.SingleQuadParticle;
+ import net.minecraft.core.particles.ParticleLimit;
+-*///?} else {
+-import net.minecraft.client.particle.ParticleProvider;
++//?} else {
++/*import net.minecraft.client.particle.ParticleProvider;
+ import net.minecraft.client.particle.ParticleRenderType;
+ import net.minecraft.client.particle.TextureSheetParticle;
+-//?}
++*///?}
+ import net.minecraft.client.particle.SpriteSet;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+ import net.minecraft.core.particles.SimpleParticleType;
+@@ -18,30 +18,30 @@ import net.minecraft.util.RandomSource;
+ import org.jetbrains.annotations.Nullable;
+ 
+ //? if >= 1.21.9 {
+-/*public abstract class CritterParticle extends SingleQuadParticle {
+-*///?} else {
+-public abstract class CritterParticle extends TextureSheetParticle {
+- //?}
++public abstract class CritterParticle extends SingleQuadParticle {
++//?} else {
++/*public abstract class CritterParticle extends TextureSheetParticle {
++ *///?}
+     protected CritterParticle(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite) {
+         //? if >=1.21.9 {
+-        /*super(level, x, y, z, sprite);
+-        *///?} else {
+-        super(level, x, y, z);
++        super(level, x, y, z, sprite);
++        //?} else {
++        /*super(level, x, y, z);
+         this.sprite = sprite;
+-        //?}
++        *///?}
+         this.hasPhysics = false;
+     }
+ 
+     @Override
+     //? if >= 1.21.9 {
+-    /*protected Layer getLayer() {
++    protected Layer getLayer() {
+         return Layer.OPAQUE;
+     }
+-    *///?} else {
+-    public ParticleRenderType getRenderType() {
++    //?} else {
++    /*public ParticleRenderType getRenderType() {
+         return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+     }
+-     //?}
++     *///?}
+ 
+     public abstract static class CritterProvider implements ParticleProvider<SimpleParticleType> {
+ 
+@@ -53,9 +53,9 @@ public abstract class CritterParticle extends TextureSheetParticle {
+ 
+         public abstract Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ);
+         //? if >=1.21.9 {
+-        /*public @Nullable Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource randomSource) {
++        public @Nullable Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource randomSource) {
+             return createParticle(type, level, x, y, z, velocityX, velocityY, velocityZ);
+         }
+-        *///?}
++        //?}
+     }
+ }
+diff --git i/src/main/java/pigcart/cosycritters/particle/HatManParticle.java w/src/main/java/pigcart/cosycritters/particle/HatManParticle.java
+index 77f493a..f0fd5af 100644
+--- i/src/main/java/pigcart/cosycritters/particle/HatManParticle.java
++++ w/src/main/java/pigcart/cosycritters/particle/HatManParticle.java
+@@ -21,16 +21,16 @@ public class HatManParticle extends CritterParticle {
+     }
+ 
+     //? if >= 1.21.9 {
+-    /*@Override
++    @Override
+     protected Layer getLayer() {
+         return Layer.TRANSLUCENT;
+     }
+-    *///?} else {
+-    @Override
++    //?} else {
++    /*@Override
+     public ParticleRenderType getRenderType() {
+         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+     }
+-     //?}
++     *///?}
+ 
+     public static class Provider extends CritterProvider {
+         public Provider(SpriteSet spriteSet) {super(spriteSet);}
+diff --git i/src/main/java/pigcart/cosycritters/particle/MothParticle.java w/src/main/java/pigcart/cosycritters/particle/MothParticle.java
+index 114bf44..4875151 100644
+--- i/src/main/java/pigcart/cosycritters/particle/MothParticle.java
++++ w/src/main/java/pigcart/cosycritters/particle/MothParticle.java
+@@ -5,8 +5,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
+ import net.minecraft.client.particle.*;
+ import net.minecraft.core.BlockPos;
+ //? if <1.21.9 {
+-import com.mojang.blaze3d.vertex.VertexConsumer;
+-//?}
++/*import com.mojang.blaze3d.vertex.VertexConsumer;
++*///?}
+ import net.minecraft.core.particles.SimpleParticleType;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.phys.Vec3;
+diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
+index 6a237ac..864d185 100644
+--- i/stonecutter.gradle.kts
++++ w/stonecutter.gradle.kts
+@@ -5,7 +5,7 @@ plugins {
+     id("fabric-loom") version "1.15-SNAPSHOT" apply false
+     id("net.neoforged.moddev") version "2.0.120" apply false
+ }
+-stonecutter active "1.20.1-fabric"
++stonecutter active "26.3-fabric"
+ 
+ stonecutter parameters {
+     constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge", "forge")
+diff --git i/stonecutter.properties.toml w/stonecutter.properties.toml
+index def020d..ce1bf8d 100644
+--- i/stonecutter.properties.toml
++++ w/stonecutter.properties.toml
+@@ -70,8 +70,8 @@ version_range=">=26.1 <26.2"
+ deps.fabric-api="0.143.12+26.1"
+ deps.modmenu="18.0.0-alpha.6"
+ 
+-["26.2-fabric"]
+-deps.minecraft="26.2"
+-version_range=">=26.2"
+-deps.fabric-api="0.154.1+26.2"
+-deps.modmenu="20.0.0-beta.4"
+\ No newline at end of file
++["26.3-fabric"]
++deps.minecraft="26.3"
++version_range=">=26.3"
++deps.fabric-api="0.166.2+26.3"
++deps.modmenu="21.0.0"
+\ No newline at end of file
