@@ -6,7 +6,7 @@ Nix-built Minecraft mods, pack assets, and (later) modpacks. Source builds via o
 
 ```
 flake.nix                    # nixpkgs-nixos-unstable-small, flake-parts, gradle2nix (nixpkgs follows ours)
-builders/mojang.nix          # pinned Mojang launcher + per-MC version manifests, client/server jars
+builders/mojang.nix          # minecraft-manifests input + client/server jars
 builders/<loader>/caches.nix # offline Loom/NFRT cache derivations via linkFarm + loader versions.json
 builders/<loader>/build.nix  # loader env builders: buildGradlePackage + cache wiring + --offline + defaults
 lib/mkMod.nix                # matrix: auto-discovers packages/mods/* into flat packages + nested legacyPackages
@@ -15,7 +15,7 @@ packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); l
 packages/loaders/<name>/      # plain versioned loader packages (fabric-loader, neoforge)
 packages/{resourcepacks,datapacks}/<name>/  # MC-version table via lib/mkPackAsset.nix
 packages/packs/<pack>/     # assembly only: .mrpack / instance zips (PLANNED)
-scripts/                     # nix-shell maintenance scripts (lock-mod.sh, update-mojang.sh, check-updates.sh)
+scripts/                     # nix-shell maintenance scripts (lock-mod.sh, check-updates.sh)
 docs/DEBT.md               # ordered checklist: Ornithe 1.8.9, Cleanroom 1.12.2, shared items
 docs/TODO.md               # Fabulously Optimized 26.3 packaging checklist
 ```
@@ -50,6 +50,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps), and output `$out/share/minecraft/{resourcepacks,datapacks}/<pname>-<version>.zip` (source zips are unpacked and repacked for reproducibility).
 - Packs only assemble (jars into `overrides/mods/`); they are leaf derivations, never dependencies of mods. No installers, no launcher integration.
 - `nix-fabric` is dead (last push Oct 2024, static 1.21-era snapshot). Its URL/hashes live in our own `builders/fabric/versions.json`. No extra flake input for MC jars.
+- Mojang version metadata comes from the non-flake `minecraftManifests` input (`surfaceflinger/minecraft-manifests`), pinned by `flake.lock`; update with `nix flake update minecraftManifests`. Piston CDN manifest URLs are not immutable.
 
 ## gradle2nix fork knowledge
 
@@ -120,7 +121,6 @@ Ploceus treats caches older than a day as stale and re-fetches, falling back to 
 Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 
 - `./scripts/lock-mod.sh <mod> <mc> <loader> [--gradle-wrapper <ver>]`: evaluates `src`, `postPatch`, JDK/toolchains, tasks, and filtered `gradleFlags` from the flake, runs `gradle2nix` under `~/.cache/minecraftpkgs-lock/`, writes `packages/mods/<mod>/locks/<loader>-<mc_slug>.lock`, and runs `git add -N` (note: still avoid running two Loom locks for the same MC version in parallel). It only `nix-store --realize`s the toolchain paths from `gradleFlags`; the custom `gradle-jdk-*` wrappers are not substitutable, so build them first on a fresh store.
-- `./scripts/update-mojang.sh [--write] [mc-version ...]`: fetches `version_manifest_v2.json` and per-MC manifests, computes SRI hashes via `nix hash file --sri`, and prints or updates `--write` `builders/mojang.nix`.
 - `./scripts/check-updates.sh [mc-version]`: compares evaluated flake packages (default `26.3`) against latest Modrinth versions.
 - `./scripts/modrinth-utils.sh <mod|sides|source|body|versions|collection|search|url> ...`: queries the Modrinth API (v2 projects/versions, v3 collections) for metadata, supported sides, source URLs, descriptions, versions, collections, and URL resolution.
 

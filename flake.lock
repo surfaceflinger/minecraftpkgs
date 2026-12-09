@@ -57,6 +57,22 @@
         "type": "github"
       }
     },
+    "minecraftManifests": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796833561,
+        "narHash": "sha256-Oy2qyPon3BmsjPQAx22wIEiVBICJqAHEsbI4XU5XtKw=",
+        "owner": "surfaceflinger",
+        "repo": "minecraft-manifests",
+        "rev": "0c406c20ac1fc890a9e3be7222232606015d5a4b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "surfaceflinger",
+        "repo": "minecraft-manifests",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796606491,
@@ -92,6 +108,7 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "gradle2nix": "gradle2nix",
+        "minecraftManifests": "minecraftManifests",
         "nixpkgs": "nixpkgs"
       }
     },

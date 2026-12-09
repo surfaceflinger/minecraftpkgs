@@ -8,6 +8,10 @@
       url = "github:surfaceflinger/gradle2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    minecraftManifests = {
+      url = "github:surfaceflinger/minecraft-manifests";
+      flake = false;
+    };
   };
 
   outputs =
@@ -22,6 +26,7 @@
           builders = inputs.gradle2nix.builders.${system};
           scope = pkgs.lib.makeScope pkgs.newScope (self: {
             inherit (builders) buildGradlePackage;
+            inherit (inputs) minecraftManifests;
             mojang = self.callPackage ./builders/mojang.nix { };
             gradle_7 = self.callPackage ./packages/devel/gradle_7 { };
             gradle_9_7 = self.callPackage ./packages/devel/gradle_9_7 { };
