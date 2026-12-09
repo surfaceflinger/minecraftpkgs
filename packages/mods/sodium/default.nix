@@ -17,7 +17,7 @@
       src = fetchFromGitHub {
         owner = "CaffeineMC";
         repo = "sodium";
-        rev = "mc26.3-0.9.4";
+        tag = "mc26.3-0.9.4";
         hash = "sha256-ekRgzVxp+5SZ0HXLX0K5i0APoCqKeWagD5SRjq00Wos=";
       };
       fabricApiVersion = "0.166.2+26.3";

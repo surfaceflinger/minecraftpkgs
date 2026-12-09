@@ -15,7 +15,7 @@
       src = fetchFromGitHub {
         owner = "caffeinemc";
         repo = "lithium-fabric";
-        rev = "mc26.3-0.26.5";
+        tag = "mc26.3-0.26.5";
         hash = "sha256-pqywJwjO/VZEClflA/YWWJjYaqBvQ+Xni7v+gWJFSPU=";
       };
       fabricApiVersion = "0.166.2+26.3";

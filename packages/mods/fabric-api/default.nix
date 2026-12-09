@@ -14,7 +14,7 @@
     src = fetchFromGitHub {
       owner = "FabricMC";
       repo = "fabric-api";
-      rev = "0.169.0+26.3";
+      tag = "0.169.0+26.3";
       hash = "sha256-VRWxYpUil76mWMAD2vAt6YRzpu6u5IkF/1JiWhW3gfk=";
     };
     postInstall = ''

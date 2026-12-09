@@ -14,7 +14,7 @@
     src = fetchFromGitHub {
       owner = "Patbox";
       repo = "TextPlaceholderAPI";
-      rev = "3.2.0+26.3";
+      tag = "3.2.0+26.3";
       hash = "sha256-HadbfcU+tUwhtKSH2keH72Or1Q7kyU4l9yRL509b1BI=";
     };
     postPatch = ''

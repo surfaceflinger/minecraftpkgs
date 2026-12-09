@@ -14,7 +14,7 @@
     src = fetchFromGitHub {
       owner = "FabricMC";
       repo = "fabric-language-kotlin";
-      rev = "1.14.4+kotlin.2.5.0";
+      tag = "1.14.4+kotlin.2.5.0";
       hash = "sha256-c7wJLAK6DCnRdX+wybiaCbeziJ5rcmo+j9DZzECav9M=";
     };
     postPatch = ''

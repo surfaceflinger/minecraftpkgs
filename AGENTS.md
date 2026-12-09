@@ -27,7 +27,7 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Single loader: `versions."<mc>".loaders.<loader> = { ... };`.
 - Multiple loaders: one `versions."<mc>" = { common = ...; loaders = { ... }; };` block. Use `common` only for values shared by every loader; differing `version`/`src` stays per loader.
 - Loader fields in this order: `withLoomCache`/`withNeoFormCache`, `gradleFlags`, `gradleBuildFlags`, `gradleInstallFlags`, `overrides`, `postPatch`, `postInstall`.
-- Prefer upstream tags for `rev`. Use a commit SHA only when the required source has no useful tag, and append `# <version or ref>: <reason>` to the `rev` line. Tags do not need a comment.
+- Use `tag =` for upstream tags. Use `rev =` with a commit SHA only when the required source has no useful tag, and append `# <version or ref>: <reason>` to the `rev` line. Tags do not need a comment.
 - The builders' default `postInstall` copies `build/libs/*.jar` except `*-sources.jar`, `*-javadoc.jar` and `*-raw.jar`. Do not repeat it. Override only for a different path or classifier, and keep the same three exclusions.
 - Write `sed` patterns with single quotes unless they contain a single quote. Escape dots in version strings. Anchor whole-line patterns with `^...$` or `^[[:space:]]*...` when the file format allows it.
 - Package-specific workarounds (patches, artifact overrides, helper files) live under `packages/mods/<mod>/`; builders expose only generic hooks.

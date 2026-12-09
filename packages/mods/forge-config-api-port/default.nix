@@ -28,7 +28,7 @@ in
       src = fetchFromGitHub {
         owner = "Fuzss";
         repo = "forgeconfigapiport";
-        rev = "v26.3.1-mc26.3.x";
+        tag = "v26.3.1-mc26.3.x";
         hash = "sha256-TYiegCSwj6ZVBh1lP+jLGIuyCUpC4gAc60JyP5COqDI=";
       };
     };

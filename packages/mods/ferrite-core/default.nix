@@ -15,7 +15,7 @@
       src = fetchFromGitHub {
         owner = "malte0811";
         repo = "FerriteCore";
-        rev = "build-9.0.0";
+        tag = "build-9.0.0";
         hash = "sha256-G96FAcT5RSZd+e6UiU3hLtmwQj/RILvRbnuvyCqGWeg=";
       };
     };
