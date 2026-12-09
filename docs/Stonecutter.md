@@ -124,6 +124,27 @@ Remove the plugin and replace its lookups with pinned Modrinth maven
 coordinates. The mod manifest already lists `bettergrass.mixins.json`, so the
 plugin's mixin block is not needed.
 
+## Controlify
+
+Controlify's Gradle build emits a universal jar plus loader-specific
+Fabric/NeoForge jars with Stonecutter 0.10-beta.1 and ModStitch multiloader.
+Its tag is committed with the 26.4 branch active, so the merge alone is not
+enough:
+
+- Write `26.3` to `versions/current` and replace the `CI_SINGLE_BUILD` env
+  lookup in `settings.gradle.kts` with `"26.3"` so only that project exists.
+- Make `build` depend on `stonecutterMergeAll` and order every non-Stonecutter
+  task after it with `mustRunAfter`; that switches the source and keeps the
+  lock run's combined invocation valid.
+- Build `:26.3:build`; the jar set lands in `versions/26.3/build/libs`.
+- The spec runs one common build with the NeoForge builder and exposes
+  `prebuilt` wrappers that install only `-fabric.jar` or `-neoforge.jar`.
+  Both wrappers share the NeoForge lock.
+
+Leave `dep.fapi` at the upstream `0.161.0+26.3`: 0.166.2 changed
+`HudElementRegistry` and `ScreenEvents`, and this source targets the older API.
+The `fabric.mod.json` range accepts newer Fabric API at runtime.
+
 ## Files
 
 - `packages/mods/particle-rain/particle-fabric.patch` and

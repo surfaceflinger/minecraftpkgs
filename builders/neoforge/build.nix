@@ -81,8 +81,8 @@ buildGradlePackage {
           install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_server.jar" "$1/caches/minecraft/versions/${minecraftVersion}/server.jar"
         }
         seed_minecraft_cache "$GRADLE_USER_HOME"
-        for d in "$PWD" "$PWD"/*/; do
-          [ -f "$d/build.gradle" ] || [ -f "$d/build.gradle.kts" ] || continue
+        for d in "$PWD" "$PWD"/*/ "$PWD"/versions/*/; do
+          [ -f "$d/build.gradle" ] || [ -f "$d/build.gradle.kts" ] || [ -f "$d/gradle.properties" ] || continue
           seed_minecraft_cache "$d/.gradle"
         done
         mkdir -p "$GRADLE_USER_HOME/init.d"
