@@ -8,7 +8,7 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 - [x] [fabric-api](https://github.com/FabricMC/fabric-api)
 - [x] [fabric-language-kotlin](https://github.com/FabricMC/fabric-language-kotlin)
 - [x] [ferrite-core](https://github.com/malte0811/FerriteCore)
-- [ ] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport)
+- [x] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport)
 - [x] [lithium](https://github.com/caffeinemc/lithium-fabric)
 - [x] [mixintrace-reborn](https://github.com/IAFEnvoy/MixinTrace-Reborn)
 - [x] [modernfix-mvus](https://github.com/coredex-source/ModernFix---mVUS)
@@ -62,8 +62,8 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 
 # Requested 26.3 mods
 
-- [ ] [No Chat Reports](https://github.com/Aizistral-Studios/No-Chat-Reports) (client + server; fabric, neoforge)
-- [ ] [No Chat Restrictions](https://github.com/Aizistral-Studios/No-Chat-Restrictions) (client; fabric, neoforge)
+- [x] [No Chat Reports](https://github.com/Aizistral-Studios/No-Chat-Reports) (client + server; fabric, neoforge)
+- [x] [No Chat Restrictions](https://github.com/Aizistral-Studios/No-Chat-Restrictions) (client; fabric, neoforge)
 - [ ] [Krypton](https://github.com/astei/krypton) (client + server; fabric only)
 - [ ] [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) (client + server; fabric, neoforge)
 - [ ] [Continents](https://modrinth.com/mod/continents) (mod variant, not datapack; client + server; fabric, neoforge)

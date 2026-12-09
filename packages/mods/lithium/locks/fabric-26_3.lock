@@ -603,94 +603,94 @@
       "hash": "sha256-9vF7NiE1/RtXgfg9oY3yzBWHbC663Va/dqCWxaXx7TE="
     }
   },
-  "net.fabricmc.fabric-api:fabric-api-base:2.0.6+fcdff87f02": {
-    "fabric-api-base-2.0.6+fcdff87f02.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f02/fabric-api-base-2.0.6+fcdff87f02.jar",
-      "hash": "sha256-dbfynkMyvZs+7dVtYAgoGCTefeaB3U4xOpm0PIpne1w="
+  "net.fabricmc.fabric-api:fabric-api-base:2.0.6+fcdff87f5d": {
+    "fabric-api-base-2.0.6+fcdff87f5d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.jar",
+      "hash": "sha256-iEhbHtvLZC+ii49T4XODWxn2tuSapbCI4/4WZT72ehM="
     },
-    "fabric-api-base-2.0.6+fcdff87f02.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f02/fabric-api-base-2.0.6+fcdff87f02.pom",
-      "hash": "sha256-nn8E59QwqaWVcL/YJyrUwVSI0+ht+flQ25JbLeSWtpo="
+    "fabric-api-base-2.0.6+fcdff87f5d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.pom",
+      "hash": "sha256-l0ey/f8xxORG9qbLJl7ecpdeXGtCNpweWDA7sxG+foc="
     }
   },
-  "net.fabricmc.fabric-api:fabric-api-lookup-api-v1:2.0.24+3434d6d902": {
-    "fabric-api-lookup-api-v1-2.0.24+3434d6d902.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/2.0.24+3434d6d902/fabric-api-lookup-api-v1-2.0.24+3434d6d902.jar",
-      "hash": "sha256-icfkundk0/BLQUdIxubHzm+yFzCX0SHJHw5zIuFTG+E="
+  "net.fabricmc.fabric-api:fabric-api-lookup-api-v1:2.0.24+3434d6d95d": {
+    "fabric-api-lookup-api-v1-2.0.24+3434d6d95d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/2.0.24+3434d6d95d/fabric-api-lookup-api-v1-2.0.24+3434d6d95d.jar",
+      "hash": "sha256-T/O+Z0dgxgK07VnBDXTS1SWX6KViSJ7NS2jr9/cdRmw="
     },
-    "fabric-api-lookup-api-v1-2.0.24+3434d6d902.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/2.0.24+3434d6d902/fabric-api-lookup-api-v1-2.0.24+3434d6d902.pom",
-      "hash": "sha256-oPWvCMWNU36Rggt/g3Pi5THL56vJf7B0O6hwy7Jtwfw="
+    "fabric-api-lookup-api-v1-2.0.24+3434d6d95d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/2.0.24+3434d6d95d/fabric-api-lookup-api-v1-2.0.24+3434d6d95d.pom",
+      "hash": "sha256-Lu8KbbLa/i6HFLbmKlp+HO0gqJfE/fzPsgho86YEDcA="
     }
   },
-  "net.fabricmc.fabric-api:fabric-gametest-api-v1:4.0.32+3434d6d902": {
-    "fabric-gametest-api-v1-4.0.32+3434d6d902.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/4.0.32+3434d6d902/fabric-gametest-api-v1-4.0.32+3434d6d902.jar",
-      "hash": "sha256-irLdUpovbBHjXhgmG2XLDbnaU5RwPmes4DHx5QP0u0E="
+  "net.fabricmc.fabric-api:fabric-gametest-api-v1:4.0.36+3434d6d95d": {
+    "fabric-gametest-api-v1-4.0.36+3434d6d95d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/4.0.36+3434d6d95d/fabric-gametest-api-v1-4.0.36+3434d6d95d.jar",
+      "hash": "sha256-2K+ncZGRcYALRAxqjILY5+cYqIjha83rezPM1w5BNeg="
     },
-    "fabric-gametest-api-v1-4.0.32+3434d6d902.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/4.0.32+3434d6d902/fabric-gametest-api-v1-4.0.32+3434d6d902.pom",
-      "hash": "sha256-l7IeH6+VglclELKU3iQ2KpzmimrqwDlxDoMy8jS5oZ4="
+    "fabric-gametest-api-v1-4.0.36+3434d6d95d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/4.0.36+3434d6d95d/fabric-gametest-api-v1-4.0.36+3434d6d95d.pom",
+      "hash": "sha256-ZAO84ZigjiAIy496JuqUgOWHEJ6l0/CoORaIAR5auYs="
     }
   },
-  "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:4.1.9+ffef5f6702": {
-    "fabric-lifecycle-events-v1-4.1.9+ffef5f6702.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/4.1.9+ffef5f6702/fabric-lifecycle-events-v1-4.1.9+ffef5f6702.jar",
-      "hash": "sha256-0YSehZy+CckWTh+2PLzmZ9ZHiWrBPkNGicMFu4CRsCE="
+  "net.fabricmc.fabric-api:fabric-lifecycle-events-v1:4.1.9+ffef5f675d": {
+    "fabric-lifecycle-events-v1-4.1.9+ffef5f675d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/4.1.9+ffef5f675d/fabric-lifecycle-events-v1-4.1.9+ffef5f675d.jar",
+      "hash": "sha256-ubpJEJzyH5aNC0TCayyTCvdNVOL3HZ/fUF4TWSdYQuI="
     },
-    "fabric-lifecycle-events-v1-4.1.9+ffef5f6702.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/4.1.9+ffef5f6702/fabric-lifecycle-events-v1-4.1.9+ffef5f6702.pom",
-      "hash": "sha256-CMw4oyfWYo2fo+M3vLN/cpVwPQuzP9dBDGwo01eL1Cs="
+    "fabric-lifecycle-events-v1-4.1.9+ffef5f675d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/4.1.9+ffef5f675d/fabric-lifecycle-events-v1-4.1.9+ffef5f675d.pom",
+      "hash": "sha256-ly/Til1qDF0dfu8s5TxgUAlwKuUMeHw70NFiO8FRU1E="
     }
   },
-  "net.fabricmc.fabric-api:fabric-networking-api-v1:6.3.8+fcdff87f02": {
-    "fabric-networking-api-v1-6.3.8+fcdff87f02.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-networking-api-v1/6.3.8+fcdff87f02/fabric-networking-api-v1-6.3.8+fcdff87f02.jar",
-      "hash": "sha256-ZPBmxE40ACECTve0DVNv+8oGriW48f29roWiY5M5o78="
+  "net.fabricmc.fabric-api:fabric-networking-api-v1:6.4.1+c58129785d": {
+    "fabric-networking-api-v1-6.4.1+c58129785d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-networking-api-v1/6.4.1+c58129785d/fabric-networking-api-v1-6.4.1+c58129785d.jar",
+      "hash": "sha256-hsf0EWaVMCbzVzE3lwywzGr/ww1VLtDjPz2eXFj4CCg="
     },
-    "fabric-networking-api-v1-6.3.8+fcdff87f02.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-networking-api-v1/6.3.8+fcdff87f02/fabric-networking-api-v1-6.3.8+fcdff87f02.pom",
-      "hash": "sha256-0RcauBt96kavTcghCNxW6rBaKFxLpox53Z9ZJhr2k2E="
+    "fabric-networking-api-v1-6.4.1+c58129785d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-networking-api-v1/6.4.1+c58129785d/fabric-networking-api-v1-6.4.1+c58129785d.pom",
+      "hash": "sha256-25OaL/S+7IBRfu9kngr9enriYHdLG4sP7LwGTGOrnUU="
     }
   },
-  "net.fabricmc.fabric-api:fabric-registry-sync-v0:8.0.1+fcdff87f02": {
-    "fabric-registry-sync-v0-8.0.1+fcdff87f02.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-registry-sync-v0/8.0.1+fcdff87f02/fabric-registry-sync-v0-8.0.1+fcdff87f02.jar",
-      "hash": "sha256-zcT0wQhy7otjbXQB3bTEIrfuPngOflur/LVex9/YJIo="
+  "net.fabricmc.fabric-api:fabric-registry-sync-v0:8.0.5+1ca9f6365d": {
+    "fabric-registry-sync-v0-8.0.5+1ca9f6365d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-registry-sync-v0/8.0.5+1ca9f6365d/fabric-registry-sync-v0-8.0.5+1ca9f6365d.jar",
+      "hash": "sha256-O2Kzx91oVDx1YSruOFskXD4zvkqvo4ABlAgbin+IK2g="
     },
-    "fabric-registry-sync-v0-8.0.1+fcdff87f02.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-registry-sync-v0/8.0.1+fcdff87f02/fabric-registry-sync-v0-8.0.1+fcdff87f02.pom",
-      "hash": "sha256-Px9Qe2Ov6cbUct/Sc4I4+qT7/XWgnTH/VkfPIZTFWSo="
+    "fabric-registry-sync-v0-8.0.5+1ca9f6365d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-registry-sync-v0/8.0.5+1ca9f6365d/fabric-registry-sync-v0-8.0.5+1ca9f6365d.pom",
+      "hash": "sha256-3k67Cc8ka1UePofiOMFRoZsMkA0Vvxa+tFEMHNVesH0="
     }
   },
-  "net.fabricmc.fabric-api:fabric-rendering-fluids-v1:6.0.6+3434d6d902": {
-    "fabric-rendering-fluids-v1-6.0.6+3434d6d902.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/6.0.6+3434d6d902/fabric-rendering-fluids-v1-6.0.6+3434d6d902.jar",
-      "hash": "sha256-sy4VN6ggPQ2HqEltxNe4ooXA1oRrDIBOKj7ncqPV1zA="
+  "net.fabricmc.fabric-api:fabric-rendering-fluids-v1:6.0.6+3434d6d95d": {
+    "fabric-rendering-fluids-v1-6.0.6+3434d6d95d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/6.0.6+3434d6d95d/fabric-rendering-fluids-v1-6.0.6+3434d6d95d.jar",
+      "hash": "sha256-zkyUP2dtEFJ1JHgAzhp+1KZBDJWzuY7xs5q6Tc+KQmQ="
     },
-    "fabric-rendering-fluids-v1-6.0.6+3434d6d902.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/6.0.6+3434d6d902/fabric-rendering-fluids-v1-6.0.6+3434d6d902.pom",
-      "hash": "sha256-DLlp9S6zsEEYiTMifc9ziRdVhCjtjWBAL52FxeMYUZA="
+    "fabric-rendering-fluids-v1-6.0.6+3434d6d95d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/6.0.6+3434d6d95d/fabric-rendering-fluids-v1-6.0.6+3434d6d95d.pom",
+      "hash": "sha256-//FzgnGy4OKH+YfT4H7AUZtd+wT5vppFPWfaXIZeelo="
     }
   },
-  "net.fabricmc.fabric-api:fabric-resource-loader-v1:3.0.4+fcdff87f02": {
-    "fabric-resource-loader-v1-3.0.4+fcdff87f02.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.0.4+fcdff87f02/fabric-resource-loader-v1-3.0.4+fcdff87f02.jar",
-      "hash": "sha256-WmD1cYqASLk9gY1qWfJ6CTFkxu+u8akY/rBjrjqPlQo="
+  "net.fabricmc.fabric-api:fabric-resource-loader-v1:3.1.0+5af7744b5d": {
+    "fabric-resource-loader-v1-3.1.0+5af7744b5d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.1.0+5af7744b5d/fabric-resource-loader-v1-3.1.0+5af7744b5d.jar",
+      "hash": "sha256-FYXIWX3vL7WdhksZRqTJ0XqMw9C24vTD5zrd97AUufE="
     },
-    "fabric-resource-loader-v1-3.0.4+fcdff87f02.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.0.4+fcdff87f02/fabric-resource-loader-v1-3.0.4+fcdff87f02.pom",
-      "hash": "sha256-ttOdj2ij6sazJjRHU9HBrosuSIPpMiYiaxJiIAeLQTM="
+    "fabric-resource-loader-v1-3.1.0+5af7744b5d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.1.0+5af7744b5d/fabric-resource-loader-v1-3.1.0+5af7744b5d.pom",
+      "hash": "sha256-vajactUHNRnEQDtcOCOqqYq8hYlYlT1V0WIWcl4nNhs="
     }
   },
-  "net.fabricmc.fabric-api:fabric-transfer-api-v1:8.0.25+fcdff87f02": {
-    "fabric-transfer-api-v1-8.0.25+fcdff87f02.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-transfer-api-v1/8.0.25+fcdff87f02/fabric-transfer-api-v1-8.0.25+fcdff87f02.jar",
-      "hash": "sha256-6MtXiqzNmuON5oCDpv0d3PM6GMh1kknRsbFXHWBsn+U="
+  "net.fabricmc.fabric-api:fabric-transfer-api-v1:8.0.27+c8357e785d": {
+    "fabric-transfer-api-v1-8.0.27+c8357e785d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-transfer-api-v1/8.0.27+c8357e785d/fabric-transfer-api-v1-8.0.27+c8357e785d.jar",
+      "hash": "sha256-k4YYLpOpuc5iet39h9cp1SflwYGdMH9b3lkOy0z8ePQ="
     },
-    "fabric-transfer-api-v1-8.0.25+fcdff87f02.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-transfer-api-v1/8.0.25+fcdff87f02/fabric-transfer-api-v1-8.0.25+fcdff87f02.pom",
-      "hash": "sha256-wvqzs6IpcTTsSbR/2x/u7p0MXGiy7qkueNk1u9kIQpo="
+    "fabric-transfer-api-v1-8.0.27+c8357e785d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-transfer-api-v1/8.0.27+c8357e785d/fabric-transfer-api-v1-8.0.27+c8357e785d.pom",
+      "hash": "sha256-FOd/jmEjEjcHA6qao0Mw26l9mDbdDT9UZxEn+vGoIrs="
     }
   },
   "net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin:1.17-SNAPSHOT": {

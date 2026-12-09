@@ -18,7 +18,7 @@
         rev = "mc26.3-0.26.5";
         hash = "sha256-pqywJwjO/VZEClflA/YWWJjYaqBvQ+Xni7v+gWJFSPU=";
       };
-      fabricApiVersion = "0.160.5+26.3";
+      fabricApiVersion = "0.166.2+26.3";
     };
 
     loaders = {
@@ -26,6 +26,7 @@
         gradleInstallFlags = [ ":fabric:assemble" ];
         postPatch = ''
           sed -i '/^include("neoforge")$/d' settings.gradle.kts
+          sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
         '';
       };
 
@@ -34,6 +35,7 @@
         gradleInstallFlags = [ ":neoforge:assemble" ];
         postPatch = ''
           sed -i '/^include("fabric")$/d' settings.gradle.kts
+          sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
         '';
       };
     };

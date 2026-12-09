@@ -16,6 +16,7 @@
   lockFile,
   minecraftVersion,
   withLoomCache ? false,
+  withNeoGradleCache ? false,
   fabricApiVersion ? null,
   buildJdk ? gradleJdk25,
   gradle ? gradle_9,
@@ -69,6 +70,26 @@ buildGradlePackage {
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
     cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
     chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
+  ''
+  # NeoGradle's userdev cache always downloads; seed it and skip those tasks offline.
+  + lib.optionalString withNeoGradleCache ''
+        seed_minecraft_cache() {
+          install -Dm644 "$neoformArtifacts/minecraft_launcher_manifest.json" "$1/caches/minecraft/launcher_metadata.json"
+          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_version_manifest.json" "$1/caches/minecraft/versions/${minecraftVersion}/metadata.json"
+          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_client.jar" "$1/caches/minecraft/versions/${minecraftVersion}/client.jar"
+          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_server.jar" "$1/caches/minecraft/versions/${minecraftVersion}/server.jar"
+        }
+        seed_minecraft_cache "$GRADLE_USER_HOME"
+        for d in "$PWD" "$PWD"/*/; do
+          [ -f "$d/build.gradle" ] || [ -f "$d/build.gradle.kts" ] || continue
+          seed_minecraft_cache "$d/.gradle"
+        done
+        mkdir -p "$GRADLE_USER_HOME/init.d"
+        cat > "$GRADLE_USER_HOME/init.d/offline-minecraft-cache.gradle" <<'EOF'
+    gradle.taskGraph.whenReady { graph ->
+        graph.allTasks.findAll { it.name.startsWith("cacheVersionExecutable") }.each { it.enabled = false }
+    }
+    EOF
   ''
   + lib.optionalString (loomDependencies != null) ''
     cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
