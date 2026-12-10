@@ -33,9 +33,12 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Write `sed` patterns with single quotes unless they contain a single quote. Escape dots in version strings. Anchor whole-line patterns with `^...$` or `^[[:space:]]*...` when the file format allows it.
 - Package-specific workarounds (patches, artifact overrides, helper files) live under `packages/mods/<mod>/`; builders expose only generic hooks.
 - Prebuilt jars (no usable source) set `prebuilt = { src = fetchurl { ... }; name = "..."; };` on the loader; `builders/prebuilt.nix` installs that file. Keep source builds as the default and declare the upstream license (All Rights Reserved is `free = false`).
-- Universal jars that work on both loaders (MixinTrace Reborn) build the same source under both; the Fabric entry uses `withNeoFormCache` for the MDG build and points `lockFile` at the NeoForge lock.
+- Universal jars (MixinTrace Reborn, Cubes Without Borders) build once as a spec-local `commonBuild` and expose `prebuilt` wrappers for both loaders; Controlify uses the same pattern with loader-specific jars. Set `lockTarget = commonBuild` so `scripts/lock-mod.sh` locks the shared build instead of the wrapper.
 - Controlify builds once with the NeoForge builder (`withLoomCache`, `withNeoGradleCache`) and exposes `prebuilt` wrappers that install the loader-specific `-fabric.jar` / `-neoforge.jar`; both wrappers share the NeoForge lock.
 - CreativeMD's AmbientSounds/CreativeCore public repos are subprojects without the parent build harness; AmbientSounds stays prebuilt (details in `docs/CreativeCore.md`).
+- Crash Assistant's `26.2` source branch needs a jar built from the separate `app-common-config` branch; it stays prebuilt and unfree (details in `docs/CrashAssistant.md`).
+- Cubes Without Borders builds one universal jar from `:26.3:build`; one common build is referenced by both `prebuilt` loaders.
+- Dynamic FPS lives on Codeberg (`stable/26.3.0` branch), so use `fetchgit`; the Fabric and NeoForge platforms build separately.
 - Architectury multiloader builds (Better Advancements, Better Clouds) use per-loader source stripping and shadow/root tasks; details in `docs/Architectury.md`.
 - `common.postInstall` is only for identical loader output paths (e.g. Sodium `build/mods`).
 - Every mod and pack asset sets a mod-level `common.license` from `lib.licenses`; loaders set `meta.license` directly. Sodium defines PolyForm Shield inline because nixpkgs lacks it. Do not add unfree allowances or predicates to the flake: unfree packages (Argentum, the CC BY-NC-SA Matcha packs) are declared in `meta.license` and users must allow them explicitly. Local verification needs `NIXPKGS_ALLOW_UNFREE=1 nix flake check --no-build --impure`.

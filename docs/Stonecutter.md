@@ -139,11 +139,29 @@ enough:
 - Build `:26.3:build`; the jar set lands in `versions/26.3/build/libs`.
 - The spec runs one common build with the NeoForge builder and exposes
   `prebuilt` wrappers that install only `-fabric.jar` or `-neoforge.jar`.
-  Both wrappers share the NeoForge lock.
+  Both wrappers share the NeoForge lock and set `lockTarget = commonBuild`
+  so `lock-mod.sh` regenerates that lock.
 
 Leave `dep.fapi` at the upstream `0.161.0+26.3`: 0.166.2 changed
 `HudElementRegistry` and `ScreenEvents`, and this source targets the older API.
 The `fabric.mod.json` range accepts newer Fabric API at runtime.
+
+## Cubes Without Borders
+
+Cubes uses Stonecutter 0.10-beta.1 with a custom `omni-loom` plugin and builds
+one universal jar for all loaders:
+
+- Strip `stonecutter.properties.toml` to the `26.3` section and force
+  `isRelease = true` so the version stays `5.0.0+26.3` instead of the
+  snapshot bump.
+- Drop the Adoptium toolchain vendor pin; Nix's JDK reports a different
+  vendor.
+- The gradle2nix archive block realizes Stonecutter's root project before
+  its flags exist (`Flags for ':' are not initialized`). Delete that block
+  from the init and set `isPreserveFileTimestamps`/`isReproducibleFileOrder`
+  on the project's Jar tasks instead.
+- Build `:26.3:build`; both loaders are `prebuilt` wrappers over the one
+  common build, with `lockTarget = commonBuild`.
 
 ## Files
 

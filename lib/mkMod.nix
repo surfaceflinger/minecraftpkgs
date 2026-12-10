@@ -31,10 +31,17 @@ let
               merged = globalCommon // mcCommon // loaderCfg;
               lockFile = merged.lockFile or (modDir + "/locks/${loader}-${mcSlug}.lock");
               drv =
-                if merged ? prebuilt then
-                  prebuiltBuilder (merged // { inherit pname; })
-                else
-                  loaders.${loader} (merged // { inherit pname minecraftVersion lockFile; });
+                let
+                  built =
+                    if merged ? prebuilt then
+                      prebuiltBuilder (merged // { inherit pname; })
+                    else
+                      loaders.${loader} (merged // { inherit pname minecraftVersion lockFile; });
+                in
+                built.overrideAttrs (old: {
+                  passthru =
+                    (old.passthru or { }) // lib.optionalAttrs (spec ? lockTarget) { inherit (spec) lockTarget; };
+                });
             in
             {
               flat = lib.nameValuePair "${pname}-${loader}-${mcSlug}" drv;

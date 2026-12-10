@@ -59,6 +59,8 @@ let
       };
 in
 {
+  lockTarget = commonBuild;
+
   common = {
     license = lib.licenses.lgpl3Plus;
     purpose = [

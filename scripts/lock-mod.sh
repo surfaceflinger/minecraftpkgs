@@ -21,15 +21,19 @@ repo=$(git rev-parse --show-toplevel)
 system=$(nix eval --raw --impure --expr builtins.currentSystem)
 mc_slug=${mc//./_}
 attr="${repo}#legacyPackages.${system}.\"${mc}\".${loader}.${mod}"
+lock_attr="$attr"
+if nix eval --json "${attr}" --apply 'd: d.passthru ? lockTarget' 2>/dev/null | grep -q true; then
+  lock_attr="${attr}.passthru.lockTarget"
+fi
 
 g2n=$(nix build --no-link --print-out-paths "${repo}#gradle2nix")
-src=$(nix build --no-link --print-out-paths "${attr}.src")
+src=$(nix build --no-link --print-out-paths "${lock_attr}.src")
 
 jdk=""
-if nix eval --raw "${attr}.jdk.outPath" >/dev/null 2>&1; then
-  jdk=$(nix build --no-link --print-out-paths "${attr}.jdk")
-elif nix eval --raw "${attr}.buildJdk.outPath" >/dev/null 2>&1; then
-  jdk=$(nix build --no-link --print-out-paths "${attr}.buildJdk")
+if nix eval --raw "${lock_attr}.jdk.outPath" >/dev/null 2>&1; then
+  jdk=$(nix build --no-link --print-out-paths "${lock_attr}.jdk")
+elif nix eval --raw "${lock_attr}.buildJdk.outPath" >/dev/null 2>&1; then
+  jdk=$(nix build --no-link --print-out-paths "${lock_attr}.buildJdk")
 fi
 
 work="${XDG_CACHE_HOME:-$HOME/.cache}/minecraftpkgs-lock/${mod}-${loader}-${mc_slug}"
@@ -38,13 +42,13 @@ mkdir -p "$work"
 cp -r "$src/." "$work/"
 chmod -R u+w "$work"
 
-post_patch=$(nix eval --raw "${attr}.postPatch" 2>/dev/null || true)
+post_patch=$(nix eval --raw "${lock_attr}.postPatch" 2>/dev/null || true)
 if [ -n "$post_patch" ]; then
   (cd "$work" && eval "$post_patch")
 fi
 
-mapfile -t tasks < <(nix eval --json "${attr}" --apply 'd: (d.gradleBuildFlags or []) ++ (d.gradleInstallFlags or [])' | jq -r '.[]')
-mapfile -t raw_flags < <(nix eval --json "${attr}.gradleFlags" 2>/dev/null | jq -r '.[]' || true)
+mapfile -t tasks < <(nix eval --json "${lock_attr}" --apply 'd: (d.gradleBuildFlags or []) ++ (d.gradleInstallFlags or [])' | jq -r '.[]')
+mapfile -t raw_flags < <(nix eval --json "${lock_attr}.gradleFlags" 2>/dev/null | jq -r '.[]' || true)
 
 gradle_args=("-Djava.net.preferIPv4Stack=true")
 for flag in "${raw_flags[@]}"; do
