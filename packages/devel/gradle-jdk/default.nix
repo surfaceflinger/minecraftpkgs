@@ -1,6 +1,6 @@
 # Gradle identifies toolchains by the JDK's `release` file, which nixpkgs
-# JDKs only ship under lib/openjdk. Wrap the JDK so Gradle can detect it,
-# and make sure JAVA_VERSION (the key it reads) is present.
+# JDKs only ship under lib/openjdk. Wrap the real JDK home so Gradle can
+# detect it, and make sure JAVA_VERSION (the key it reads) is present.
 {
   lib,
   stdenv,
@@ -19,13 +19,12 @@ stdenv.mkDerivation {
 
   installPhase = ''
     mkdir -p $out
-    cp -rs ${jdk}/. $out/
+    jdkHome=${jdk}/lib/openjdk
+    [ -d "$jdkHome" ] || jdkHome=${jdk}
+    cp -rs "$jdkHome"/. $out/
 
-    if [ -e ${jdk}/release ]; then
-      cp ${jdk}/release $out/release
-    else
-      cp ${jdk}/lib/openjdk/release $out/release
-    fi
+    rm -f $out/release
+    cp "$jdkHome/release" $out/release
     chmod u+w $out $out/release
     grep -q '^JAVA_VERSION=' $out/release || echo "JAVA_VERSION=\"${javaVersion}\"" >> $out/release
   '';

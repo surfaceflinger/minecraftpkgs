@@ -1,0 +1,48 @@
+diff --git a/gradle.properties b/gradle.properties
+index 6c04ca3..866854b 100755
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -6,8 +6,8 @@ org.gradle.parallel=true
+ loom.ignoreDependencyLoomVersionValidation=true
+ 
+ project.isolated=true
+-project.libs=26.3-SNAPSHOT
+-project.platforms=Common, Common-ForgeApi, Common-NeoForgeApi, Fabric, Forge, NeoForge
++project.libs=26.3-v5
++project.platforms=Common, Common-ForgeApi, Common-NeoForgeApi, NeoForge
+ project.plugins=1.1-SNAPSHOT
+ 
+ mod.authors=Fuzs
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index bb53779..8253beb 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -36,6 +36,13 @@ pluginManagement {
+ 
+ plugins {
+     // git submodule update --init --remote --recursive
+-    id("fuzs.multiloader.multiloader-convention-plugins-settings")
++    id("fuzs.multiloader.multiloader-convention-plugins-settings") version "1.1-SNAPSHOT"
+ //    id("fuzs.multiloader.multiloader-convention-plugins-settings") version providers.gradleProperty("project.plugins")
+ }
++gradle.beforeProject {
++    repositories.configureEach {
++        if (this is org.gradle.api.artifacts.repositories.MavenArtifactRepository && url.host == "maven.wispforest.io") {
++            content { excludeGroupByRegex(".*") }
++        }
++    }
++}
+diff --git a/toolchain.gradle b/toolchain.gradle
+new file mode 100644
+index 0000000..c5bc464
+--- /dev/null
++++ b/toolchain.gradle
+@@ -0,0 +1,8 @@
++gradle.projectsEvaluated {
++    allprojects { p ->
++        def javaExt = p.extensions.findByName('java')
++        if (javaExt != null) {
++            javaExt.toolchain.vendor.set(org.gradle.jvm.toolchain.JvmVendorSpec.matching('N/A'))
++        }
++    }
++}

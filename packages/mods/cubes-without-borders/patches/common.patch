@@ -1,0 +1,225 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 702f449..8cc13b8 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -249,13 +249,12 @@ java {
+     targetCompatibility = sourceCompatibility
+ 
+     toolchain {
+-        vendor = JvmVendorSpec.ADOPTIUM
+         languageVersion = JavaLanguageVersion.of(java)
+     }
+ }
+ 
+ fun formatVersion(version: String, minecraft: String, loader: String): String = buildString {
+-    val isRelease = (System.getenv("GITHUB_REF") ?: "").startsWith("refs/tags/") || System.getenv("CI_RELEASE") == "1"
++    val isRelease = true
+     when {
+         isRelease || version.contains('-') -> append(version)
+         else -> append(version.substringBeforeLast(".")).append('.').append(version.substringAfterLast(".").toInt() + 1).append("-alpha")
+@@ -363,3 +362,7 @@ var Path.mixinConfigs: List<String>
+ 
+ val Path.asFileSystem: FileSystem
+     get() = FileSystems.newFileSystem(this, null as ClassLoader?)
++tasks.withType<org.gradle.api.tasks.bundling.Jar>().configureEach {
++    isPreserveFileTimestamps = false
++    isReproducibleFileOrder = true
++}
+diff --git a/stonecutter.properties.toml b/stonecutter.properties.toml
+index cf87f7f..a9bc3c6 100644
+--- a/stonecutter.properties.toml
++++ b/stonecutter.properties.toml
+@@ -23,193 +23,3 @@ modmenu = "21.0.0"
+ cloth-config = "26.3.158+fabric"
+ yacl = "3.9.6+26.3-fabric"
+ 
+-["26.2".dependencies]
+-fabric = "0.17.0"
+-forge = "26.2-65.0.0"
+-neoforge = "26.2.0.0-beta"
+-fancymodloader = "11.0.0"
+-sodium = "mc26.2-0.9.2-fabric"
+-modmenu = "20.0.0-beta.1"
+-cloth-config = "26.2.155+fabric"
+-yacl = "3.9.4+26.2-fabric"
+-
+-["26.1".dependencies]
+-fabric = "0.17.0"
+-forge = "26.1-62.0.0"
+-neoforge = "26.1.0.1-beta"
+-fancymodloader = "11.0.0"
+-sodium = "mc26.1.2-0.9.2-fabric"
+-modmenu = "18.0.0-alpha.8"
+-cloth-config = "26.1.154+fabric"
+-yacl = "3.9.1+26.1-fabric"
+-
+-["1.21.11"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.21.11-0.8.14-fabric"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-yacl = "3.2.0+1.20-fabric"
+-
+-["1.21.11"."neoforge".dependencies]
+-neoforge = "21.11.17-beta"
+-sodium = "mc1.21.11-0.8.14-neoforge"
+-cloth-config = "15.0.127+neoforge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21.11"."forge".dependencies]
+-forge = "1.21.11-61.2.0"
+-mixinextras = "0.5.0"
+-cloth-config = "15.0.130+forge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21.9"."forge".dependencies]
+-forge = "1.21.9-59.0.5"
+-mixinextras = "0.5.0"
+-cloth-config = "15.0.130+forge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21.9"."neoforge".dependencies]
+-neoforge = "21.9.0-beta"
+-sodium = "mc1.21.10-0.7.3-neoforge"
+-cloth-config = "15.0.127+neoforge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21.2"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.21.10-0.7.3-fabric"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-yacl = "3.2.0+1.20-fabric"
+-
+-["1.21.2"."neoforge".dependencies]
+-neoforge = "21.2.0-beta"
+-sodium = "mc1.21.10-0.7.3-neoforge"
+-cloth-config = "15.0.127+neoforge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.21.1-0.8.13-fabric"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-yacl = "3.2.0+1.20-fabric"
+-
+-["1.21"."neoforge".dependencies]
+-neoforge = "21.0.143"
+-sodium = "mc1.21.1-0.8.13-neoforge"
+-cloth-config = "15.0.127+neoforge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.21"."forge".dependencies]
+-forge = "1.21-51.0.33"
+-mixinextras = "0.5.0"
+-cloth-config = "15.0.130+forge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.20.5"."neoforge".dependencies]
+-neoforge = "20.5.0-beta"
+-cloth-config = "15.0.127+neoforge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.20"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.17.1-0.3.0"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-yacl = "3.2.0+1.20-fabric"
+-
+-["1.20"."forge".dependencies]
+-minecraft = "1.20.1"
+-forge = "1.20.1-47.4.10"
+-mixinextras = "0.5.0"
+-cloth-config = "11.0.99+forge"
+-yacl = "3.2.0+1.20-forge"
+-
+-["1.19.3"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.17.1-0.3.0"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-
+-["1.19.3"."forge".dependencies]
+-minecraft = "1.19.4"
+-forge = "1.19.4-45.4.0"
+-mixinextras = "0.5.0"
+-cloth-config = "10.1.135+forge"
+-
+-["1.19"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.17.1-0.3.0"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-
+-["1.19"."forge".dependencies]
+-minecraft = "1.19.1"
+-forge = "1.19.1-42.0.9"
+-mixinextras = "0.5.0"
+-cloth-config = "8.1.77+forge"
+-
+-["1.18.2"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.17.1-0.3.0"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-
+-["1.18"."forge".dependencies]
+-minecraft-next = "1.18.2"
+-forge = "1.18-38.0.17"
+-mixinextras = "0.5.0"
+-cloth-config = "6.2.57+forge"
+-
+-["1.17"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.17.1-0.3.0"
+-modmenu = "1.15.0"
+-cloth-config = "4.6.0+fabric"
+-
+-["1.17"."forge".dependencies]
+-minecraft = "1.17.1"
+-forge = "1.17.1-37.1.1"
+-mixinextras = "0.5.0"
+-cloth-config = "5.3.58+forge"
+-
+-["1.16"."fabric".dependencies]
+-fabric = "0.15.0"
+-sodium = "mc1.16.5-0.2.0"
+-modmenu = "1.14.5+build.30"
+-cloth-config = "4.6.0+fabric"
+-java-objc-bridge = "1.0.0"
+-
+-["1.16"."forge".dependencies]
+-minecraft = "1.16.2"
+-forge = "1.16.2-33.0.61"
+-mixinextras = "0.5.0"
+-cloth-config = "4.14.54+forge"
+-java-objc-bridge = "1.0.0"
+-
+-["1.15"."fabric".dependencies]
+-fabric = "0.15.0"
+-modmenu = "1.10.7"
+-cloth-config = "2.14.2+fabric"
+-java-objc-bridge = "1.0.0"
+-
+-["1.15"."forge".dependencies]
+-forge = "1.15-29.0.4"
+-mixinextras = "0.5.0"
+-mixin = "0.8"
+-cloth-config = "3.0+forge"
+-java-objc-bridge = "1.0.0"
+-
+-["1.14"."fabric".dependencies]
+-minecraft = "1.14.4"
+-fabric = "0.15.0"
+-modmenu = "1.7.17"
+-cloth-config = "1.8+fabric"
+-java-objc-bridge = "1.0.0"
+-
+-["1.14"."forge".dependencies]
+-minecraft = "1.14.4"
+-forge = "1.14.4-28.2.26"
+-mixinextras = "0.5.0"
+-mixin = "0.8"
+-java-objc-bridge = "1.0.0"

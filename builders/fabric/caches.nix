@@ -27,6 +27,14 @@ let
   intermediaryTiny = runCommand "${minecraftVersion}-intermediary-v2.tiny" { } ''
     ${unzip}/bin/unzip -p ${fetchurl intermediary} mappings/mappings.tiny > $out
   '';
+  mojangMappings = lib.optionalAttrs (mc.manifest.downloads ? client_mappings) {
+    "${minecraftVersion}/client.txt" = fetchurl {
+      inherit (mc.manifest.downloads.client_mappings) url sha1;
+    };
+    "${minecraftVersion}/server.txt" = fetchurl {
+      inherit (mc.manifest.downloads.server_mappings) url sha1;
+    };
+  };
 in
 linkFarm "fabric-loom-cache-${minecraftVersion}" (
   {
@@ -38,6 +46,7 @@ linkFarm "fabric-loom-cache-${minecraftVersion}" (
     "${minecraftVersion}/minecraft-info.json" = mc.manifestFile;
     "${minecraftVersion}/mojang_minecraft_info.json" = mc.manifestFile;
   }
+  // mojangMappings
   // lib.optionalAttrs (intermediary != null) {
     "${minecraftVersion}/intermediary-v2.tiny" = intermediaryTiny;
   }

@@ -1,0 +1,31 @@
+diff --git a/gradle.properties b/gradle.properties
+index f01d7b2..839693b 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -3,13 +3,13 @@ org.gradle.daemon=false
+ group=malte0811.ferritecore
+ 
+ # Common
+-minecraft_version=26.1
++minecraft_version=26.3
+ next_major_mc=27
+ # Updates: https://projects.neoforged.net/neoforged/neoform
+-neo_form_version=26.1-1
++neo_form_version=26.3-1
+ 
+ # NeoForge: https://projects.neoforged.net/neoforged/neoforge
+-neo_version=26.1.0.1-beta
++neo_version=26.3.0.23-beta
+ # Updates: https://projects.neoforged.net/neoforged/ModDevGradle
+ mdg_version=2.0.141
+ 
+diff --git a/settings.gradle b/settings.gradle
+index 6b390db..862669f 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -18,4 +18,4 @@ pluginManagement {
+ }
+ 
+ rootProject.name = "FerriteCore-${minecraft_version}"
+-include("Common", "Fabric", "NeoForge")
++include("Common", "Fabric")

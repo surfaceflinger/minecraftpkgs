@@ -1,6 +1,44 @@
---- a/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java	1970-01-01 01:00:01.000000000 +0100
-+++ b/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java	2026-12-08 17:40:49.545541963 +0100
-@@ -3,7 +3,7 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 1ea18af..f9c112e 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -12,7 +12,6 @@ plugins {
+     signing
+     id("dev.isxander.secrets")
+ 
+-    id("org.ajoberstar.grgit")
+ }
+ 
+ // version stuff
+@@ -35,7 +34,7 @@ val loader = when {
+     else -> error("Unknown loader")
+ }
+ 
+-val snapshotVer = "${grgit.branch.current().name.replace('/', '.')}-SNAPSHOT"
++val snapshotVer = "local"
+ if (System.getenv().containsKey("GITHUB_ACTIONS")) {
+     version = "$version+$snapshotVer"
+ }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 8d5fe13..b96d614 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -23,9 +23,7 @@ stonecutter {
+             }
+         }
+ 
+-        mc("26.1", loaders = listOf("fabric", "neoforge"))
+-        mc("26.2", loaders = listOf("fabric", "neoforge"))
+-        mc("26.3", loaders = listOf("fabric", "neoforge"))
++        mc("26.3", loaders = listOf("neoforge"))
+     }
+ }
+ rootProject.name = "YetAnotherConfigLib"
+diff --git a/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java b/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java
+index cc4bdb4..b1f117e 100644
+--- a/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java
++++ b/src/main/java/dev/isxander/yacl3/platform/PlatformEntrypoint.java
+@@ -3,7 +3,7 @@ package dev.isxander.yacl3.platform;
  import dev.isxander.yacl3.gui.image.YACLImageReloadListener;
  
  /*? if fabric {*/
@@ -9,7 +47,7 @@
  import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
  import net.minecraft.server.packs.PackType;
  
-@@ -14,8 +14,8 @@
+@@ -14,8 +14,8 @@ public class PlatformEntrypoint implements ClientModInitializer {
          ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(YACLImageReloadListener.getId(), new YACLImageReloadListener());
      }
  }
@@ -20,7 +58,7 @@
  import net.neoforged.fml.common.Mod;
  import net.neoforged.neoforge.client.event.*;
  
-@@ -28,7 +28,7 @@
+@@ -28,7 +28,7 @@ public class PlatformEntrypoint {
          });
      }
  }
@@ -29,8 +67,10 @@
  /*import net.minecraftforge.fml.common.Mod;
  import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
  import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
---- a/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java	1970-01-01 01:00:01.000000000 +0100
-+++ b/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java	2026-12-08 17:40:49.545541963 +0100
+diff --git a/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java b/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java
+index e3ee893..523726f 100644
+--- a/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java
++++ b/src/main/java/dev/isxander/yacl3/platform/YACLPlatform.java
 @@ -1,11 +1,11 @@
  package dev.isxander.yacl3.platform;
  
@@ -47,7 +87,7 @@
  /*import net.minecraftforge.fml.loading.FMLEnvironment;
  import net.minecraftforge.fml.loading.FMLPaths;
  *//*?}*/
-@@ -32,32 +32,32 @@
+@@ -32,32 +32,32 @@ public final class YACLPlatform {
  
      public static Env getEnvironment() {
          /*? if fabric {*/
@@ -92,8 +132,10 @@
 +        //?}
      }
  }
---- a/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java	1970-01-01 01:00:01.000000000 +0100
-+++ b/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java	2026-12-08 17:40:49.591542583 +0100
+diff --git a/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java b/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java
+index d92d83b..371ee0d 100644
+--- a/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java
++++ b/src/testmod/java/dev/isxander/yacl3/test/Entrypoint.java
 @@ -1,7 +1,7 @@
  package dev.isxander.yacl3.test;
  
@@ -103,7 +145,7 @@
  
  public class Entrypoint implements ClientModInitializer {
  	@Override
-@@ -9,8 +9,8 @@
+@@ -9,8 +9,8 @@ public class Entrypoint implements ClientModInitializer {
  
  	}
  }
@@ -114,14 +156,16 @@
  
  @Mod("yacl_test")
  public class Entrypoint {
-@@ -18,4 +18,4 @@
+@@ -18,4 +18,4 @@ public class Entrypoint {
  
      }
  }
 -*///?}
 +//?}
---- a/versions/current	1970-01-01 01:00:01.000000000 +0100
-+++ b/versions/current	2026-12-08 17:40:49.596542651 +0100
+diff --git a/versions/current b/versions/current
+index 9488c1f..b443b04 100644
+--- a/versions/current
++++ b/versions/current
 @@ -1 +1 @@
 -26.3-fabric
 \ No newline at end of file

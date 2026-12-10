@@ -46,12 +46,7 @@ let
             done
           fi
         '';
-        postPatch = ''
-          printf '26.3' > versions/current
-          sed -i 's/val ciSingleBuild: String? = System.getenv("CI_SINGLE_BUILD")/val ciSingleBuild: String? = "26.3"/' settings.gradle.kts
-          echo 'tasks.named("build") { dependsOn("stonecutterMergeAll") }' >> build.gradle.kts
-          echo 'tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMergeAll") }' >> build.gradle.kts
-        '';
+        patches = [ ./patches/common.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3/build/libs -maxdepth 1 \( -name '*-fabric.jar' -o -name '*-neoforge.jar' \) -exec cp {} $out/share/java/ \;

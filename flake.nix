@@ -29,6 +29,7 @@
             inherit (inputs) minecraftManifests;
             mojang = self.callPackage ./builders/mojang.nix { };
             gradle_7 = self.callPackage ./packages/devel/gradle_7 { };
+            gradle_9_4 = self.callPackage ./packages/devel/gradle_9_4 { };
             gradle_9_7 = self.callPackage ./packages/devel/gradle_9_7 { };
             gradleJdk21 = self.callPackage ./packages/devel/gradle-jdk {
               jdk = pkgs.jdk21;

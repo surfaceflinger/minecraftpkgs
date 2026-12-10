@@ -1,0 +1,38 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 41c8a9c..efc5611 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -40,7 +40,7 @@ architectury {
+ //adds the build number to the end of the version string if on a build server
+ var buildNumber = System.getenv("GITHUB_RUN_NUMBER")
+ if (buildNumber == null) {
+-    buildNumber = "local"
++    buildNumber = "81"
+ }
+ 
+ version = "${specificationVersion}.${buildNumber}"
+diff --git a/gradle.properties b/gradle.properties
+index 3bec63e..7e5586a 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -24,7 +24,7 @@ loaderVersionRange=[66,)
+ forgeVersionRange=[66.0.0,)
+ 
+ # Fabric
+-fabricVersion=0.165.0+26.3
++fabricVersion=0.166.2+26.3
+ fabricLoaderVersion=0.20.1
+ 
+ # NeoForge
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 413943f..7fb8a14 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -12,6 +12,4 @@ rootProject.name = "BetterAdvancements"
+ include(
+ 		"CommonApi", "Common",
+         "FabricApi", "Fabric",
+-		"ForgeApi", "Forge",
+-		"NeoForgeApi", "NeoForge",
+ )
+\ No newline at end of file

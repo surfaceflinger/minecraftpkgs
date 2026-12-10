@@ -25,9 +25,7 @@
     loaders.fabric = {
       gradle = gradle_9_7;
       gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-      postPatch = ''
-        patch -p1 < ${./cosy-fabric.patch}
-      '';
+      patches = [ ./patches/cosy-fabric.patch ];
       postConfigureExtra = ''
         if [ -f stonecutter.gradle.kts ]; then
           for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do

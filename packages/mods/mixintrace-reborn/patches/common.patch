@@ -1,0 +1,59 @@
+diff --git a/build.unobfuscate.gradle.kts b/build.unobfuscate.gradle.kts
+index 0d123cb..e0c57d4 100644
+--- a/build.unobfuscate.gradle.kts
++++ b/build.unobfuscate.gradle.kts
+@@ -26,7 +26,7 @@ dependencies {
+ }
+ 
+ neoForge {
+-    version = property("deps.neoforge") as String
++    enable { version = property("deps.neoforge") as String; isDisableRecompilation = true }
+     validateAccessTransformers = true
+ 
+     runs {
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 238f627..11ce74e 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -21,9 +21,6 @@ stonecutter {
+         fun match(version: String, vararg loaders: String) = loaders
+             .forEach { vers("$version-$it", version).buildscript = "build.$it.gradle.kts" }
+ 
+-        match("1.20.1", "forge")
+-        match("1.20.4", "fabric")
+-        match("1.21.11", "fabric", "neoforge")
+         match("26.1", "unobfuscate")
+ 
+         vcsVersion = "26.1-unobfuscate"
+diff --git a/stonecutter.gradle.kts b/stonecutter.gradle.kts
+index cf8212b..b749bed 100644
+--- a/stonecutter.gradle.kts
++++ b/stonecutter.gradle.kts
+@@ -2,7 +2,7 @@ plugins {
+     id("dev.kikugie.stonecutter")
+     id("co.uzzu.dotenv.gradle") version "4.0.0"
+     id("fabric-loom") version "1.13-SNAPSHOT" apply false
+-    id("net.neoforged.moddev") version "2.0.141" apply false
++    id("net.neoforged.moddev") version "2.0.147" apply false
+     id("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false
+     id("me.modmuss50.mod-publish-plugin") version "0.8.+" apply false
+ }
+diff --git a/versions/26.1-unobfuscate/gradle.properties b/versions/26.1-unobfuscate/gradle.properties
+index b05f805..5cca4c3 100644
+--- a/versions/26.1-unobfuscate/gradle.properties
++++ b/versions/26.1-unobfuscate/gradle.properties
+@@ -1,10 +1,10 @@
+-deps.minecraft=26.1
++deps.minecraft=26.3
+ # NeoForge
+-deps.neoforge=26.1.0.5-beta
++deps.neoforge=26.3.0.119
+ deps.minecraft_version_range_neoforge=[26.1,)
+ # Fabric
+-deps.fabric-loader=0.18.5
+-deps.fabric-api=0.144.3+26.1
++deps.fabric-loader=0.20.1
++deps.fabric-api=0.169.0+26.3
+ deps.mod_menu=18.0.0-alpha.8
+ deps.minecraft_version_range_fabric=26.x
+ # Other

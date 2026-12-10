@@ -1,0 +1,38 @@
+diff --git a/build.gradle b/build.gradle
+index 34b554b..f7ee35f 100755
+--- a/build.gradle
++++ b/build.gradle
+@@ -32,7 +32,7 @@ allprojects {
+     apply plugin: 'java'
+ //    apply plugin: 'org.cadixdev.licenser' // Fails in Gradle 9
+ 
+-    def runNumber = (System.getenv("GITHUB_RUN_NUMBER") == null ? "9999" : System.getenv("GITHUB_RUN_NUMBER"))
++    def runNumber = (System.getenv("GITHUB_RUN_NUMBER") == null ? "161" : System.getenv("GITHUB_RUN_NUMBER"))
+ 
+     version = rootProject.base_version + "." + runNumber
+ 
+diff --git a/gradle.properties b/gradle.properties
+index 62ecf7a..1ea90e4 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -14,7 +14,7 @@ toml4j_version=0.7.2
+ snakeyaml_version=1.27
+ 
+ fabric_loader_version=0.19.5
+-fabric_api_version=0.160.5+26.3
++fabric_api_version=0.166.2+26.3
+ mod_menu_version=21.0.0-beta.1
+ 
+ forge_version=54.0.6
+diff --git a/settings.gradle b/settings.gradle
+index b5cdd1a..00ddfd6 100755
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -13,7 +13,6 @@ if (JavaVersion.current().ordinal() + 1 < 25) {
+ }
+ 
+ include("common")
+-include("fabric")
+ //include("forge")
+ include("neoforge")
+ 

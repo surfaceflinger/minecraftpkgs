@@ -13,6 +13,14 @@
     "1.20.2": {
       "url": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.2/intermediary-1.20.2-v2.jar",
       "sha256": "g/kNxmpW+0McI64hkDi+BhcTa0OJUmUoNY26XzNUPkE="
+    },
+    "1.21.9": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.9/intermediary-1.21.9-v2.jar",
+      "sha256": "anpFI6jCFeUSFIQHzoFcJhhT7YUxku5spTY+rrDdK/E="
+    },
+    "1.21.11": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.11/intermediary-1.21.11-v2.jar",
+      "sha256": "9FuVMNC+yuWW/Uh0Pj7hczzCzcaRKM232NNXHeFjq4c="
     }
   }
 }

@@ -42,6 +42,11 @@ mkdir -p "$work"
 cp -r "$src/." "$work/"
 chmod -R u+w "$work"
 
+mapfile -t patches < <(nix eval --json "${lock_attr}.patches" 2>/dev/null | jq -r '.[]?' || true)
+for p in "${patches[@]}"; do
+  (cd "$work" && patch -p1 < "$p")
+done
+
 post_patch=$(nix eval --raw "${lock_attr}.postPatch" 2>/dev/null || true)
 if [ -n "$post_patch" ]; then
   (cd "$work" && eval "$post_patch")

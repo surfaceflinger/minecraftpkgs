@@ -1,0 +1,43 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index ed17c34..a0859f4 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -107,3 +107,5 @@ tasks.register<Copy>("binJar") {
+     from(tasks.named<Jar>("sourcesJar").map { it.archiveFile })
+     into(rootProject.layout.projectDirectory.dir("bin"))
+ }
++tasks.named("build") { dependsOn("stonecutterMerge") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 79e47d9..287a62a 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -37,13 +37,10 @@ stonecutter {
+             loaders.forEach { loader -> version("$mcVersion-$loader", mcVersion) }
+         }
+ 
+-        mc("26.1", listOf("fabric", "neoforge"))
+-        mc("26.2", listOf("fabric", "neoforge"))
+-        mc("26.3", listOf("fabric", "neoforge"))
++        mc("26.3", listOf("neoforge"))
+         // Builds against 26.4-snapshot-5 for now, and NeoForge has no 26.4 builds yet
+-        mc("26.4", listOf("fabric"))
+ 
+-        vcsVersion = "26.3-fabric"
++        vcsVersion = "26.3-neoforge"
+     }
+ }
+ 
+diff --git a/stonecutter.gradle.kts b/stonecutter.gradle.kts
+index a9a9c8a..184a1c5 100644
+--- a/stonecutter.gradle.kts
++++ b/stonecutter.gradle.kts
+@@ -1,7 +1,7 @@
+ plugins {
+     id("dev.kikugie.stonecutter")
+ }
+-stonecutter active "26.3-fabric"
++stonecutter active "26.3-neoforge"
+ 
+ tasks.register<Delete>("clean") {
+     group = "build"

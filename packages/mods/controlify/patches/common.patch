@@ -1,0 +1,32 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index cb66a47..e436842 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -427,3 +427,5 @@ fun <T> ifPresent(property: String, block: (String) -> T): T? {
+         null
+     }
+ }
++tasks.named("build") { dependsOn("stonecutterMergeAll") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMergeAll") }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 27a2727..7125184 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -38,7 +38,7 @@ plugins {
+ rootProject.name = "controlify"
+ 
+ stonecutter {
+-    val ciSingleBuild: String? = System.getenv("CI_SINGLE_BUILD")
++    val ciSingleBuild: String? = "26.3"
+ 
+     if (ciSingleBuild != null) {
+         val split = ciSingleBuild.split(":")
+diff --git a/versions/current b/versions/current
+index c0207b3..3276f1d 100644
+--- a/versions/current
++++ b/versions/current
+@@ -1 +1 @@
+-26.4
+\ No newline at end of file
++26.3
+\ No newline at end of file

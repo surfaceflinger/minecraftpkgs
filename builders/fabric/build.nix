@@ -16,12 +16,14 @@
   src,
   lockFile,
   minecraftVersion,
+  buildMinecraftVersion ? minecraftVersion,
   withNeoFormCache ? false,
   fabricApiVersion ? null,
   buildJdk ? if withNeoFormCache then gradleJdk25 else jdk25,
   gradle ? gradle_9,
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
+  patches ? [ ],
   postPatch ? "",
   postConfigureExtra ? "",
   postInstall ? ''
@@ -43,6 +45,7 @@ buildGradlePackage {
     gradleInstallFlags
     buildJdk
     gradle
+    patches
     postInstall
     postPatch
     neoformArtifacts
@@ -60,7 +63,10 @@ buildGradlePackage {
   ]
   ++ gradleFlags;
 
-  loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion fabricApiVersion; };
+  loomDependencies = callPackage ./caches.nix { } {
+    inherit fabricApiVersion;
+    minecraftVersion = buildMinecraftVersion;
+  };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"
     cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"

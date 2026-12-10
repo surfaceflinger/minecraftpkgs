@@ -1,0 +1,36 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 1ea18af..f9c112e 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -12,7 +12,6 @@ plugins {
+     signing
+     id("dev.isxander.secrets")
+ 
+-    id("org.ajoberstar.grgit")
+ }
+ 
+ // version stuff
+@@ -35,7 +34,7 @@ val loader = when {
+     else -> error("Unknown loader")
+ }
+ 
+-val snapshotVer = "${grgit.branch.current().name.replace('/', '.')}-SNAPSHOT"
++val snapshotVer = "local"
+ if (System.getenv().containsKey("GITHUB_ACTIONS")) {
+     version = "$version+$snapshotVer"
+ }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 8d5fe13..5b5e40d 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -23,9 +23,7 @@ stonecutter {
+             }
+         }
+ 
+-        mc("26.1", loaders = listOf("fabric", "neoforge"))
+-        mc("26.2", loaders = listOf("fabric", "neoforge"))
+-        mc("26.3", loaders = listOf("fabric", "neoforge"))
++        mc("26.3", loaders = listOf("fabric"))
+     }
+ }
+ rootProject.name = "YetAnotherConfigLib"

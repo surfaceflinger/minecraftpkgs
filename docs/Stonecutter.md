@@ -49,7 +49,7 @@ version projects removed.
    Capture that as a patch and check it into the package:
 
    ```sh
-   git diff > particle-fabric.patch
+   git diff > patches/particle-fabric.patch
    ```
 
    Reset (`git checkout -- .`) and repeat for the next loader. Keep one patch
@@ -62,9 +62,7 @@ version projects removed.
    loaders.fabric = {
      gradle = gradle_9_7;
      gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-     postPatch = ''
-       patch -p1 < ${./particle-fabric.patch}
-     '';
+     patches = [ ./patches/particle-fabric.patch ];
      postConfigureExtra = ''
        if [ -f stonecutter.gradle.kts ]; then
          for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
@@ -98,7 +96,7 @@ version projects removed.
 Animatica Refabricated (Stonecutter 0.9.8 + ModStitch) switches the target
 inside the normal build instead of checking in a switched-source patch:
 
-1. Strip the settings and set the active target in `postPatch` as above.
+1. Strip the settings and set the active target in a checked-in patch as above.
 2. Append these lines to the central build script:
 
    ```sh
@@ -165,7 +163,7 @@ one universal jar for all loaders:
 
 ## Files
 
-- `packages/mods/particle-rain/particle-fabric.patch` and
+- `packages/mods/particle-rain/patches/particle-fabric.patch` and
   `particle-neoforge.patch`: switched source for each loader.
 - `packages/devel/gradle_9_7`: Gradle 9.7.0 for Stonecutter 0.10 projects.
 - `builders/fabric/build.nix` and `builders/neoforge/build.nix`: the

@@ -24,6 +24,7 @@
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
   overrides ? { },
+  patches ? [ ],
   postPatch ? "",
   postConfigureExtra ? "",
   postInstall ? ''
@@ -50,6 +51,7 @@ buildGradlePackage {
     gradleInstallFlags
     buildJdk
     gradle
+    patches
     postPatch
     postInstall
     neoformArtifacts

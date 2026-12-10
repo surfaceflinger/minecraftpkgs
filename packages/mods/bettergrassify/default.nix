@@ -28,17 +28,7 @@
         done
       fi
     '';
-    postPatch = ''
-      sed -i 's/^deps\.fapi_version=.*/deps.fapi_version=0.166.2+26.3/' versions/26.3/gradle.properties
-      sed -i '/id("dev\.kikugie\.fletching-table")/d; /^fletchingTable {/,/^}/d' buildSrc/src/main/kotlin/project-base.gradle.kts
-      sed -i '/dev\.kikugie:fletching-table/d' buildSrc/build.gradle.kts
-      sed -i \
-        -e 's|api(fletchingTable\.modrinth("modmenu", stonecutter\.current\.project + " + 26\.3-rc-1", "fabric"))|api("maven.modrinth:modmenu:21.0.2")|' \
-        -e 's|implementation(fletchingTable\.modrinth("sodium", stonecutter\.current\.project, "fabric"))|implementation("maven.modrinth:sodium:mc26.3-0.9.4-fabric")|' \
-        -e 's|compileOnly(fletchingTable\.modrinth("wilder-wild", stonecutter\.current\.project + " + 26\.2", "fabric"))|compileOnly("maven.modrinth:wilder-wild:4.3.3-mc26.3-fabric")|' \
-        -e 's|compileOnly(fletchingTable\.modrinth("frozenlib", stonecutter\.current\.project + " + 26\.2", "fabric"))|compileOnly("maven.modrinth:frozenlib:3.0.3-mc26.3-fabric")|' \
-        build_noremap.gradle.kts
-    '';
+    patches = [ ./patches/fabric.patch ];
     postInstall = ''
       mkdir -p $out/share/java
       find versions/26.3/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;

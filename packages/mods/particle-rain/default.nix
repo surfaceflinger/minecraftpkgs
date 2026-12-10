@@ -33,8 +33,8 @@
             done
           fi
         '';
+        patches = [ ./patches/particle-fabric.patch ];
         postPatch = ''
-          patch -p1 < ${./particle-fabric.patch}
           sed -i 's/0.161.0+26.3/0.166.2+26.3/' stonecutter.properties.toml
         '';
         postInstall = ''
@@ -53,9 +53,7 @@
             done
           fi
         '';
-        postPatch = ''
-          patch -p1 < ${./particle-neoforge.patch}
-        '';
+        patches = [ ./patches/particle-neoforge.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3-neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;

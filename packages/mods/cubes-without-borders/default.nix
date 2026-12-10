@@ -29,16 +29,7 @@ let
         sed -i '/^gradle\.projectsLoaded {/,/^}/d' "$f"
       done
     '';
-    postPatch = ''
-      awk '/^\[/ { keep = ($0 !~ /^\["/ || $0 ~ /^\["26\.3"/) } keep { print }' stonecutter.properties.toml > stonecutter.tmp
-      mv stonecutter.tmp stonecutter.properties.toml
-      sed -i 's/val isRelease = .*/val isRelease = true/' build.gradle.kts
-      sed -i '/vendor = JvmVendorSpec.ADOPTIUM/d' build.gradle.kts
-      echo 'tasks.withType<org.gradle.api.tasks.bundling.Jar>().configureEach {' >> build.gradle.kts
-      echo '    isPreserveFileTimestamps = false' >> build.gradle.kts
-      echo '    isReproducibleFileOrder = true' >> build.gradle.kts
-      echo '}' >> build.gradle.kts
-    '';
+    patches = [ ./patches/common.patch ];
     postInstall = ''
       mkdir -p $out/share/java
       find versions/26.3/build/libs -maxdepth 1 -name '*.jar' \

@@ -1,0 +1,34 @@
+diff --git a/gradle.properties b/gradle.properties
+index 8a8d581..7babab6 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,7 +1,7 @@
+ org.gradle.jvmargs=-Xmx2048M
+ 
+ minecraft_version=1.20.2
+-enabled_platforms=fabric,forge,neoforge
++enabled_platforms=fabric
+ 
+ archives_base_name=e4mc
+ mod_version=6.2.3
+@@ -21,4 +21,6 @@ iroh_java_version=0.1.2
+ dirs_version=26
+ 
+ modrinthId=qANg5Jrr
+-curseforgeId=849519
+\ No newline at end of file
++curseforgeId=849519
++curseforgeApiToken=
++modrinthApiToken=
+diff --git a/settings.gradle b/settings.gradle
+index 329a330..168b68b 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -10,7 +10,5 @@ pluginManagement {
+ 
+ include("common")
+ include("fabric")
+-include("forge")
+-include("neoforge")
+ 
+ rootProject.name = "e4mc_minecraft_architectury"

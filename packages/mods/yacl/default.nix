@@ -23,10 +23,7 @@
     loaders = {
       fabric = {
         gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-        postPatch = ''
-          sed -i '/mc("26\.1"/d; /mc("26\.2"/d; s/listOf("fabric", "neoforge")/listOf("fabric")/' settings.gradle.kts
-          sed -i 's/val snapshotVer = .*/val snapshotVer = "local"/; /grgit/d' build.gradle.kts
-        '';
+        patches = [ ./patches/fabric.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
@@ -35,11 +32,7 @@
 
       neoforge = {
         gradleInstallFlags = [ ":26.3-neoforge:assemble" ];
-        postPatch = ''
-          patch -p1 < ${./patches/neoforge-26_3.patch}
-          sed -i '/mc("26\.1"/d; /mc("26\.2"/d; s/listOf("fabric", "neoforge")/listOf("neoforge")/' settings.gradle.kts
-          sed -i 's/val snapshotVer = .*/val snapshotVer = "local"/; /grgit/d' build.gradle.kts
-        '';
+        patches = [ ./patches/neoforge.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3-neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;

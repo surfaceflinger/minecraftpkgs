@@ -27,11 +27,7 @@
       fabric = {
         gradle = gradle_9_7;
         gradleInstallFlags = [ ":Fabric:shadowJar" ];
-        postPatch = ''
-          sed -i '/"ForgeApi", "Forge"/d; /"NeoForgeApi", "NeoForge"/d' settings.gradle.kts
-          sed -i 's/buildNumber = "local"/buildNumber = "81"/' build.gradle.kts
-          sed -i 's/^fabricVersion=.*/fabricVersion=0.166.2+26.3/' gradle.properties
-        '';
+        patches = [ ./patches/fabric.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find output -maxdepth 1 -name 'BetterAdvancements-Fabric-*.jar' -exec cp {} $out/share/java/ \;
@@ -42,11 +38,7 @@
         withLoomCache = true;
         gradle = gradle_9_7;
         gradleInstallFlags = [ ":NeoForge:shadowJar" ];
-        postPatch = ''
-          sed -i '/"ForgeApi", "Forge"/d; /"FabricApi", "Fabric"/d' settings.gradle.kts
-          sed -i 's/buildNumber = "local"/buildNumber = "81"/' build.gradle.kts
-          sed -i 's/^fabricVersion=.*/fabricVersion=0.166.2+26.3/' gradle.properties
-        '';
+        patches = [ ./patches/neoforge.patch ];
         postInstall = ''
           mkdir -p $out/share/java
           find output -maxdepth 1 -name 'BetterAdvancements-NeoForge-*.jar' -exec cp {} $out/share/java/ \;
