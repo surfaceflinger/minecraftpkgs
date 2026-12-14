@@ -20,17 +20,952 @@ index 1ea18af..f9c112e 100644
      version = "$version+$snapshotVer"
  }
 diff --git a/settings.gradle.kts b/settings.gradle.kts
-index 8d5fe13..5b5e40d 100644
+index 40ae082..b4e13b9 100644
 --- a/settings.gradle.kts
 +++ b/settings.gradle.kts
-@@ -23,9 +23,7 @@ stonecutter {
+@@ -24,12 +24,9 @@ stonecutter {
              }
          }
  
 -        mc("26.1", loaders = listOf("fabric", "neoforge"))
 -        mc("26.2", loaders = listOf("fabric", "neoforge"))
 -        mc("26.3", loaders = listOf("fabric", "neoforge"))
+-        mc("26.4", loaders = listOf("fabric", "neoforge"))
 +        mc("26.3", loaders = listOf("fabric"))
+ 
+-        vcsVersion = "26.4-fabric"
++        vcsVersion = "26.3-fabric"
      }
  }
  rootProject.name = "YetAnotherConfigLib"
+diff --git a/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java b/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java
+index 6db9154..36aa299 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java
+@@ -14,7 +14,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+ import net.minecraft.sounds.SoundEvents;
+ 
+ //? if >=26.4
+-import net.minecraft.client.gui.narration.NarrationTrigger;
++//import net.minecraft.client.gui.narration.NarrationTrigger;
+ 
+ import java.awt.Color;
+ 
+@@ -48,7 +48,7 @@ public abstract class AbstractWidget implements GuiEventListener, Renderable, Na
+     }
+ 
+     @Override
+-    public NarrationPriority narrationPriority(/*? if >=26.4 {*/NarrationTrigger trigger/*?}*/) {
++    public NarrationPriority narrationPriority(/*? if >=26.4 {*//*NarrationTrigger trigger*//*?}*/) {
+         return NarrationPriority.NONE;
+     }
+ 
+@@ -118,6 +118,6 @@ public abstract class AbstractWidget implements GuiEventListener, Renderable, Na
+     }
+ 
+     public void playDownSound() {
+-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F/*? if >=26.4 {*/, 0.25F/*?}*/));
++        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F/*? if >=26.4 {*//*, 0.25F*//*?}*/));
+     }
+ }
+diff --git a/src/main/java/dev/isxander/yacl3/gui/LowProfileButtonWidget.java b/src/main/java/dev/isxander/yacl3/gui/LowProfileButtonWidget.java
+index 743ed34..27eb440 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/LowProfileButtonWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/LowProfileButtonWidget.java
+@@ -17,8 +17,8 @@ public class LowProfileButtonWidget extends Button.Plain {
+     }
+ 
+     @Override
+-    protected void extractContents(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-        if (/*? if >=26.4 {*/(isHovered() || isFocused())/*?} else {*//*isHoveredOrFocused()*//*?}*/ && isActive()) {
++    protected void extractContents(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++        if (/*? if >=26.4 {*//*(isHovered() || isFocused())*//*?} else {*/isHoveredOrFocused()/*?}*/ && isActive()) {
+             this.extractDefaultSprite(graphics);
+         }
+         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
+diff --git a/src/main/java/dev/isxander/yacl3/gui/OptionDescriptionWidget.java b/src/main/java/dev/isxander/yacl3/gui/OptionDescriptionWidget.java
+index fa4127a..aa161d2 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/OptionDescriptionWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/OptionDescriptionWidget.java
+@@ -52,9 +52,9 @@ public class OptionDescriptionWidget extends AbstractWidget {
+     }
+ 
+     @Override
+-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         //? if >=26.4
+-        float a = graphics.partialTicks();
++        //float a = graphics.partialTicks();
+         if (description == null) return;
+ 
+         currentScrollAmount = Mth.lerp(a * 0.5f, currentScrollAmount, targetScrollAmount);
+@@ -102,7 +102,7 @@ public class OptionDescriptionWidget extends AbstractWidget {
+ 
+         maxScrollAmount = Math.max(0, y + (int)currentScrollAmount - getY() - getHeight());
+ 
+-        if (/*? if >=26.4 {*/(isHovered() || isFocused())/*?} else {*//*isHoveredOrFocused()*//*?}*/) {
++        if (/*? if >=26.4 {*//*(isHovered() || isFocused())*//*?} else {*/isHoveredOrFocused()/*?}*/) {
+             lastInteractionTime = currentTimeMS();
+         }
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/OptionListWidget.java b/src/main/java/dev/isxander/yacl3/gui/OptionListWidget.java
+index eb3208c..699979f 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/OptionListWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/OptionListWidget.java
+@@ -23,7 +23,7 @@ import net.minecraft.client.input.KeyEvent;
+ import net.minecraft.client.input.MouseButtonEvent;
+ import net.minecraft.network.chat.Component;
+ //? if >=26.4
+-import net.minecraft.client.gui.narration.NarrationTrigger;
++//import net.minecraft.client.gui.narration.NarrationTrigger;
+ import org.jetbrains.annotations.NotNull;
+ import org.jetbrains.annotations.Nullable;
+ import org.jspecify.annotations.NonNull;
+@@ -342,10 +342,10 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+         public void extractContent(
+                 @NonNull GuiGraphicsExtractor graphics,
+                 //? if >=26.4 {
+-                boolean hovered
+-                //?} else {
+-                /*int mouseX, int mouseY, boolean hovered, float a
+-                *///?}
++                /*boolean hovered
++                *///?} else {
++                int mouseX, int mouseY, boolean hovered, float a
++                //?}
+         ) {
+             if (!this.isViewable()) {
+                 return;
+@@ -355,11 +355,11 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+ 
+             widget.setDimension(widget.getDimension().withY(this.getY()));
+ 
+-            widget.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++            widget.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 
+             if (resetButton != null) {
+                 resetButton.setY(this.getY());
+-                resetButton.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++                resetButton.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+             }
+ 
+             if (hovered) {
+@@ -463,10 +463,10 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+         public void extractContent(
+                 @NonNull GuiGraphicsExtractor graphics,
+                 //? if >=26.4 {
+-                boolean hovered
+-                //?} else {
+-                /*int mouseX, int mouseY, boolean hovered, float a
+-                *///?}
++                /*boolean hovered
++                *///?} else {
++                int mouseX, int mouseY, boolean hovered, float a
++                //?}
+         ) {
+             if (!this.isViewable()) {
+                 return;
+@@ -481,7 +481,7 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+             expandMinimizeButton.extractRenderState(
+                     graphics
+                     //? if <26.4
+-                    //,mouseX, mouseY, a
++                    ,mouseX, mouseY, a
+             );
+ 
+             wrappedName.visitLines(TextAlignment.CENTER, this.getX() + this.getWidth() / 2, this.getY() + getYPadding(), font.lineHeight, graphics.textRenderer());
+@@ -542,7 +542,7 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+         public @NotNull List<? extends NarratableEntry> narratables() {
+             return ImmutableList.of(new NarratableEntry() {
+                 @Override
+-                public @NotNull NarrationPriority narrationPriority(/*? if >=26.4 {*/NarrationTrigger trigger/*?}*/) {
++                public @NotNull NarrationPriority narrationPriority(/*? if >=26.4 {*//*NarrationTrigger trigger*//*?}*/) {
+                     return NarrationPriority.HOVERED;
+                 }
+ 
+@@ -589,10 +589,10 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+         public void extractContent(
+                 @NonNull GuiGraphicsExtractor graphics,
+                 //? if >=26.4 {
+-                boolean hovered
+-                //?} else {
+-                /*int mouseX, int mouseY, boolean hovered, float a
+-                 *///?}
++                /*boolean hovered
++                *///?} else {
++                int mouseX, int mouseY, boolean hovered, float a
++                 //?}
+         ) {
+             if (!this.isViewable()) {
+                 return;
+@@ -601,18 +601,18 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+             updateExpandMinimizeText(); // update every render because option could become available/unavailable at any time
+ 
+             //? if >=26.4 {
+-            super.extractContent(graphics, hovered);
+-            //?} else {
+-            /*super.extractContent(graphics, mouseX, mouseY, hovered, a);
+-            *///?}
++            /*super.extractContent(graphics, hovered);
++            *///?} else {
++            super.extractContent(graphics, mouseX, mouseY, hovered, a);
++            //?}
+ 
+             int buttonY = expandMinimizeButton.getY();
+ 
+             resetListButton.setY(buttonY);
+             addListButton.setY(buttonY);
+ 
+-            resetListButton.extractRenderState(graphics /*? if <26.4 {*//*,mouseX, mouseY, a*//*?}*/);
+-            addListButton.extractRenderState(graphics /*? if <26.4 {*//*,mouseX, mouseY, a*//*?}*/);
++            resetListButton.extractRenderState(graphics /*? if <26.4 {*/,mouseX, mouseY, a/*?}*/);
++            addListButton.extractRenderState(graphics /*? if <26.4 {*/,mouseX, mouseY, a/*?}*/);
+         }
+ 
+         private void minimizeIfUnavailable() {
+@@ -656,10 +656,10 @@ public class OptionListWidget extends YACLSelectionList<OptionListWidget.Entry>
+         public void extractContent(
+                 @NonNull GuiGraphicsExtractor graphics,
+                 //? if >=26.4 {
+-                boolean hovered
+-                //?} else {
+-                /*int mouseX, int mouseY, boolean hovered, float a
+-                 *///?}
++                /*boolean hovered
++                *///?} else {
++                int mouseX, int mouseY, boolean hovered, float a
++                 //?}
+         ) {
+             if (!this.isViewable()) {
+                 return;
+diff --git a/src/main/java/dev/isxander/yacl3/gui/SearchFieldWidget.java b/src/main/java/dev/isxander/yacl3/gui/SearchFieldWidget.java
+index 7a8d833..58b81c3 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/SearchFieldWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/SearchFieldWidget.java
+@@ -27,8 +27,8 @@ public class SearchFieldWidget extends EditBox {
+     }
+ 
+     @Override
+-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-        super.extractWidgetRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++        super.extractWidgetRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+         if (isVisible() && isEmpty()) {
+             graphics.text(font, emptyText, getX() + 4, this.getY() + (this.height - 8) / 2, 0x707070, true);
+         }
+diff --git a/src/main/java/dev/isxander/yacl3/gui/YACLScreen.java b/src/main/java/dev/isxander/yacl3/gui/YACLScreen.java
+index c5a036d..30c8f6d 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/YACLScreen.java
++++ b/src/main/java/dev/isxander/yacl3/gui/YACLScreen.java
+@@ -133,8 +133,8 @@ public class YACLScreen extends Screen {
+     }
+ 
+     @Override
+-    public void extractBackground(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, int mouseX, int mouseY, float partialTick*//*?}*/) {
+-        super.extractBackground(guiGraphics/*? if <26.4 {*//*, mouseX, mouseY, partialTick*//*?}*/);
++    public void extractBackground(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, int mouseX, int mouseY, float partialTick/*?}*/) {
++        super.extractBackground(guiGraphics/*? if <26.4 {*/, mouseX, mouseY, partialTick/*?}*/);
+ 
+         if (tabManager.getCurrentTab() instanceof TabExt tab) {
+             tab.renderBackground(guiGraphics);
+diff --git a/src/main/java/dev/isxander/yacl3/gui/YACLSelectionList.java b/src/main/java/dev/isxander/yacl3/gui/YACLSelectionList.java
+index 83f9d88..cc0a9ce 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/YACLSelectionList.java
++++ b/src/main/java/dev/isxander/yacl3/gui/YACLSelectionList.java
+@@ -13,14 +13,14 @@ public abstract class YACLSelectionList<E extends YACLSelectionList.Entry<E>> ex
+     }
+ 
+     @Override
+-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         // idk why but the scroll is broken initially and this fixes it.
+         if (!doneRefresh) {
+             this.repositionEntries();
+             this.doneRefresh = true;
+         }
+ 
+-        super.extractWidgetRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        super.extractWidgetRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+     }
+ 
+     public static <T extends YACLSelectionList<?>> WidgetAndType<T> asWidget(T list) {
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/ActionController.java b/src/main/java/dev/isxander/yacl3/gui/controllers/ActionController.java
+index 7d5a590..d48dca4 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/ActionController.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/ActionController.java
+@@ -85,8 +85,8 @@ public class ActionController implements Controller<BiConsumer<YACLScreen, Butto
+         }
+ 
+         @Override
+-        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-            super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++            super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 
+             if (hovered) {
+                 graphics.requestCursor(isAvailable() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/BooleanController.java b/src/main/java/dev/isxander/yacl3/gui/controllers/BooleanController.java
+index 20fe437..2d2633e 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/BooleanController.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/BooleanController.java
+@@ -119,13 +119,13 @@ public class BooleanController implements Controller<Boolean> {
+         }
+ 
+         @Override
+-        protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++        protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 
+         }
+ 
+         @Override
+-        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-            super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++            super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 
+             if (hovered) {
+                 graphics.requestCursor(isAvailable() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/ColorController.java b/src/main/java/dev/isxander/yacl3/gui/controllers/ColorController.java
+index 5e148ec..7f18267 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/ColorController.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/ColorController.java
+@@ -114,18 +114,18 @@ public record ColorController(Option<Color> option, boolean allowAlpha) implemen
+         }
+ 
+         @Override
+-        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+             //? if >=26.4 {
+-            int mouseX = graphics.mouseX();
++            /*int mouseX = graphics.mouseX();
+             int mouseY = graphics.mouseY();
+-            //?}
++            *///?}
+             hovered = isMouseOver(mouseX, mouseY);
+ 
+             if (isHovered()) {
+                 colorPreviewDim.move(-inputFieldBounds.width() - 8, -2);
+                 colorPreviewDim.expand(4, 4);
+                 previewOutlineFadeTicks++;
+-                super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++                super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+             }
+ 
+             int previewColor = colorController.option().pendingValue().getRGB();
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/ColorPickerWidget.java b/src/main/java/dev/isxander/yacl3/gui/controllers/ColorPickerWidget.java
+index 3e4f442..79e0176 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/ColorPickerWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/ColorPickerWidget.java
+@@ -78,11 +78,11 @@ public class ColorPickerWidget extends ControllerPopupWidget<ColorController> {
+     }
+ 
+     @Override
+-    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         //? if >=26.4 {
+-        int mouseX = graphics.mouseX();
++        /*int mouseX = graphics.mouseX();
+         int mouseY = graphics.mouseY();
+-        //?}
++        *///?}
+         updateHSL();
+ 
+         int thumbWidth = 4;
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/ControllerWidget.java b/src/main/java/dev/isxander/yacl3/gui/controllers/ControllerWidget.java
+index 964b1e1..e7b8620 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/ControllerWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/ControllerWidget.java
+@@ -14,7 +14,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
+ import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+ import net.minecraft.network.chat.Component;
+ //? if >=26.4
+-import net.minecraft.client.gui.narration.NarrationTrigger;
++//import net.minecraft.client.gui.narration.NarrationTrigger;
+ import org.jetbrains.annotations.Nullable;
+ 
+ public abstract class ControllerWidget<T extends Controller<?>> extends AbstractWidget {
+@@ -39,11 +39,11 @@ public abstract class ControllerWidget<T extends Controller<?>> extends Abstract
+     }
+ 
+     @Override
+-    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         //? if >=26.4 {
+-        int mouseX = graphics.mouseX();
++        /*int mouseX = graphics.mouseX();
+         int mouseY = graphics.mouseY();
+-        //?}
++        *///?}
+         hovered = isMouseOver(mouseX, mouseY);
+ 
+         Component name = control.option().changed() ? modifiedOptionName : control.option().name();
+@@ -53,17 +53,17 @@ public abstract class ControllerWidget<T extends Controller<?>> extends Abstract
+         graphics.text(textRenderer, shortenedName, getDimension().x() + getXPadding(), getTextY(), getValueColor(), true);
+ 
+ 
+-        extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+         if (isHovered()) {
+-            extractHoveredControl(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++            extractHoveredControl(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+         }
+     }
+ 
+-    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 
+     }
+ 
+-    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         Component valueText = getValueText();
+         graphics.text(textRenderer, valueText, getDimension().xLimit() - textRenderer.width(valueText) - getXPadding(), getTextY(), getValueColor(), true);
+     }
+@@ -142,12 +142,12 @@ public abstract class ControllerWidget<T extends Controller<?>> extends Abstract
+     }
+ 
+     @Override
+-    public NarrationPriority narrationPriority(/*? if >=26.4 {*/NarrationTrigger trigger/*?}*/) {
++    public NarrationPriority narrationPriority(/*? if >=26.4 {*//*NarrationTrigger trigger*//*?}*/) {
+         //? if >=26.4 {
+-        return NarrationPriority.of(focused, isHovered(), trigger);
+-        //?} else {
+-        /*return focused ? NarrationPriority.FOCUSED : isHovered() ? NarrationPriority.HOVERED : NarrationPriority.NONE;
+-        *///?}
++        /*return NarrationPriority.of(focused, isHovered(), trigger);
++        *///?} else {
++        return focused ? NarrationPriority.FOCUSED : isHovered() ? NarrationPriority.HOVERED : NarrationPriority.NONE;
++        //?}
+     }
+ 
+     @Override
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/LabelController.java b/src/main/java/dev/isxander/yacl3/gui/controllers/LabelController.java
+index 907141b..0ee0a9e 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/LabelController.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/LabelController.java
+@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
+ import net.minecraft.network.chat.Style;
+ import net.minecraft.util.FormattedCharSequence;
+ //? if >=26.4
+-import net.minecraft.client.gui.narration.NarrationTrigger;
++//import net.minecraft.client.gui.narration.NarrationTrigger;
+ import org.jetbrains.annotations.Nullable;
+ import org.jspecify.annotations.NonNull;
+ 
+@@ -71,11 +71,11 @@ public record LabelController(Option<Component> option) implements Controller<Co
+         }
+ 
+         @Override
+-        public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++        public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+             //? if >=26.4 {
+-            int mouseX = graphics.mouseX();
++            /*int mouseX = graphics.mouseX();
+             int mouseY = graphics.mouseY();
+-            //?}
++            *///?}
+             updateText();
+ 
+             int y = getDimension().y();
+@@ -185,7 +185,7 @@ public record LabelController(Option<Component> option) implements Controller<Co
+         }
+ 
+         @Override
+-        public NarrationPriority narrationPriority(/*? if >=26.4 {*/NarrationTrigger trigger/*?}*/) {
++        public NarrationPriority narrationPriority(/*? if >=26.4 {*//*NarrationTrigger trigger*//*?}*/) {
+             return NarrationPriority.FOCUSED;
+         }
+     }
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/ListEntryWidget.java b/src/main/java/dev/isxander/yacl3/gui/controllers/ListEntryWidget.java
+index 402b1e9..87b9940 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/ListEntryWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/ListEntryWidget.java
+@@ -69,7 +69,7 @@ public class ListEntryWidget extends AbstractWidget implements ContainerEventHan
+     }
+ 
+     @Override
+-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         updateButtonStates(); // update every render in case option becomes available/unavailable
+ 
+         removeButton.setY(getDimension().y());
+@@ -77,10 +77,10 @@ public class ListEntryWidget extends AbstractWidget implements ContainerEventHan
+         moveDownButton.setY(getDimension().y());
+         entryWidget.setDimension(entryWidget.getDimension().withY(getDimension().y()));
+ 
+-        removeButton.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
+-        moveUpButton.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
+-        moveDownButton.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
+-        entryWidget.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        removeButton.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
++        moveUpButton.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
++        moveDownButton.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
++        entryWidget.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+     }
+ 
+     protected void updateButtonStates() {
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/PopupControllerScreen.java b/src/main/java/dev/isxander/yacl3/gui/controllers/PopupControllerScreen.java
+index 4456602..3c74801 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/PopupControllerScreen.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/PopupControllerScreen.java
+@@ -35,35 +35,35 @@ public class PopupControllerScreen extends Screen {
+     public void extractRenderState(
+             @NonNull GuiGraphicsExtractor graphics
+             //? if <26.4
+-            //,int mouseX, int mouseY, float a
++            ,int mouseX, int mouseY, float a
+     ) {
+         //? if >=26.4 {
+-        controllerPopup.extractBackground(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
++        /*controllerPopup.extractBackground(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+ 
+         // set input type to keyboard to prevent hovering outlines
+         graphics.extractWithoutMouse(() -> this.backgroundYaclScreen.extractRenderState(graphics));
+ 
+         super.extractRenderState(graphics);
+-        //?} else {
+-        /*controllerPopup.extractBackground(graphics, mouseX, mouseY, a);
++        *///?} else {
++        controllerPopup.extractBackground(graphics, mouseX, mouseY, a);
+ 
+         // mouseX/Y set to -1 to prevent hovering outline
+         this.backgroundYaclScreen.extractRenderState(graphics, -1, -1, a);
+ 
+         super.extractRenderState(graphics, mouseX, mouseY, a);
+-        *///?}
++        //?}
+     }
+ 
+     @Override
+     public void extractBackground(
+             GuiGraphicsExtractor guiGraphics
+             //? if <26.4
+-            //,int mouseX, int mouseY, float partialTick
++            ,int mouseX, int mouseY, float partialTick
+     ) {
+         this.backgroundYaclScreen.extractBackground(
+                 guiGraphics
+                 //? if <26.4
+-                //,mouseX, mouseY, partialTick
++                ,mouseX, mouseY, partialTick
+         );
+     }
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/TickBoxController.java b/src/main/java/dev/isxander/yacl3/gui/controllers/TickBoxController.java
+index 1024f49..9d4e279 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/TickBoxController.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/TickBoxController.java
+@@ -55,7 +55,7 @@ public record TickBoxController(Option<Boolean> option) implements Controller<Bo
+         }
+ 
+         @Override
+-        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++        protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+             int outlineSize = 10;
+             int outlineX1 = getDimension().xLimit() - getXPadding() - outlineSize;
+             int outlineY1 = getDimension().centerY() - outlineSize / 2;
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/cycling/CyclingControllerElement.java b/src/main/java/dev/isxander/yacl3/gui/controllers/cycling/CyclingControllerElement.java
+index aae0d3a..68fac5e 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/cycling/CyclingControllerElement.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/cycling/CyclingControllerElement.java
+@@ -17,8 +17,8 @@ public class CyclingControllerElement extends ControllerWidget<ICyclingControlle
+     }
+ 
+     @Override
+-    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-        super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++        super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 
+         if (this.hovered) {
+             graphics.requestCursor(isAvailable() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/AbstractDropdownControllerElement.java b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/AbstractDropdownControllerElement.java
+index d1c6456..e2599a7 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/AbstractDropdownControllerElement.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/AbstractDropdownControllerElement.java
+@@ -142,10 +142,10 @@ public abstract class AbstractDropdownControllerElement<T, U> extends StringCont
+ 	}
+ 
+ 	@Override
+-	public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++	public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 		if (matchingValues == null) matchingValues = computeMatchingValues();
+ 
+-		super.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++		super.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 	}
+ 
+ 	void extractDropdownEntry(GuiGraphicsExtractor graphics, Dimension<Integer> entryDimension, int index) {
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/DropdownWidget.java b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/DropdownWidget.java
+index 790b2f2..91a5f8d 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/DropdownWidget.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/DropdownWidget.java
+@@ -54,7 +54,7 @@ public class DropdownWidget<T> extends ControllerPopupWidget<AbstractDropdownCon
+ 	}
+ 
+ 	@Override
+-	public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++	public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 		if (dropdownLength() == 0) return;
+ 
+ 		// Background
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/ItemControllerElement.java b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/ItemControllerElement.java
+index deb1b29..4fa4571 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/ItemControllerElement.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/dropdown/ItemControllerElement.java
+@@ -26,10 +26,10 @@ public class ItemControllerElement extends AbstractDropdownControllerElement<Ite
+ 	}
+ 
+ 	@Override
+-	protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++	protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 		var oldDimension = getDimension();
+ 		setDimension(getDimension().withWidth(getDimension().width() - getDecorationPadding()));
+-		super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++		super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 		setDimension(oldDimension);
+ 		if (currentItem != null) {
+             extractFakeItem(
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/slider/SliderControllerElement.java b/src/main/java/dev/isxander/yacl3/gui/controllers/slider/SliderControllerElement.java
+index a25a484..f091f2a 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/slider/SliderControllerElement.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/slider/SliderControllerElement.java
+@@ -29,18 +29,18 @@ public class SliderControllerElement extends ControllerWidget<ISliderController<
+     }
+ 
+     @Override
+-    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+-        super.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
++        super.extractRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+ 
+         calculateInterpolation();
+     }
+ 
+     @Override
+-    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         //? if >=26.4 {
+-        int mouseX = graphics.mouseX();
++        /*int mouseX = graphics.mouseX();
+         int mouseY = graphics.mouseY();
+-        //?}
++        *///?}
+         // track
+         graphics.fill(sliderBounds.x(), sliderBounds.centerY() - 1, sliderBounds.xLimit(), sliderBounds.centerY(), -1);
+         // track shadow
+@@ -57,11 +57,11 @@ public class SliderControllerElement extends ControllerWidget<ISliderController<
+     }
+ 
+     @Override
+-    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         graphics.pose().pushMatrix();
+         if (isHovered())
+             graphics.pose().translate(-(sliderBounds.width() + 6 + getThumbWidth() / 2f), 0);
+-        super.extractValueText(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        super.extractValueText(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+         graphics.pose().popMatrix();
+     }
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/controllers/string/StringControllerElement.java b/src/main/java/dev/isxander/yacl3/gui/controllers/string/StringControllerElement.java
+index 5abcb1f..e31164b 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/controllers/string/StringControllerElement.java
++++ b/src/main/java/dev/isxander/yacl3/gui/controllers/string/StringControllerElement.java
+@@ -54,17 +54,17 @@ public class StringControllerElement extends ControllerWidget<IStringController<
+     }
+ 
+     @Override
+-    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractHoveredControl(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+ 
+     }
+ 
+     @Override
+-    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    protected void extractValueText(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+         //? if >=26.4 {
+-        int mouseX = graphics.mouseX();
++        /*int mouseX = graphics.mouseX();
+         int mouseY = graphics.mouseY();
+         float a = graphics.partialTicks();
+-        //?}
++        *///?}
+         Component valueText = getValueText();
+         if (!isHovered()) valueText = Component.literal(GuiUtils.shortenString(valueText.getString(), textRenderer, getMaxUnwrapLength(), "...")).setStyle(valueText.getStyle());
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/image/impl/DynamicTextureImage.java b/src/main/java/dev/isxander/yacl3/gui/image/impl/DynamicTextureImage.java
+index a3d8c5d..bc9d2e4 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/image/impl/DynamicTextureImage.java
++++ b/src/main/java/dev/isxander/yacl3/gui/image/impl/DynamicTextureImage.java
+@@ -14,21 +14,21 @@ import java.io.FileInputStream;
+ import java.nio.file.Path;
+ 
+ //? if >=26.4 {
+-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
++/*import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+ import net.minecraft.client.renderer.texture.TextureResources;
+-//?} else {
+-/*import net.minecraft.client.renderer.texture.DynamicTexture;
+-*///?}
++*///?} else {
++import net.minecraft.client.renderer.texture.DynamicTexture;
++//?}
+ 
+ public class DynamicTextureImage implements ImageRenderer {
+     protected static final TextureManager textureManager = Minecraft.getInstance().getTextureManager();
+ 
+     protected NativeImage image;
+     //? if >=26.4 {
+-    protected TextureResources texture;
+-    //?} else {
+-    /*protected DynamicTexture texture;
+-    *///?}
++    /*protected TextureResources texture;
++    *///?} else {
++    protected DynamicTexture texture;
++    //?}
+     protected final Identifier uniqueLocation;
+     protected final int width, height;
+     protected final boolean textureFiltering;
+@@ -38,17 +38,17 @@ public class DynamicTextureImage implements ImageRenderer {
+ 
+         this.image = image;
+         //? if >=26.4 {
+-        this.texture = TextureResources.from2dImage(location::toString, image);
+-        //?} else {
+-        /*this.texture = new DynamicTexture(location::toString, image);
+-        *///?}
++        /*this.texture = TextureResources.from2dImage(location::toString, image);
++        *///?} else {
++        this.texture = new DynamicTexture(location::toString, image);
++        //?}
+         this.textureFiltering = textureFiltering;
+         this.uniqueLocation = location;
+         //? if >=26.4 {
+-        textureManager.registerProvider(this.uniqueLocation, new ExternalTextureProvider(this.texture));
+-        //?} else {
+-        /*textureManager.register(this.uniqueLocation, this.texture);
+-        *///?}
++        /*textureManager.registerProvider(this.uniqueLocation, new ExternalTextureProvider(this.texture));
++        *///?} else {
++        textureManager.register(this.uniqueLocation, this.texture);
++        //?}
+         this.width = image.getWidth();
+         this.height = image.getHeight();
+     }
+@@ -84,9 +84,9 @@ public class DynamicTextureImage implements ImageRenderer {
+         image = null;
+         textureManager.release(uniqueLocation);
+         //? if >=26.4 {
+-        // external providers don't own their texture, so the manager won't close it
++        /*// external providers don't own their texture, so the manager won't close it
+         texture.close();
+-        //?}
++        *///?}
+         texture = null;
+     }
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/render/BaseRenderState.java b/src/main/java/dev/isxander/yacl3/gui/render/BaseRenderState.java
+index 2d2aa8d..9a2c93c 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/render/BaseRenderState.java
++++ b/src/main/java/dev/isxander/yacl3/gui/render/BaseRenderState.java
+@@ -10,15 +10,15 @@ import org.jetbrains.annotations.Nullable;
+ import org.joml.Matrix3x2f;
+ 
+ //? if >=26.4 {
+-import net.minecraft.client.gui.GuiPipeline;
+-//?} elif =26.3 {
+-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+- *///?} else {
++/*import net.minecraft.client.gui.GuiPipeline;
++*///?} elif =26.3 {
++import com.mojang.renderpearl.api.pipeline.RenderPipeline;
++ //?} else {
+ /*import com.mojang.blaze3d.pipeline.RenderPipeline;
+  *///?}
+ 
+ public record BaseRenderState(
+-        /*? if >=26.4 {*/GuiPipeline/*?} else {*//*RenderPipeline*//*?}*/ pipeline,
++        /*? if >=26.4 {*//*GuiPipeline*//*?} else {*/RenderPipeline/*?}*/ pipeline,
+         TextureSetup textureSetup,
+         Matrix3x2f pose,
+         @Nullable ScreenRectangle bounds,
+@@ -53,10 +53,10 @@ public record BaseRenderState(
+         if (textureId != null) {
+             var texture = Minecraft.getInstance().getTextureManager().getTexture(textureId);
+             //? if >=26.4 {
+-            return TextureSetup.singleTexture(texture.textureView(), texture.sampler());
+-            //?} else {
+-            /*return TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler());
+-            *///?}
++            /*return TextureSetup.singleTexture(texture.textureView(), texture.sampler());
++            *///?} else {
++            return TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler());
++            //?}
+         }
+         return TextureSetup.noTexture();
+     }
+diff --git a/src/main/java/dev/isxander/yacl3/gui/render/YACLGuiElementRenderState.java b/src/main/java/dev/isxander/yacl3/gui/render/YACLGuiElementRenderState.java
+index a046fde..351fb67 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/render/YACLGuiElementRenderState.java
++++ b/src/main/java/dev/isxander/yacl3/gui/render/YACLGuiElementRenderState.java
+@@ -9,10 +9,10 @@ import org.jetbrains.annotations.NotNull;
+ import org.jetbrains.annotations.Nullable;
+ 
+ //? if >=26.4 {
+-import net.minecraft.client.gui.GuiPipeline;
+-//?} elif =26.3 {
+-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+- *///?} else {
++/*import net.minecraft.client.gui.GuiPipeline;
++*///?} elif =26.3 {
++import com.mojang.renderpearl.api.pipeline.RenderPipeline;
++ //?} else {
+ /*import com.mojang.blaze3d.pipeline.RenderPipeline;
+  *///?}
+ 
+@@ -29,7 +29,7 @@ public interface YACLGuiElementRenderState extends GuiElementRenderState {
+     void buildVertices(VertexConsumer vertexConsumer, float z);
+ 
+     @Override
+-    default @NotNull /*? if >=26.4 {*/GuiPipeline/*?} else {*//*RenderPipeline*//*?}*/ pipeline() {
++    default @NotNull /*? if >=26.4 {*//*GuiPipeline*//*?} else {*/RenderPipeline/*?}*/ pipeline() {
+         return baseState().pipeline();
+     }
+ 
+diff --git a/src/main/java/dev/isxander/yacl3/gui/tab/ScrollableNavigationBar.java b/src/main/java/dev/isxander/yacl3/gui/tab/ScrollableNavigationBar.java
+index 9a52577..8060c6e 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/tab/ScrollableNavigationBar.java
++++ b/src/main/java/dev/isxander/yacl3/gui/tab/ScrollableNavigationBar.java
+@@ -14,16 +14,16 @@ import net.minecraft.client.gui.components.tabs.MenuTabBar;
+ import net.minecraft.client.gui.components.tabs.Tab;
+ import net.minecraft.client.gui.components.tabs.TabManager;
+ //? if <26.2 || >=26.4
+-import net.minecraft.client.gui.components.tabs.TabNavigationBar;
++//import net.minecraft.client.gui.components.tabs.TabNavigationBar;
+ import net.minecraft.client.gui.layouts.Layout;
+ import net.minecraft.client.gui.layouts.LinearLayout;
+ import net.minecraft.util.Mth;
+ import org.jetbrains.annotations.Nullable;
+ 
+ //? if >=26.4 {
+-import java.util.Map;
++/*import java.util.Map;
+ import net.minecraft.network.chat.CommonComponents;
+-//?}
++*///?}
+ 
+ public class ScrollableNavigationBar
+         extends /*? if >=26.2 {*/MenuTabBar/*?} else {*//*TabNavigationBar*//*?}*/ {
+@@ -38,18 +38,18 @@ public class ScrollableNavigationBar
+ 
+     public ScrollableNavigationBar(int width, TabManager tabManager, Iterable<? extends TabExt> tabs) {
+         //? if >=26.4 {
+-        var groups = new TabGroupsBuilder(tabManager, width);
++        /*var groups = new TabGroupsBuilder(tabManager, width);
+         for (TabExt tab : tabs) {
+             groups.addTab(new MenuTabButton(tabManager, tab, 0, 24, tab.getTabTitle()), tab);
+         }
+         super(0, 0, width, 24, tabManager, groups.groups(), CommonComponents.EMPTY);
+-        //?} elif >=26.2 {
+-        /*var tabsList = ImmutableList.<Tab>copyOf(tabs);
++        *///?} elif >=26.2 {
++        var tabsList = ImmutableList.<Tab>copyOf(tabs);
+         var tabButtonsList = ImmutableList.copyOf(tabsList.stream()
+                 .<TabButton>map(tab -> new MenuTabButton(tabManager, tab, 0, 24))
+                 .toList());
+         super(0, 0, width, 24, tabManager, tabButtonsList, tabsList);
+-        *///?} else {
++        //?} else {
+         /*super(width, tabManager, ImmutableList.copyOf(tabs));
+         *///?}
+         this.accessor = (TabNavigationBarAccessor) this;
+@@ -101,7 +101,7 @@ public class ScrollableNavigationBar
+ 
+     @Override
+     //? if >=26.2 {
+-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
++    public void extractWidgetRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+     //?} else {
+     /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+     *///?}
+@@ -109,7 +109,7 @@ public class ScrollableNavigationBar
+         // render option list BELOW the navbar without need to scissor
+ 
+         //? if >=26.2 {
+-        super.extractWidgetRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
++        super.extractWidgetRenderState(graphics/*? if <26.4 {*/, mouseX, mouseY, a/*?}*/);
+         //?} else {
+         /*super.extractRenderState(graphics, mouseX, mouseY, a);
+         *///?}
+@@ -204,7 +204,7 @@ public class ScrollableNavigationBar
+     }
+ 
+     //? if >=26.4 {
+-    /// 26.4 builds the bar from aligned tab groups that only the builder can create.
++    /*/// 26.4 builds the bar from aligned tab groups that only the builder can create.
+     private static class TabGroupsBuilder extends TabNavigationBar.Builder {
+         private TabGroupsBuilder(TabManager tabManager, int width) {
+             super(tabManager, 0, 0, width, 24, LinearLayout.Orientation.HORIZONTAL);
+@@ -214,5 +214,5 @@ public class ScrollableNavigationBar
+             return this.groups;
+         }
+     }
+-    //?}
++    *///?}
+ }
+diff --git a/src/main/java/dev/isxander/yacl3/gui/utils/GuiUtils.java b/src/main/java/dev/isxander/yacl3/gui/utils/GuiUtils.java
+index ae6e0f9..33abd37 100644
+--- a/src/main/java/dev/isxander/yacl3/gui/utils/GuiUtils.java
++++ b/src/main/java/dev/isxander/yacl3/gui/utils/GuiUtils.java
+@@ -13,11 +13,11 @@ import net.minecraft.network.chat.Style;
+ import net.minecraft.util.FormattedCharSequence;
+ 
+ //? if >=26.4 {
+-import net.minecraft.client.gui.GuiPipeline;
+-//?} elif =26.3 {
+-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
++/*import net.minecraft.client.gui.GuiPipeline;
++*///?} elif =26.3 {
++import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+ import net.minecraft.client.renderer.RenderPipelines;
+-*///?} else {
++//?} else {
+ /*import com.mojang.blaze3d.pipeline.RenderPipeline;
+ import net.minecraft.client.renderer.RenderPipelines;
+ *///?}
+@@ -88,20 +88,20 @@ public class GuiUtils {
+     }
+ 
+     //? if >=26.4 {
+-    public static GuiPipeline guiDefaultPipeline() {
++    /*public static GuiPipeline guiDefaultPipeline() {
+         return GuiPipeline.DEFAULT;
+     }
+ 
+     public static GuiPipeline guiTexturedPipeline() {
+         return GuiPipeline.TEXTURED;
+     }
+-    //?} else {
+-    /*public static RenderPipeline guiDefaultPipeline() {
++    *///?} else {
++    public static RenderPipeline guiDefaultPipeline() {
+         return RenderPipelines.GUI;
+     }
+ 
+     public static RenderPipeline guiTexturedPipeline() {
+         return RenderPipelines.GUI_TEXTURED;
+     }
+-    *///?}
++    //?}
+ }
+diff --git a/versions/current b/versions/current
+index a91b57c..9488c1f 100644
+--- a/versions/current
++++ b/versions/current
+@@ -1 +1 @@
+-26.4-fabric
+\ No newline at end of file
++26.3-fabric
+\ No newline at end of file

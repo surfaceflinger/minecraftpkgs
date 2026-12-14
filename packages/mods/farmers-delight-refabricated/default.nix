@@ -16,8 +16,8 @@
       src = fetchFromGitHub {
         owner = "MehVahdJukaar";
         repo = "FarmersDelightRefabricated";
-        rev = "fe0042f49031049d69eb0477a18a9ee57cae48d2"; # 26.3-3.6.31: fabric/latest/26.3 head
-        hash = "sha256-/c92kSW6N5csop43UHwiUKd+PRHi4g35tEEKbLtbtiE=";
+        rev = "a320413fbcc9c4749534821922d6ac05ac9ca15f"; # 26.3-3.6.31: fabric/latest/26.3 head
+        hash = "sha256-n5/e5IpI9qhnZcF3NPVPVG9tLFyDpHfdVHDbV6WibG8=";
       };
     };
 

@@ -6,10 +6,10 @@
   };
 
   versions."26.3" = {
-    version = "1.7.3";
+    version = "1.8.1";
     src = fetchurl {
-      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/cbe08d46249a5aa8c8517966a5d8340b784ff32b/MatchaDelight/MatchaDelight.zip";
-      hash = "sha256-q3PNvzzdpleWxSfq8SP+j3dyWuMQiyWD3fMTCjqw/Ic=";
+      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/1d00b6748cc4d7d49f195b055cce9c3764f3abb6/MatchaDelight/MatchaDelight.zip";
+      hash = "sha256-h8O+Ev2ZpbS8VFXOehY4mvABd8A35Bg+3sXFcFS0BqI=";
     };
   };
 }

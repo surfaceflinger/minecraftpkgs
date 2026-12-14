@@ -1,4 +1,4 @@
-{ fetchurl, lib }:
+{ fetchFromGitHub, lib }:
 
 {
   common = {
@@ -6,10 +6,13 @@
   };
 
   versions."26.3" = {
-    version = "6.2";
-    src = fetchurl {
-      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/cbe08d46249a5aa8c8517966a5d8340b784ff32b/SCMRP/SCMRP.zip";
-      hash = "sha256-4hEc45XA4NFpYI6v7hF53tI3RbkmbGCBcTWo/uR4iJk=";
+    version = "7.1";
+    src = fetchFromGitHub {
+      owner = "bungasynek";
+      repo = "Synek-s-Datapacks";
+      rev = "1d00b6748cc4d7d49f195b055cce9c3764f3abb6"; # 7.1: main
+      hash = "sha256-QBY9SNN61FZw2MZFX7Ti8vAosMle43KMLlh/7+Zzi2c=";
     };
+    subdir = "SCMRP";
   };
 }

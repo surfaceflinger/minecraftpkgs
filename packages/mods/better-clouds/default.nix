@@ -13,12 +13,12 @@
 
   versions."26.3" = {
     common = {
-      version = "1.15.1";
+      version = "1.15.2";
       src = fetchFromGitHub {
         owner = "Qendolin";
         repo = "better-clouds";
-        tag = "v1.15.1";
-        hash = "sha256-4SSyXOr6M794w6xFBggFCzYUEKLrOfB9N4Sbl/Ie/Ys=";
+        tag = "v1.15.2";
+        hash = "sha256-ZY7LYjgpWHDL659GoNb4Xm1cQyDcmiqK6sDgiDtbCB4=";
       };
     };
 

@@ -6,12 +6,12 @@
   };
 
   versions."26.3" = {
-    version = "unstable-2026-12-08";
+    version = "unstable-2026-12-10";
     src = fetchFromGitHub {
       owner = "Fabulously-Optimized";
       repo = "fabulously-optimized";
-      rev = "c8fb445aa5eea34ff13e1c0bec3a053ce4624726"; # unstable-2026-12-08: main
-      hash = "sha256-WyFusAP58BZHtI7vwuq53kEX1IxYqMIJ9fGMr947z/w=";
+      rev = "896d821941d24570008c7c5285bab9785e5d6aaf"; # unstable-2026-12-10: main
+      hash = "sha256-jjm/d009ztyJS5qMn6KMIzNAye6N8N+ZdCNwxTyqY1U=";
     };
     subdir = "Resource Packs/Chat Reporting Helper";
   };

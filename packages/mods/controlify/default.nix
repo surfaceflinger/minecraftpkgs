@@ -21,7 +21,7 @@ let
       }
       {
         pname = "controlify";
-        version = "4.0.0";
+        version = "4.1.0";
         license = lib.licenses.lgpl3Plus;
         purpose = [
           "client"
@@ -30,8 +30,8 @@ let
         src = fetchFromGitHub {
           owner = "isXander";
           repo = "Controlify";
-          tag = "4.0.0";
-          hash = "sha256-dNF57Y5JYXgxs7iVMtHSEiUg8S0MCakzhog4JlCkhPU=";
+          tag = "4.1.0";
+          hash = "sha256-gR+OV8Lz5WkNp6Td4z+4cvRn0L1rnFxFlnmCvdhTKxc=";
         };
         lockFile = ./locks/neoforge-26_3.lock;
         minecraftVersion = "26.3";
@@ -65,17 +65,17 @@ in
   };
 
   versions."26.3" = {
-    common.version = "4.0.0";
+    common.version = "4.1.0";
 
     loaders = {
       fabric.prebuilt = {
-        src = "${commonBuild}/share/java/controlify-4.0.0+mc26.3-fabric.jar";
-        name = "controlify-4.0.0+mc26.3-fabric.jar";
+        src = "${commonBuild}/share/java/controlify-4.1.0+mc26.3-fabric.jar";
+        name = "controlify-4.1.0+mc26.3-fabric.jar";
       };
 
       neoforge.prebuilt = {
-        src = "${commonBuild}/share/java/controlify-4.0.0+mc26.3-neoforge.jar";
-        name = "controlify-4.0.0+mc26.3-neoforge.jar";
+        src = "${commonBuild}/share/java/controlify-4.1.0+mc26.3-neoforge.jar";
+        name = "controlify-4.1.0+mc26.3-neoforge.jar";
       };
     };
   };

@@ -1095,18 +1095,18 @@
       "hash": "sha256-2uGIs5FmsGCma3tqJ3ThyTsXXqqE+R2kpSAvHwgseDo="
     }
   },
-  "net.fabricmc:fabric-loom:1.18.4": {
-    "fabric-loom-1.18.4.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.18.4/fabric-loom-1.18.4.jar",
-      "hash": "sha256-ronjHq5wRKvnBPCwnY6j3+55ZkgKffoKt3XSe8ZzK60="
+  "net.fabricmc:fabric-loom:1.19.7": {
+    "fabric-loom-1.19.7.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.7/fabric-loom-1.19.7.jar",
+      "hash": "sha256-in5e/w53NzQm7hTVdtmcLyhqJEFFTi1ftM5Fidi3djY="
     },
-    "fabric-loom-1.18.4.module": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.18.4/fabric-loom-1.18.4.module",
-      "hash": "sha256-lHshbN1655FMyYMu1zYw67XlbQT+L87bsv4qts2KsUo="
+    "fabric-loom-1.19.7.module": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.7/fabric-loom-1.19.7.module",
+      "hash": "sha256-MsRvuoYNCnE/780zPorgsfjIG4Tv+dT34RcqEHxvKI4="
     },
-    "fabric-loom-1.18.4.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.18.4/fabric-loom-1.18.4.pom",
-      "hash": "sha256-8aBtXzl5IGkhXFLgDcd5y68zDmCaK03Ic/NtF+IytWk="
+    "fabric-loom-1.19.7.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.7/fabric-loom-1.19.7.pom",
+      "hash": "sha256-i4prSqvqWEn8rjxBrLDL6RxZLiQBXf1XtQWc9iNsMFI="
     }
   },
   "net.fabricmc:lorenz-tiny:4.0.2": {
@@ -1195,24 +1195,24 @@
       "hash": "sha256-ALaGksysspMdUjaU8Q9Zus4B/UQIdfCJ3L+1RxgSRQY="
     }
   },
-  "net.fabricmc:tiny-remapper:0.14.1": {
-    "tiny-remapper-0.14.1.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.1/tiny-remapper-0.14.1.jar",
-      "hash": "sha256-xNOz4nCJpbltIetRhKdYmMblBi68pP7l+S2zTDibiVI="
+  "net.fabricmc:tiny-remapper:0.15.0": {
+    "tiny-remapper-0.15.0.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.jar",
+      "hash": "sha256-pwtsC/BFKGqzOFXSygwoSHfgmy5us2VdtIerrHP65vY="
     },
-    "tiny-remapper-0.14.1.module": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.1/tiny-remapper-0.14.1.module",
-      "hash": "sha256-YoGHKNiFk1GLTIVH2Pg3sWxbxU7yNMWPbodnfhmXz0k="
+    "tiny-remapper-0.15.0.module": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.module",
+      "hash": "sha256-EMQ1cszFbEDVNSRnYEWwMWh0w6TeBiVbHhJFiu9lT6I="
     },
-    "tiny-remapper-0.14.1.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.1/tiny-remapper-0.14.1.pom",
-      "hash": "sha256-PCS8yidVVL18CdKVXInr4loqDuI7a9HaighcOmSLLzY="
+    "tiny-remapper-0.15.0.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.pom",
+      "hash": "sha256-tptoGe6JpysXoOe7indiV1Xs5/tAKXYfvNyL+X3tc6g="
     }
   },
-  "net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin:1.18-SNAPSHOT": {
-    "net.fabricmc.fabric-loom.gradle.plugin-1.18-SNAPSHOT.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/1.18-SNAPSHOT/net.fabricmc.fabric-loom.gradle.plugin-1.18-20261010.111021-4.pom",
-      "hash": "sha256-meGGGgiSXzi7rSU5VlzKfErXBiTKERAeigi3vAKeFWo="
+  "net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin:1.19-SNAPSHOT": {
+    "net.fabricmc.fabric-loom.gradle.plugin-1.19-SNAPSHOT.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/1.19-SNAPSHOT/net.fabricmc.fabric-loom.gradle.plugin-1.19-20261201.160004-7.pom",
+      "hash": "sha256-iMBi9nGA4UVJwZG8u0uVsR+fEmVJM04kmz9eG2EqU5Y="
     }
   },
   "net.fabricmc.unpick:unpick:3.0.0-beta.13": {
@@ -2385,6 +2385,26 @@
       "hash": "sha256-KlNYEM2GhoEaaT0au4sQGRE1bfRlhdxpD0TNNGx3vwU="
     }
   },
+  "org.gradle.toolchains:foojay-resolver:1.0.0": {
+    "foojay-resolver-1.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver/1.0.0/foojay-resolver-1.0.0.jar",
+      "hash": "sha256-eLhqR9/fdpfJvRXaeJg/2A2nJH1uAvwQa98H4DiLYKg="
+    },
+    "foojay-resolver-1.0.0.module": {
+      "url": "https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver/1.0.0/foojay-resolver-1.0.0.module",
+      "hash": "sha256-YZDPDkLmZMEeGsCnhWmasCtUnOo0OSxnnzbYosVQ/Lk="
+    },
+    "foojay-resolver-1.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver/1.0.0/foojay-resolver-1.0.0.pom",
+      "hash": "sha256-m8SLSeQi2e2rw5asGNiwQd/CIhLX+ujjVmfShdSBApo="
+    }
+  },
+  "org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin:1.0.0": {
+    "org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom",
+      "hash": "sha256-8TMkmhh1Suah0nAdANhJsa+6ewaD3bX8GxinAHHOwvo="
+    }
+  },
   "org.jcraft:jorbis:0.0.17": {
     "jorbis-0.0.17.jar": {
       "url": "https://libraries.minecraft.net/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
@@ -2615,14 +2635,14 @@
       "hash": "sha256-zTHw7NqCplEi/8alXehxE5S2GEtRRAK34RkZGqgJGoI="
     }
   },
-  "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.0": {
-    "kotlin-metadata-jvm-2.4.0.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.0/kotlin-metadata-jvm-2.4.0.jar",
-      "hash": "sha256-mq3FHFiOdsjPPYPUCQ5GpLaH8u2qH99lqp/kQiMpSSc="
+  "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.10": {
+    "kotlin-metadata-jvm-2.4.10.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.jar",
+      "hash": "sha256-IzqqhMomjibW06mc4wQB5twRGnrhDgoLR5TOY1HXrcQ="
     },
-    "kotlin-metadata-jvm-2.4.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.0/kotlin-metadata-jvm-2.4.0.pom",
-      "hash": "sha256-chmTkfj8cneq1l3owN3xiekzupPXw21DBBuEVqPITCk="
+    "kotlin-metadata-jvm-2.4.10.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.pom",
+      "hash": "sha256-aUkVuGhi29YGDGkjlpBZTx9S3yVDuxEKARZmJCpBBgs="
     }
   },
   "org.jetbrains.kotlin:kotlin-native-utils:2.3.0": {

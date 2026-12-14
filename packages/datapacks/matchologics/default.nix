@@ -6,10 +6,10 @@
   };
 
   versions."26.3" = {
-    version = "1.1.1";
+    version = "1.2";
     src = fetchurl {
-      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/cbe08d46249a5aa8c8517966a5d8340b784ff32b/Matchologics/Matchologics.zip";
-      hash = "sha256-ZsSfF+PzF2XnWGIOK/fvf1WeSt6dZWWFazwRI+IoVU4=";
+      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/1d00b6748cc4d7d49f195b055cce9c3764f3abb6/Matchologics/Matchologics.zip";
+      hash = "sha256-sFY+YooLGnOzG/O59VvKPmEJeLdoxEuNeEVE1o0ZmY4=";
     };
   };
 }

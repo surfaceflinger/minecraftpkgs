@@ -16,8 +16,8 @@
     src = fetchFromGitHub {
       owner = "PepperCode1";
       repo = "Continuity";
-      rev = "fe34da420aa188c92a5d3e325b12742d56c88474"; # 3.0.1+26.3: 26.3/dev head
-      hash = "sha256-v7n/j6fEZUEGnc4slr888SFzZyS80TjMJd3sHb/Dhi0=";
+      rev = "fa4bea47e6146354de2adc3b8d0950852f22746b"; # 3.0.1+26.3: 26.3/dev head
+      hash = "sha256-j1se4D3Nfr1XghbC0h/wYTGTcCeWr0v9DLl7oUPbdaE=";
     };
     gradle = gradle_9_7;
     postPatch = ''

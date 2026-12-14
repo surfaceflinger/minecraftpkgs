@@ -755,18 +755,18 @@
       "hash": "sha256-YbTXxRWgiU/62SX9cFJiDBQlqGQz/TURO1+rDeiQpX8="
     }
   },
-  "com.terraformersmc:modmenu:21.0.0-beta.1": {
-    "modmenu-21.0.0-beta.1.jar": {
-      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.0-beta.1/modmenu-21.0.0-beta.1.jar",
-      "hash": "sha256-0Iu+zfm8efsqhLRvcmJZy0Co8z8IDud/+cCKMpdwqP4="
+  "com.terraformersmc:modmenu:21.0.3": {
+    "modmenu-21.0.3.jar": {
+      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.3/modmenu-21.0.3.jar",
+      "hash": "sha256-FZ7Qr4rwigEtAcIwjOTeTbCEr9sZpYXC8McE0pvOK2A="
     },
-    "modmenu-21.0.0-beta.1.module": {
-      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.0-beta.1/modmenu-21.0.0-beta.1.module",
-      "hash": "sha256-iYFKz1NiD/Ey6HczBftINfssIigooanZQsqyK0jU2Gk="
+    "modmenu-21.0.3.module": {
+      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.3/modmenu-21.0.3.module",
+      "hash": "sha256-eUIoI7BD35gxm3D3J4715/z87dE5cKOeWQX6+fF1rQc="
     },
-    "modmenu-21.0.0-beta.1.pom": {
-      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.0-beta.1/modmenu-21.0.0-beta.1.pom",
-      "hash": "sha256-WxqXgzQMk0iMEmeWUfJo+P+cF5rHqylxwL30jRZ/Q2w="
+    "modmenu-21.0.3.pom": {
+      "url": "https://maven.terraformersmc.com/releases/com/terraformersmc/modmenu/21.0.3/modmenu-21.0.3.pom",
+      "hash": "sha256-KwvcVr3tNSGyDjUuDrkcuhsb+s3eoro0DHyAzWQUhJQ="
     }
   },
   "commons-beanutils:commons-beanutils:1.9.4": {
@@ -1201,14 +1201,14 @@
       "hash": "sha256-p3AsSHAmgCeEtXl7YjMKi41lkr8PRzeyXGel6sgmWcA="
     }
   },
-  "maven.modrinth:1eAoo2KR:3.9.7+26.3-fabric": {
-    "1eAoo2KR-3.9.7+26.3-fabric.jar": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/1eAoo2KR/3.9.7+26.3-fabric/1eAoo2KR-3.9.7+26.3-fabric.jar",
-      "hash": "sha256-xS1B1ERSLZq7qZTNTE7i5xoGXXwxAQ+SqZWbgMy0sPU="
+  "maven.modrinth:1eAoo2KR:3.9.12+26.3-fabric": {
+    "1eAoo2KR-3.9.12+26.3-fabric.jar": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/1eAoo2KR/3.9.12+26.3-fabric/1eAoo2KR-3.9.12+26.3-fabric.jar",
+      "hash": "sha256-WPkua6KqiVPvFzZ493+3WQX0XGCJapxxsiRjuqzddFQ="
     },
-    "1eAoo2KR-3.9.7+26.3-fabric.pom": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/1eAoo2KR/3.9.7+26.3-fabric/1eAoo2KR-3.9.7+26.3-fabric.pom",
-      "hash": "sha256-9EJgpzYH8MSVPPY72QifbCiYwIyUa810BwgPa6vFdRw="
+    "1eAoo2KR-3.9.12+26.3-fabric.pom": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/1eAoo2KR/3.9.12+26.3-fabric/1eAoo2KR-3.9.12+26.3-fabric.pom",
+      "hash": "sha256-jCva8Xq/I958ymxBRn63M4VU/2dSMVvSAdf1IfHhGn8="
     }
   },
   "maven.modrinth:2rL16t1O:6.0.2.5-neoforge": {
@@ -1231,14 +1231,14 @@
       "hash": "sha256-fEoNbVf/+Bih4+GkKOQHemSUeHdCm6APFn+aj/Jwlyw="
     }
   },
-  "maven.modrinth:AANobbMI:mc26.3-0.9.2-neoforge": {
-    "AANobbMI-mc26.3-0.9.2-neoforge.jar": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/AANobbMI/mc26.3-0.9.2-neoforge/AANobbMI-mc26.3-0.9.2-neoforge.jar",
-      "hash": "sha256-VRTWhyj30zLaJqCAms9jP9L5u/6VaJHIXTGU3LKq9ZA="
+  "maven.modrinth:AANobbMI:mc26.3-0.9.4-neoforge": {
+    "AANobbMI-mc26.3-0.9.4-neoforge.jar": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/AANobbMI/mc26.3-0.9.4-neoforge/AANobbMI-mc26.3-0.9.4-neoforge.jar",
+      "hash": "sha256-lBCQmoAQziUABb+2ceqJ5iPjVTxkovR3haq8JtGq+RY="
     },
-    "AANobbMI-mc26.3-0.9.2-neoforge.pom": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/AANobbMI/mc26.3-0.9.2-neoforge/AANobbMI-mc26.3-0.9.2-neoforge.pom",
-      "hash": "sha256-d+63W1yqF0oklXNkYS44rR9vOgyMkLvI+SixAJ7ZxZI="
+    "AANobbMI-mc26.3-0.9.4-neoforge.pom": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/AANobbMI/mc26.3-0.9.4-neoforge/AANobbMI-mc26.3-0.9.4-neoforge.pom",
+      "hash": "sha256-gDOgsQIUF+TwvDq/ibTNiNn462+v/zH5lVQeJ2WJs/s="
     }
   },
   "maven.modrinth:Es5v4eyq:fabric-1.21.5-1.0.11": {
@@ -1281,14 +1281,14 @@
       "hash": "sha256-OqZR8ZLAUWoCtZGWSbvuUNmiYtEU7b6L6HKRaQEraGM="
     }
   },
-  "maven.modrinth:YL57xq9U:1.11.6+26.3-fabric": {
-    "YL57xq9U-1.11.6+26.3-fabric.jar": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/YL57xq9U/1.11.6+26.3-fabric/YL57xq9U-1.11.6+26.3-fabric.jar",
-      "hash": "sha256-D81viFjblO0fKCEABfz/m5Nkvqpusqjsz5RJpvcJ8U0="
+  "maven.modrinth:YL57xq9U:1.12.3+26.3-fabric": {
+    "YL57xq9U-1.12.3+26.3-fabric.jar": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/YL57xq9U/1.12.3+26.3-fabric/YL57xq9U-1.12.3+26.3-fabric.jar",
+      "hash": "sha256-sF836IIClr387deZUbwu1HcDKJqcZ1LUHsK1M0I7Fbk="
     },
-    "YL57xq9U-1.11.6+26.3-fabric.pom": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/YL57xq9U/1.11.6+26.3-fabric/YL57xq9U-1.11.6+26.3-fabric.pom",
-      "hash": "sha256-KZ3NNcfsyhE0luraWDtB/AVEEHpMplIpuHGEviWXnNQ="
+    "YL57xq9U-1.12.3+26.3-fabric.pom": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/YL57xq9U/1.12.3+26.3-fabric/YL57xq9U-1.12.3+26.3-fabric.pom",
+      "hash": "sha256-M7dIkExrazBapY79gaLdLR5gJPTE4pkAcA3ZZmPXCFc="
     }
   },
   "maven.modrinth:e0bNACJD:10.1.0.0": {
@@ -1301,14 +1301,14 @@
       "hash": "sha256-h8DJAtTWnNW81oBQBRzH+enJ3opccMDuQlnnmodBHcQ="
     }
   },
-  "maven.modrinth:fxxUqruK:0.2.20-beta": {
-    "fxxUqruK-0.2.20-beta.jar": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/fxxUqruK/0.2.20-beta/fxxUqruK-0.2.20-beta.jar",
-      "hash": "sha256-waGBJstMDZ5I5rilsM4XsAU+NEczVquU6KlxsGhrspA="
+  "maven.modrinth:fxxUqruK:0.2.21-beta": {
+    "fxxUqruK-0.2.21-beta.jar": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/fxxUqruK/0.2.21-beta/fxxUqruK-0.2.21-beta.jar",
+      "hash": "sha256-uMQxr0LNEAraaR35Yu03y0vfvFoTphWdNE3/WTSLusw="
     },
-    "fxxUqruK-0.2.20-beta.pom": {
-      "url": "https://api.modrinth.com/maven/maven/modrinth/fxxUqruK/0.2.20-beta/fxxUqruK-0.2.20-beta.pom",
-      "hash": "sha256-ZuPVmMwPSLiZaxsI9EhEpALvJPs4BQ0Lc9W8rLkT4UU="
+    "fxxUqruK-0.2.21-beta.pom": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/fxxUqruK/0.2.21-beta/fxxUqruK-0.2.21-beta.pom",
+      "hash": "sha256-yFboZEIyc1HlY1ff1pCRSCnTwQITKDBRERyAiPWl3RU="
     }
   },
   "maven.modrinth:uCdwusMi:3.3.2-26.3": {
@@ -1549,17 +1549,11 @@
       "hash": "sha256-WI710jtK12m3JyEwVjCkLPuWqdYw68qLyjYJUK6l8Ck="
     }
   },
-  "net.fabricmc.fabric-api:fabric-api-base:2.0.6+fcdff87fa3": {
-    "fabric-api-base-2.0.6+fcdff87fa3.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87fa3/fabric-api-base-2.0.6+fcdff87fa3.jar",
-      "hash": "sha256-JsHGNuHHigOSQNYGbZaB3kXDAEK9x33/omzpsvZGF2I="
-    },
-    "fabric-api-base-2.0.6+fcdff87fa3.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87fa3/fabric-api-base-2.0.6+fcdff87fa3.pom",
-      "hash": "sha256-l6Rm0HkEOueaqqSbj2IDy5UQOZ5H2c9prKhyAi+qgCo="
-    }
-  },
   "net.fabricmc.fabric-api:fabric-api-base:2.0.6+fcdff87f5d": {
+    "fabric-api-base-2.0.6+fcdff87f5d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.jar",
+      "hash": "sha256-iEhbHtvLZC+ii49T4XODWxn2tuSapbCI4/4WZT72ehM="
+    },
     "fabric-api-base-2.0.6+fcdff87f5d.pom": {
       "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.pom",
       "hash": "sha256-l0ey/f8xxORG9qbLJl7ecpdeXGtCNpweWDA7sxG+foc="

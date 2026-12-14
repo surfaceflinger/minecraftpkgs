@@ -7,7 +7,7 @@ index 34b554b..f7ee35f 100755
  //    apply plugin: 'org.cadixdev.licenser' // Fails in Gradle 9
  
 -    def runNumber = (System.getenv("GITHUB_RUN_NUMBER") == null ? "9999" : System.getenv("GITHUB_RUN_NUMBER"))
-+    def runNumber = (System.getenv("GITHUB_RUN_NUMBER") == null ? "161" : System.getenv("GITHUB_RUN_NUMBER"))
++    def runNumber = (System.getenv("GITHUB_RUN_NUMBER") == null ? "172" : System.getenv("GITHUB_RUN_NUMBER"))
  
      version = rootProject.base_version + "." + runNumber
  

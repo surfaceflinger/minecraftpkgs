@@ -10,8 +10,8 @@
     src = fetchFromGitHub {
       owner = "kleiwright";
       repo = "matcha-flavoured";
-      rev = "727771947e7d245b6e3003df19e8080d4be7e00a"; # 1.12.10: untagged pack source
-      hash = "sha256-V9iTLkIBaFyA/yyj+OHos5K7rwYItuUc/wAqZUpCcMI=";
+      rev = "61e8de50bb6cb36c67291c430a915cc138a5dc1d"; # 1.12.10: main
+      hash = "sha256-rV3mUVmLlryxhZQST8SIK0MnyVS8NLCu98H56ANJSbg=";
     };
     subdir = "MF_datapack";
   };

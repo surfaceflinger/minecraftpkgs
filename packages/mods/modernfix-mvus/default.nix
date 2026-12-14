@@ -11,12 +11,12 @@
 
   versions."26.3".loaders = {
     fabric = {
-      version = "5.27.21-build.1";
+      version = "5.27.21-build.2";
       src = fetchFromGitHub {
         owner = "coredex-source";
         repo = "ModernFix---mVUS";
-        rev = "6098e7ae44fb9c7f484ae77d97570b212d5f2f4d"; # 5.27.21-build.1: untagged release commit
-        hash = "sha256-2grIeLYpZuKvBB2jRxaEl+9N0N5SAsluB1REeh6CWHY=";
+        rev = "4c4166a3043c65847c5aafa7d03f25c200fccd2c"; # 5.27.21-build.2: fabric/26.3 head
+        hash = "sha256-v04VolQeK5C1cFrcKOx49YCdV8A44mGro7Da590F/Sk=";
       };
     };
 

@@ -18,12 +18,12 @@ in
 
   versions."26.3" = {
     common = {
-      version = "0.7.0+beta.4";
+      version = "0.7.1+beta.1+26.3";
       src = fetchFromGitHub {
         owner = "coredex-source";
         repo = "AnimaticaRefabricated";
-        tag = "0.7.0+beta.4";
-        hash = "sha256-GGVDOjQqAx7nncRri2WAntUMB0M/FPCLeSwe9pBCOXM=";
+        rev = "35630d62638eb1b6639b4a3d2dd6ca990681c90d"; # 0.7.1+beta.1: main head
+        hash = "sha256-nOoZY0k/yc4h7713WuKkUi/SOfZCgaxHu3xw+u0X75E=";
       };
     };
 

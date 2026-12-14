@@ -11,12 +11,12 @@
 
   versions."26.3" = {
     common = {
-      version = "3.9.7+26.3";
+      version = "3.9.12+26.3";
       src = fetchFromGitHub {
         owner = "isXander";
         repo = "YetAnotherConfigLib";
-        rev = "97f89e5bd0eff3811324680b6dec9e0e1009b8c0"; # 3.9.7: post-release keybind fix
-        hash = "sha256-+o3olmc2E8uM7gum/rKO1HorzUsvPL0NRuKgBoFOMI8=";
+        rev = "830a955d6e63368ed215a93e33a1c7cd97d05e4d"; # 3.9.12: main head
+        hash = "sha256-AubWTC0Lttbyo/qQDZSszlS6fOs88KsNzFPg2fkg9tI=";
       };
     };
 
