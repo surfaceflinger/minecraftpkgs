@@ -55,6 +55,13 @@ version projects removed.
    Reset (`git checkout -- .`) and repeat for the next loader. Keep one patch
    per loader; the source transformations differ.
 
+   Tip: to switch `src/` in seconds without configuring Loom or ModDevGradle
+   (and without racing other Loom lock runs), temporarily replace the loader
+   build scripts (`build.*.gradle.kts` / `common*.gradle`) with minimal
+   `plugins { java }` stubs (plus `TemplateBuildLogic.configureStonecutter`
+   if used), run `"Set active project to <target>"`, then diff the switched
+   `src/` against the unmodified source tree.
+
 4. The package spec applies the patch, builds the target project, pins Gradle
    9.7.0, and moves the tool init to `projectsEvaluated`:
 

@@ -3,16 +3,18 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 <mod> <mc-version> <loader> [--gradle-wrapper <ver>]" >&2
+  echo "Usage: $0 <mod> <mc-version> <loader> [--gradle-wrapper <ver>] [--clean-home]" >&2
   exit 2
 }
 
 [ "$#" -lt 3 ] && usage
 mod="$1"; mc="$2"; loader="$3"; shift 3
 wrapper="9.9.1"
+clean_home=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --gradle-wrapper) wrapper="${2:?missing wrapper version}"; shift 2 ;;
+    --clean-home) clean_home=1; shift ;;
     *) usage ;;
   esac
 done
@@ -82,11 +84,20 @@ if [ "${#gradle_args[@]}" -gt 0 ]; then
 fi
 
 echo "Locking ${mod} (${loader} ${mc}) in ${work}..."
+clean_gradle_home=""
+if [ "$clean_home" -eq 1 ]; then
+  clean_gradle_home="${XDG_CACHE_HOME:-$HOME/.cache}/minecraftpkgs-lock/${mod}-${loader}-${mc_slug}-gradle"
+  rm -rf "$clean_gradle_home"
+  mkdir -p "$clean_gradle_home/wrapper"
+  [ -d "$HOME/.gradle/wrapper/dists" ] && ln -s "$HOME/.gradle/wrapper/dists" "$clean_gradle_home/wrapper/dists"
+fi
 (
   cd "$work"
   [ -n "$jdk" ] && export JAVA_HOME="$jdk"
+  [ -n "$clean_gradle_home" ] && export GRADLE_USER_HOME="$clean_gradle_home"
   "${cmd[@]}"
 )
+[ -n "$clean_gradle_home" ] && rm -rf "$clean_gradle_home"
 
 lock_dest="${repo}/packages/mods/${mod}/locks/${loader}-${mc_slug}.lock"
 mkdir -p "$(dirname "$lock_dest")"

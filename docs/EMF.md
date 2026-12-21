@@ -29,7 +29,9 @@ configuration from a task, which Gradle 9.9 rejects. The upstream wrapper is
 
 The build needs JDK 21 and 25 toolchains:
 `-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}` with
-`auto-detect=false`.
+`auto-detect=false`, and `--no-configuration-cache` so Gradle does not pull
+uncached runtime dependencies (`dev-launch-injector`, `fabric-log4j-util`)
+during configuration-cache serialization.
 
 `packages/devel/gradle-jdk` exposes the real `lib/openjdk` home. The remap
 plugin passes the toolchain path to IntelliJ's PSI project; without `jmods`

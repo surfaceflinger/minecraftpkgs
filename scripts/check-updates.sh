@@ -9,18 +9,45 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+SLUGS = {
+    "animatica-refabricated": "animaticarefabricated",
+    "cultural-delights": "YttyNOFA",
+    "matcha-flavoured": "matcha-vanilla-flavoured",
+    "matchas-delight": "matcha-flavoured-x-farmers-delight-compat",
+    "matchologics": "matchologics-matcha-flavoured-x-ecologics-compat",
+    "more-matchas-delight": "more-matchas-delight-matcha-flavoured-x-more-delight-compat",
+    "naturalist-matcha": "natural-matcha-matcha-flavoured-compat-x-naturalist",
+}
+
+GITHUB_ONLY = {
+    "chat-reporting-helper",
+    "matcha-flavoured-mod-tweaks",
+    "sodium-translations",
+}
+
 
 def get_json(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": "minecraftpkgs/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read())
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if attempt == 1:
+                raise
 
 
 def normalize(ver: str, mc: str) -> str:
-    ver = re.sub(rf"^mc{re.escape(mc)}-", "", ver)
-    ver = re.sub(rf"(\+{re.escape(mc)}|\+dp|\+rp|-(fabric|neoforge|ornithe|ploceus))$", "", ver)
-    ver = re.sub(rf"\+{re.escape(mc)}$", "", ver)
-    return ver
+    v = ver.strip()
+    v = re.sub(r"^(fabric|neoforge|ornithe|ploceus)-", "", v, flags=re.I)
+    v = re.sub(rf"^(mc)?{re.escape(mc)}[-+]", "", v, flags=re.I)
+    v = re.sub(r"^v(?=\d)", "", v)
+    v = re.sub(r"[-+](fabric|neoforge|ornithe|ploceus|universal|neofab|refabricated|modern|dp|rp|mod|hotfix)(?:-(modern|" + re.escape(mc) + r"))?$", "", v, flags=re.I)
+    v = re.sub(r"(\+mc\.?|\+|-mc\.?|-)(?:26\.\d+(?:\.\d+)?)(?:-(fabric|neoforge|universal))?$", "", v, flags=re.I)
+    v = re.sub(r"[-+](fabric|neoforge|ornithe|ploceus|universal|neofab|refabricated|modern)$", "", v, flags=re.I)
+    return v.lower()
 
 
 def main() -> None:
@@ -42,11 +69,15 @@ def main() -> None:
     categories = json.loads(out)
 
     mc_param = urllib.parse.quote(json.dumps([args.mc_version]))
-    print(f"{'CATEGORY':<14} {'PACKAGE':<22} {'CURRENT':<24} {'MODRINTH LATEST':<24} STATUS")
+    print(f"{'CATEGORY':<14} {'PACKAGE':<30} {'CURRENT':<26} {'MODRINTH LATEST':<26} STATUS")
     for cat, items in sorted(categories.items()):
         for name, current in sorted(items.items()):
+            if name in GITHUB_ONLY:
+                print(f"{cat:<14} {name:<30} {current:<26} {'(github)':<26} SKIP")
+                continue
+            slug = SLUGS.get(name, name)
             loaders = None if cat in ("resourcepacks", "datapacks") else [cat]
-            url = f"https://api.modrinth.com/v2/project/{name}/version?game_versions={mc_param}"
+            url = f"https://api.modrinth.com/v2/project/{slug}/version?game_versions={mc_param}"
             if loaders:
                 url += "&loaders=" + urllib.parse.quote(json.dumps(loaders))
             try:
@@ -57,7 +88,7 @@ def main() -> None:
             except urllib.error.HTTPError as e:
                 latest = f"HTTP {e.code}"
                 status = "SKIP"
-            print(f"{cat:<14} {name:<22} {current:<24} {latest:<24} {status}")
+            print(f"{cat:<14} {name:<30} {current:<26} {latest:<26} {status}")
 
 
 if __name__ == "__main__":
