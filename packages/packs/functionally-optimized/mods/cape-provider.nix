@@ -1,0 +1,30 @@
+{
+  config,
+  lib,
+  mods,
+  ...
+}:
+
+{
+  mods = { inherit (mods) cape-provider; };
+
+  files."config/cape-provider/config.json" = {
+    enable = lib.mkDefault (config.mods.cape-provider != null);
+    settings = {
+      activeProviderIds = [
+        "minecraftcapes"
+        "cosmetica"
+        "optifine"
+      ];
+      useDefaultProvider = true;
+      onlyLoadForSelf = false;
+      enableElytraTexture = true;
+      animatedCapesHandling = "ON";
+      remoteCustomProviders = [ ];
+      loadProvidersFromMods = true;
+      loadSimpleLocalProvidersFromFilesystem = true;
+      activateExternalProvidersOnInitialLoad = true;
+      knownAutoActivatingProviderIdsFirstTimeMissing.mod-cape-provider = "+1000000000-12-31T23:59:59.999999999Z";
+    };
+  };
+}
