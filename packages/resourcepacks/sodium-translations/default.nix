@@ -6,12 +6,12 @@
   };
 
   versions."26.3" = {
-    version = "9.4.0";
+    version = "9.5.0";
     src = fetchFromGitHub {
       owner = "Madis0";
       repo = "sodium-fabric-translations";
-      rev = "v9.4.0";
-      hash = "sha256-yRYbfdgrgb8b17z6BpiwYb3MpepnDKPYQgvbnSqWXUc=";
+      tag = "v9.5.0";
+      hash = "sha256-L5G3rI1WtkLVeGtbkGmTVOzhqfyucEyqtdRbYnBIhEQ=";
     };
     subdir = "Sodium Translations";
   };

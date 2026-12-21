@@ -1,4 +1,4 @@
-{ fetchurl, lib }:
+{ fetchFromGitHub, lib }:
 
 {
   common = {
@@ -6,10 +6,13 @@
   };
 
   versions."26.3" = {
-    version = "1.8.1";
-    src = fetchurl {
-      url = "https://raw.githubusercontent.com/bungasynek/Synek-s-Datapacks/1d00b6748cc4d7d49f195b055cce9c3764f3abb6/MatchaDelight/MatchaDelight.zip";
-      hash = "sha256-h8O+Ev2ZpbS8VFXOehY4mvABd8A35Bg+3sXFcFS0BqI=";
+    version = "1.8.2";
+    src = fetchFromGitHub {
+      owner = "bungasynek";
+      repo = "Synek-s-Datapacks";
+      rev = "c67b504468cb1714493a9cdfa601ef34dfefaccb"; # 1.8.2hotfix: main
+      hash = "sha256-WV+ngkRtGqSPrw15HaV7g3SdaIG+/ZO+foeqR/NuBpE=";
     };
+    subdir = "MatchaDelight";
   };
 }

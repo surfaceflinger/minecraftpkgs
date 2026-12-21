@@ -12,12 +12,12 @@
 
   versions."26.3" = {
     common = {
-      version = "26.3-3.6.31";
+      version = "26.3-3.6.32";
       src = fetchFromGitHub {
         owner = "MehVahdJukaar";
         repo = "FarmersDelightRefabricated";
-        rev = "a320413fbcc9c4749534821922d6ac05ac9ca15f"; # 26.3-3.6.31: fabric/latest/26.3 head
-        hash = "sha256-n5/e5IpI9qhnZcF3NPVPVG9tLFyDpHfdVHDbV6WibG8=";
+        rev = "e844466aebcff47f8bee8af2d61ee689e0ecbab4"; # 26.3-3.6.32: fabric/latest/26.3 head
+        hash = "sha256-028CNVUxQwDcLordELWW3AaqYPaED71nWbZ9vOF/xtc=";
       };
     };
 

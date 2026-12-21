@@ -327,11 +327,11 @@
   },
   "com.google.code.gson:gson:2.14.0": {
     "gson-2.14.0.jar": {
-      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
+      "url": "https://maven.fabricmc.net/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
       "hash": "sha256-LL0Rm/GWHCh4gxCWPcgLpl9Yze7B3ROci9sSQPqiw28="
     },
     "gson-2.14.0.pom": {
-      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom",
+      "url": "https://maven.fabricmc.net/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom",
       "hash": "sha256-H6ASLA43MxkmQoYcNr5Mb3maeVMnojvdKSJpG26bpIA="
     }
   },
@@ -347,15 +347,19 @@
   },
   "com.google.code.gson:gson:2.11.0": {
     "gson-2.11.0.jar": {
-      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar",
+      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar",
       "hash": "sha256-V5KNblpu3rKr03cKj5W6RNzkXzsjt6ncKzCcWBVSp4s="
     },
     "gson-2.11.0.pom": {
-      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom",
+      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom",
       "hash": "sha256-wOVHvqmYiI5uJcWIapDnYicryItSdTQ90sBd7Wyi42A="
     }
   },
   "com.google.code.gson:gson:2.10.1": {
+    "gson-2.10.1.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+      "hash": "sha256-QkHBSncnw0/uplB+yAExij1KkPBw5FJWgQefuU7kxZM="
+    },
     "gson-2.10.1.pom": {
       "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom",
       "hash": "sha256-0rEVY09cCF20ucn/wmWOieIx/b++IkISGhzZXU2Ujdc="
@@ -363,7 +367,7 @@
   },
   "com.google.code.gson:gson-parent:2.14.0": {
     "gson-parent-2.14.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.14.0/gson-parent-2.14.0.pom",
+      "url": "https://maven.fabricmc.net/com/google/code/gson/gson-parent/2.14.0/gson-parent-2.14.0.pom",
       "hash": "sha256-grD2aUxXWKuLsH4FYwII1Q9YnUteBP0KBG1Zzfe6PR0="
     }
   },
@@ -387,11 +391,11 @@
   },
   "com.google.errorprone:error_prone_annotations:2.48.0": {
     "error_prone_annotations-2.48.0.jar": {
-      "url": "https://libraries.minecraft.net/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
+      "url": "https://maven.fabricmc.net/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
       "hash": "sha256-tJxclYMW7WegnGmd2pqnScr0NNUdhj3qWZ7zakm5yFU="
     },
     "error_prone_annotations-2.48.0.pom": {
-      "url": "https://libraries.minecraft.net/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom",
+      "url": "https://maven.fabricmc.net/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom",
       "hash": "sha256-GJ4JrQSJwyXpDaqp1cj0BjMGAvo2Zgm8oHy82tA6udo="
     }
   },
@@ -407,15 +411,19 @@
   },
   "com.google.errorprone:error_prone_annotations:2.27.0": {
     "error_prone_annotations-2.27.0.jar": {
-      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar",
+      "url": "https://libraries.minecraft.net/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar",
       "hash": "sha256-JMkjNyxY410LnxagKJKbua7cd1IYZ8J08r0HNd9bofU="
     },
     "error_prone_annotations-2.27.0.pom": {
-      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom",
+      "url": "https://libraries.minecraft.net/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom",
       "hash": "sha256-TKWjXWEjXhZUmsNG0eNFUc3w/ifoSqV+A8vrJV6k5do="
     }
   },
   "com.google.errorprone:error_prone_annotations:2.23.0": {
+    "error_prone_annotations-2.23.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.23.0/error_prone_annotations-2.23.0.jar",
+      "hash": "sha256-7G858Gi2/5rDI8aOKLkpn4wKgMpRLcyx1KcPQKw+wFQ="
+    },
     "error_prone_annotations-2.23.0.pom": {
       "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.23.0/error_prone_annotations-2.23.0.pom",
       "hash": "sha256-1auxfyMbY78Ak1j6ZAKBt0SBDLlYflmUl3g0lZwH29g="
@@ -423,7 +431,7 @@
   },
   "com.google.errorprone:error_prone_parent:2.48.0": {
     "error_prone_parent-2.48.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom",
+      "url": "https://maven.fabricmc.net/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom",
       "hash": "sha256-sz+opFyfF5SlAIwLLYOoTrKLXQEXptFW8AP58JvnQQ8="
     }
   },
@@ -435,7 +443,7 @@
   },
   "com.google.errorprone:error_prone_parent:2.27.0": {
     "error_prone_parent-2.27.0.pom": {
-      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.27.0/error_prone_parent-2.27.0.pom",
       "hash": "sha256-+oGCnQSVWd9pJ/nJpv1rvQn4tQ5tRzaucsgwC2w9dlQ="
     }
   },
@@ -2888,6 +2896,10 @@
     }
   },
   "org.apache.logging.log4j:log4j-api:2.12.4": {
+    "log4j-api-2.12.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.12.4/log4j-api-2.12.4.jar",
+      "hash": "sha256-66YyUn29mt1Ou7x1lhUL9z3tvd3+F3v1ALHqayCtnG0="
+    },
     "log4j-api-2.12.4.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.12.4/log4j-api-2.12.4.pom",
       "hash": "sha256-57jenipjUaoHTlrOmUxqFaH0QJnNV8f+5T9qfAF+E1s="
@@ -2958,6 +2970,10 @@
     }
   },
   "org.apache.logging.log4j:log4j-core:2.12.4": {
+    "log4j-core-2.12.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.12.4/log4j-core-2.12.4.jar",
+      "hash": "sha256-VC1cZMW5RWkJ+yZxp9CWCXP7bOxh8AqOlTCzOZy6J80="
+    },
     "log4j-core-2.12.4.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.12.4/log4j-core-2.12.4.pom",
       "hash": "sha256-70MRk74JCRDQ+DGCuq5khi3yjMLNa6laSr0nVikHCJM="
@@ -3123,15 +3139,15 @@
   },
   "org.jetbrains:annotations:26.0.2": {
     "annotations-26.0.2.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar",
       "hash": "sha256-IDe+N4mA07qTM+l5VfOyzeOSqhJNBMpzzi7uZlcZkpc="
     },
     "annotations-26.0.2.module": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.module",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.module",
       "hash": "sha256-vvC4NSst/Uy3FV7MKjkie/FqPghme6vsZQx2sau/zss="
     },
     "annotations-26.0.2.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.pom",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.pom",
       "hash": "sha256-fr7Oreja2nyxfv8+AUkiw5Ai0qN44+LSRh8o8Bb/x/c="
     }
   },
@@ -3145,50 +3161,6 @@
       "hash": "sha256-llrrK+3/NpgZvd4b96CzuJuCR91pyIuGN112Fju4w5c="
     }
   },
-  "org.jetbrains.kotlin:abi-tools-api:2.3.0": {
-    "abi-tools-api-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/abi-tools-api/2.3.0/abi-tools-api-2.3.0.jar",
-      "hash": "sha256-QBe8wfXTKFsX5rYiDRakaMhxWTDw35Y5bXZLV/Cm02U="
-    },
-    "abi-tools-api-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/abi-tools-api/2.3.0/abi-tools-api-2.3.0.pom",
-      "hash": "sha256-qJIhRAlxhudUjXFH3I3O1eYOMGnUY1ulUe8uV3WrmAk="
-    }
-  },
-  "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.3.0": {
-    "fus-statistics-gradle-plugin-2.3.0-gradle813.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.3.0/fus-statistics-gradle-plugin-2.3.0-gradle813.jar",
-      "hash": "sha256-D+cv3G5RvisnSw5kuEQB9SUDavsgYWKkRYIU8R6614c="
-    },
-    "fus-statistics-gradle-plugin-2.3.0.module": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.3.0/fus-statistics-gradle-plugin-2.3.0.module",
-      "hash": "sha256-d8IDSG/XkrWAVyBp5cRC0YDA7wVbpzRQXaKNGX7BL/c="
-    },
-    "fus-statistics-gradle-plugin-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.3.0/fus-statistics-gradle-plugin-2.3.0.pom",
-      "hash": "sha256-k8/rFUWRw3AengQ1C9AF0ZVqmuZHFH1vsqfFeD4fkJo="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-build-statistics:2.3.0": {
-    "kotlin-build-statistics-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-build-statistics/2.3.0/kotlin-build-statistics-2.3.0.jar",
-      "hash": "sha256-Z3hVlwDnLXZOniTZWPFuwMx152t1s4FMK83hRKYnT04="
-    },
-    "kotlin-build-statistics-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-build-statistics/2.3.0/kotlin-build-statistics-2.3.0.pom",
-      "hash": "sha256-QTkKXrIxFJOxpFubOXLDoL8dqEfoRaNKtoQKr0EmTeI="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-build-tools-api:2.3.0": {
-    "kotlin-build-tools-api-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-build-tools-api/2.3.0/kotlin-build-tools-api-2.3.0.jar",
-      "hash": "sha256-xsCc8oU0VySfcHyGOCESQJ1aVfULa4Vouk9TDdAD/tw="
-    },
-    "kotlin-build-tools-api-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-build-tools-api/2.3.0/kotlin-build-tools-api-2.3.0.pom",
-      "hash": "sha256-FzTIvg4nFXJ3AkW01gbOW7iBbosNHA9+euEcEMLKF1s="
-    }
-  },
   "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.2.0": {
     "kotlin-compiler-embeddable-2.2.0.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.2.0/kotlin-compiler-embeddable-2.2.0.jar",
@@ -3199,26 +3171,6 @@
       "hash": "sha256-FqFd0ZfPJBNJT3iMuWFE2aFGJnw9b38cFbejweBSNGo="
     }
   },
-  "org.jetbrains.kotlin:kotlin-compiler-runner:2.3.0": {
-    "kotlin-compiler-runner-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-compiler-runner/2.3.0/kotlin-compiler-runner-2.3.0.jar",
-      "hash": "sha256-hwl38pYFQ2xesiV7nI5dZPMoLyqI7e5FRNNOxF8Wpqc="
-    },
-    "kotlin-compiler-runner-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-compiler-runner/2.3.0/kotlin-compiler-runner-2.3.0.pom",
-      "hash": "sha256-ov8zZnin9TpEOSv8bFK2gS7dxz5AghyQfyomQWeeDrs="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-daemon-client:2.3.0": {
-    "kotlin-daemon-client-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-daemon-client/2.3.0/kotlin-daemon-client-2.3.0.jar",
-      "hash": "sha256-sr5naIyvEaE41a4M4SNTga2asN25OVqwb42EagtGYBc="
-    },
-    "kotlin-daemon-client-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-daemon-client/2.3.0/kotlin-daemon-client-2.3.0.pom",
-      "hash": "sha256-teLnTuXC+I/Qi/g+7GRx9rvKeqEhWYgCtsMsVuhwYCY="
-    }
-  },
   "org.jetbrains.kotlin:kotlin-daemon-embeddable:2.2.0": {
     "kotlin-daemon-embeddable-2.2.0.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.2.0/kotlin-daemon-embeddable-2.2.0.jar",
@@ -3227,88 +3179,6 @@
     "kotlin-daemon-embeddable-2.2.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.2.0/kotlin-daemon-embeddable-2.2.0.pom",
       "hash": "sha256-vSrk4skWBWVKilUn2nV/KyJ2WA0fXq6+q9M0OvjVxGc="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0": {
-    "kotlin-gradle-plugin-2.3.0-gradle813.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.3.0/kotlin-gradle-plugin-2.3.0-gradle813.jar",
-      "hash": "sha256-Os+X1zolgbAyhz+on1Z1DTazt21A1pLZg58kZ92uTWk="
-    },
-    "kotlin-gradle-plugin-2.3.0.module": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.3.0/kotlin-gradle-plugin-2.3.0.module",
-      "hash": "sha256-vbMts6ongF80eewDPsY9PMq+sTuInYbavadCu+9TwJo="
-    },
-    "kotlin-gradle-plugin-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.3.0/kotlin-gradle-plugin-2.3.0.pom",
-      "hash": "sha256-h4cnvyGoOtrYnU5giEhN2/OfaoSpQoAiGm4cL4hBMD4="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.3.0": {
-    "kotlin-gradle-plugin-annotations-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.3.0/kotlin-gradle-plugin-annotations-2.3.0.jar",
-      "hash": "sha256-/HKYw2tF820WUscDuraT9f6bEVmOzZrH7J/f6IptsPA="
-    },
-    "kotlin-gradle-plugin-annotations-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.3.0/kotlin-gradle-plugin-annotations-2.3.0.pom",
-      "hash": "sha256-aQhDRFhvUkNNH7tRZmlgr/uHbGQ+gIYkXrgLpeREm7U="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.3.0": {
-    "kotlin-gradle-plugin-api-2.3.0-gradle813.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.3.0/kotlin-gradle-plugin-api-2.3.0-gradle813.jar",
-      "hash": "sha256-yh6tFJqMj0G6YKg5qDsjw6BiJ8RsYhJMUb6ZkDXerDE="
-    },
-    "kotlin-gradle-plugin-api-2.3.0.module": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.3.0/kotlin-gradle-plugin-api-2.3.0.module",
-      "hash": "sha256-BQ8eECIJAOR6MIkd1c/qg3pl27sNmjyxuFKRq6MmykE="
-    },
-    "kotlin-gradle-plugin-api-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.3.0/kotlin-gradle-plugin-api-2.3.0.pom",
-      "hash": "sha256-GeTwq/tcvwEdJZP1ZRV8jr9FkvMAhhS6LtsEinhRF10="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.3.0": {
-    "kotlin-gradle-plugin-idea-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.3.0/kotlin-gradle-plugin-idea-2.3.0.jar",
-      "hash": "sha256-lS5zlI4qINOYwmuHprtwzPZkGPuvFSfDUVsYjqnUvWA="
-    },
-    "kotlin-gradle-plugin-idea-2.3.0.module": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.3.0/kotlin-gradle-plugin-idea-2.3.0.module",
-      "hash": "sha256-kRUvrqO8DJTbZtPLWKrh2+rXyGC1dk5nsgC01N9M6rk="
-    },
-    "kotlin-gradle-plugin-idea-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.3.0/kotlin-gradle-plugin-idea-2.3.0.pom",
-      "hash": "sha256-BLSVrgZj7a3aSEBkZKzTlDGjysez6OjAlLdplu1BSaA="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.3.0": {
-    "kotlin-gradle-plugin-idea-proto-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.3.0/kotlin-gradle-plugin-idea-proto-2.3.0.jar",
-      "hash": "sha256-epBQPJ14f5vNLBd25MxSfrneeRLvecbJWPEwWi0cQ7o="
-    },
-    "kotlin-gradle-plugin-idea-proto-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.3.0/kotlin-gradle-plugin-idea-proto-2.3.0.pom",
-      "hash": "sha256-2bCOHuM4pjRhSanQIY+FHuPUfYu3fWEDJg8qhyauUl4="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.3.0": {
-    "kotlin-gradle-plugins-bom-2.3.0.module": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.3.0/kotlin-gradle-plugins-bom-2.3.0.module",
-      "hash": "sha256-/9anNzSypS+3Yz8WOVRL43HgYpxR2X+h5fteqTQ6Fwk="
-    },
-    "kotlin-gradle-plugins-bom-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.3.0/kotlin-gradle-plugins-bom-2.3.0.pom",
-      "hash": "sha256-cYYJKmnzaIQyxcCsuQtKZx/Y7oANhP5YT66P1TO6v4o="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.3.0": {
-    "kotlin-klib-commonizer-api-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.3.0/kotlin-klib-commonizer-api-2.3.0.jar",
-      "hash": "sha256-m6V9kaveq5rNWIoUtfQiCbmWRMU0Ft/56X7LS/l/Ukg="
-    },
-    "kotlin-klib-commonizer-api-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.3.0/kotlin-klib-commonizer-api-2.3.0.pom",
-      "hash": "sha256-zTHw7NqCplEi/8alXehxE5S2GEtRRAK34RkZGqgJGoI="
     }
   },
   "org.jetbrains.kotlin:kotlin-metadata-jvm:2.2.20": {
@@ -3325,16 +3195,6 @@
     "kotlin-metadata-jvm-2.0.0.pom": {
       "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.0.0/kotlin-metadata-jvm-2.0.0.pom",
       "hash": "sha256-PyOxTvYPHkQ9bUHzmYPiOKpkiVjOHYmLarOcx8kYIGY="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-native-utils:2.3.0": {
-    "kotlin-native-utils-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-native-utils/2.3.0/kotlin-native-utils-2.3.0.jar",
-      "hash": "sha256-7kvygz0Q5fN90haoMSn1nzx8vvXrrBMPcGZIOXCMgLc="
-    },
-    "kotlin-native-utils-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-native-utils/2.3.0/kotlin-native-utils-2.3.0.pom",
-      "hash": "sha256-Rp6PYB/b34kP+ozXSOEQcCqkUxu7KbZOXnUD8O/lDZA="
     }
   },
   "org.jetbrains.kotlin:kotlin-reflect:1.6.10": {
@@ -3405,52 +3265,6 @@
       "hash": "sha256-10k21oh1ZK63EOhCmLVCB/U+m88jpSrSv6IsIIZ3V2c="
     }
   },
-  "org.jetbrains.kotlin:kotlin-tooling-core:2.3.0": {
-    "kotlin-tooling-core-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-tooling-core/2.3.0/kotlin-tooling-core-2.3.0.jar",
-      "hash": "sha256-NnFCeBKZvA+RIMHe7A5ik0oa+ep/AaqpxaU1TcXY19k="
-    },
-    "kotlin-tooling-core-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-tooling-core/2.3.0/kotlin-tooling-core-2.3.0.pom",
-      "hash": "sha256-tQ6FtLEYwSIjge0c67K6lqfeLdrtti3aZ9SuBqGiXTc="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-util-io:2.3.0": {
-    "kotlin-util-io-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-io/2.3.0/kotlin-util-io-2.3.0.jar",
-      "hash": "sha256-HJEgPyfnO5aI3f4aiAIyjTXrcPpV9eE96ttyHnj5KqQ="
-    },
-    "kotlin-util-io-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-io/2.3.0/kotlin-util-io-2.3.0.pom",
-      "hash": "sha256-hvmuNH2YfMwY2aEJ7tLlVDvjj/SMgdUtKMf6HyBarK8="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-util-klib:2.3.0": {
-    "kotlin-util-klib-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-klib/2.3.0/kotlin-util-klib-2.3.0.jar",
-      "hash": "sha256-ZLugCZZqAoGG2e5waw3ID+phwK5usXJe0dfXDvIrUuE="
-    },
-    "kotlin-util-klib-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-klib/2.3.0/kotlin-util-klib-2.3.0.pom",
-      "hash": "sha256-lzWjPLZJg7qg0S3AyOGTSw5VLmvMh2chrFWKmCKFC/4="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.3.0": {
-    "kotlin-util-klib-metadata-2.3.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.3.0/kotlin-util-klib-metadata-2.3.0.jar",
-      "hash": "sha256-JZjCbDTMXGnrAEc0Y+lQrmfpuAln9DoBg8Vn7eZqlxc="
-    },
-    "kotlin-util-klib-metadata-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.3.0/kotlin-util-klib-metadata-2.3.0.pom",
-      "hash": "sha256-4EB9YmkdWjQWFh/YNztNt0o714bxtILghGGXUQL58+s="
-    }
-  },
-  "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.3.0": {
-    "org.jetbrains.kotlin.jvm.gradle.plugin-2.3.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.3.0/org.jetbrains.kotlin.jvm.gradle.plugin-2.3.0.pom",
-      "hash": "sha256-2BaTVo7o/gIACiSW52tF2NA+snmzLHf/iic6Kd1OT1E="
-    }
-  },
   "org.jetbrains.kotlinx:binary-compatibility-validator:0.18.1": {
     "binary-compatibility-validator-0.18.1.jar": {
       "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/binary-compatibility-validator/0.18.1/binary-compatibility-validator-0.18.1.jar",
@@ -3467,13 +3281,13 @@
   },
   "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0": {
     "kotlinx-coroutines-bom-1.8.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.8.0/kotlinx-coroutines-bom-1.8.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.8.0/kotlinx-coroutines-bom-1.8.0.pom",
       "hash": "sha256-Ejnp2+E5fNWXE0KVayURvDrOe2QYQuQ3KgiNz6i5rVU="
     }
   },
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0": {
     "kotlinx-coroutines-core-jvm-1.8.0.jar": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar",
       "hash": "sha256-mGCQahk3SQv187BtLw4Q70UeZblbJp8i2vaKPR9QZcU="
     },
     "kotlinx-coroutines-core-jvm-1.8.0.module": {
@@ -3481,7 +3295,7 @@
       "hash": "sha256-/2oi2kAECTh1HbCuIRd+dlF9vxJqdnlvVCZye/dsEig="
     },
     "kotlinx-coroutines-core-jvm-1.8.0.pom": {
-      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
       "hash": "sha256-pWM6vVNGfOuRYi2B8umCCAh3FF4LduG3V4hxVDSIXQs="
     }
   },
@@ -4037,7 +3851,7 @@
   },
   "org.ow2:ow2:1.5.1": {
     "ow2-1.5.1.pom": {
-      "url": "https://plugins.gradle.org/m2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom",
+      "url": "https://maven.fabricmc.net/org/ow2/ow2/1.5.1/ow2-1.5.1.pom",
       "hash": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
     }
   },

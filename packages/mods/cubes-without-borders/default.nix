@@ -12,14 +12,14 @@
 let
   source = {
     pname = "cubes-without-borders";
-    version = "5.0.0";
+    version = "5.0.1";
     license = lib.licenses.mit;
     purpose = [ "client" ];
     src = fetchFromGitHub {
       owner = "Kira-NT";
       repo = "cubes-without-borders";
-      tag = "v5.0.0";
-      hash = "sha256-uVIba+McRYzVSooUv8u9KA085Oo+Rc3XilnGG4Bhge0=";
+      tag = "v5.0.1";
+      hash = "sha256-iKJmvcMTZorOGqOTExRi65IPpCBloo5edhsVZ/x318M=";
     };
     lockFile = ./locks/fabric-26_3.lock;
     minecraftVersion = "26.3";
@@ -58,17 +58,17 @@ in
   };
 
   versions."26.3" = {
-    common.version = "5.0.0";
+    common.version = "5.0.1";
 
     loaders = {
       fabric.prebuilt = {
-        src = "${commonBuild}/share/java/cwb-5.0.0+26.3.jar";
-        name = "cwb-5.0.0+26.3.jar";
+        src = "${commonBuild}/share/java/cwb-5.0.1+26.3.jar";
+        name = "cwb-5.0.1+26.3.jar";
       };
 
       neoforge.prebuilt = {
-        src = "${commonBuild}/share/java/cwb-5.0.0+26.3.jar";
-        name = "cwb-5.0.0+26.3.jar";
+        src = "${commonBuild}/share/java/cwb-5.0.1+26.3.jar";
+        name = "cwb-5.0.1+26.3.jar";
       };
     };
   };

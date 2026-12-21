@@ -1,11 +1,12 @@
-diff --git i/settings.gradle.kts w/settings.gradle.kts
-index 4013e54..ee144fa 100644
---- i/settings.gradle.kts
-+++ w/settings.gradle.kts
-@@ -26,14 +26,8 @@ stonecutter {
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index 36dffc7..1bc7ff4 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -26,15 +26,8 @@ stonecutter {
                  }
              }
  
+-        mc("26.4",   "fabric", "neoforge")
 -        mc("26.3",   "fabric", "neoforge")
 -        mc("26.2",   "fabric", "neoforge")
 -        mc("26.1",   "fabric", "neoforge")
@@ -13,61 +14,46 @@ index 4013e54..ee144fa 100644
 -        mc("1.21.9", "fabric", "neoforge")
 -        mc("1.21.1", "fabric", "neoforge")
 -        mc("1.20.1", "fabric", "forge")
-+        mc("26.3", "fabric")
++        mc("26.3",   "fabric")
  
 -        vcsVersion = "1.20.1-fabric"
 +        vcsVersion = "26.3-fabric"
      }
  }
-diff --git i/src/main/java/pigcart/particlerain/ParticleRain.java w/src/main/java/pigcart/particlerain/ParticleRain.java
-index 8249942..de66161 100644
---- i/src/main/java/pigcart/particlerain/ParticleRain.java
-+++ w/src/main/java/pigcart/particlerain/ParticleRain.java
-@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
+diff --git a/src/main/java/pigcart/particlerain/ParticleRain.java b/src/main/java/pigcart/particlerain/ParticleRain.java
+index db95ab5..9c25045 100644
+--- a/src/main/java/pigcart/particlerain/ParticleRain.java
++++ b/src/main/java/pigcart/particlerain/ParticleRain.java
+@@ -7,7 +7,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
+ import net.minecraft.core.BlockPos;
  import net.minecraft.core.Holder;
- import net.minecraft.core.particles.SimpleParticleType;
  import net.minecraft.core.registries.Registries;
 -import net.minecraft.resources.ResourceLocation;
 +import net.minecraft.resources.Identifier;
  import net.minecraft.sounds.SoundEvent;
  import net.minecraft.sounds.SoundSource;
  import net.minecraft.tags.TagKey;
-@@ -24,9 +24,9 @@ import pigcart.particlerain.compat.WindLinkCompat;
+@@ -23,8 +23,8 @@ import pigcart.particlerain.compat.WindLinkCompat;
  import pigcart.particlerain.config.ConfigData;
  import pigcart.particlerain.config.ConfigManager;
  //? if >=1.21.9 {
--/*import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
- import pigcart.particlerain.particle.render.BlendedParticleRenderType;
+-/*import pigcart.particlerain.particle.render.BlendedParticleRenderType;
 -*///?}
++import pigcart.particlerain.particle.render.BlendedParticleRenderType;
 +//?}
  
  import java.util.ArrayList;
  import java.util.List;
-@@ -39,7 +39,7 @@ import static pigcart.particlerain.config.ConfigManager.getConfig;
+@@ -37,7 +37,7 @@ import static pigcart.particlerain.config.ConfigManager.getConfig;
  public class ParticleRain {
      public static final String MOD_ID = "particlerain";
      public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 -    private static final TagKey<Biome> IS_OVERWORLD = TagKey.create(Registries.BIOME, VersionUtil.getId("c","in_overworld"));
 +    private static final TagKey<Biome> IS_OVERWORLD = TagKey.create(Registries.BIOME, VersionUtil.getId("c","is_overworld"));
  
-     public static SimpleParticleType STREAK;
+     public static Set<String> legacyParticleIds = Set.of("streak");
  
-@@ -95,7 +95,7 @@ public class ParticleRain {
-         WEATHER_SANDSTORM_ABOVE = createSoundEvent("weather.sandstorm.above");
- 
-         //? if >=1.21.9 {
--        /*//? if fabric {
-+        //? if fabric {
-         DebugScreenEntries.register(VersionUtil.getId("debug"),
-                 (display, level, levelChunk, levelChunk2) ->
-                         display.addToGroup(VersionUtil.getId("debug_group"), getDebugLines())
-@@ -106,19 +106,19 @@ public class ParticleRain {
-         );
-         //?}
-         IrisCompat.registerRenderPipelines();
--        *///?}
-+        //?}
+@@ -97,15 +97,15 @@ public class ParticleRain {
      }
  
      public static void onTick(Minecraft client) {
@@ -86,7 +72,7 @@ index 8249942..de66161 100644
          return SoundEvent.createVariableRangeEvent(id);
      }
      @SuppressWarnings("unchecked")
-@@ -126,7 +126,7 @@ public class ParticleRain {
+@@ -113,7 +113,7 @@ public class ParticleRain {
          return (LiteralArgumentBuilder<S>) LiteralArgumentBuilder.literal(MOD_ID)
                  .executes(ctx -> {
                      // give minecraft a tick to close the chat screen
@@ -95,10 +81,10 @@ index 8249942..de66161 100644
                      return 0;
                  })
                  .then(LiteralArgumentBuilder.literal("debug")
-diff --git i/src/main/java/pigcart/particlerain/ParticleSpawner.java w/src/main/java/pigcart/particlerain/ParticleSpawner.java
-index d3cf162..9d9daa4 100644
---- i/src/main/java/pigcart/particlerain/ParticleSpawner.java
-+++ w/src/main/java/pigcart/particlerain/ParticleSpawner.java
+diff --git a/src/main/java/pigcart/particlerain/ParticleSpawner.java b/src/main/java/pigcart/particlerain/ParticleSpawner.java
+index 57f2655..e4a1c10 100644
+--- a/src/main/java/pigcart/particlerain/ParticleSpawner.java
++++ b/src/main/java/pigcart/particlerain/ParticleSpawner.java
 @@ -47,7 +47,7 @@ public final class ParticleSpawner {
      }
  
@@ -135,10 +121,10 @@ index d3cf162..9d9daa4 100644
                  ) {
                      data.particleStyle.spawn(level, x, y + RANDOM.nextDouble() + 0.1, z, data);
                      ticksUntilSurfaceFXIdle = 100;
-diff --git i/src/main/java/pigcart/particlerain/TextureUtil.java w/src/main/java/pigcart/particlerain/TextureUtil.java
+diff --git a/src/main/java/pigcart/particlerain/TextureUtil.java b/src/main/java/pigcart/particlerain/TextureUtil.java
 index c78a5f3..a1cb3ae 100644
---- i/src/main/java/pigcart/particlerain/TextureUtil.java
-+++ w/src/main/java/pigcart/particlerain/TextureUtil.java
+--- a/src/main/java/pigcart/particlerain/TextureUtil.java
++++ b/src/main/java/pigcart/particlerain/TextureUtil.java
 @@ -8,7 +8,7 @@ import net.minecraft.client.particle.SingleQuadParticle;
  import net.minecraft.client.renderer.texture.SpriteContents;
  import net.minecraft.client.resources.metadata.animation.FrameSize;
@@ -180,10 +166,10 @@ index c78a5f3..a1cb3ae 100644
 +        return img.getPixel(x, y);
      }
  }
-diff --git i/src/main/java/pigcart/particlerain/VersionUtil.java w/src/main/java/pigcart/particlerain/VersionUtil.java
-index 3d395bb..2b3f13e 100644
---- i/src/main/java/pigcart/particlerain/VersionUtil.java
-+++ w/src/main/java/pigcart/particlerain/VersionUtil.java
+diff --git a/src/main/java/pigcart/particlerain/VersionUtil.java b/src/main/java/pigcart/particlerain/VersionUtil.java
+index 0e2613a..59224ac 100644
+--- a/src/main/java/pigcart/particlerain/VersionUtil.java
++++ b/src/main/java/pigcart/particlerain/VersionUtil.java
 @@ -1,7 +1,7 @@
  package pigcart.particlerain;
  
@@ -202,29 +188,7 @@ index 3d395bb..2b3f13e 100644
  import net.minecraft.server.packs.resources.Resource;
  import net.minecraft.server.packs.resources.ResourceMetadata;
  import net.minecraft.tags.TagKey;
-@@ -27,14 +27,14 @@ import net.minecraft.world.level.material.MapColor;
- import net.minecraft.world.phys.Vec3;
- import net.minecraft.world.phys.shapes.CollisionContext;
- //? >=1.21.11 {
--/*import net.minecraft.world.attribute.EnvironmentAttributes;
--*///?}
--//? >=1.21.9 {
--/*import net.minecraft.data.AtlasIds;
--import pigcart.particlerain.config.ParticleData;
--*///?} else {
--import pigcart.particlerain.mixin.access.ParticleEngineAccessor;
-+import net.minecraft.world.attribute.EnvironmentAttributes;
- //?}
-+//? >=1.21.9 {
-+import net.minecraft.data.AtlasIds;
-+import pigcart.particlerain.config.ParticleData;
-+//?} else {
-+/*import pigcart.particlerain.mixin.access.ParticleEngineAccessor;
-+*///?}
- 
- import java.awt.Color;
- import java.io.IOException;
-@@ -50,10 +50,10 @@ public class VersionUtil {
+@@ -42,10 +42,10 @@ public class VersionUtil {
      }
      public static void hotbarMessage(Component component) {
          //? >=26.2 {
@@ -239,7 +203,7 @@ index 3d395bb..2b3f13e 100644
      }
  
      public static boolean isModLoaded(String modid) {
-@@ -67,61 +67,61 @@ public class VersionUtil {
+@@ -59,61 +59,61 @@ public class VersionUtil {
      }
  
      @SuppressWarnings("removal")
@@ -330,7 +294,7 @@ index 3d395bb..2b3f13e 100644
          Resource resource = Minecraft.getInstance().getResourceManager().getResourceOrThrow(location);
          AnimationMetadataSection metadata = resource.metadata().getSection(AnimationMetadataSection.SERIALIZER).orElse(AnimationMetadataSection.EMPTY);
          NativeImage splashImage = TextureUtil.loadTexture(resource);
-@@ -131,19 +131,19 @@ public class VersionUtil {
+@@ -123,19 +123,19 @@ public class VersionUtil {
                  metadata.calculateFrameSize(splashImage.getWidth(), splashImage.getHeight()),
                  splashImage, metadata);
      }
@@ -357,7 +321,7 @@ index 3d395bb..2b3f13e 100644
          );
          FrameSize frameSize;
          if (animationMetadata.isPresent()) {
-@@ -156,152 +156,152 @@ public class VersionUtil {
+@@ -148,154 +148,154 @@ public class VersionUtil {
                  frameSize,
                  splashImage
                  //? <1.21.11 {
@@ -436,9 +400,10 @@ index 3d395bb..2b3f13e 100644
  
      public static int getCloudHeight(ClientLevel level, BlockPos pos) {
          //? if >=1.21.11 {
--        /*return level.environmentAttributes().getValue(EnvironmentAttributes.CLOUD_HEIGHT, pos).intValue();
+-        /*return level.environmentAttributes().getValue(
++        return level.environmentAttributes().getValue(
+                 net.minecraft.world.attribute.EnvironmentAttributes.CLOUD_HEIGHT, pos).intValue();
 -        *///?} else if >=1.21.6 {
-+        return level.environmentAttributes().getValue(EnvironmentAttributes.CLOUD_HEIGHT, pos).intValue();
 +        //?} else if >=1.21.6 {
          /*return level.dimensionType().cloudHeight().isPresent() ? level.dimensionType().cloudHeight().get() : 0;
          *///?} else {
@@ -475,13 +440,13 @@ index 3d395bb..2b3f13e 100644
 -    public static TextureAtlasSprite getSprite(ResourceLocation id) {
 +    public static TextureAtlasSprite getSprite(Identifier id) {
          //? if >= 1.21.9 {
--        /*return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.PARTICLES).getSprite(id);
+-        /*return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES).getSprite(id);
 -        *///?} else {
--        return ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
+-        return ((pigcart.particlerain.mixin.access.ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
 -        //?}
-+        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.PARTICLES).getSprite(id);
++        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES).getSprite(id);
 +        //?} else {
-+        /*return ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
++        /*return ((pigcart.particlerain.mixin.access.ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
 +        *///?}
      }
  
@@ -579,31 +544,68 @@ index 3d395bb..2b3f13e 100644
 +        /*Minecraft.getInstance().gui.getChat().addMessage(Component.literal(message));
 +        *///?}
      }
- }
-diff --git i/src/main/java/pigcart/particlerain/compat/IrisCompat.java w/src/main/java/pigcart/particlerain/compat/IrisCompat.java
-index c864988..6ecf4a0 100644
---- i/src/main/java/pigcart/particlerain/compat/IrisCompat.java
-+++ w/src/main/java/pigcart/particlerain/compat/IrisCompat.java
-@@ -13,7 +13,7 @@ public class IrisCompat {
-         return VersionUtil.isModLoaded("iris");
+ 
+     public static void registerDebugEntry(String id, Supplier<List<String>> lines) {
+@@ -309,11 +309,11 @@ public class VersionUtil {
+                                 DebugGroup.Builder.titleless().build(), lines.get())
+         );
+         *///?} >=1.21.9 {
+-        /*net.minecraft.client.gui.components.debug.DebugScreenEntries.register(getId(id),
++        net.minecraft.client.gui.components.debug.DebugScreenEntries.register(getId(id),
+                 (display, level, clientChunk, serverChunk) ->
+                         display.addToGroup(getId(id), lines.get())
+         );
+-        *///?}
++        //?}
+         //?}
      }
-     //? if >=1.21.9 {
--    /*public static void registerRenderPipelines() {
-+    public static void registerRenderPipelines() {
-         if (irisLoaded()) {
+ }
+diff --git a/src/main/java/pigcart/particlerain/compat/IrisCompat.java b/src/main/java/pigcart/particlerain/compat/IrisCompat.java
+index 6da9558..f0fe3f7 100644
+--- a/src/main/java/pigcart/particlerain/compat/IrisCompat.java
++++ b/src/main/java/pigcart/particlerain/compat/IrisCompat.java
+@@ -15,18 +15,18 @@ public class IrisCompat {
+     }
+     public static void registerRenderPipelines() {
+         //? if >=1.21.9 {
+-        /*if (irisLoaded()) {
++        if (irisLoaded()) {
              IrisApi.getInstance().assignPipeline(
-                     pigcart.particlerain.particle.render.BlendedParticleRenderType.BLENDED_PARTICLE,
-@@ -21,5 +21,5 @@ public class IrisCompat {
+                     //? if >=26.4 {
+-                    /^net.minecraft.client.renderer.pipeline.RenderPipelines.particle(
++                    /*net.minecraft.client.renderer.pipeline.RenderPipelines.particle(
+                             new net.minecraft.client.renderer.pipeline.RenderPipelines.ParticleParameters(
+                                     BlendedParticleRenderType.PIPELINE_VARIANT, null)),
+-                    ^///?} else {
++                    *///?} else {
+                     BlendedParticleRenderType.BLENDED_PARTICLE,
+                     //?}
+                     net.irisshaders.iris.api.v0.IrisProgram.PARTICLES_TRANSLUCENT
              );
          }
+-        *///?}
++        //?}
      }
--    *///?}
-+    //?}
  }
-diff --git i/src/main/java/pigcart/particlerain/config/ConfigResponders.java w/src/main/java/pigcart/particlerain/config/ConfigResponders.java
+diff --git a/src/main/java/pigcart/particlerain/config/ConfigData.java b/src/main/java/pigcart/particlerain/config/ConfigData.java
+index 1a4d995..babdbac 100644
+--- a/src/main/java/pigcart/particlerain/config/ConfigData.java
++++ b/src/main/java/pigcart/particlerain/config/ConfigData.java
+@@ -49,8 +49,8 @@ public class ConfigData {
+         public float tintMix = 0.6F;
+         public boolean dontTintWithShaders = true;
+         //? if fabric && >1.20.1 {
+-        /*public boolean syncRegistries = true;
+-        *///?}
++        public boolean syncRegistries = true;
++        //?}
+         public boolean crossBiomeBorder = false;
+         public boolean useHeightmapTemp = true;
+         public Whitelist.BlockList weatherIgnoreBlocks = new Whitelist.BlockList(true,
+diff --git a/src/main/java/pigcart/particlerain/config/ConfigResponders.java b/src/main/java/pigcart/particlerain/config/ConfigResponders.java
 index 82cc4fd..0ffff04 100644
---- i/src/main/java/pigcart/particlerain/config/ConfigResponders.java
-+++ w/src/main/java/pigcart/particlerain/config/ConfigResponders.java
+--- a/src/main/java/pigcart/particlerain/config/ConfigResponders.java
++++ b/src/main/java/pigcart/particlerain/config/ConfigResponders.java
 @@ -81,7 +81,7 @@ public class ConfigResponders {
      public static class RefreshScreen implements Runnable {
          public void run() {
@@ -613,10 +615,10 @@ index 82cc4fd..0ffff04 100644
          }
      }
  
-diff --git i/src/main/java/pigcart/particlerain/config/ParticleData.java w/src/main/java/pigcart/particlerain/config/ParticleData.java
+diff --git a/src/main/java/pigcart/particlerain/config/ParticleData.java b/src/main/java/pigcart/particlerain/config/ParticleData.java
 index 07c47d9..9afb1d7 100644
---- i/src/main/java/pigcart/particlerain/config/ParticleData.java
-+++ w/src/main/java/pigcart/particlerain/config/ParticleData.java
+--- a/src/main/java/pigcart/particlerain/config/ParticleData.java
++++ b/src/main/java/pigcart/particlerain/config/ParticleData.java
 @@ -23,10 +23,10 @@ import pigcart.particlerain.particle.BlockDisplayParticle;
  import pigcart.particlerain.particle.CustomParticle;
  import pigcart.particlerain.particle.render.BlendedParticleRenderType;
@@ -715,10 +717,10 @@ index 07c47d9..9afb1d7 100644
          //~ }
      }
  
-diff --git i/src/main/java/pigcart/particlerain/config/Whitelist.java w/src/main/java/pigcart/particlerain/config/Whitelist.java
+diff --git a/src/main/java/pigcart/particlerain/config/Whitelist.java b/src/main/java/pigcart/particlerain/config/Whitelist.java
 index 94b1481..a0a359f 100644
---- i/src/main/java/pigcart/particlerain/config/Whitelist.java
-+++ w/src/main/java/pigcart/particlerain/config/Whitelist.java
+--- a/src/main/java/pigcart/particlerain/config/Whitelist.java
++++ b/src/main/java/pigcart/particlerain/config/Whitelist.java
 @@ -4,7 +4,7 @@ import net.minecraft.core.Holder;
  import net.minecraft.core.Registry;
  import net.minecraft.core.registries.Registries;
@@ -759,10 +761,10 @@ index 94b1481..a0a359f 100644
                  boolean hasMatch = (holder.is(id));
                  if (isWhitelist && hasMatch) {
                      return true;
-diff --git i/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java w/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java b/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
 index 7bcaa40..0ad7328 100644
---- i/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
+--- a/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
++++ b/src/main/java/pigcart/particlerain/config/gui/ConfigScreen.java
 @@ -13,8 +13,8 @@ import pigcart.particlerain.ParticleLoader;
  import pigcart.particlerain.config.ConfigManager;
  
@@ -864,10 +866,10 @@ index 7bcaa40..0ad7328 100644
          );
      }
  
-diff --git i/src/main/java/pigcart/particlerain/config/gui/InputWidget.java w/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
-index 5db851b..977e94b 100644
---- i/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/InputWidget.java b/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
+index 2cd35f6..bb57ce6 100644
+--- a/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
++++ b/src/main/java/pigcart/particlerain/config/gui/InputWidget.java
 @@ -3,7 +3,7 @@ package pigcart.particlerain.config.gui;
  import net.minecraft.client.Minecraft;
  import net.minecraft.client.gui.Font;
@@ -877,10 +879,10 @@ index 5db851b..977e94b 100644
  //~}
  import net.minecraft.client.gui.components.EditBox;
  import net.minecraft.network.chat.Component;
-@@ -72,20 +72,20 @@ public class InputWidget extends EditBox {
- 
-     @Override
-     //? >=26.1 {
+@@ -75,20 +75,20 @@ public class InputWidget extends EditBox {
+     /*public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+         super.extractWidgetRenderState(guiGraphics);
+     *///?} >=26.1 {
 -    /*public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
 +    public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
          super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, a);
@@ -904,7 +906,7 @@ index 5db851b..977e94b 100644
          }
          //~}
      }
-@@ -95,11 +95,11 @@ public class InputWidget extends EditBox {
+@@ -98,11 +98,11 @@ public class InputWidget extends EditBox {
      public void setFilter(Pattern pattern) {
          filteredChars = pattern;
          //? <26.1 {
@@ -918,10 +920,10 @@ index 5db851b..977e94b 100644
 +        *///?}
      }
  }
-diff --git i/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java w/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java b/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
 index 2b8f6b3..b857f0d 100644
---- i/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
+--- a/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
++++ b/src/main/java/pigcart/particlerain/config/gui/LabelWidget.java
 @@ -5,13 +5,13 @@ import net.minecraft.client.gui.Font;
  import net.minecraft.client.gui.components.AbstractStringWidget;
  import net.minecraft.network.chat.Component;
@@ -963,10 +965,10 @@ index 2b8f6b3..b857f0d 100644
 +        guiGraphics./*?>=26.1{*/text/*?}else{*//*drawString*//*?}*/(font, component, x, y, 0xFFFFFFFF);
      }
  }
-diff --git i/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java w/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java b/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
 index 566c6a9..a61af01 100644
---- i/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
+--- a/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
++++ b/src/main/java/pigcart/particlerain/config/gui/MainConfigScreen.java
 @@ -53,7 +53,7 @@ public class MainConfigScreen extends ConfigScreen {
                  } else {
                      defaultData = new ParticleData();
@@ -985,10 +987,10 @@ index 566c6a9..a61af01 100644
              // user particles get added when the edit screen is removed
          });
          this.addRow(addButton);
-diff --git i/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java w/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java b/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
 index 0f73dd7..fd49a8e 100644
---- i/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
+--- a/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
++++ b/src/main/java/pigcart/particlerain/config/gui/ParticleEditScreen.java
 @@ -47,7 +47,7 @@ public class ParticleEditScreen extends ConfigScreen {
                  final Object bespokeParticleConfig = field.get(ConfigManager.getConfig());
                  final Object defaultConfig = field.get(ConfigManager.getDefaultConfig());
@@ -998,10 +1000,10 @@ index 0f73dd7..fd49a8e 100644
                                  this,
                                  bespokeParticleConfig,
                                  defaultConfig,
-diff --git i/src/main/java/pigcart/particlerain/config/gui/WidgetList.java w/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
-index 9dc6fe8..d61d9e5 100644
---- i/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/WidgetList.java b/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
+index d0e707e..2e657be 100644
+--- a/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
++++ b/src/main/java/pigcart/particlerain/config/gui/WidgetList.java
 @@ -10,13 +10,13 @@ import net.minecraft.client.gui.components.ContainerObjectSelectionList;
  import net.minecraft.client.gui.components.events.GuiEventListener;
  import net.minecraft.client.gui.narration.NarratableEntry;
@@ -1031,10 +1033,10 @@ index 9dc6fe8..d61d9e5 100644
  
      protected static class Row extends Entry<Row> {
          private final List<AbstractWidget> widgets;
-@@ -42,27 +42,27 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
+@@ -47,27 +47,27 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
+             renderEntryWidgets(guiGraphics, this.getContentY(), -1, -1, -1);
          }
- 
-         //? >=26.1 {
+         *///?} >=26.1 {
 -        /*@Override
 +        @Override
          public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
@@ -1061,15 +1063,15 @@ index 9dc6fe8..d61d9e5 100644
              for (AbstractWidget widget : this.widgets) {
                  widget.setY(contentY);
                  widget.setX(((AbstractWidgetAccess)widget).pigcart$getOffset() + padding);
--                widget./*?>=26.1{*//*extractRenderState*//*?}else{*/render/*?}*/(guiGraphics, mouseX, mouseY, partialTick);
-+                widget./*?>=26.1{*/extractRenderState/*?}else{*//*render*//*?}*/(guiGraphics, mouseX, mouseY, partialTick);
+-                widget./*?>=26.1{*//*extractRenderState*//*?}else{*/render/*?}*/(guiGraphics/*?<26.4 {*/, mouseX, mouseY, partialTick/*?}*/);
++                widget./*?>=26.1{*/extractRenderState/*?}else{*//*render*//*?}*/(guiGraphics/*?<26.4 {*/, mouseX, mouseY, partialTick/*?}*/);
              }
          }
  
-diff --git i/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java w/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
+diff --git a/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java b/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
 index 0d06afd..8187682 100644
---- i/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
-+++ w/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
+--- a/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
++++ b/src/main/java/pigcart/particlerain/config/gui/WidgetUtil.java
 @@ -46,10 +46,10 @@ public class WidgetUtil {
          return new CycleButton.Builder<>(
                  valueFormatter
@@ -1136,10 +1138,10 @@ index 0d06afd..8187682 100644
                                      screen,
                                      currentValue,
                                      defaultValue,
-diff --git i/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java w/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
-index de0f242..713159a 100644
---- i/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
-+++ w/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
+diff --git a/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java b/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
+index 5474363..3a66ff8 100644
+--- a/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
++++ b/src/main/java/pigcart/particlerain/loaders/fabric/FabricEntrypoint.java
 @@ -5,7 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
  import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
  import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -1158,16 +1160,7 @@ index de0f242..713159a 100644
  import net.minecraft.server.packs.PackType;
  import net.minecraft.server.packs.resources.ResourceManager;
  import pigcart.particlerain.ParticleRain;
-@@ -28,7 +28,7 @@ public class FabricEntrypoint implements ClientModInitializer {
-         //TODO
-         ParticleRain.STREAK = registerParticle("streak");
-         //~ if >=26.1 ParticleFactoryRegistry -> ParticleProviderRegistry
--        ParticleFactoryRegistry.getInstance().register(ParticleRain.STREAK, StreakParticle.Provider::new);
-+        ParticleProviderRegistry.getInstance().register(ParticleRain.STREAK, StreakParticle.Provider::new);
- 
-         ParticleRain.onInitializeClient();
- 
-@@ -44,7 +44,7 @@ public class FabricEntrypoint implements ClientModInitializer {
+@@ -39,7 +39,7 @@ public class FabricEntrypoint implements ClientModInitializer {
              }
  
              @Override
@@ -1176,11 +1169,11 @@ index de0f242..713159a 100644
                  return VersionUtil.getId("reload");
              }
          });
-diff --git i/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java w/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
-index a299741..31cf4f0 100644
---- i/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
-+++ w/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
-@@ -55,16 +55,16 @@ public class NeoforgeEntrypoint {
+diff --git a/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java b/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
+index f77c75a..a0736ce 100644
+--- a/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
++++ b/src/main/java/pigcart/particlerain/loaders/neoforge/NeoforgeEntrypoint.java
+@@ -37,16 +37,16 @@ public class NeoforgeEntrypoint {
  
      public static void onRegisterReloadListeners(
              //? >=1.21.4 {
@@ -1205,7 +1198,7 @@ index a299741..31cf4f0 100644
              new SimplePreparableReloadListener<>() {
                  @Override
                  protected Object prepare(ResourceManager resourceManager, ProfilerFiller profilerFiller) {
-@@ -79,7 +79,7 @@ public class NeoforgeEntrypoint {
+@@ -61,7 +61,7 @@ public class NeoforgeEntrypoint {
  
      public NeoforgeEntrypoint(IEventBus eventBus) {
          //~ if >=1.21.9 'dist' -> 'getDist()'
@@ -1214,10 +1207,10 @@ index a299741..31cf4f0 100644
  
          NeoForge.EVENT_BUS.addListener(NeoforgeEntrypoint::onTick);
          NeoForge.EVENT_BUS.addListener(NeoforgeEntrypoint::onRegisterCommands);
-diff --git i/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java w/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java b/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
 index 3da9149..1140473 100644
---- i/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/WeatherDataMixin.java
 @@ -8,16 +8,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  import pigcart.particlerain.ParticleRain;
  import pigcart.particlerain.ParticleSpawner;
@@ -1243,10 +1236,10 @@ index 3da9149..1140473 100644
  public abstract class WeatherDataMixin {
  
      @Shadow
-diff --git i/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java w/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java b/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
 index 5c624b0..51fd989 100644
---- i/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
-+++ w/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
+--- a/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
++++ b/src/main/java/pigcart/particlerain/mixin/access/ClientLevelAccessor.java
 @@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
  public interface ClientLevelAccessor {
  
@@ -1257,10 +1250,10 @@ index 5c624b0..51fd989 100644
 -    //?}
 +    *///?}
  }
-diff --git i/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java w/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java b/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
 index e0edbc6..80f5393 100644
---- i/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
-+++ w/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
+--- a/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
++++ b/src/main/java/pigcart/particlerain/mixin/access/DisplayAccessor.java
 @@ -12,16 +12,16 @@ public interface DisplayAccessor {
      void callSetTransformation(Transformation transformation);
  
@@ -1282,10 +1275,10 @@ index e0edbc6..80f5393 100644
 +    //?}
  
  }
-diff --git i/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java w/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java b/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
 index 049d347..c0eb225 100644
---- i/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
-+++ w/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
+--- a/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
++++ b/src/main/java/pigcart/particlerain/mixin/access/ParticleEngineAccessor.java
 @@ -10,9 +10,9 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
  public interface ParticleEngineAccessor {
  
@@ -1298,10 +1291,10 @@ index 049d347..c0eb225 100644
  
      @Invoker
      void callClearParticles();
-diff --git i/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java w/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java b/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
 index 6e2223c..148f946 100644
---- i/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
-+++ w/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
+--- a/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
++++ b/src/main/java/pigcart/particlerain/mixin/access/SingleQuadParticleAccessor.java
 @@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.gen.Invoker;
  public interface SingleQuadParticleAccessor {
  
@@ -1315,10 +1308,10 @@ index 6e2223c..148f946 100644
      *///?}
 +    //?}
  }
-diff --git i/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java w/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java b/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
 index 035b2c5..3566049 100644
---- i/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/fabric/RegistrySyncManagerMixin.java
 @@ -1,6 +1,6 @@
  //? if fabric && >1.20.1 {
  
@@ -1335,10 +1328,10 @@ index 035b2c5..3566049 100644
 \ No newline at end of file
 +//?}
 \ No newline at end of file
-diff --git i/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java w/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java b/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
 index df670d9..d111c7f 100644
---- i/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/render/ClientLevelMixin.java
 @@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  import pigcart.particlerain.ParticleSpawner;
  
@@ -1373,10 +1366,10 @@ index df670d9..d111c7f 100644
 -    *///?}
 +    //?}
  }
-diff --git i/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java w/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java b/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
 index 9bfd0be..05b05f0 100644
---- i/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/render/ParticleEngineMixin.java
 @@ -35,14 +35,14 @@ public class ParticleEngineMixin {
      }
  
@@ -1402,10 +1395,10 @@ index 9bfd0be..05b05f0 100644
 -    //?}
 +    *///?}
  }
-diff --git i/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java w/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java b/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
 index 4d3ec62..e9e37cf 100644
---- i/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/render/SpriteLoaderMixin.java
 @@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.NativeImage;
  import net.minecraft.client.renderer.texture.SpriteContents;
  import net.minecraft.client.renderer.texture.SpriteLoader;
@@ -1424,10 +1417,10 @@ index 4d3ec62..e9e37cf 100644
  
      @Unique
      List<SpriteContents> spriteContentsList;
-diff --git i/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java w/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java b/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
 index 3275bbf..c961082 100644
---- i/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/render/WeatherEffectRendererMixin.java
 @@ -1,7 +1,7 @@
  package pigcart.particlerain.mixin.render;
  
@@ -1524,10 +1517,10 @@ index 3275bbf..c961082 100644
 \ No newline at end of file
 +*///?}
 \ No newline at end of file
-diff --git i/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java w/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java b/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
 index e0324f3..e8a234d 100644
---- i/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/tint/DripParticleMixin.java
 @@ -12,7 +12,7 @@ import pigcart.particlerain.TextureUtil;
  import pigcart.particlerain.config.ConfigManager;
  
@@ -1554,10 +1547,10 @@ index e0324f3..e8a234d 100644
  }
 -//?}
 +*///?}
-diff --git i/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java w/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java b/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
 index 4c30510..1c1e11f 100644
---- i/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/tint/TextureSheetParticleMixin.java
 @@ -1,5 +1,5 @@
  //? if <1.21.9 {
 -package pigcart.particlerain.mixin.tint;
@@ -1571,10 +1564,10 @@ index 4c30510..1c1e11f 100644
  }
 -//?}
 +*///?}
-diff --git i/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java w/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
+diff --git a/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java b/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
 index 8c98da6..be0500f 100644
---- i/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
-+++ w/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
+--- a/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
++++ b/src/main/java/pigcart/particlerain/mixin/tint/WaterDropParticleMixin.java
 @@ -11,17 +11,17 @@ import pigcart.particlerain.VersionUtil;
  import pigcart.particlerain.TextureUtil;
  import pigcart.particlerain.config.ConfigManager;
@@ -1618,10 +1611,10 @@ index 8c98da6..be0500f 100644
  
          if (ConfigManager.getConfig().compat.waterTint) {
              try {
-diff --git i/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java w/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
+diff --git a/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java b/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
 index de4dbe6..01a75f3 100644
---- i/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
-+++ w/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
+--- a/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
++++ b/src/main/java/pigcart/particlerain/particle/BlockDisplayParticle.java
 @@ -4,7 +4,7 @@ import com.mojang.math.Transformation;
  import net.minecraft.client.Camera;
  import net.minecraft.client.multiplayer.ClientLevel;
@@ -1701,10 +1694,10 @@ index de4dbe6..01a75f3 100644
      }
  
      public static void clearAll() {
-diff --git i/src/main/java/pigcart/particlerain/particle/CustomParticle.java w/src/main/java/pigcart/particlerain/particle/CustomParticle.java
-index b8dc522..3c5a546 100644
---- i/src/main/java/pigcart/particlerain/particle/CustomParticle.java
-+++ w/src/main/java/pigcart/particlerain/particle/CustomParticle.java
+diff --git a/src/main/java/pigcart/particlerain/particle/CustomParticle.java b/src/main/java/pigcart/particlerain/particle/CustomParticle.java
+index 60ea355..023c4de 100644
+--- a/src/main/java/pigcart/particlerain/particle/CustomParticle.java
++++ b/src/main/java/pigcart/particlerain/particle/CustomParticle.java
 @@ -17,16 +17,16 @@ import net.minecraft.world.phys.Vec3;
  import org.joml.*;
  import org.joml.Math;
@@ -1740,7 +1733,7 @@ index b8dc522..3c5a546 100644
          if (distance > data.spawnPos.renderDistance() + 0.5) {
              remove();
          }
-@@ -162,7 +162,7 @@ public class CustomParticle extends WeatherParticle {
+@@ -167,7 +167,7 @@ public class CustomParticle extends WeatherParticle {
      }
      private static final float QUARTER_PI = 0.7853982f;
      private float getPitchAngleToCamera() {
@@ -1749,7 +1742,7 @@ index b8dc522..3c5a546 100644
          float offsetX = (float) (this.x - camPos.x());
          float offsetY = (float) (this.y - camPos.y());
          float offsetZ = (float) (this.z - camPos.z());
-@@ -187,7 +187,7 @@ public class CustomParticle extends WeatherParticle {
+@@ -192,7 +192,7 @@ public class CustomParticle extends WeatherParticle {
          }
  
          BlockState state = level.getBlockState(pos);
@@ -1758,7 +1751,7 @@ index b8dc522..3c5a546 100644
          boolean isInFluid = !level.getFluidState(pos).isEmpty();
  
          if (!ignoresBlock || isInFluid) {
-@@ -211,7 +211,7 @@ public class CustomParticle extends WeatherParticle {
+@@ -216,7 +216,7 @@ public class CustomParticle extends WeatherParticle {
      public void onCollision(BlockHitResult hitResult) {
  
          BlockState state = level.getBlockState(hitResult.getBlockPos());
@@ -1767,7 +1760,7 @@ index b8dc522..3c5a546 100644
              return;
          }
  
-@@ -253,23 +253,23 @@ public class CustomParticle extends WeatherParticle {
+@@ -258,23 +258,23 @@ public class CustomParticle extends WeatherParticle {
  
      @Override
      //? if >=1.21.9 {
@@ -1797,7 +1790,7 @@ index b8dc522..3c5a546 100644
          Vec3 camPos = VersionUtil.camPos(camera);
          float offsetX = (float) (Mth.lerp(tickPercent, this.xo, this.x) - camPos.x());
          float offsetY = (float) (Mth.lerp(tickPercent, this.yo, this.y) - camPos.y());
-@@ -282,18 +282,18 @@ public class CustomParticle extends WeatherParticle {
+@@ -287,18 +287,18 @@ public class CustomParticle extends WeatherParticle {
          this.renderRotatedQuad(h, quaternion, offsetX, offsetY, offsetZ, tickPercent);
      }
  
@@ -1819,7 +1812,7 @@ index b8dc522..3c5a546 100644
          Vec3 camPos = VersionUtil.camPos(camera);
          float offsetX = (float) (Mth.lerp(tickPercent, this.xo, this.x) - camPos.x());
          float offsetY = (float) (Mth.lerp(tickPercent, this.yo, this.y) - camPos.y());
-@@ -330,7 +330,7 @@ public class CustomParticle extends WeatherParticle {
+@@ -335,7 +335,7 @@ public class CustomParticle extends WeatherParticle {
          return Float.isFinite(length) && length > 1.0e-20F ? axis.normalize() : axis.set(1, 0, 0);
      }
  
@@ -1828,7 +1821,7 @@ index b8dc522..3c5a546 100644
          Vec3 camPos = VersionUtil.camPos(camera);
          float offsetX = (float) (Mth.lerp(tickPercent, this.xo, this.x) - camPos.x());
          float offsetY = (float) (Mth.lerp(tickPercent, this.yo, this.y) - camPos.y());
-@@ -339,12 +339,12 @@ public class CustomParticle extends WeatherParticle {
+@@ -344,12 +344,12 @@ public class CustomParticle extends WeatherParticle {
          Quaternionf quaternion = new Quaternionf(camera.rotation());
          if (roll != 0) quaternion.rotateZ(Mth.lerp(tickPercent, oRoll, roll));
          //? if <= 1.20.1 {
@@ -1844,7 +1837,7 @@ index b8dc522..3c5a546 100644
          Vec3 camPos = VersionUtil.camPos(camera);
          float offsetX = (float) (Mth.lerp(tickPercent, this.xo, this.x) - camPos.x());
          float offsetY = (float) (Mth.lerp(tickPercent, this.yo, this.y) - camPos.y());
-@@ -356,12 +356,12 @@ public class CustomParticle extends WeatherParticle {
+@@ -361,12 +361,12 @@ public class CustomParticle extends WeatherParticle {
          this.renderRotatedQuad(h, quaternion, offsetX, offsetY, offsetZ, tickPercent);
      }
  
@@ -1861,7 +1854,7 @@ index b8dc522..3c5a546 100644
          float u0 = this.getU0();
          float u1 = this.getU1();
          float v0 = this.getV0();
-@@ -371,27 +371,27 @@ public class CustomParticle extends WeatherParticle {
+@@ -376,27 +376,27 @@ public class CustomParticle extends WeatherParticle {
          this.renderVertex(h, quaternion, x, y, z,  1.0F,  squish, size, u1, v0, color);
          this.renderVertex(h, quaternion, x, y, z, -1.0F,  squish, size, u0, v0, color);
          this.renderVertex(h, quaternion, x, y, z, -1.0F, -squish, size, u0, v1, color);
@@ -1898,7 +1891,7 @@ index b8dc522..3c5a546 100644
  
      // TODO complex particle type provider
      public static class Provider implements ParticleProvider<SimpleParticleType> {
-@@ -401,7 +401,7 @@ public class CustomParticle extends WeatherParticle {
+@@ -406,7 +406,7 @@ public class CustomParticle extends WeatherParticle {
              this.data = data;
          }
  
@@ -1907,32 +1900,31 @@ index b8dc522..3c5a546 100644
              // grab latest particle options before spawning particle
              data = ParticleLoader.particles.get(data.id);
              return new CustomParticle(level, x, y, z, data);
-diff --git i/src/main/java/pigcart/particlerain/particle/StreakParticle.java w/src/main/java/pigcart/particlerain/particle/StreakParticle.java
-index 9522f25..d47a7ee 100644
---- i/src/main/java/pigcart/particlerain/particle/StreakParticle.java
-+++ w/src/main/java/pigcart/particlerain/particle/StreakParticle.java
-@@ -18,9 +18,9 @@ import pigcart.particlerain.VersionUtil;
- import pigcart.particlerain.TextureUtil;
- import pigcart.particlerain.config.Whitelist;
+diff --git a/src/main/java/pigcart/particlerain/particle/StreakParticle.java b/src/main/java/pigcart/particlerain/particle/StreakParticle.java
+index 36de236..0aa232b 100644
+--- a/src/main/java/pigcart/particlerain/particle/StreakParticle.java
++++ b/src/main/java/pigcart/particlerain/particle/StreakParticle.java
+@@ -16,8 +16,8 @@ import org.joml.*;
+ import pigcart.particlerain.VersionUtil;
+ import pigcart.particlerain.config.ParticleData;
  //? if >=1.21.9 {
 -/*import net.minecraft.client.renderer.state./^?>=26.1{^//^level.^//^?}^/QuadParticleRenderState;
-+import net.minecraft.client.renderer.state./*?>=26.1{*/level./*?}*/QuadParticleRenderState;
- import net.minecraft.util.RandomSource;
 -*///?}
++import net.minecraft.client.renderer.state./*?>=26.1{*/level./*?}*/QuadParticleRenderState;
 +//?}
  
- import static pigcart.particlerain.config.ConfigManager.getConfig;
  
-@@ -69,7 +69,7 @@ public class StreakParticle extends WeatherParticle {
+ public class StreakParticle extends CustomParticle {
+@@ -65,7 +65,7 @@ public class StreakParticle extends CustomParticle {
                  Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.DRIPPING_WATER, x, y - 0.05, z, 0, 0, 0);
                  doCollisionAnim = true;
              }
--        } else if (!blockList.contains(stateBehind.getBlockHolder()) || !fluidState.isEmpty()) {
-+        } else if (!blockList.contains(stateBehind.typeHolder()) || !fluidState.isEmpty()) {
+-        } else if (!data.blockList.contains(stateBehind.getBlockHolder()) || !fluidState.isEmpty()) {
++        } else if (!data.blockList.contains(stateBehind.typeHolder()) || !fluidState.isEmpty()) {
              doCollisionAnim = true;
          }
      }
-@@ -83,7 +83,7 @@ public class StreakParticle extends WeatherParticle {
+@@ -88,7 +88,7 @@ public class StreakParticle extends CustomParticle {
      }
  
      @Override
@@ -1941,19 +1933,10 @@ index 9522f25..d47a7ee 100644
          Vec3 camPos = VersionUtil.camPos(camera);
          float x = (float) (Mth.lerp(f, this.xo, this.x) - camPos.x());
          float y = (float) (Mth.lerp(f, this.yo, this.y) - camPos.y());
-@@ -103,7 +103,7 @@ public class StreakParticle extends WeatherParticle {
-         }
- 
-         @Override
--        public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ/*? if >=1.21.9 {*//*, RandomSource random*//*?}*/) {
-+        public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ/*? if >=1.21.9 {*/, RandomSource random/*?}*/) {
-             return new StreakParticle(level, x, y, z, Direction.getRandom(level.getRandom()), new Whitelist.BlockList());
-         }
-     }
-diff --git i/src/main/java/pigcart/particlerain/particle/WeatherParticle.java w/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
-index 3cdd09b..5c94d87 100644
---- i/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
-+++ w/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
+diff --git a/src/main/java/pigcart/particlerain/particle/WeatherParticle.java b/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
+index 5343535..27d4f3c 100644
+--- a/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
++++ b/src/main/java/pigcart/particlerain/particle/WeatherParticle.java
 @@ -1,13 +1,13 @@
  package pigcart.particlerain.particle;
  
@@ -2006,7 +1989,7 @@ index 3cdd09b..5c94d87 100644
          return ParticleData.RenderType.TRANSLUCENT.get();
      }
  
-@@ -95,7 +95,7 @@ public abstract class WeatherParticle extends /*? if >=1.21.9 {*/ /*SingleQuadPa
+@@ -99,7 +99,7 @@ public abstract class WeatherParticle extends /*? if >=1.21.9 {*/ /*SingleQuadPa
      }
  
      //? if <=1.20.1 {
@@ -2015,7 +1998,7 @@ index 3cdd09b..5c94d87 100644
          quaternionf.rotateY(Mth.PI);
          float size = this.getQuadSize(tickPercent);
          float u0 = this.getU0();
-@@ -123,9 +123,9 @@ public abstract class WeatherParticle extends /*? if >=1.21.9 {*/ /*SingleQuadPa
+@@ -127,9 +127,9 @@ public abstract class WeatherParticle extends /*? if >=1.21.9 {*/ /*SingleQuadPa
          vertexConsumer.vertex(vector3fs[3].x(), vector3fs[3].y(), vector3fs[3].z()).uv(u0, v1).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(lightColor).endVertex();
  
      }
@@ -2029,29 +2012,29 @@ index 3cdd09b..5c94d87 100644
 +    //?}
  }
 \ No newline at end of file
-diff --git i/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java w/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
-index 80cb5f4..90d9204 100644
---- i/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
-+++ w/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
-@@ -1,7 +1,7 @@
- package pigcart.particlerain.particle.render;
- 
- //? if >=26.3 {
+diff --git a/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java b/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
+index dfbaa7c..2c8a267 100644
+--- a/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
++++ b/src/main/java/pigcart/particlerain/particle/render/BlendedParticleRenderType.java
+@@ -29,7 +29,7 @@ public class BlendedParticleRenderType {
+             );
+ }
+ *///?} elif >=26.3 {
 -/*import com.mojang.renderpearl.api.pipeline.*;
 +import com.mojang.renderpearl.api.pipeline.*;
  import net.minecraft.client.particle.SingleQuadParticle;
  import net.minecraft.client.renderer.RenderPipelines;
  import net.minecraft.client.renderer.texture.TextureAtlas;
-@@ -21,7 +21,7 @@ public class BlendedParticleRenderType {
+@@ -49,7 +49,7 @@ public class BlendedParticleRenderType {
      public static final SingleQuadParticle.Layer INSTANCE =
              new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, BLENDED_PARTICLE, RenderPipelines.OIT_PARTICLE);
  }
--*///?} else if >=1.21.9 {
-+//?} else if >=1.21.9 {
+-*///?} elif >=1.21.9 {
++//?} elif >=1.21.9 {
  /*import com.mojang.blaze3d.pipeline.BlendFunction;
  import com.mojang.blaze3d.pipeline.RenderPipeline;
  import net.minecraft.client.particle.SingleQuadParticle;
-@@ -37,15 +37,15 @@ public class BlendedParticleRenderType {
+@@ -65,15 +65,15 @@ public class BlendedParticleRenderType {
              RenderPipeline.builder(PARTICLE_SNIPPET)
                      .withLocation(VersionUtil.getId("pipeline/particle_blended"))
                      //? >=26.1 {
@@ -2071,7 +2054,7 @@ index 80cb5f4..90d9204 100644
                      .build()
      );
      public static final SingleQuadParticle.Layer INSTANCE =
-@@ -78,7 +78,7 @@ public class BlendedParticleRenderType {
+@@ -106,7 +106,7 @@ public class BlendedParticleRenderType {
      };
  }
  *///?} else if 1.20.1 {
@@ -2080,7 +2063,7 @@ index 80cb5f4..90d9204 100644
  import com.mojang.blaze3d.vertex.BufferBuilder;
  import com.mojang.blaze3d.vertex.DefaultVertexFormat;
  import com.mojang.blaze3d.vertex.Tesselator;
-@@ -111,4 +111,4 @@ public class BlendedParticleRenderType {
+@@ -139,4 +139,4 @@ public class BlendedParticleRenderType {
          }
      };
  }
@@ -2088,10 +2071,10 @@ index 80cb5f4..90d9204 100644
 \ No newline at end of file
 +*///?}
 \ No newline at end of file
-diff --git i/src/main/resources/META-INF/accesstransformer.cfg w/src/main/resources/META-INF/accesstransformer.cfg
+diff --git a/src/main/resources/META-INF/accesstransformer.cfg b/src/main/resources/META-INF/accesstransformer.cfg
 index 5f96e56..7b505cd 100644
---- i/src/main/resources/META-INF/accesstransformer.cfg
-+++ w/src/main/resources/META-INF/accesstransformer.cfg
+--- a/src/main/resources/META-INF/accesstransformer.cfg
++++ b/src/main/resources/META-INF/accesstransformer.cfg
 @@ -1,5 +1,5 @@
  public net.minecraft.client.gui.components.EditBox value
  public net.minecraft.client.gui.components.EditBox f_94093_ # forge 1.20 uses srg still
@@ -2100,10 +2083,10 @@ index 5f96e56..7b505cd 100644
  public net.minecraft.client.renderer.RenderPipelines register(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;
  public net.minecraft.client.renderer.RenderPipelines register(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/RenderPipeline; # >=26.3
 \ No newline at end of file
-diff --git i/src/main/resources/assets/particlerain/particles.json w/src/main/resources/assets/particlerain/particles.json
-index c488619..7f627a2 100644
---- i/src/main/resources/assets/particlerain/particles.json
-+++ w/src/main/resources/assets/particlerain/particles.json
+diff --git a/src/main/resources/assets/particlerain/particles.json b/src/main/resources/assets/particlerain/particles.json
+index c30ac80..32d9ef5 100644
+--- a/src/main/resources/assets/particlerain/particles.json
++++ b/src/main/resources/assets/particlerain/particles.json
 @@ -103,7 +103,7 @@
      },
      "biomeList": {
@@ -2122,7 +2105,7 @@ index c488619..7f627a2 100644
        ],
        "isWhitelist": true
      },
-@@ -250,7 +250,7 @@
+@@ -257,7 +257,7 @@
      },
      "biomeList": {
        "entries": [
@@ -2131,7 +2114,7 @@ index c488619..7f627a2 100644
        ],
        "isWhitelist": true
      },
-@@ -424,7 +424,7 @@
+@@ -431,7 +431,7 @@
      },
      "biomeList": {
        "entries": [
@@ -2140,13 +2123,17 @@ index c488619..7f627a2 100644
        ],
        "isWhitelist": true
      },
-diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
-index 3aa6868..e41abbe 100644
---- i/stonecutter.gradle.kts
-+++ w/stonecutter.gradle.kts
-@@ -5,7 +5,7 @@ plugins {
-     id("fabric-loom") version "1.18-SNAPSHOT" apply false
-     id("net.neoforged.moddev") version "2.0.148" apply false
+diff --git a/stonecutter.gradle.kts b/stonecutter.gradle.kts
+index 073769c..759f4ce 100644
+--- a/stonecutter.gradle.kts
++++ b/stonecutter.gradle.kts
+@@ -1,11 +1,9 @@
+ plugins {
+     id("dev.kikugie.stonecutter")
+     id("co.uzzu.dotenv.gradle") version "4.0.0"
+-    id("net.fabricmc.fabric-loom-remap") version "1.17-SNAPSHOT" apply false
+     id("fabric-loom") version "1.19-SNAPSHOT" apply false
+-    id("net.neoforged.moddev") version "2.0.148" apply false
  }
 -stonecutter active "1.20.1-fabric"
 +stonecutter active "26.3-fabric"

@@ -9,12 +9,12 @@
 
   versions."26.3" = {
     common = {
-      version = "1.4.1+mc26.3";
+      version = "1.5.0+mc26.3";
       src = fetchFromGitHub {
         owner = "ceeden";
         repo = "betterblockentities";
-        tag = "mc26.3-1.4.1";
-        hash = "sha256-RBOH2Z0kIBHfrUtKldEyiT+3vnVs9dU8hdTcQfg7JKc=";
+        tag = "mc26.3-1.5.0";
+        hash = "sha256-M+X45rqK8voSpnyWvaISyt4nR9qOTqC3su6zD2QmD7s=";
       };
     };
 

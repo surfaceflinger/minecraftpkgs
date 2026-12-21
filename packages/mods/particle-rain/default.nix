@@ -13,18 +13,17 @@
 
   versions."26.3" = {
     common = {
-      version = "4.0.4";
+      version = "4.0.5";
       src = fetchFromGitHub {
         owner = "PigCart";
         repo = "particle-rain";
-        tag = "v4.0.4";
-        hash = "sha256-20MBzORVMv0yveVoCey28tv4ROXsTGPk39Q1wCVSyNY=";
+        tag = "v4.0.5";
+        hash = "sha256-NlInjZ2FNw6GaflHRSQuz5KwRvx1a2IqBx9pDDzimNs=";
       };
     };
 
     loaders = {
       fabric = {
-        gradle = gradle_9_7;
         gradleInstallFlags = [ ":26.3-fabric:assemble" ];
         postConfigureExtra = ''
           if [ -f stonecutter.gradle.kts ]; then

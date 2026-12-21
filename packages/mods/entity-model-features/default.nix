@@ -14,8 +14,8 @@ let
   src = fetchFromGitHub {
     owner = "Traben-0";
     repo = "Entity_Model_Features";
-    tag = "v3.3.16";
-    hash = "sha256-I1csTsJ6gtXv3jQ6XCOz9Z63uGhHBy8CoO8XOle0Jbg=";
+    tag = "v3.3.17";
+    hash = "sha256-t2f03GYzYSHlaAxus0YTbvs5GXYrJuwWKRC27iJjVtw=";
   };
 
   essentialLoomCache = ''
@@ -47,7 +47,7 @@ in
   };
 
   versions."26.3" = {
-    common.version = "3.3.16";
+    common.version = "3.3.17";
 
     loaders = {
       fabric = {
@@ -55,6 +55,7 @@ in
         gradle = gradle_9_4;
         gradleInstallFlags = [ ":26.3-fabric:build" ];
         gradleFlags = [
+          "--no-configuration-cache"
           "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
           "-Porg.gradle.java.installations.auto-detect=false"
         ];
@@ -71,6 +72,7 @@ in
         gradle = gradle_9_4;
         gradleInstallFlags = [ ":26.3-neoforge:build" ];
         gradleFlags = [
+          "--no-configuration-cache"
           "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
           "-Porg.gradle.java.installations.auto-detect=false"
         ];

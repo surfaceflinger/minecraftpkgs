@@ -10,12 +10,12 @@
   };
 
   versions."26.3".loaders.fabric = {
-    version = "0.169.4+26.3";
+    version = "0.170.0+26.3";
     src = fetchFromGitHub {
       owner = "FabricMC";
       repo = "fabric-api";
-      tag = "0.169.4+26.3";
-      hash = "sha256-yz6OP5HYdC6DMFtlTyQkeWHxosgMs0mFaDCDBSPB2zc=";
+      tag = "0.170.0+26.3";
+      hash = "sha256-ZIzU6YG84kIv3TSGNpnJtcSbVKE1AwdNrg5cF5k5WvQ=";
     };
     postInstall = ''
       mkdir -p $out/share/java

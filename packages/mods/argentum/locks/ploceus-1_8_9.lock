@@ -57,16 +57,6 @@
       "hash": "sha256-rGnZ8lQmDK6rOZjqrWDzVVmcJRIeGVFWv9/8ijVfxr0="
     }
   },
-  "com.google.code.gson:gson:2.10.1": {
-    "gson-2.10.1.jar": {
-      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
-      "hash": "sha256-QkHBSncnw0/uplB+yAExij1KkPBw5FJWgQefuU7kxZM="
-    },
-    "gson-2.10.1.pom": {
-      "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom",
-      "hash": "sha256-0rEVY09cCF20ucn/wmWOieIx/b++IkISGhzZXU2Ujdc="
-    }
-  },
   "com.google.code.gson:gson-parent:2.14.0": {
     "gson-parent-2.14.0.pom": {
       "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson-parent/2.14.0/gson-parent-2.14.0.pom",
@@ -83,12 +73,6 @@
     "gson-parent-2.10.pom": {
       "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.10/gson-parent-2.10.pom",
       "hash": "sha256-+1OsCwbBkRbKYaw0S03+inwpzE+Bs1POiJSTpQOQBPs="
-    }
-  },
-  "com.google.code.gson:gson-parent:2.10.1": {
-    "gson-parent-2.10.1.pom": {
-      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.10.1/gson-parent-2.10.1.pom",
-      "hash": "sha256-QkjgiCQmxhUYI4XWCGw+8yYudplXGJ4pMGKAuFSCuDM="
     }
   },
   "com.google.errorprone:error_prone_annotations:2.48.0": {
@@ -257,46 +241,46 @@
       "hash": "sha256-RbeGmbrZIy2Jnw7oVRPB+u0vlUWuJeZaterkyCyy11M="
     }
   },
-  "com.ventooth:swansong-gl:1.3.6-149-g7ca245e": {
-    "swansong-gl-1.3.6-149-g7ca245e.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-149-g7ca245e/swansong-gl-1.3.6-149-g7ca245e.jar",
-      "hash": "sha256-nzMjpCINtTSXCM6EOiCQ2cfMJ+vTbPxaDgX2XCh5q3w="
+  "com.ventooth:swansong-gl:1.3.6-175-gec54224": {
+    "swansong-gl-1.3.6-175-gec54224.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.jar",
+      "hash": "sha256-wHgSSL70eAj6tPZ1lwmulFALdKziBOCccwiomx/Fcnc="
     },
-    "swansong-gl-1.3.6-149-g7ca245e.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-149-g7ca245e/swansong-gl-1.3.6-149-g7ca245e.module",
-      "hash": "sha256-sb1ZvqPWtLZwubDyPMxn+j8nUcw9fZkOEk8uAAj3ZVc="
+    "swansong-gl-1.3.6-175-gec54224.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.module",
+      "hash": "sha256-b1+uQIKiV/QRdXnY+yt5sFjNb4RfZ97C7KUTpM3MjxU="
     },
-    "swansong-gl-1.3.6-149-g7ca245e.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-149-g7ca245e/swansong-gl-1.3.6-149-g7ca245e.pom",
-      "hash": "sha256-aPYNanK8zUdwk8NAOr4nH2WC4NZIazJ/+CBnQ+XceDs="
+    "swansong-gl-1.3.6-175-gec54224.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.pom",
+      "hash": "sha256-O14O1jokpwlvvhhU+AzoqvYi8Vn8OyKsOiQa6J64ofs="
     }
   },
-  "com.ventooth:swansong-shaderpack:1.3.6-149-g7ca245e": {
-    "swansong-shaderpack-1.3.6-149-g7ca245e.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-149-g7ca245e/swansong-shaderpack-1.3.6-149-g7ca245e.jar",
-      "hash": "sha256-FH6dst6Y2iX1QanVXpFIA8jXV2Flu+SFxOhUmw9l/VE="
+  "com.ventooth:swansong-shaderpack:1.3.6-175-gec54224": {
+    "swansong-shaderpack-1.3.6-175-gec54224.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.jar",
+      "hash": "sha256-onvNzwW6jys5PRfIvmkQvrTbP6QUd9o6ZP7oVr00xXk="
     },
-    "swansong-shaderpack-1.3.6-149-g7ca245e.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-149-g7ca245e/swansong-shaderpack-1.3.6-149-g7ca245e.module",
-      "hash": "sha256-dMkx+c1rhe/z5QjsIxsim/H7n2gAC5NUyMLNKRRYX64="
+    "swansong-shaderpack-1.3.6-175-gec54224.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.module",
+      "hash": "sha256-JL0plWyzE/hNv+onPAgvv1hkTos7E7l69DpzH+EYO9Q="
     },
-    "swansong-shaderpack-1.3.6-149-g7ca245e.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-149-g7ca245e/swansong-shaderpack-1.3.6-149-g7ca245e.pom",
-      "hash": "sha256-MCGUrVzGXPFt+qj4qkcxHsa0ZkBMdQheENLEgWDWbsM="
+    "swansong-shaderpack-1.3.6-175-gec54224.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.pom",
+      "hash": "sha256-HmDsx2cvTOKqi0PvvL9taKu9CgAYtTagRt4wJkPXdsk="
     }
   },
-  "com.ventooth:swansong-uniforms:1.3.6-149-g7ca245e": {
-    "swansong-uniforms-1.3.6-149-g7ca245e.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-149-g7ca245e/swansong-uniforms-1.3.6-149-g7ca245e.jar",
-      "hash": "sha256-WSRRJhmtfjwKKwTEXYKV/VmbFr0eoIlmcHKp20OuPz0="
+  "com.ventooth:swansong-uniforms:1.3.6-175-gec54224": {
+    "swansong-uniforms-1.3.6-175-gec54224.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.jar",
+      "hash": "sha256-sKQMtCGRYz8qMTHwbeeGcUMvOBBQBcNVPVhxZH7B0dM="
     },
-    "swansong-uniforms-1.3.6-149-g7ca245e.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-149-g7ca245e/swansong-uniforms-1.3.6-149-g7ca245e.module",
-      "hash": "sha256-tic9qz2F21zQi8nrKcnebsihNgBcvJA8xm5RrFPbTzQ="
+    "swansong-uniforms-1.3.6-175-gec54224.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.module",
+      "hash": "sha256-8T/CPWbyPJ0dkeojIVuy0WZ/oa3bF/8mkrPsZ7qZyB4="
     },
-    "swansong-uniforms-1.3.6-149-g7ca245e.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-149-g7ca245e/swansong-uniforms-1.3.6-149-g7ca245e.pom",
-      "hash": "sha256-dl0mPy343L7m8HrFWtH6WuYBbGMkQIQzVTjSPlINOgc="
+    "swansong-uniforms-1.3.6-175-gec54224.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.pom",
+      "hash": "sha256-mbd5VZ4QuO+knKkX25yQa2mIo5C7AvRZza16vNWvr0U="
     }
   },
   "commons-codec:commons-codec:1.9": {
@@ -435,20 +419,6 @@
       "hash": "sha256-GnY8OwyAaouGtU5/Ld8V1o7fAancPs2QsHq3aqQNdgM="
     }
   },
-  "net.fabricmc:cfr:0.2.2": {
-    "cfr-0.2.2.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/cfr/0.2.2/cfr-0.2.2.jar",
-      "hash": "sha256-nSmH0q8sVXSFaEPU3qf8zQ5MdgQYOq0hwoXUuqCdp3Y="
-    },
-    "cfr-0.2.2.module": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/cfr/0.2.2/cfr-0.2.2.module",
-      "hash": "sha256-M365kxN9NlbkONFKX/D6aMGQza4GMmdI7TpIOh5O/RQ="
-    },
-    "cfr-0.2.2.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/cfr/0.2.2/cfr-0.2.2.pom",
-      "hash": "sha256-7nqU/UgjAGcvO+pK8rCRLDxYn9lfYw8w6eZ5UqC7aas="
-    }
-  },
   "net.fabricmc:class-tweaker:0.3.0-beta.2": {
     "class-tweaker-0.3.0-beta.2.jar": {
       "url": "https://maven.fabricmc.net/net/fabricmc/class-tweaker/0.3.0-beta.2/class-tweaker-0.3.0-beta.2.jar",
@@ -463,16 +433,6 @@
       "hash": "sha256-BVTL8XzMx7YNg1Yf0CA0yQao51cvQksMlNO6CSq+KUg="
     }
   },
-  "net.fabricmc:dev-launch-injector:0.2.1+build.8": {
-    "dev-launch-injector-0.2.1+build.8.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/dev-launch-injector/0.2.1+build.8/dev-launch-injector-0.2.1+build.8.jar",
-      "hash": "sha256-Y767oqE02JGsmsH+xnRq4FXLsZoYfi4uBaC56oV5Utg="
-    },
-    "dev-launch-injector-0.2.1+build.8.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/dev-launch-injector/0.2.1+build.8/dev-launch-injector-0.2.1+build.8.pom",
-      "hash": "sha256-kuwX1rDhzgAhJH2evdn3cFTyPWl9A71dxcasMNdL8/U="
-    }
-  },
   "net.fabricmc:fabric-loader:0.19.5": {
     "fabric-loader-0.19.5-sources.jar": {
       "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.19.5/fabric-loader-0.19.5-sources.jar",
@@ -485,20 +445,6 @@
     "fabric-loader-0.19.5.pom": {
       "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.19.5/fabric-loader-0.19.5.pom",
       "hash": "sha256-e+P2ZkodfKjPkf7jyirZwt39Tv8l2FE2BRGCBuT5Dww="
-    }
-  },
-  "net.fabricmc:fabric-log4j-util:1.0.2": {
-    "fabric-log4j-util-1.0.2.jar": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-log4j-util/1.0.2/fabric-log4j-util-1.0.2.jar",
-      "hash": "sha256-U46EWghtWDAbffshNdtSITZmN07poj8Nncd2xuN8JbI="
-    },
-    "fabric-log4j-util-1.0.2.module": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-log4j-util/1.0.2/fabric-log4j-util-1.0.2.module",
-      "hash": "sha256-rG5RbzBjjAhvpUCQk135Xw3StpO6hYUg62CvT5c4DQk="
-    },
-    "fabric-log4j-util-1.0.2.pom": {
-      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-log4j-util/1.0.2/fabric-log4j-util-1.0.2.pom",
-      "hash": "sha256-eAtkLFLvvfCfGLZSvkHTsaq/5riHZ6KtdLNkmcByhQ8="
     }
   },
   "net.fabricmc:fabric-loom:1.17.19": {
@@ -681,16 +627,6 @@
     "jinput-2.0.5.pom": {
       "url": "https://libraries.minecraft.net/net/java/jinput/jinput/2.0.5/jinput-2.0.5.pom",
       "hash": "sha256-MZnVR8EnXoBuDHvhnpDcsA2VYew7MfsueA4S19h4WBA="
-    }
-  },
-  "net.java.jinput:jinput-platform:2.0.5": {
-    "jinput-platform-2.0.5-natives-linux.jar": {
-      "url": "https://libraries.minecraft.net/net/java/jinput/jinput-platform/2.0.5/jinput-platform-2.0.5-natives-linux.jar",
-      "hash": "sha256-GrTRlCd4FrYQUlPSJMjGnxttcgaQ7+fIXzzohPDqJz0="
-    },
-    "jinput-platform-2.0.5.pom": {
-      "url": "https://libraries.minecraft.net/net/java/jinput/jinput-platform/2.0.5/jinput-platform-2.0.5.pom",
-      "hash": "sha256-uidZc2Wuhag2wfUYGZA2aLShp0kOOeUwYzzIp7QLVQA="
     }
   },
   "net.java.jutils:jutils:1.0.0": {
@@ -1293,18 +1229,18 @@
       "hash": "sha256-dK5JSVQR30pi3D2CbTYzoU6h4M8bSIiNpsB0r9qOxl4="
     }
   },
-  "org.embeddedt.celeritas:celeritas-common:2.6.0-dev.2": {
-    "celeritas-common-2.6.0-dev.2.jar": {
-      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.2/celeritas-common-2.6.0-dev.2.jar",
-      "hash": "sha256-K5crfTPNkVzXANPLRQj3Gixgyp5A8nRrlBCXBAg6Eog="
+  "org.embeddedt.celeritas:celeritas-common:2.6.0-dev.3": {
+    "celeritas-common-2.6.0-dev.3.jar": {
+      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.3/celeritas-common-2.6.0-dev.3.jar",
+      "hash": "sha256-1eTRJZBr4uWkeH91w/CBEo2NixbCt/tgfKRpVMAUxrw="
     },
-    "celeritas-common-2.6.0-dev.2.module": {
-      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.2/celeritas-common-2.6.0-dev.2.module",
-      "hash": "sha256-Mjt5E4AEKVEr8Y1TKPE+FMzhZRut32GsqIrc6E6jHKo="
+    "celeritas-common-2.6.0-dev.3.module": {
+      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.3/celeritas-common-2.6.0-dev.3.module",
+      "hash": "sha256-iReJ8t8Hk6VC6XdQuUAfiGWiXWmJymQlfnJowDM/AlE="
     },
-    "celeritas-common-2.6.0-dev.2.pom": {
-      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.2/celeritas-common-2.6.0-dev.2.pom",
-      "hash": "sha256-tmRzcxLTSlCzG4iW2TM25obLvvwNt9OGabu9ZN7AIOI="
+    "celeritas-common-2.6.0-dev.3.pom": {
+      "url": "https://maven.taumc.org/releases/org/embeddedt/celeritas/celeritas-common/2.6.0-dev.3/celeritas-common-2.6.0-dev.3.pom",
+      "hash": "sha256-5hPr1Oc/cU+WnWcD1ROuAmKU2rInzNBQgsPKEAOcGMs="
     }
   },
   "org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.13": {
@@ -1329,15 +1265,15 @@
   },
   "org.jetbrains:annotations:26.0.2": {
     "annotations-26.0.2.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar",
       "hash": "sha256-IDe+N4mA07qTM+l5VfOyzeOSqhJNBMpzzi7uZlcZkpc="
     },
     "annotations-26.0.2.module": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.module",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.module",
       "hash": "sha256-vvC4NSst/Uy3FV7MKjkie/FqPghme6vsZQx2sau/zss="
     },
     "annotations-26.0.2.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.pom",
+      "url": "https://maven.fabricmc.net/org/jetbrains/annotations/26.0.2/annotations-26.0.2.pom",
       "hash": "sha256-fr7Oreja2nyxfv8+AUkiw5Ai0qN44+LSRh8o8Bb/x/c="
     }
   },
@@ -2069,16 +2005,6 @@
       "hash": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
     }
   },
-  "org.vineflower:vineflower:1.12.0": {
-    "vineflower-1.12.0.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar",
-      "hash": "sha256-Hfz+l0OVc0+kZ85iBmHHYj0FuoNnDeBSmx+9Y/9Ui50="
-    },
-    "vineflower-1.12.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.pom",
-      "hash": "sha256-uE+s5oNduUwT3hFygXy5/8MgA846qgcwTxXens04Sqc="
-    }
-  },
   "oshi-project:oshi-core:1.1": {
     "oshi-core-1.1.jar": {
       "url": "https://libraries.minecraft.net/oshi-project/oshi-core/1.1/oshi-core-1.1.jar",
@@ -2089,18 +2015,18 @@
       "hash": "sha256-5+FU3WTlvYfmriZSq1KriOtT0FYGRm+u44LRH1nQq3E="
     }
   },
-  "pl.tomgirl:pylon:0.2.9": {
-    "pylon-0.2.9-sources.jar": {
-      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.2.9/pylon-0.2.9-sources.jar",
-      "hash": "sha256-zQ/uZcafhxckVcW73V5o6z9l+0fYOKY45gLHSQkbg6U="
+  "pl.tomgirl:pylon:0.3.3": {
+    "pylon-0.3.3-sources.jar": {
+      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.3.3/pylon-0.3.3-sources.jar",
+      "hash": "sha256-aZENI1KDGaDSX4vdJT98Xk4mAkjZ79UNsi7JkqgDrdM="
     },
-    "pylon-0.2.9.jar": {
-      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.2.9/pylon-0.2.9.jar",
-      "hash": "sha256-iL7E8krbdsMuKu5vsDPJaB/UO4ntq+peNCkvty22nlE="
+    "pylon-0.3.3.jar": {
+      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.3.3/pylon-0.3.3.jar",
+      "hash": "sha256-KkeFgxJij8hm3qARwCnxwzYXS1u6MT87Mic76JIvgj0="
     },
-    "pylon-0.2.9.pom": {
-      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.2.9/pylon-0.2.9.pom",
-      "hash": "sha256-LZ/w95XptBzk4aX2oL91hgl6+rgvGsKJPWP3iSgpLeA="
+    "pylon-0.3.3.pom": {
+      "url": "https://maven.cloverclient.com/releases/pl/tomgirl/pylon/0.3.3/pylon-0.3.3.pom",
+      "hash": "sha256-YgN9Tpsym8dngb2UhT0gljFDa+weFjBilKVx2CmkYh4="
     }
   },
   "tv.twitch:twitch:6.5": {
