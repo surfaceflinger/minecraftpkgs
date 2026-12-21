@@ -32,7 +32,7 @@ The build needs JDK 21 and 25 toolchains:
 uncached runtime dependencies (`dev-launch-injector`, `fabric-log4j-util`)
 during configuration-cache serialization.
 
-`packages/devel/gradle-jdk` exposes the real `lib/openjdk` home. The remap
+`packages/devel/mkGradleJdk.nix` exposes the real `lib/openjdk` home. The remap
 plugin passes the toolchain path to IntelliJ's PSI project; without `jmods`
 and `lib/jrt-fs.jar` at the JDK root it cannot resolve JDK classes and throws
 `ArrayType.<init>` NPEs on any array type. A wrapper that only symlinked the

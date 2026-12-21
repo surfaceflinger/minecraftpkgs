@@ -1,13 +1,9 @@
 # Gradle identifies toolchains by the JDK's `release` file, which nixpkgs
 # JDKs only ship under lib/openjdk. Wrap the real JDK home so Gradle can
 # detect it, and make sure JAVA_VERSION (the key it reads) is present.
-{
-  lib,
-  stdenv,
-  jdk,
-  javaVersion,
-}:
+{ lib, stdenv }:
 
+jdk: javaVersion:
 stdenv.mkDerivation {
   pname = "gradle-jdk";
   inherit javaVersion;

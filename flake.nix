@@ -23,35 +23,44 @@
         { system, ... }:
         let
           pkgs = import inputs.nixpkgs { inherit system; };
-          builders = inputs.gradle2nix.builders.${system};
-          scope = pkgs.lib.makeScope pkgs.newScope (self: {
-            inherit (builders) buildGradlePackage;
-            inherit (inputs) minecraftManifests;
-            mojang = self.callPackage ./builders/mojang.nix { };
-            gradle_7 = self.callPackage ./packages/devel/gradle_7 { };
-            gradle_9_4 = self.callPackage ./packages/devel/gradle_9_4 { };
-            gradle_9_7 = self.callPackage ./packages/devel/gradle_9_7 { };
-            gradleJdk8 = self.callPackage ./packages/devel/gradle-jdk {
-              jdk = pkgs.jdk8;
-              javaVersion = "1.8.0";
-            };
-            gradleJdk21 = self.callPackage ./packages/devel/gradle-jdk {
-              jdk = pkgs.jdk21;
-              javaVersion = "21";
-            };
-            gradleJdk25 = self.callPackage ./packages/devel/gradle-jdk {
-              jdk = pkgs.jdk25;
-              javaVersion = "25";
-            };
-            caches = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
-              name: self.callPackage (./builders + "/${name}/caches.nix") { }
-            );
-            builderHelpers = self.callPackage ./builders/common.nix { };
-            loaders = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
-              name: self.callPackage (./builders + "/${name}/build.nix") { }
-            );
-            prebuiltBuilder = self.callPackage ./builders/prebuilt.nix { };
-          });
+          inherit (pkgs) lib;
+          callDir =
+            callPackage: dir:
+            lib.concatMapAttrs (
+              name: type:
+              if type == "directory" then
+                { ${name} = callPackage (dir + "/${name}") { }; }
+              else if lib.hasSuffix ".nix" name then
+                { ${lib.removeSuffix ".nix" name} = callPackage (dir + "/${name}") { }; }
+              else
+                { }
+            ) (builtins.readDir dir);
+          builderNames = builtins.attrNames (
+            lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./builders)
+          );
+          scope = lib.makeScope pkgs.newScope (
+            self:
+            let
+              devel = callDir self.callPackage ./packages/devel;
+            in
+            {
+              inherit (inputs.gradle2nix.builders.${system}) buildGradlePackage;
+              inherit (inputs) minecraftManifests;
+              inherit devel;
+              mojang = self.callPackage ./builders/mojang.nix { };
+              caches = lib.genAttrs builderNames (
+                name: self.callPackage (./builders + "/${name}/caches.nix") { }
+              );
+              builderHelpers = self.callPackage ./builders/common.nix { };
+              loaders = lib.genAttrs builderNames (
+                name: self.callPackage (./builders + "/${name}/build.nix") { }
+              );
+              prebuiltBuilder = self.callPackage ./builders/prebuilt.nix { };
+            }
+            // devel
+          );
+          develPackages = lib.filterAttrs (_: lib.isDerivation) scope.devel;
+          loaderPackages = callDir scope.callPackage ./packages/loaders;
           mods = scope.callPackage ./lib/mkMod.nix { } ./packages/mods;
           resourcepacks =
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
@@ -61,19 +70,14 @@
         {
           packages = {
             inherit (inputs.gradle2nix.packages.${system}) gradle2nix;
-            inherit (scope) gradle_7;
-            neoforge = scope.callPackage ./packages/loaders/neoforge {
-              neoformArtifacts = scope.caches.neoforge { };
-            };
-            fabric-loader = scope.callPackage ./packages/loaders/fabric-loader {
-              loomCache = scope.caches.fabric { minecraftVersion = "1.20.2"; };
-            };
           }
+          // develPackages
+          // loaderPackages
           // mods.packages
           // resourcepacks.packages
           // datapacks.packages;
 
-          legacyPackages = pkgs.lib.foldl' pkgs.lib.recursiveUpdate { } [
+          legacyPackages = lib.foldl' lib.recursiveUpdate { } [
             mods.legacyPackages
             resourcepacks.legacyPackages
             datapacks.legacyPackages

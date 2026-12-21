@@ -3,7 +3,8 @@
   fetchFromGitHub,
   jdk8,
   buildGradlePackage,
-  loomCache,
+  builderHelpers,
+  caches,
 }:
 
 buildGradlePackage {
@@ -27,12 +28,8 @@ buildGradlePackage {
     "--offline"
   ];
 
-  loomDependencies = loomCache;
-  postConfigure = ''
-    mkdir -p "$GRADLE_USER_HOME/caches"
-    cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
-    chmod -R u+w "$GRADLE_USER_HOME/caches/fabric-loom"
-  '';
+  loomDependencies = caches.fabric { minecraftVersion = "1.20.2"; };
+  postConfigure = builderHelpers.copyLoomCache;
 
   postInstall = ''
     mkdir -p $out/share/java

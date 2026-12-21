@@ -2,14 +2,15 @@
   lib,
   fetchFromGitHub,
   gradle_9,
-  gradleJdk21,
   gradleJdk25,
   buildGradlePackage,
-  neoformArtifacts,
+  builderHelpers,
+  caches,
 }:
 
 let
   version = "26.3.0.119";
+  neoformArtifacts = caches.neoforge { };
 in
 buildGradlePackage {
   pname = "neoforge";
@@ -29,8 +30,9 @@ buildGradlePackage {
 
   gradleFlags = [
     "-Pversion=${version}"
-    "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-    "-Porg.gradle.java.installations.auto-detect=false"
+  ]
+  ++ builderHelpers.toolchainFlags
+  ++ [
     "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
     "--offline"
     # NeoForge enables the configuration cache; it caches toolchain failures
@@ -50,11 +52,7 @@ buildGradlePackage {
   '';
 
   inherit neoformArtifacts;
-  postConfigure = ''
-    mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
-    cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
-    chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
-  '';
+  postConfigure = builderHelpers.copyNeoFormCache;
 
   gradleBuildFlags = [ ":neoforge:setup" ];
   gradleInstallFlags = [ ":neoforge:universalJar" ];
