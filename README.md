@@ -29,11 +29,12 @@ NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#'"26.3".fabric.sodium'
 
 ## Building modpacks
 
-Modpacks are exposed under `modpackConfigurations` (with `.client` and `.server`) and as flat `<pack>-client` / `<pack>-server` packages.
+Modpacks are exposed under `modpackConfigurations` (with `.client` and `.server`) and as flat `<pack>-client` / `<pack>-server` packages. Included packs: `functionally-optimized`, `nat`, `matcha`, `matcha-delightful`, and `matcha-delightful-optimized`.
 
 ```sh
 # Client .mrpack (import into Prism Launcher; re-importing a newer build updates in place)
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#functionally-optimized-client
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#matcha-delightful-optimized-client
 
 # Client MultiMC/Prism instance .zip (bundles our own fabric-loader / neoforge jar)
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-optimized.client.prism
@@ -41,15 +42,18 @@ NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-o
 # Server directory (mods/, config/, datapacks/, loader/)
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#functionally-optimized-server
 
-# Server .zip archive
+# Server .zip archive and NixOS/nix-minecraft symlinks attrset
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-optimized.server.zip
+
+# Diff two packs (or two manifest.json files)
+NIXPKGS_ALLOW_UNFREE=1 ./scripts/diff-pack.sh .#functionally-optimized-client .#nat-client
 ```
 
-Client packs use [Config Manager](https://modrinth.com/mod/configmanager) by default, placing managed configs (including `options.txt` and `servers.dat`) in `config/modpack_defaults/` so user edits survive updates.
+Client packs use [Config Manager](https://modrinth.com/mod/configmanager) by default, placing managed configs (including `options.txt` and `servers.dat`) in `config/modpack_defaults/` so user edits survive updates. Every pack build automatically verifies mod dependencies, version ranges, conflicts, and client/server side compatibility (`lib/verify-modpack.py`) and emits a `passthru.manifest` JSON file. `.mrpack` builds append an 8-character content hash to `versionId` (`autoVersion = true`) so Prism Launcher detects updates automatically.
 
 ## Composing your own modpack
 
-Modpacks use the NixOS module system (`lib.evalModules`), following the `modpackModules` / `modpackConfigurations` convention. Downstream flakes can compose or extend any pack module exposed here:
+Modpacks use the NixOS module system (`lib.evalModules`), following the `modpackModules` / `modpackConfigurations` convention. `modpackModules` exposes both full packs (`functionally-optimized`, `nat`, `matcha`, `matcha-delightful`, `matcha-delightful-optimized`) and reusable feature mixins (`matcha-flavoured`, `delight`, `visuals`, `no-chat-reports`, `max-graphics`):
 
 ```nix
 {
@@ -67,18 +71,16 @@ Modpacks use the NixOS module system (`lib.evalModules`), following the `modpack
         inherit system;
         modules = [
           minecraftpkgs.modpackModules.functionally-optimized
-          ({ mods, datapacks, lib, ... }: {
+          minecraftpkgs.modpackModules.delight
+          minecraftpkgs.modpackModules.no-chat-reports
+          ({ mods, lib, ... }: {
             name = "My SMP";
             version = "1.0.0";
 
             mods = {
-              inherit (mods) krypton no-chat-reports;
-              # Remove a mod inherited from the base pack
+              inherit (mods) krypton;
+              # Remove a mod inherited from the base pack (drops its FO config too)
               crash-assistant = lib.mkForce null;
-            };
-
-            datapacks = {
-              inherit (datapacks) continents;
             };
 
             # Structured configs merge recursively across modules
@@ -104,15 +106,16 @@ Modpacks use the NixOS module system (`lib.evalModules`), following the `modpack
 }
 ```
 
-You can also extend an already-evaluated pack with `.extendModules { modules = [ ... ]; }`.
+You can also extend an already-evaluated pack with `.extendModules { modules = [ ... ]; }`, or drop `pack.server.symlinks` directly into a `nix-minecraft` server definition (`services.minecraft-servers.servers.<name>.symlinks = pack.server.symlinks;`).
 
 ### Modpack module options
 
-- `name`, `pname`, `version`, `notes`, `icon`: pack metadata.
+- `name`, `pname`, `version`, `autoVersion`, `notes`, `icon`: pack metadata (`autoVersion` defaults to `true` for content-hashed `.mrpack` `versionId`s).
 - `minecraftVersion`, `loader`, `loaderPackage`, `loaderVersion`: target environment (`loaderPackage` and `loaderVersion` default to our `fabric-loader` / `neoforge` packages).
-- `mods`, `clientMods`, `serverMods`: attrsets of packages. Entries in `mods` are filtered automatically for `.client` and `.server` using each mod's `meta.purpose`. Set an entry to `lib.mkForce null` to drop it from a composed pack.
-- `resourcepacks`, `datapacks`: attrsets of pack asset derivations (placed in client `resourcepacks/` and server `datapacks/`).
+- `mods`, `clientMods`, `serverMods`: attrsets of packages (identical derivations deduplicate across modules). Entries in `mods` are filtered automatically for `.client` and `.server` using each mod's `meta.purpose`. Set an entry to `lib.mkForce null` to drop it from a composed pack.
+- `resourcepacks`, `extraResourcePacks`, `shaderpacks`, `activeShaderpack`, `datapacks`: pack assets (`resourcepacks` + `extraResourcePacks` auto-populate `options.txt`'s `resourcePacks` list; `activeShaderpack` defaults `config/iris.properties`'s `shaderPack`).
 - `configManager.enable` / `configManager.package`: enabled by default on client; copies `managed = true` files into `config/modpack_defaults/`.
+- `verify.enable` / `verify.ignoreMissing`: enabled by default; checks mod dependencies, SemVer/Maven ranges, conflicts, side restrictions, and clean release versions at build time.
 - `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, and one of `settings` (auto-formatted as JSON, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
 - `servers`: list of `{ name, ip, resourcePack ? "prompt", hidden ? false, icon ? null, viaFabricPlus.forcedVersion ? null }`, compiled into `servers.dat` with `mk-servers-dat`.
 
@@ -151,14 +154,15 @@ To check packaged 26.3 mods and assets against Modrinth releases:
 ```text
 flake.nix                    # flake wiring and auto-discovery
 builders/                    # offline loader builders and Mojang/Loom/NFRT caches
-lib/                         # mkMod, mkPackAsset, mkModpack
+lib/                         # mkMod, mkPackAsset, mkModpack, verify-modpack.py
+modules/features/            # reusable modpack feature mixins (matcha-flavoured, delight, visuals, ...)
 packages/
   devel/                     # pinned Gradles, gradle-jdk wrappers, mk-servers-dat
   loaders/                   # fabric-loader, neoforge
   mods/                      # mod specs, patches, and gradle.lock files
   resourcepacks/             # resourcepack specs
   datapacks/                 # datapack specs
-  packs/                     # composable modpack modules (e.g. functionally-optimized)
-scripts/                     # lock-mod.sh, check-updates.sh, modrinth-utils.sh
+  packs/                     # full composable modpacks (functionally-optimized, nat, matcha*)
+scripts/                     # lock-mod.sh, check-updates.sh, diff-pack.sh, modrinth-utils.sh
 docs/                        # loader/build notes and packaging checklists
 ```

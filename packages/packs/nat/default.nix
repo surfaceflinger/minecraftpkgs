@@ -6,7 +6,10 @@
 }:
 
 {
-  imports = [ ../functionally-optimized ];
+  imports = [
+    ../functionally-optimized
+    ../../../modules/features/max-graphics.nix
+  ];
 
   name = "nat";
   version = "1.0.0";
@@ -25,31 +28,58 @@
   # mru is only pulled in here as a dependency of client-only Sounds.
   serverMods.mru = lib.mkDefault null;
 
-  files = {
-    "config/bettergrass.json".settings = {
-      general = {
-        betterGrassMode = lib.mkForce "FANCY";
-        resourcePackCompatibilityMode = true;
-      };
-      betterSnow.betterSnowMode = "LAMBDA";
-    };
+  servers = [
+    {
+      name = "Hypixel 1.8.x";
+      ip = "eu.hypixel.net";
+      viaFabricPlus.forcedVersion = "1.8.x";
+    }
+    {
+      name = "Hypixel 26.2";
+      ip = "play.hypixel.net";
+      viaFabricPlus.forcedVersion = "26.3";
+    }
+    {
+      name = "meli craft";
+      ip = "158.220.120.183:8080";
+    }
+    {
+      name = "Cytooxien";
+      ip = "cytooxien.net";
+      resourcePack = "enabled";
+    }
+    {
+      name = "cylonemc.net";
+      ip = "cylonemc.net";
+      resourcePack = "enabled";
+      viaFabricPlus.forcedVersion = "26.2";
+    }
+    {
+      name = "Hielke maps";
+      ip = "play.hielkemaps.com";
+      resourcePack = "enabled";
+      viaFabricPlus.forcedVersion = "26.3";
+    }
+    {
+      name = "hoplite";
+      ip = "hoplite.gg";
+      resourcePack = "enabled";
+    }
+    {
+      name = "Hollowcube";
+      ip = "play.hollowcube.net";
+      resourcePack = "enabled";
+    }
+    {
+      name = "Minr";
+      ip = "zero.minr.org";
+    }
+  ];
 
+  files = {
     "config/cwb.json".settings = {
       preferredFullscreenMode = lib.mkForce "EXCLUSIVE";
       linux.preferredFullscreenMode = lib.mkForce "EXCLUSIVE";
-    };
-
-    "config/iris.properties".settings = {
-      maxShadowRenderDistance = lib.mkForce 32;
-    };
-
-    "config/lambdynlights.toml".settings = {
-      mode = lib.mkForce "fancy";
-      light_sources = {
-        water_sensitive_check = lib.mkForce true;
-        block_entities = lib.mkForce true;
-        entities = lib.mkForce true;
-      };
     };
 
     "config/sodium-extra-options.json".settings.extra_settings = {
@@ -62,24 +92,6 @@
     };
 
     "options.txt".settings = {
-      # Maxed fancy graphics
-      ao = true;
-      biomeBlendRadius = lib.mkForce 7;
-      cloudRange = lib.mkForce 128;
-      cutoutLeaves = lib.mkForce true;
-      entityDistanceScaling = lib.mkForce 5.0;
-      entityShadows = lib.mkForce true;
-      graphicsPreset = lib.mkForce "\"fancy\"";
-      improvedTransparency = true;
-      maxAnisotropyBit = 4;
-      mipmapLevels = lib.mkForce 4;
-      particles = lib.mkForce 0;
-      renderClouds = lib.mkForce "\"true\"";
-      renderDistance = lib.mkForce 32;
-      textureFiltering = lib.mkForce 2;
-      vignette = true;
-      weatherRadius = lib.mkForce 10;
-
       # Frame cap & fullscreen
       enableVsync = false;
       exclusiveFullscreen = true;

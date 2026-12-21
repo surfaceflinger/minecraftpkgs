@@ -7,7 +7,6 @@
 }:
 
 let
-  rpZip = pkg: "file/${pkg.pname}-${pkg.version}.zip";
   modModules = map (f: ./mods + "/${f}") (
     builtins.attrNames (
       lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n) (builtins.readDir ./mods)
@@ -65,52 +64,9 @@ in
     inherit (resourcepacks) chat-reporting-helper mod-menu-helper sodium-translations;
   };
 
-  servers = [
-    {
-      name = "Hypixel 1.8.x";
-      ip = "eu.hypixel.net";
-      viaFabricPlus.forcedVersion = "1.8.x";
-    }
-    {
-      name = "Hypixel 26.2";
-      ip = "play.hypixel.net";
-      viaFabricPlus.forcedVersion = "26.3";
-    }
-    {
-      name = "meli craft";
-      ip = "158.220.120.183:8080";
-    }
-    {
-      name = "Cytooxien";
-      ip = "cytooxien.net";
-      resourcePack = "enabled";
-    }
-    {
-      name = "cylonemc.net";
-      ip = "cylonemc.net";
-      resourcePack = "enabled";
-      viaFabricPlus.forcedVersion = "26.2";
-    }
-    {
-      name = "Hielke maps";
-      ip = "play.hielkemaps.com";
-      resourcePack = "enabled";
-      viaFabricPlus.forcedVersion = "26.3";
-    }
-    {
-      name = "hoplite";
-      ip = "hoplite.gg";
-      resourcePack = "enabled";
-    }
-    {
-      name = "Hollowcube";
-      ip = "play.hollowcube.net";
-      resourcePack = "enabled";
-    }
-    {
-      name = "Minr";
-      ip = "zero.minr.org";
-    }
+  extraResourcePacks = [
+    "continuity:glass_pane_culling_fix"
+    "continuity:default"
   ];
 
   files = {
@@ -123,7 +79,7 @@ in
           "overrides": ${
             builtins.toJSON {
               minecraft."+recommends" = {
-                "Functionally Optimized" = ">=${config.version}";
+                ${config.name} = ">=${config.version}";
                 minecraft = config.minecraftVersion;
                 fabricloader = ">=${config.loaderVersion}";
               };
@@ -178,14 +134,6 @@ in
       joinedFirstServer = true;
       onboardAccessibility = true;
       operatorItemsTab = true;
-      resourcePacks = [
-        "vanilla"
-        (rpZip resourcepacks.sodium-translations)
-        (rpZip resourcepacks.chat-reporting-helper)
-        (rpZip resourcepacks.mod-menu-helper)
-        "continuity:glass_pane_culling_fix"
-        "continuity:default"
-      ];
       incompatibleResourcePacks = [ ];
       skipMultiplayerWarning = true;
       telemetryOptInExtra = false;

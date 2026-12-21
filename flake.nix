@@ -21,12 +21,18 @@
 
       flake =
         let
-          packDirs = inputs.nixpkgs.lib.filterAttrs (_: type: type == "directory") (
-            builtins.readDir ./packages/packs
+          inherit (inputs.nixpkgs) lib;
+          packDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./packages/packs);
+          featureFiles = lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n) (
+            builtins.readDir ./modules/features
           );
+          packModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
+          featureModules = lib.mapAttrs' (
+            name: _: lib.nameValuePair (lib.removeSuffix ".nix" name) (./modules/features + "/${name}")
+          ) featureFiles;
         in
         {
-          modpackModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
+          modpackModules = featureModules // packModules;
           lib.mkModpack =
             {
               system,
@@ -92,9 +98,10 @@
             inherit loaderPackages;
             legacyPackages = assetLegacyPackages;
           };
+          packDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./packages/packs);
           modpackConfigurations = builtins.mapAttrs (
-            _: mod: mkModpack { modules = [ mod ]; }
-          ) inputs.self.modpackModules;
+            name: _: mkModpack { modules = [ (./packages/packs + "/${name}") ]; }
+          ) packDirs;
           packPackages = lib.concatMapAttrs (name: pack: {
             "${name}-client" = pack.client;
             "${name}-server" = pack.server;
