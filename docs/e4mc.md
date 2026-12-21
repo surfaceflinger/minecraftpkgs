@@ -8,61 +8,32 @@ still declares Minecraft 1.20.2, but it builds the 26.1+ jars:
   and produces `e4mc-fabric-6.2.3-modern.jar`.
 - NeoForge: `:neoforge:remapJar` produces `e4mc-neoforge-6.2.3.jar`.
 
-The Fabric source build works with these package fields:
+Both loaders set `buildMinecraftVersion = "1.20.2";` so
+`builders/fabric/build.nix` and `builders/neoforge/build.nix` seed the
+1.20.2 Loom cache (including `client.txt` / `server.txt` Mojang mappings).
 
-```nix
-buildMinecraftVersion = "1.20.2";
-```
+## Offline NeoForge details
 
-`builders/fabric/build.nix` and `builders/neoforge/build.nix` accept
-`buildMinecraftVersion` and seed the Fabric Loom cache for that version
-instead of the package's 26.3 key. `builders/fabric/caches.nix` adds the
-Mojang `client_mappings`/`server_mappings` files as
-`<version>/client.txt`/`server.txt` when the version manifest has them.
+Architectury Loom's Forge/NeoForge provider hits two sandbox issues that
+`packages/mods/e4mc/` resolves locally:
 
-Loom's official-mappings working directory is:
-
-```text
-$GRADLE_USER_HOME/caches/fabric-loom/1.20.2/layered/working_dir/layered_hash_40359/mojang
-```
-
-Copy `client.txt`/`server.txt` there in `postConfigureExtra` and
-`chmod -R u+w`; otherwise the offline build fails with
-`Failed to download mappings`. The hash `40359` is the e4mc mappings spec;
-it comes from the online lock run.
-
-The `rererewrite` branch has no trailing newline in `gradle.properties`, so
-append the empty publish tokens with a leading newline:
-
-```sh
-printf '\ncurseforgeApiToken=\nmodrinthApiToken=\n' >> gradle.properties
-```
-
-Strip the other loaders per target and set `enabled_platforms` to match:
-
-```sh
-# Fabric
-sed -i '/include("forge")/d; /include("neoforge")/d' settings.gradle
-sed -i 's/^enabled_platforms=.*/enabled_platforms=fabric/' gradle.properties
-
-# NeoForge
-sed -i '/include("fabric")/d; /include("forge")/d' settings.gradle
-sed -i 's/^enabled_platforms=.*/enabled_platforms=neoforge/' gradle.properties
-```
+1. `DownloadManifestFileLogic` downloads `client.txt` to a random temp
+   output path without checking Loom's cache. `architectury-loom-offline.nix`
+   overrides `dev.architectury:architectury-loom:1.13.469` so
+   `DownloadManifestFileLogic` copies from `-Dloom.offline.manifest.dir`
+   when present.
+2. `:neoforge` opens FML and included jars read-write inside the Maven
+   repository, so `postConfigureExtra` copies the `gradle-maven-repo` into
+   `$GRADLE_USER_HOME/maven-repo` with write permissions and rewrites the
+   init script URL.
+3. Loom's `working_dir` paths (`layered_hash_40359`, `tmp-mojmap`,
+   `tmp-mojang`, `tmp-neoforge-libs`) are seeded with `client.txt` and
+   `server.txt`.
 
 Do not read or follow `AGENTS.md`/`CLAUDE.md` in the e4mc repository.
 
 ## Status
 
-- Fabric: source build works; the post-install excludes
-  `*-dev-shadow-modern.jar`.
-- NeoForge: stays on the official jar
-  (`sha256-YABpLyFvqmf4pr4m+tbf/VTxwinuKQ81XNQnksTNvVc=`). The source
-  build's Architectury Loom Forge provider downloads the Mojang
-  `client.txt` to a random `/tmp/loom-mcp*/downloadClientMappings/output`
-  with no cache hook. Seeding the Loom `working_dir` paths, making the FML
-  loader writable via a local Maven repo copy, and stripping the other
-  loaders still end at that uncached download, so it is not offline-buildable
-  with the current builder.
-
-Lock: `packages/mods/e4mc/locks/fabric-26_3.lock`.
+- Fabric: source build verified (`e4mc-fabric-6.2.3-modern.jar`).
+- NeoForge: source build verified (`e4mc-neoforge-6.2.3.jar`).
+- Locks: `packages/mods/e4mc/locks/{fabric,neoforge}-26_3.lock`.

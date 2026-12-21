@@ -15,6 +15,7 @@
   src,
   lockFile,
   minecraftVersion,
+  buildMinecraftVersion ? minecraftVersion,
   withLoomCache ? false,
   withNeoGradleCache ? false,
   fabricApiVersion ? null,
@@ -34,10 +35,13 @@
 }:
 
 let
-  neoformArtifacts = callPackage ./caches.nix { inherit minecraftVersion; };
+  neoformArtifacts = callPackage ./caches.nix { minecraftVersion = buildMinecraftVersion; };
   loomDependencies =
     if withLoomCache then
-      callPackage ../fabric/caches.nix { } { inherit minecraftVersion fabricApiVersion; }
+      callPackage ../fabric/caches.nix { } {
+        inherit fabricApiVersion;
+        minecraftVersion = buildMinecraftVersion;
+      }
     else
       null;
 in
@@ -78,9 +82,9 @@ buildGradlePackage {
   + lib.optionalString withNeoGradleCache ''
         seed_minecraft_cache() {
           install -Dm644 "$neoformArtifacts/minecraft_launcher_manifest.json" "$1/caches/minecraft/launcher_metadata.json"
-          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_version_manifest.json" "$1/caches/minecraft/versions/${minecraftVersion}/metadata.json"
-          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_client.jar" "$1/caches/minecraft/versions/${minecraftVersion}/client.jar"
-          install -Dm644 "$neoformArtifacts/minecraft_${minecraftVersion}_server.jar" "$1/caches/minecraft/versions/${minecraftVersion}/server.jar"
+          install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_version_manifest.json" "$1/caches/minecraft/versions/${buildMinecraftVersion}/metadata.json"
+          install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_client.jar" "$1/caches/minecraft/versions/${buildMinecraftVersion}/client.jar"
+          install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_server.jar" "$1/caches/minecraft/versions/${buildMinecraftVersion}/server.jar"
         }
         seed_minecraft_cache "$GRADLE_USER_HOME"
         for d in "$PWD" "$PWD"/*/ "$PWD"/versions/*/; do

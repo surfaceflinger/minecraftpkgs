@@ -24,12 +24,12 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 - [x] [cape-provider](https://github.com/litetex-oss/mcm-cape-provider) (client; fabric)
 - [x] [continuity](https://github.com/PepperCode1/Continuity) (client; fabric)
 - [x] [controlify](https://github.com/isXander/Controlify) (client + optional server sync; fabric, neoforge; loader-specific jars)
-- [x] [crash-assistant](https://github.com/KostromDan/Crash-Assistant) (client; fabric, neoforge; prebuilt; unfree license)
+- [x] [crash-assistant](https://github.com/KostromDan/Crash-Assistant) (client; fabric, neoforge; unfree license)
 - [x] [cubes-without-borders](https://github.com/Kira-NT/cubes-without-borders) (client; fabric, neoforge; universal jar)
 - [x] [dynamic-fps](https://go.lostluma.net/dynamic-fps-source) (client; fabric, neoforge)
-- [x] [e4mc](https://github.com/vgskye/e4mc-minecraft-architectury) (client + server; fabric source, neoforge prebuilt)
+- [x] [e4mc](https://github.com/vgskye/e4mc-minecraft-architectury) (client + server; fabric, neoforge)
 - [x] [entity-model-features](https://github.com/Traben-0/Entity_Model_Features) (client; fabric source, neoforge source)
-- [x] [entityculling](https://github.com/tr7zw/EntityCulling) (client; fabric, neoforge; prebuilt; unfree license)
+- [x] [entityculling](https://github.com/tr7zw/EntityCulling) (client; fabric, neoforge; unfree license)
 - [x] [entitytexturefeatures](https://github.com/Traben-0/Entity_Texture_Features) (client; fabric source, neoforge source)
 - [x] [fastquit](https://github.com/contariaa/FastQuit) (client; fabric; 26.2 source)
 - [x] [immediatelyfast](https://github.com/RaphiMC/ImmediatelyFast) (client; fabric, neoforge)
@@ -42,7 +42,7 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 - [x] [morechathistory](https://github.com/JackFredMods/MoreChatHistory) (client; fabric; 26.1 source)
 - [x] [moreculling](https://github.com/fxmorin/moreculling) (client; fabric, neoforge)
 - [x] [optigui](https://github.com/opekope2/OptiGUI) (client; fabric)
-- [x] [paginatedadvancements](https://github.com/DaFuqs/PaginatedAdvancements) (client; fabric source, neoforge prebuilt)
+- [x] [paginatedadvancements](https://github.com/DaFuqs/PaginatedAdvancements) (client; fabric, neoforge; neoforge patched to 2.9.0+26.3)
 - [x] [polytone](https://github.com/MehVahdJukaar/polytone) (client; fabric, neoforge; prebuilt; unfree license)
 - [x] [puzzle](https://github.com/PuzzleMC/Puzzle) (client; fabric, neoforge)
 - [x] [reeses-sodium-options](https://github.com/FlashyReese/reeses-sodium-options) (client; fabric, neoforge)
@@ -67,9 +67,9 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 - [x] [Rustic Delight](https://modrinth.com/mod/rustic-delight) (fabric only for 26.3)
 - [x] [Ube's Delight](https://modrinth.com/mod/ubes-delight) (fabric only for 26.3)
 - [x] [More Delight](https://modrinth.com/mod/more-delight) (fabric only for 26.3)
-- [x] [Cultural Delights](https://modrinth.com/mod/cultural-delights) (fabric only for 26.3; prebuilt)
-- [x] [Naturalist](https://modrinth.com/mod/naturalist) (prebuilt)
-- [x] [Ecologics](https://modrinth.com/mod/ecologics) (prebuilt; universal NeoFab jar; assets ARR)
+- [x] [Cultural Delights](https://github.com/Baisylia/Cultural-Delights-1.19.2) (fabric only for 26.3; unfree license)
+- [x] [Naturalist](https://modrinth.com/mod/naturalist) (prebuilt; no public 26.3 source)
+- [x] [Ecologics](https://github.com/samedifferent/Ecologics) (fabric, neoforge; assets ARR)
 
 # Additional 26.3 client mods
 
@@ -79,7 +79,7 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 - [x] [Better Advancements](https://modrinth.com/mod/better-advancements) (client; fabric, neoforge)
 - [x] [Better Clouds](https://modrinth.com/mod/better-clouds) (client; fabric, neoforge)
 - [x] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)
-- [x] [AmbientSounds](https://modrinth.com/mod/ambientsounds) (client; fabric, neoforge; prebuilt)
+- [x] [AmbientSounds](https://github.com/CreativeMD/AmbientSounds) (client; fabric, neoforge)
 - [x] [AppleSkin](https://modrinth.com/mod/appleskin) (client; fabric, neoforge)
 
 ## Resourcepacks

@@ -1,6 +1,5 @@
 {
   fetchFromGitHub,
-  fetchurl,
   lib,
   gradleJdk25,
 }:
@@ -29,13 +28,15 @@
         ];
       };
 
-      # Upstream 26.3-neoforge branch stopped at an incomplete 26.2 commit; final 2.9.0+26.3 NeoForge source was not pushed.
-      neoforge.prebuilt = {
-        src = fetchurl {
-          url = "https://cdn.modrinth.com/data/pJogNFap/versions/AwBbwBb2/PaginatedAdvancements-2.9.0%2B26.3-neoforge.jar";
-          hash = "sha256-aroxh8PxW23clq0czRXY9TKw5EgY+IDU57cfTRF/dWA=";
+      neoforge = {
+        withNeoGradleCache = true;
+        src = fetchFromGitHub {
+          owner = "DaFuqs";
+          repo = "PaginatedAdvancements";
+          rev = "316daf55cfe49511a58a96db393e0dbb476bff1f"; # 2.9.0+26.3: 26.3-neoforge head, patched to match 2.9.0+26.3
+          hash = "sha256-PFq+hYBf8FVDFgOeU7tkuYwimCOs4MmvCvGv2z0htno=";
         };
-        name = "PaginatedAdvancements-2.9.0+26.3-neoforge.jar";
+        patches = [ ./patches/neoforge-26_3.patch ];
       };
     };
   };
