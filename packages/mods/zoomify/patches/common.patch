@@ -1,0 +1,29 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -279,3 +279,5 @@
+         null
+     }
+ }
++tasks.named("build") { dependsOn("stonecutterMerge") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -29,7 +29,7 @@
+ rootProject.name = "zoomify"
+ 
+ stonecutter {
+-    val ciSingleBuild: String? = System.getenv("CI_SINGLE_BUILD")
++    val ciSingleBuild: String? = "26.3"
+ 
+     if (ciSingleBuild != null) {
+         val split = ciSingleBuild.split(":")
+diff --git a/versions/current b/versions/current
+--- a/versions/current
++++ b/versions/current
+@@ -1 +1 @@
+-26.4
+\ No newline at end of file
++26.3
+\ No newline at end of file
