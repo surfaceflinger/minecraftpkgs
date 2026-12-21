@@ -14,5 +14,9 @@
       hash = "sha256-Y3HXzCFDEq0AHpUbEaECk70mGGA2bBLoj/gn7rG75GA=";
     };
     subdir = "NaturalMatcha/26.3";
+    # Naturalist's cake recipe advancement references minecraft:cake, which Matcha Flavoured removes.
+    postPatch = ''
+      sed -i 's#/pumpkin_pie\\\\\.json#/(cake|pumpkin_pie)\\\\.json#' pack.mcmeta
+    '';
   };
 }

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "global_datapacks",
+  "version": "1.0.0",
+  "name": "Global Datapacks",
+  "description": "Loads datapacks from the game directory's datapacks/ folder automatically.",
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["global_datapacks.mixins.json"],
+  "depends": {
+    "minecraft": ">=26.3",
+    "java": ">=25"
+  }
+}

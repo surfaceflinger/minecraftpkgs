@@ -1,12 +1,30 @@
 {
   lib,
   fetchFromGitHub,
+  fetchurl,
+  linkFarm,
   jdk8,
   buildGradlePackage,
   builderHelpers,
   caches,
 }:
 
+let
+  lock = lib.importJSON ./gradle.lock;
+  runtimeCoords = [
+    "org.ow2.asm:asm:9.10.1"
+    "org.ow2.asm:asm-analysis:9.10.1"
+    "org.ow2.asm:asm-commons:9.10.1"
+    "org.ow2.asm:asm-tree:9.10.1"
+    "org.ow2.asm:asm-util:9.10.1"
+    "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7"
+  ];
+  runtimeLibs = linkFarm "fabric-loader-runtime-libs-0.20.1" (
+    lib.concatMapAttrs (
+      _: files: lib.mapAttrs (_: fetchurl) (lib.filterAttrs (n: _: lib.hasSuffix ".jar" n) files)
+    ) (lib.getAttrs runtimeCoords lock)
+  );
+in
 buildGradlePackage {
   pname = "fabric-loader";
   version = "0.20.1";
@@ -37,6 +55,8 @@ buildGradlePackage {
     mkdir -p $out/share/java
     cp build/libs/fabric-loader-0.20.1.jar $out/share/java/
   '';
+
+  passthru = { inherit runtimeLibs; };
 
   meta = {
     description = "Mod loader for Fabric mods";

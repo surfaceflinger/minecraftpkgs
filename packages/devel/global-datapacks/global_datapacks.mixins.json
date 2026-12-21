@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.minecraftpkgs.globaldatapacks",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["PackRepositoryMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
