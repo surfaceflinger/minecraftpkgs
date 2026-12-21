@@ -1,0 +1,164 @@
+# minecraftpkgs
+
+Nix-built Minecraft mods, loaders, resourcepacks, datapacks, and composable modpacks. Mods are built from source offline using our `gradle2nix` fork rather than fetching prebuilt jars whenever source is available.
+
+## Building packages
+
+Individual mods are exposed both as flat flake packages (`<mod>-<loader>-<mc_slug>`) and in a nested `<mc>.<loader>.<mod>` tree under `legacyPackages`:
+
+```sh
+# Flat package name
+nix build .#lithium-fabric-26_3
+
+# Nested access (version -> loader -> mod)
+nix build .#'"26.3".fabric.lithium'
+nix build .#'"26.3".neoforge.lithium'
+
+# Loaders, resourcepacks, datapacks
+nix build .#fabric-loader
+nix build .#neoforge
+nix build .#sodium-translations-resourcepack-26_3
+nix build .#continents-datapack-26_3
+```
+
+Some packages carry unfree upstream licenses (for example Sodium's PolyForm Shield or All Rights Reserved mods and packs). Allow unfree packages when building them:
+
+```sh
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#'"26.3".fabric.sodium'
+```
+
+## Building modpacks
+
+Modpacks are exposed under `modpackConfigurations` (with `.client` and `.server`) and as flat `<pack>-client` / `<pack>-server` packages.
+
+```sh
+# Client .mrpack (import into Prism Launcher; re-importing a newer build updates in place)
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#functionally-optimized-client
+
+# Client MultiMC/Prism instance .zip (bundles our own fabric-loader / neoforge jar)
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-optimized.client.prism
+
+# Server directory (mods/, config/, datapacks/, loader/)
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#functionally-optimized-server
+
+# Server .zip archive
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-optimized.server.zip
+```
+
+Client packs use [Config Manager](https://modrinth.com/mod/configmanager) by default, placing managed configs (including `options.txt` and `servers.dat`) in `config/modpack_defaults/` so user edits survive updates.
+
+## Composing your own modpack
+
+Modpacks use the NixOS module system (`lib.evalModules`), following the `modpackModules` / `modpackConfigurations` convention. Downstream flakes can compose or extend any pack module exposed here:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    minecraftpkgs.url = "github:surfaceflinger/minecraftpkgs";
+  };
+
+  outputs = { minecraftpkgs, ... }:
+    let
+      system = "x86_64-linux";
+    in
+    {
+      modpackConfigurations.my-smp = minecraftpkgs.lib.mkModpack {
+        inherit system;
+        modules = [
+          minecraftpkgs.modpackModules.functionally-optimized
+          ({ mods, datapacks, lib, ... }: {
+            name = "My SMP";
+            version = "1.0.0";
+
+            mods = {
+              inherit (mods) krypton no-chat-reports;
+              # Remove a mod inherited from the base pack
+              crash-assistant = lib.mkForce null;
+            };
+
+            datapacks = {
+              inherit (datapacks) continents;
+            };
+
+            # Structured configs merge recursively across modules
+            files = {
+              "config/iris.properties".settings.enableShaders = lib.mkForce true;
+              "options.txt".settings.renderDistance = lib.mkForce 12;
+              "config/fastquit.toml".enable = false;
+            };
+
+            # Declarative client server list (generated as servers.dat NBT)
+            servers = [
+              {
+                name = "My Server";
+                ip = "smp.example.org";
+                resourcePack = "enabled";
+                viaFabricPlus.forcedVersion = "26.3";
+              }
+            ];
+          })
+        ];
+      };
+    };
+}
+```
+
+You can also extend an already-evaluated pack with `.extendModules { modules = [ ... ]; }`.
+
+### Modpack module options
+
+- `name`, `pname`, `version`, `notes`, `icon`: pack metadata.
+- `minecraftVersion`, `loader`, `loaderPackage`, `loaderVersion`: target environment (`loaderPackage` and `loaderVersion` default to our `fabric-loader` / `neoforge` packages).
+- `mods`, `clientMods`, `serverMods`: attrsets of packages. Entries in `mods` are filtered automatically for `.client` and `.server` using each mod's `meta.purpose`. Set an entry to `lib.mkForce null` to drop it from a composed pack.
+- `resourcepacks`, `datapacks`: attrsets of pack asset derivations (placed in client `resourcepacks/` and server `datapacks/`).
+- `configManager.enable` / `configManager.package`: enabled by default on client; copies `managed = true` files into `config/modpack_defaults/`.
+- `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, and one of `settings` (auto-formatted as JSON, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
+- `servers`: list of `{ name, ip, resourcePack ? "prompt", hidden ? false, icon ? null, viaFabricPlus.forcedVersion ? null }`, compiled into `servers.dat` with `mk-servers-dat`.
+
+## Adding or updating a mod
+
+1. Create `packages/mods/<name>/default.nix` specifying `common.license`, `common.purpose`, and `versions."<mc>".loaders.<loader>` (or `versions."<mc>".shared` for universal builds).
+2. Track the new file with git so the flake can see it:
+
+   ```sh
+   git add -N packages/mods/<name>/default.nix
+   ```
+
+3. Generate its Gradle lockfile:
+
+   ```sh
+   ./scripts/lock-mod.sh <name> 26.3 fabric
+   ```
+
+   Avoid running two Loom lock runs for the same Minecraft version in parallel, as they share `~/.gradle/caches/fabric-loom/<ver>/`.
+
+4. Build and verify offline:
+
+   ```sh
+   nix build .#<name>-fabric-26_3
+   NIXPKGS_ALLOW_UNFREE=1 nix flake check --no-build --impure
+   ```
+
+To check packaged 26.3 mods and assets against Modrinth releases:
+
+```sh
+./scripts/check-updates.sh 26.3
+```
+
+## Layout
+
+```text
+flake.nix                    # flake wiring and auto-discovery
+builders/                    # offline loader builders and Mojang/Loom/NFRT caches
+lib/                         # mkMod, mkPackAsset, mkModpack
+packages/
+  devel/                     # pinned Gradles, gradle-jdk wrappers, mk-servers-dat
+  loaders/                   # fabric-loader, neoforge
+  mods/                      # mod specs, patches, and gradle.lock files
+  resourcepacks/             # resourcepack specs
+  datapacks/                 # datapack specs
+  packs/                     # composable modpack modules (e.g. functionally-optimized)
+scripts/                     # lock-mod.sh, check-updates.sh, modrinth-utils.sh
+docs/                        # loader/build notes and packaging checklists
+```
