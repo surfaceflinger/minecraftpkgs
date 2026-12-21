@@ -19,6 +19,23 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = inputs.nixpkgs.lib.systems.flakeExposed;
 
+      flake =
+        let
+          packDirs = inputs.nixpkgs.lib.filterAttrs (_: type: type == "directory") (
+            builtins.readDir ./packages/packs
+          );
+        in
+        {
+          modpackModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
+          lib.mkModpack =
+            {
+              system,
+              modules,
+              specialArgs ? { },
+            }:
+            inputs.self.legacyPackages.${system}.mkModpack { inherit modules specialArgs; };
+        };
+
       perSystem =
         { system, ... }:
         let
@@ -66,6 +83,22 @@
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
               ./packages/resourcepacks;
           datapacks = scope.callPackage ./lib/mkPackAsset.nix { } "datapacks" ./packages/datapacks;
+          assetLegacyPackages = lib.foldl' lib.recursiveUpdate { } [
+            mods.legacyPackages
+            resourcepacks.legacyPackages
+            datapacks.legacyPackages
+          ];
+          mkModpack = scope.callPackage ./lib/mkModpack.nix {
+            inherit loaderPackages;
+            legacyPackages = assetLegacyPackages;
+          };
+          modpackConfigurations = builtins.mapAttrs (
+            _: mod: mkModpack { modules = [ mod ]; }
+          ) inputs.self.modpackModules;
+          packPackages = lib.concatMapAttrs (name: pack: {
+            "${name}-client" = pack.client;
+            "${name}-server" = pack.server;
+          }) modpackConfigurations;
         in
         {
           packages = {
@@ -75,13 +108,12 @@
           // loaderPackages
           // mods.packages
           // resourcepacks.packages
-          // datapacks.packages;
+          // datapacks.packages
+          // packPackages;
 
-          legacyPackages = lib.foldl' lib.recursiveUpdate { } [
-            mods.legacyPackages
-            resourcepacks.legacyPackages
-            datapacks.legacyPackages
-          ];
+          legacyPackages = assetLegacyPackages // {
+            inherit mkModpack modpackConfigurations;
+          };
         };
     };
 }

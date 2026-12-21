@@ -11,10 +11,11 @@ builders/<loader>/caches.nix # offline Loom/NFRT cache derivations via linkFarm 
 builders/<loader>/build.nix  # loader env builders: buildGradlePackage + cache wiring + --offline + defaults
 lib/mkMod.nix                # matrix: auto-discovers packages/mods/* into flat packages + nested legacyPackages
 lib/mkPackAsset.nix          # packs: auto-discovers packages/{resourcepacks,datapacks}/* into reproducible zips
+lib/mkModpack.nix            # NixOS-style evalModules modpack builder (.client Prism zip, .server dir + .zip)
 packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); locks in locks/<loader>-<mc>.lock
 packages/loaders/<name>/      # plain versioned loader packages (fabric-loader, neoforge)
 packages/{resourcepacks,datapacks}/<name>/  # MC-version table via lib/mkPackAsset.nix
-packages/packs/<pack>/     # assembly only: .mrpack / instance zips (PLANNED)
+packages/packs/<pack>/       # composable NixOS-style modpack modules (auto-discovered into modpackModules + modpackConfigurations)
 scripts/                     # nix-shell maintenance scripts (lock-mod.sh, check-updates.sh)
 docs/DEBT.md               # ordered checklist: Ornithe 1.8.9, Cleanroom 1.12.2, shared items
 docs/TODO.md               # Fabulously Optimized 26.3 packaging checklist
@@ -62,7 +63,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - `packages/devel/gradle_9_4` pins Gradle 9.4.0 for EMF's preprocessor; `gradle_9` (9.9.x) rejects cross-project configuration resolution from tasks.
 - Loaders (`packages/loaders/*`) are plain versioned packages, no env matrix. Fabric API is a mod (goes through `mkMod`), not loader infra.
 - Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps), and output `$out/share/minecraft/{resourcepacks,datapacks}/<pname>-<version>.zip` (source zips are unpacked and repacked for reproducibility).
-- Packs only assemble (jars into `overrides/mods/`); they are leaf derivations, never dependencies of mods. No installers, no launcher integration.
+- Packs (`packages/packs/<name>/default.nix`) are composable NixOS-style modules (`lib.evalModules` via `lib/mkModpack.nix`), exposed as `modpackModules.<name>`, `lib.mkModpack`, `legacyPackages.<system>.modpackConfigurations.<name>` (`.client`, `.server`, `.server.zip`, `.extendModules`), and flat `packages.<system>.<name>-{client,server}`. Client instances bundle our own `fabric-loader` / `neoforge` jars under `libraries/` with generated Prism `patches/<uid>.json` components, place `managed = true` configs (including declarative `servers` generated via `packages/devel/mk-servers-dat` with ViaFabricPlus `viafabricplus_forcedversion` support) under `config/modpack_defaults/` for Config Manager, auto-filter mods by `meta.purpose`, and recursively merge structured `files.<path>.settings`. Server outputs expose `mods/`, `config/`, `datapacks/`, `loader/`, plus `passthru.{zip,loader}`. Packs remain leaf derivations with no launcher integration.
 - `nix-fabric` is dead (last push Oct 2024, static 1.21-era snapshot). Its URL/hashes live in our own `builders/fabric/versions.json`. No extra flake input for MC jars.
 - Mojang version metadata comes from the non-flake `minecraftManifests` input (`surfaceflinger/minecraft-manifests`), pinned by `flake.lock`; update with `nix flake update minecraftManifests`. Piston CDN manifest URLs are not immutable.
 
@@ -86,7 +87,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - NeoGradle 7.1 `userdev` (No Chat Reports/Restrictions) has its own Minecraft cache outside Gradle: seed `$GRADLE_USER_HOME/caches/minecraft` and each project's `.gradle/caches/minecraft` with the version manifest, per-version JSON and client/server jars, then disable `cacheVersionExecutable*` (they always download). Opt in with `withNeoGradleCache = true`; details in `docs/NeoGradle.md`. MDG/NFRT mods do not need it.
 - NeoGradle 7 userdev decompiling 26.3 can OOM; set `neogradle.subsystems.decompiler.maxMemory=4g` and `maxThreads=4` in `gradle.properties` when `:neoFormDecompile` fails (AppleSkin).
 - Toolchain paths must be comma-separated (`-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}`) with `-Porg.gradle.java.installations.auto-detect=false`.
-- NeoForge loader runs `:neoforge:setup` (`gradleBuildFlags`) before `:neoforge:universalJar` (`gradleInstallFlags`) with `--no-configuration-cache`.
+- NeoForge loader runs `:neoforge:setup` (`gradleBuildFlags`) before `:neoforge:universalJar` and `:neoforge:installerJar` (`gradleInstallFlags`) with `--no-configuration-cache` and `patches/offline-library-collector.patch` (resolves Mojang vs NeoForged library URLs against `$neoformArtifacts` offline).
 - Multi-loader NeoForge mods (e.g. Sodium) set `withLoomCache = true` when the root build still evaluates Loom metadata, while stripping the other loader subproject in `postPatch`.
 - Multi-loader Fabric mods whose `:Common` subproject uses ModDevGradle/NFRT (e.g. `ferrite-core`) set `withNeoFormCache = true` in `builders/fabric/build.nix`, which mirrors `withLoomCache` by copying `neoformArtifacts`, wiring `launcherManifestUrl`, and passing JDK 21/25 toolchain paths (`scripts/lock-mod.sh` automatically forwards and realizes these flags).
 - Bumping MC `26.1` MultiLoader mods onto `26.3` may require `mdg_version >= 2.0.147` (older MDG `2.0.141` / `jst-cli-bundle:2.0.6` fails `HolderSet$1.contents()` recompile on `neoforge:26.3.0.23-beta`).
