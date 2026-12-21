@@ -20,7 +20,6 @@
     shared = {
       loader = "fabric";
       jar = "rrls-5.3.0+mc.26.3.jar";
-      fabricApiVersion = "0.166.2+26.3";
       gradleInstallFlags = [ "assemble" ];
       postConfigureExtra = ''
         mkdir -p "$GRADLE_USER_HOME/caches/unimined/net/minecraft/minecraft/26.3"

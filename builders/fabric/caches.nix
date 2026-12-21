@@ -7,21 +7,23 @@
   mojang,
 }:
 
-{
-  minecraftVersion,
-  fabricApiVersion ? null,
-}:
+{ minecraftVersion }:
 
 let
   versions = lib.importJSON ./versions.json;
   mc = mojang.getVersion minecraftVersion;
 
-  fabricApi =
-    if fabricApiVersion == null then
-      null
-    else
-      versions.fabricApi.${fabricApiVersion}
-        or (throw "unknown fabric-api version ${fabricApiVersion}, add it to builders/fabric/versions.json");
+  fabricApiPoms = lib.concatMapAttrs (
+    ver: spec:
+    lib.optionalAttrs (lib.hasSuffix "+${minecraftVersion}" ver) (
+      {
+        "fabric-api/fabric-api-${ver}.pom" = fetchurl { inherit (spec) url sha256; };
+      }
+      // lib.optionalAttrs (spec ? deprecated) {
+        "fabric-api/fabric-api-deprecated-${ver}.pom" = fetchurl spec.deprecated;
+      }
+    )
+  ) versions.fabricApi;
 
   intermediary = versions.intermediary.${minecraftVersion} or null;
   intermediaryTiny = runCommand "${minecraftVersion}-intermediary-v2.tiny" { } ''
@@ -50,12 +52,5 @@ linkFarm "fabric-loom-cache-${minecraftVersion}" (
   // lib.optionalAttrs (intermediary != null) {
     "${minecraftVersion}/intermediary-v2.tiny" = intermediaryTiny;
   }
-  // lib.optionalAttrs (fabricApi != null) (
-    {
-      "fabric-api/fabric-api-${fabricApiVersion}.pom" = fetchurl { inherit (fabricApi) url sha256; };
-    }
-    // lib.optionalAttrs (fabricApi ? deprecated) {
-      "fabric-api/fabric-api-deprecated-${fabricApiVersion}.pom" = fetchurl fabricApi.deprecated;
-    }
-  )
+  // fabricApiPoms
 )

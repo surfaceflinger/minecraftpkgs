@@ -18,7 +18,6 @@
         rev = "bbefbaa842e24272777c798158084585f58ec857"; # 26.3.172: v26.3 head
         hash = "sha256-GGXS+p68FRPpaLsrnDBsFkEIoX39A1rjsYlIyAZpoHQ=";
       };
-      fabricApiVersion = "0.166.2+26.3";
     };
 
     loaders = {

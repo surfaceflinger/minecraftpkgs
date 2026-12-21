@@ -4,7 +4,6 @@
   common = {
     license = lib.licenses.lgpl21Plus;
     purpose = [ "client" ];
-    fabricApiVersion = "0.166.2+26.3";
   };
 
   versions."26.3".loaders.fabric = {

@@ -91,15 +91,8 @@ let
       withLoomCache ? false,
       withNeoFormCache ? false,
       withStonecutter ? false,
-      fabricApiVersion ? null,
       loomDependencies ? (
-        if withLoomCache then
-          caches.fabric {
-            inherit fabricApiVersion;
-            minecraftVersion = buildMinecraftVersion;
-          }
-        else
-          null
+        if withLoomCache then caches.fabric { minecraftVersion = buildMinecraftVersion; } else null
       ),
       buildJdk,
       gradle,

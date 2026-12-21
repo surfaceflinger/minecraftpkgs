@@ -25,7 +25,6 @@
     shared = {
       loader = "fabric";
       jar = "lambdynamiclights-4.13.1+26.3.jar";
-      fabricApiVersion = "0.166.2+26.3";
       gradleInstallFlags = [ "shadowJar" ];
       postPatch = ''
         sed -i 's/^fabric-api = ".*"/fabric-api = "0.166.2+26.3"/' gradle/libs.versions.toml

@@ -8,7 +8,6 @@
   common = {
     license = lib.licenses.mit;
     purpose = [ "client" ];
-    fabricApiVersion = "0.166.2+26.3";
   };
 
   versions."26.3" = {

@@ -18,7 +18,6 @@
         rev = "5798146030574f26926cb4567b0e0599786ff22e"; # 0.26.6: last 26.3 commit; tag points at 26.4 port
         hash = "sha256-TXTaeDzPNth2TQmTDJswUFOGSEpm/46l6fo2d5hEt5o=";
       };
-      fabricApiVersion = "0.166.2+26.3";
     };
 
     loaders = {
