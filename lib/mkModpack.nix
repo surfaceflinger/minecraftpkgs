@@ -25,6 +25,15 @@ let
     ploceus = "net.fabricmc.fabric-loader";
   };
 
+  mrpackLoaderKeys = {
+    fabric = "fabric-loader";
+    neoforge = "neoforge";
+    quilt = "quilt-loader";
+    forge = "forge";
+    ornithe = "fabric-loader";
+    ploceus = "fabric-loader";
+  };
+
   defaultLoaderPackages = {
     fabric = loaderPackages.fabric-loader;
     inherit (loaderPackages) neoforge;
@@ -477,21 +486,46 @@ let
         ];
       };
 
-      installClientFiles = lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (
-          relPath: f:
-          let
-            dest =
-              if cfg.configManager.enable && f.managed then
-                "minecraft/config/modpack_defaults/${relPath}"
-              else
-                "minecraft/${relPath}";
-          in
-          ''
-            install -Dm644 ${renderFile cfg.name relPath f} "$work/${dest}"
-          ''
-        ) clientFiles
+      mrpackIndex = jsonFormat.generate "modrinth.index.json" (
+        {
+          formatVersion = 1;
+          game = "minecraft";
+          versionId = cfg.version;
+          inherit (cfg) name;
+          files = [ ];
+          dependencies = {
+            minecraft = cfg.minecraftVersion;
+            ${mrpackLoaderKeys.${cfg.loader}} = cfg.loaderVersion;
+          };
+        }
+        // lib.optionalAttrs (cfg.notes != "") { summary = cfg.notes; }
       );
+
+      stageClientPayload =
+        dest:
+        ''
+          mkdir -p "${dest}/mods"
+          ${copyAssets "share/java" "*.jar" "${dest}/mods" clientModList}
+          ${lib.optionalString (resourcepackList != [ ]) ''
+            mkdir -p "${dest}/resourcepacks"
+            ${copyAssets "share/minecraft/resourcepacks" "*.zip" "${dest}/resourcepacks" resourcepackList}
+          ''}
+        ''
+        + lib.concatStringsSep "\n" (
+          lib.mapAttrsToList (
+            relPath: f:
+            let
+              target =
+                if cfg.configManager.enable && f.managed then
+                  "${dest}/config/modpack_defaults/${relPath}"
+                else
+                  "${dest}/${relPath}";
+            in
+            ''
+              install -Dm644 ${renderFile cfg.name relPath f} "${target}"
+            ''
+          ) clientFiles
+        );
 
       installServerFiles = lib.concatStringsSep "\n" (
         lib.mapAttrsToList (relPath: f: ''
@@ -500,10 +534,32 @@ let
         '') serverFiles
       );
 
-      client =
+      clientMrpack =
         runCommand "${cfg.pname}-client-${cfg.version}"
           {
             pname = "${cfg.pname}-client";
+            inherit (cfg) version;
+            nativeBuildInputs = [ zip ];
+            meta.description = "${cfg.name} client .mrpack for Minecraft ${cfg.minecraftVersion}";
+            passthru.prism = clientPrism;
+          }
+          ''
+            work=$(mktemp -d)
+            cp ${mrpackIndex} "$work/modrinth.index.json"
+            ${lib.optionalString (cfg.icon != null) ''
+              cp ${cfg.icon} "$work/icon.png"
+            ''}
+            ${stageClientPayload "$work/overrides"}
+            cd "$work"
+            find . -exec touch -d '@315532800' {} +
+            mkdir -p "$out"
+            TZ=UTC find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -@ "$out/${cfg.pname}-${cfg.version}.mrpack"
+          '';
+
+      clientPrism =
+        runCommand "${cfg.pname}-prism-${cfg.version}"
+          {
+            pname = "${cfg.pname}-prism";
             inherit (cfg) version;
             nativeBuildInputs = [
               jq
@@ -514,21 +570,13 @@ let
           }
           ''
             work=$(mktemp -d)
-            mkdir -p "$work/minecraft/mods"
             cp ${instanceCfg} "$work/instance.cfg"
             cp ${mmcPack} "$work/mmc-pack.json"
             ${lib.optionalString (cfg.icon != null) ''
               cp ${cfg.icon} "$work/pack.${lib.last (lib.splitString "." (baseNameOf (toString cfg.icon)))}"
             ''}
             ${installLoaderPatch cfg}
-            ${copyAssets "share/java" "*.jar" "$work/minecraft/mods" clientModList}
-            ${lib.optionalString (resourcepackList != [ ]) ''
-              mkdir -p "$work/minecraft/resourcepacks"
-              ${copyAssets "share/minecraft/resourcepacks" "*.zip" "$work/minecraft/resourcepacks"
-                resourcepackList
-              }
-            ''}
-            ${installClientFiles}
+            ${stageClientPayload "$work/minecraft"}
             cd "$work"
             find . -exec touch -d '@315532800' {} +
             mkdir -p "$out"
@@ -580,7 +628,7 @@ let
     in
     {
       inherit (eval) config options;
-      inherit client;
+      client = clientMrpack;
       server = serverDir;
       extendModules = args: mkPack (eval.extendModules args);
     };
