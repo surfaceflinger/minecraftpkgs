@@ -1,0 +1,533 @@
+diff --git i/settings.gradle.kts w/settings.gradle.kts
+index 0368865..81357cf 100644
+--- i/settings.gradle.kts
++++ w/settings.gradle.kts
+@@ -32,7 +32,7 @@ plugins {
+ 
+ val targetVersions = if (extra.has("target_versions")) extra["target_versions"].toString().split(",") else null
+ val targetLoaders = if (extra.has("target_loaders")) extra["target_loaders"].toString().split(",") else null
+-val defaultVersion = "1.21.11-fabric"
++val defaultVersion = "26.3-neoforge"
+ 
+ fun shouldBuildForVersion(version: String) : Boolean {
+     if (targetVersions == null) {
+@@ -81,10 +81,7 @@ stonecutter {
+             optionallyInclude("forge", "archloom", versions)
+         }
+ 
+-        fabricUnobfuscated (listOf("26.4", "26.3", "26.2", "26.1"))
+-        fabric (listOf("1.21.11", "1.21.8", "1.21.1", "1.20.4", "1.20.1", "1.19.2", "1.18.2", "1.16.5"))
+-        neoforge (listOf("26.4", "26.3", "26.2", "26.1", "1.21.11", "1.21.8", "1.21.1"))
+-        forge (listOf("1.21.11", "1.21.8", "1.21.1", "1.20.4", "1.20.1", "1.19.2", "1.18.2", "1.16.5"))
++        neoforge (listOf("26.3"))
+ 
+         // This is the default target.
+         // https://stonecutter.kikugie.dev/stonecutter/guide/setup#settings-settings-gradle-kts
+@@ -93,13 +90,6 @@ stonecutter {
+ }
+ 
+ includeBuild("core")
+-if (shouldBuildForLoader("neoforge")) {
+-    //if (shouldBuildForVersion("<1.21.9")) {
+-        includeBuild("service-neoforge")
+-    //}
+-    //if (shouldBuildForVersion(">=1.21.9")) {
+-        includeBuild("service-neoforge-v2")
+-    //}
+-}
++includeBuild("service-neoforge-v2")
+ 
+ rootProject.name = "ixeris"
+diff --git i/src/ixeris/java/me/decce/ixeris/IxerisMinecraftAccessorImpl.java w/src/ixeris/java/me/decce/ixeris/IxerisMinecraftAccessorImpl.java
+index 4f8d83a..47bd061 100644
+--- i/src/ixeris/java/me/decce/ixeris/IxerisMinecraftAccessorImpl.java
++++ w/src/ixeris/java/me/decce/ixeris/IxerisMinecraftAccessorImpl.java
+@@ -6,10 +6,10 @@ import me.decce.ixeris.core.IxerisMinecraftAccessor;
+ import net.minecraft.client.Minecraft;
+ import org.lwjgl.opengl.CGL;
+ //? >=26.3 {
+-/*import me.decce.ixeris.core.sdl.SdlEventHandler;
+-*///? } else {
+-import me.decce.ixeris.core.glfw.GlfwEventHandler;
+-//? }
++import me.decce.ixeris.core.sdl.SdlEventHandler;
++//? } else {
++/*import me.decce.ixeris.core.glfw.GlfwEventHandler;
++*///? }
+ 
+ public class IxerisMinecraftAccessorImpl implements IxerisMinecraftAccessor {
+     @Override
+diff --git i/src/ixeris/java/me/decce/ixeris/RenderThreadStarter.java w/src/ixeris/java/me/decce/ixeris/RenderThreadStarter.java
+index d15466b..00c2389 100644
+--- i/src/ixeris/java/me/decce/ixeris/RenderThreadStarter.java
++++ w/src/ixeris/java/me/decce/ixeris/RenderThreadStarter.java
+@@ -18,8 +18,8 @@ import net.minecraft.client.main.SilentInitException;
+ import net.minecraft.util.Util;
+ //?}
+ //? if >=26.2 {
+-/*import com.mojang.blaze3d.platform.ClientShutdownWatchdog;
+-*///? }
++import com.mojang.blaze3d.platform.ClientShutdownWatchdog;
++//? }
+ 
+ public class RenderThreadStarter implements Runnable {
+     private final GameConfig gameConfig;
+@@ -39,7 +39,7 @@ public class RenderThreadStarter implements Runnable {
+             minecraft.run();
+ 
+             //? if >=26.2 {
+-            /*try {
++            try {
+                 minecraft.exitWorldAndClose();
+             } catch (Throwable var69) {
+                 CrashReport report = CrashReport.forThrowable(var69, "Game shutdown");
+@@ -48,13 +48,13 @@ public class RenderThreadStarter implements Runnable {
+                 return;
+             }
+             ClientShutdownWatchdog.startShutdownWatchdog("post-main", true, null, gameConfig, Thread.currentThread().threadId());
+-            *///?} else {
+-            try {
++            //?} else {
++            /*try {
+                 minecraft.stop();
+             } finally {
+                 minecraft.destroy();
+             }
+-            //?}
++            *///?}
+         }
+     }
+ 
+@@ -83,10 +83,10 @@ public class RenderThreadStarter implements Runnable {
+             net.minecraft.util.NativeModuleLister.addCrashSection(crashReportCategory2);
+             Minecraft.fillReport(minecraft, null, gameConfig.game.launchVersion, null, crashReport2);
+             //? if >=26.2 {
+-            /*Minecraft.crash(minecraft, gameConfig.location.gameDirectory, crashReport2, -1);
+-            *///?} else {
+-            Minecraft.crash(minecraft, gameConfig.location.gameDirectory, crashReport2);
+-            //?}
++            Minecraft.crash(minecraft, gameConfig.location.gameDirectory, crashReport2, -1);
++            //?} else {
++            /*Minecraft.crash(minecraft, gameConfig.location.gameDirectory, crashReport2);
++            *///?}
+             //?} else if >= 1.18.2 {
+              /*CrashReport crashReport = CrashReport.forThrowable(throwable, "Initializing game");
+              CrashReportCategory crashReportCategory = crashReport.addCategory("Initialization");
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/MinecraftMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/MinecraftMixin.java
+index 13ebdd7..48ce8ab 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/MinecraftMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/MinecraftMixin.java
+@@ -16,20 +16,20 @@ import org.spongepowered.asm.mixin.injection.Redirect;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ 
+ //? >=26.3 {
+-/*import com.mojang.blaze3d.platform.SDLEventHandler;
+-*///? }
++import com.mojang.blaze3d.platform.SDLEventHandler;
++//? }
+ 
+ @Mixin(value = Minecraft.class, priority = 500)
+ public abstract class MinecraftMixin {
+     //? if >=26.3 {
+-    /*@Inject(method = "runTick", at = @At("HEAD"))
+-    *///?} else if >=26.2 {
++    @Inject(method = "runTick", at = @At("HEAD"))
++    //?} else if >=26.2 {
+     /*@Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;submit()V"))
+     *///?} else if >=26 {
+     /*@Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;flipFrame(Lcom/mojang/blaze3d/TracyFrameCapture;)V"))
+     *///?} else if >=1.21.2 {
+-    @Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V"))
+-    //?} else {
++    /*@Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V"))
++    *///?} else {
+     /*@Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay()V"))
+     *///?}
+     private void ixeris$pollEvents(boolean tick, CallbackInfo ci) {
+@@ -37,10 +37,10 @@ public abstract class MinecraftMixin {
+     }
+ 
+     //? >=26.1 {
+-    /*@Inject(method = "renderFrame", at = @At(value = "CONSTANT", args = "stringValue=present"))
+-    *///? } else {
+-    @Inject(method = "runTick", at = @At(value = "CONSTANT", args = "stringValue=updateDisplay"))
+-    //? }
++    @Inject(method = "renderFrame", at = @At(value = "CONSTANT", args = "stringValue=present"))
++    //? } else {
++    /*@Inject(method = "runTick", at = @At(value = "CONSTANT", args = "stringValue=updateDisplay"))
++    *///? }
+     private void ixeris$updateTextInputArea(boolean advanceGameTime, CallbackInfo ci) {
+         if (Ixeris.getEventHandler() instanceof SdlEventHandler sdlEventHandler) {
+             sdlEventHandler.updateTextInputArea();
+@@ -48,14 +48,14 @@ public abstract class MinecraftMixin {
+     }
+ 
+     //? if >=26.3 {
+-    /*@Inject(method = "run", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;pollEvents(Lcom/mojang/blaze3d/platform/SDLEventHandler;)V"))
++    @Inject(method = "run", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;pollEvents(Lcom/mojang/blaze3d/platform/SDLEventHandler;)V"))
+     private void ixeris$replayQueue(CallbackInfo ci)
+     {
+         VersionCompatUtils.profilerPush("dispatchedCalls");
+         RenderThreadDispatcher.replayQueue();
+         VersionCompatUtils.profilerPop();
+     }
+-    *///?} else if >=26 {
++    //?} else if >=26 {
+     /*@Inject(method = "run", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;pollEvents()V"))
+     private void ixeris$replayQueue(CallbackInfo ci)
+     {
+@@ -67,7 +67,7 @@ public abstract class MinecraftMixin {
+         VersionCompatUtils.profilerPop();
+     }
+     *///?} else {
+-    @Inject(method = "runTick", at = @At(value = "INVOKE", target = "Ljava/lang/Thread;yield()V", shift = At.Shift.AFTER))
++    /*@Inject(method = "runTick", at = @At(value = "INVOKE", target = "Ljava/lang/Thread;yield()V", shift = At.Shift.AFTER))
+     private void ixeris$replayQueue(boolean tick, CallbackInfo ci) {
+         VersionCompatUtils.profilerPopPush("callback"); // Pop the "yield" section and push ours
+         RenderThreadDispatcher.replayQueue();
+@@ -76,10 +76,10 @@ public abstract class MinecraftMixin {
+         }
+         // We injected before the "pop" call for the "yield" section, do not pop here
+     }
+-    //?}
++    *///?}
+ 
+     //? if <26.2 {
+-    @Inject(method = "destroy", at = @At(value = "INVOKE", target = "Ljava/lang/System;exit(I)V"))
++    /*@Inject(method = "destroy", at = @At(value = "INVOKE", target = "Ljava/lang/System;exit(I)V"))
+     private void ixeris$destroy(CallbackInfo ci) {
+         Ixeris.shouldExit = true;
+         if (!Ixeris.getConfig().isFullyBlockingMode()) {
+@@ -89,21 +89,21 @@ public abstract class MinecraftMixin {
+             }
+         }
+     }
+-    //?}
++    *///?}
+ 
+     //? >=26.2 {
+-    /*@ModifyExpressionValue(method = "renderFrame", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;windowSurfaceNeedsReconfiguring:Z", opcode = Opcodes.GETFIELD))
++    @ModifyExpressionValue(method = "renderFrame", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;windowSurfaceNeedsReconfiguring:Z", opcode = Opcodes.GETFIELD))
+     private boolean ixeris$reconfigureSurfaceWhenNeeded(boolean original) {
+         return original || Ixeris.forceReconfigureSwapchain;
+     }
+ 
+     //? >=26.3 {
+-    /^@Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuSurface;configure(Lcom/mojang/renderpearl/api/device/GpuSurface$Configuration;)V", shift = At.Shift.AFTER))
+-    ^///? } else {
+-    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuSurface;configure(Lcom/mojang/blaze3d/systems/GpuSurface$Configuration;)V", shift = At.Shift.AFTER))
+-    //? }
++    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuSurface;configure(Lcom/mojang/renderpearl/api/device/GpuSurface$Configuration;)V", shift = At.Shift.AFTER))
++    //? } else {
++    /*@Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuSurface;configure(Lcom/mojang/blaze3d/systems/GpuSurface$Configuration;)V", shift = At.Shift.AFTER))
++    *///? }
+     private void ixeris$postSurfaceConfiguration(CallbackInfo ci) {
+         Ixeris.forceReconfigureSwapchain = false;
+     }
+-    *///? }
++    //? }
+ }
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/RenderSystemMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/RenderSystemMixin.java
+index 508cc4a..072814e 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/RenderSystemMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/RenderSystemMixin.java
+@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;import org.spongepowered.a
+ )
+ public class RenderSystemMixin {
+     //? if <=26.2 {
+-    //? if >=1.19.4 {
++    /*//? if >=1.19.4 {
+     @WrapMethod(method = "pollEvents")
+     private static void ixeris$suppressPollEventsWarnings(Operation<Void> original) {
+         Ixeris.suppressPollingWarning.getAndIncrement();
+@@ -26,12 +26,12 @@ public class RenderSystemMixin {
+         Ixeris.suppressPollingWarning.getAndDecrement();
+     }
+     //?} else {
+-    /*@WrapOperation(method = "flipFrame", at = @At(value = "INVOKE", target = "Lorg/lwjgl/glfw/GLFW;glfwPollEvents()V", remap = false))
++    /^@WrapOperation(method = "flipFrame", at = @At(value = "INVOKE", target = "Lorg/lwjgl/glfw/GLFW;glfwPollEvents()V", remap = false))
+     private static void ixeris$suppressPollEventsWarnings(Operation<Void> original) {
+         Ixeris.suppressPollingWarning.getAndIncrement();
+         original.call();
+         Ixeris.suppressPollingWarning.getAndDecrement();
+     }
++    ^///?}
+     *///?}
+-    //?}
+ }
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/WindowMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/WindowMixin.java
+index 855e8e2..d714d1c 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/WindowMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/WindowMixin.java
+@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.Inject;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ //? <=26.2
+-import org.lwjgl.glfw.GLFW;
++//import org.lwjgl.glfw.GLFW;
+ 
+ @Mixin(Window.class)
+ public class WindowMixin {
+@@ -26,7 +26,7 @@ public class WindowMixin {
+     *///? }
+ 
+     //? <=26.2 {
+-    // Re-create our callbacks after Minecraft frees them
++    /*// Re-create our callbacks after Minecraft frees them
+     // This is required on 26.2+ where Minecraft does free callbacks when the preferred GPU backend fails
+     @Inject(method = "close", at = @At(value = "INVOKE", target = "Lorg/lwjgl/glfw/Callbacks;glfwFreeCallbacks(J)V", shift = At.Shift.AFTER, remap = false), remap = false)
+     private void ixeris$recreateCallbacks(CallbackInfo ci) {
+@@ -38,8 +38,8 @@ public class WindowMixin {
+         //? if >=1.21.9 {
+         var handle = this.handle;
+         //? } else {
+-        /*var handle = this.window;
+-        *///? }
++        /^var handle = this.window;
++        ^///? }
+ 
+         CommonCallbacks.initCallbacks();
+         CallbackDispatchers.validateAll(handle);
+@@ -48,5 +48,5 @@ public class WindowMixin {
+             CallbackDispatchers_334.validateAll(handle);
+         }
+     }
+-    //? }
++    *///? }
+ }
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/enhanced_fps_limiter/RenderSystemMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/enhanced_fps_limiter/RenderSystemMixin.java
+index f05fa90..fa98e77 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/enhanced_fps_limiter/RenderSystemMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/enhanced_fps_limiter/RenderSystemMixin.java
+@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
+ import java.util.concurrent.locks.LockSupport;
+ 
+ //? <26
+-import org.lwjgl.glfw.GLFW;
++//import org.lwjgl.glfw.GLFW;
+ 
+ @Mixin(value = RenderSystem.class
+ //? if >=1.19.4 {
+@@ -19,19 +19,19 @@ import org.lwjgl.glfw.GLFW;
+ )
+ public class RenderSystemMixin {
+     //? if <26 {
+-    @Unique private static final long NANOS_IN_A_SEC = 1_000_000_000L;
++    /*@Unique private static final long NANOS_IN_A_SEC = 1_000_000_000L;
+     @Unique private static final double MICROSECOND = 0.000001d;
+     @Unique private static final double PERIOD = 1000 * MICROSECOND;
+     @Unique private static final double SLEEP_THRESHOLD = PERIOD + 100 * MICROSECOND;
+     @Unique private static final double AHEAD_THRESHOLD = 10 * MICROSECOND;
+     @Shadow private static double lastDrawTime;
+ 
+-    /**
++    /^*
+      * @author decce
+      * @reason Reimplement FPS limiter without using glfwWaitEventsTimeout, which cannot be called on the render thread.
+      * Calling it on the main thread is unrealistic due to the massive overhead of synchronizing states between
+      * threads. It also has the problem of possibly returning too late due to processing events.
+-     */
++     ^/
+     @Overwrite
+     public static void limitDisplayFPS(int i) {
+         double frameTime = 1.0D / (double) i;
+@@ -62,5 +62,5 @@ public class RenderSystemMixin {
+         }
+         return now;
+     }
+-    //?}
++    *///?}
+ }
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/glfw/macos/MinecraftMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/glfw/macos/MinecraftMixin.java
+index e5b8c4b..ae61265 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/glfw/macos/MinecraftMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/glfw/macos/MinecraftMixin.java
+@@ -25,10 +25,10 @@ public class MinecraftMixin {
+     }
+ 
+     //? if >=26 {
+-    /*@Inject(method = "renderFrame", at = @At(value = "CONSTANT", args = "stringValue=frameLimiter"))
+-     *///?} else if >=1.21.4 {
+-    @Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V", shift = At.Shift.AFTER))
+-            //?} else {
++    @Inject(method = "renderFrame", at = @At(value = "CONSTANT", args = "stringValue=frameLimiter"))
++     //?} else if >=1.21.4 {
++    /*@Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V", shift = At.Shift.AFTER))
++            *///?} else {
+     /*@Inject(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay()V", shift = At.Shift.AFTER))
+      *///?}
+     private void ixeris$afterRender(CallbackInfo ci) {
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/macos/MacosUtilMixin.java w/src/ixeris/java/me/decce/ixeris/mixins/macos/MacosUtilMixin.java
+index 4fd77dd..33601d1 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/macos/MacosUtilMixin.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/macos/MacosUtilMixin.java
+@@ -12,14 +12,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+ 
+ //? if >=1.18 && <=26.2 {
+-@Mixin(value = com.mojang.blaze3d.platform.MacosUtil.class, remap = false)
++/*@Mixin(value = com.mojang.blaze3d.platform.MacosUtil.class, remap = false)
+ public class MacosUtilMixin {
+     @Shadow
+     //? if >1.20.1 {
+     private static void toggleNativeFullscreen(final NSObject nsWindow) {
+     //?} else {
+-    /*private static void toggleFullscreen(final NSObject nsWindow) {
+-    *///?}
++    /^private static void toggleFullscreen(final NSObject nsWindow) {
++    ^///?}
+         throw new AssertionError();
+     }
+ 
+@@ -29,15 +29,15 @@ public class MacosUtilMixin {
+          throw new AssertionError();
+      }
+     //?} else {
+-    /*@Shadow
++    /^@Shadow
+     private static boolean isInKioskMode(NSObject nSObject) {
+         throw new AssertionError();
+     }
+-    *///?}
++    ^///?}
+ 
+     //? if >1.20.1 {
+      @Inject(method = "clearResizableBit", at = @At("HEAD"), cancellable = true, require = 0, expect = 0)
+-     private static void ixeris$clearResizableBit(/*? if >1.21.8 {*/ Window /*?} else {*/ /*long *//*?}*/ window, CallbackInfo ci) {
++     private static void ixeris$clearResizableBit(/^? if >1.21.8 {^/ Window /^?} else {^/ /^long ^//^?}^/ window, CallbackInfo ci) {
+          if (!Ixeris.isOnMainThread()) {
+              ci.cancel();
+              MainThreadDispatcher.runNow(() -> {
+@@ -53,31 +53,31 @@ public class MacosUtilMixin {
+          }
+      }
+     //?} else {
+-    /*@Inject(method = "isInKioskMode", at = @At("HEAD"), cancellable = true, require = 0)
++    /^@Inject(method = "isInKioskMode", at = @At("HEAD"), cancellable = true, require = 0)
+     private static void ixeris$isInKioskMode(NSObject nsWindow, CallbackInfoReturnable<Boolean> cir) {
+         if (!Ixeris.isOnMainThread()) {
+             cir.setReturnValue(MainThreadDispatcher.query(() -> isInKioskMode(nsWindow)));
+         }
+     }
+-    *///?}
++    ^///?}
+     //? if >1.20.1 {
+      @Inject(method = "toggleNativeFullscreen", at = @At("HEAD"), cancellable = true, require = 0, expect = 0)
+     //?} else {
+-    /*@Inject(method = "toggleFullscreen(Lca/weblite/objc/NSObject;)V", at = @At("HEAD"), cancellable = true, require = 0)
+-    *///?}
++    /^@Inject(method = "toggleFullscreen(Lca/weblite/objc/NSObject;)V", at = @At("HEAD"), cancellable = true, require = 0)
++    ^///?}
+     private static void ixeris$toggleNativeFullscreen(NSObject nsWindow, CallbackInfo ci) {
+         if (!Ixeris.isOnMainThread()) {
+             ci.cancel();
+             //? if >1.20.1 {
+             MainThreadDispatcher.runNow(() -> toggleNativeFullscreen(nsWindow));
+             //?} else {
+-            /*MainThreadDispatcher.runNow(() -> toggleFullscreen(nsWindow));
+-            *///?}
++            /^MainThreadDispatcher.runNow(() -> toggleFullscreen(nsWindow));
++            ^///?}
+         }
+     }
+ }
+-//?} else {
+-/*// No need for this Mixin; cannot comment out the entire class as it is still present in the mixin json
++*///?} else {
++// No need for this Mixin; cannot comment out the entire class as it is still present in the mixin json
+ @Mixin(value = com.mojang.blaze3d.platform.Window.class, remap = false)
+ public class MacosUtilMixin {}
+-*///?}
+\ No newline at end of file
++//?}
+\ No newline at end of file
+diff --git i/src/ixeris/java/me/decce/ixeris/mixins/workarounds/WindowAccessor.java w/src/ixeris/java/me/decce/ixeris/mixins/workarounds/WindowAccessor.java
+index e171f63..e080ad5 100644
+--- i/src/ixeris/java/me/decce/ixeris/mixins/workarounds/WindowAccessor.java
++++ w/src/ixeris/java/me/decce/ixeris/mixins/workarounds/WindowAccessor.java
+@@ -8,10 +8,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
+ public interface WindowAccessor {
+     //? if >=1.21.4 {
+     //? if >=26.3 {
+-    /*@Accessor("iconified")
+-    *///? } else {
+-    @Accessor
+-    //? }
++    @Accessor("iconified")
++    //? } else {
++    /*@Accessor
++    *///? }
+     void setMinimized(boolean value);
+     //? }
+ }
+diff --git i/src/ixeris/java/me/decce/ixeris/neoforge/IxerisModNeoForge.java w/src/ixeris/java/me/decce/ixeris/neoforge/IxerisModNeoForge.java
+index d7da9cb..a0a00c6 100644
+--- i/src/ixeris/java/me/decce/ixeris/neoforge/IxerisModNeoForge.java
++++ w/src/ixeris/java/me/decce/ixeris/neoforge/IxerisModNeoForge.java
+@@ -1,7 +1,7 @@
+ package me.decce.ixeris.neoforge;
+ 
+ //? if neoforge {
+-/*import me.decce.ixeris.IxerisMod;
++import me.decce.ixeris.IxerisMod;
+ import net.neoforged.api.distmarker.Dist;
+ import net.neoforged.fml.common.Mod;
+ 
+@@ -12,4 +12,4 @@ public class IxerisModNeoForge {
+     }
+ }
+ 
+-*///?}
+\ No newline at end of file
++//?}
+\ No newline at end of file
+diff --git i/src/ixeris/java/me/decce/ixeris/workarounds/WindowMinimizedStateWorkaround.java w/src/ixeris/java/me/decce/ixeris/workarounds/WindowMinimizedStateWorkaround.java
+index 3157797..b45d5a4 100644
+--- i/src/ixeris/java/me/decce/ixeris/workarounds/WindowMinimizedStateWorkaround.java
++++ w/src/ixeris/java/me/decce/ixeris/workarounds/WindowMinimizedStateWorkaround.java
+@@ -10,11 +10,11 @@ import net.minecraft.client.Minecraft;
+ public class WindowMinimizedStateWorkaround {
+     public static void init() {
+         //? if >=1.21.4 && <=26.2 {
+-        if (PlatformHelper.isWindows()) {
++        /*if (PlatformHelper.isWindows()) {
+             long window = VersionCompatUtils.getMinecraftWindow();
+             FramebufferSizeCallbackDispatcher.get(window).registerMainThreadCallback(WindowMinimizedStateWorkaround::onFramebufferSizeCallback);
+         }
+-        //?}
++        *///?}
+     }
+ 
+     //? if >=1.21.4 {
+diff --git i/src/java8/java/me/decce/ixeris/fabric/IxerisModFabric.java w/src/java8/java/me/decce/ixeris/fabric/IxerisModFabric.java
+index 4639b29..69f0d29 100644
+--- i/src/java8/java/me/decce/ixeris/fabric/IxerisModFabric.java
++++ w/src/java8/java/me/decce/ixeris/fabric/IxerisModFabric.java
+@@ -1,7 +1,7 @@
+ package me.decce.ixeris.fabric;
+ 
+ //? if fabric {
+-import me.decce.ixeris.IxerisMod;
++/*import me.decce.ixeris.IxerisMod;
+ import me.decce.ixeris.JavaHelper;
+ import net.fabricmc.api.ClientModInitializer;
+ 
+@@ -13,4 +13,4 @@ public class IxerisModFabric implements ClientModInitializer {
+         }
+     }
+ }
+-//?}
++*///?}
+diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
+index d06f431..d886de3 100644
+--- i/stonecutter.gradle.kts
++++ w/stonecutter.gradle.kts
+@@ -2,7 +2,7 @@ plugins {
+     id("dev.kikugie.stonecutter")
+ }
+ 
+-stonecutter active "1.21.11-fabric"
++stonecutter active "26.3-neoforge"
+ 
+ stonecutter parameters {
+     constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge", "forge")

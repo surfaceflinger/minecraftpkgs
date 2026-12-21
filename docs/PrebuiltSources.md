@@ -12,3 +12,20 @@ marked unfree and require `NIXPKGS_ALLOW_UNFREE=1`.
 
 e4mc and Entity Model Features are source-built separately; see
 `docs/e4mc.md` and `docs/EMF.md`.
+
+## PaginatedAdvancements (NeoForge)
+
+The `26.3-fabric` branch is source-built for Fabric (`2.9.0+26.3`). The
+upstream `26.3-neoforge` branch stopped at an incomplete 26.2 commit
+(`316daf55cf`, `2.8.2+26.2-neoforge`), while `2.9.0+26.3-neoforge` was
+published to Modrinth without pushing the final NeoForge commits, so the
+NeoForge loader uses the official jar.
+
+## Polytone
+
+The `26.3` source branch depends on unpublished artifacts not hosted on
+any public Maven repository (`hollowpoint:nexp:1.2.1` and
+`net.mehvahdjukaar:nautilus_studio-*:26.3-1.14.1`), and its
+`gradle.properties` trails the `26.3-6.9.1` release. Both loaders use
+the official Modrinth jars and are marked unfree under the
+Supplementaries Team License 1.6.

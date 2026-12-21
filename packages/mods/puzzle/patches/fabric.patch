@@ -1,0 +1,37 @@
+diff --git a/build.fabric.gradle.kts b/build.fabric.gradle.kts
+--- a/build.fabric.gradle.kts
++++ b/build.fabric.gradle.kts
+@@ -93,7 +93,6 @@
+     sourceCompatibility = requiredJava
+ 
+     toolchain {
+-        vendor = JvmVendorSpec.ADOPTIUM
+         languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
+     }
+ }
+@@ -187,3 +186,5 @@
+         }
+     }
+ }
++tasks.named("build") { dependsOn("stonecutterMerge") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -40,15 +40,7 @@
+         }
+ 
+         // See https://stonecutter.kikugie.dev/wiki/start/#choosing-minecraft-versions
+-        match("1.20.1", "fabric")
+-        match("1.21.1", "fabric", "neoforge")
+-        match("1.21.5", "fabric", "neoforge")
+-        match("1.21.8", "fabric", "neoforge")
+-        match("1.21.10", "fabric", "neoforge")
+-        match("1.21.11", "fabric", "neoforge")
+-        match("26.1", "fabric", "neoforge")
+-        match("26.2", "fabric", "neoforge")
+-        match("26.3", "fabric", "neoforge")
++        match("26.3", "fabric")
+         vcsVersion = "26.3-fabric"
+     }
+ }

@@ -1,0 +1,135 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -9,8 +9,6 @@
+     alias(libs.plugins.publishing)
+     alias(libs.plugins.blossom)
+     alias(libs.plugins.ksp)
+-    alias(libs.plugins.fletchingtable.fabric)
+-    alias(libs.plugins.fletchingtable.neoforge)
+ }
+ 
+ class ModData {
+@@ -161,16 +159,6 @@
+     }
+ }
+ 
+-fletchingTable {
+-    mixins.create("main") {
+-        mixin("default", "${mod.id}.mixins.json")
+-    }
+-
+-    lang.create("main") {
+-        patterns.add("assets/${mod.id}/lang/**")
+-    }
+-}
+-
+ repositories {
+     mavenCentral()
+     mavenLocal()
+@@ -376,11 +364,7 @@
+     }
+ }
+ 
+-val currentCommitHash: String by lazy {
+-    Runtime.getRuntime()
+-        .exec(arrayOf("git", "rev-parse", "--verify", "--short", "HEAD"), null, rootDir)
+-        .inputStream.bufferedReader().readText().trim()
+-}
++val currentCommitHash = "000cd25"
+ 
+ blossom {
+     replaceToken("@MODID@", mod.id)
+@@ -397,3 +381,5 @@
+ 
+ fun <T> optionalProp(property: String, block: (String) -> T?): T? =
+     findProperty(property)?.toString()?.takeUnless { it.isBlank() }?.let(block)
++tasks.named("build") { dependsOn("stonecutterMerge") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -25,17 +25,9 @@
+             }
+         }
+ 
+-		mc("1.21.3", listOf("fabric"))
+-		mc("1.21.4", listOf("fabric"))
+-		mc("1.21.8", listOf("fabric"))
+-		mc("1.21.10", listOf("fabric"))
+-		mc("1.21.11", listOf("fabric"))
+-		mc("26.1", listOf("fabric"))
+-		mc("26.2", listOf("fabric"))
+ 		mc("26.3", listOf("fabric"))
+-		mc("26.4", listOf("fabric"))
+ 
+-		vcsVersion = "26.2-fabric"
++		vcsVersion = "26.3-fabric"
+ 	}
+ }
+ 
+diff --git a/src/main/java/btw/lowercase/skyboxify/SkyboxifyClient.java b/src/main/java/btw/lowercase/skyboxify/SkyboxifyClient.java
+--- a/src/main/java/btw/lowercase/skyboxify/SkyboxifyClient.java
++++ b/src/main/java/btw/lowercase/skyboxify/SkyboxifyClient.java
+@@ -26,7 +26,6 @@
+ import btw.lowercase.skyboxify.api.SkyboxifyImpl;
+ import btw.lowercase.skyboxify.command.SkyboxifyCommand;
+ import btw.lowercase.skyboxify.skybox.SkyboxResourceListener;
+-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
+ import net.fabricmc.api.ClientModInitializer;
+ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+ import net.minecraft.server.packs.PackType;
+@@ -43,7 +42,6 @@
+ import java.util.concurrent.Executor;
+ *///? }
+ 
+-@Entrypoint
+ public final class SkyboxifyClient implements ClientModInitializer {
+     @Override
+     public void onInitializeClient() {
+diff --git a/src/main/java/btw/lowercase/skyboxify/config/ModMenuIntegration.java b/src/main/java/btw/lowercase/skyboxify/config/ModMenuIntegration.java
+--- a/src/main/java/btw/lowercase/skyboxify/config/ModMenuIntegration.java
++++ b/src/main/java/btw/lowercase/skyboxify/config/ModMenuIntegration.java
+@@ -26,9 +26,7 @@
+ import btw.lowercase.skyboxify.api.SkyboxifyImpl;
+ import com.terraformersmc.modmenu.api.ConfigScreenFactory;
+ import com.terraformersmc.modmenu.api.ModMenuApi;
+-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
+ 
+-@Entrypoint("modmenu")
+ public class ModMenuIntegration implements ModMenuApi {
+     @Override
+     public ConfigScreenFactory<?> getModConfigScreenFactory() {
+diff --git a/src/main/resources/fabric.mod.json b/src/main/resources/fabric.mod.json
+--- a/src/main/resources/fabric.mod.json
++++ b/src/main/resources/fabric.mod.json
+@@ -12,6 +12,17 @@
+ 	"icon": "assets/${id}/icon.png",
+ 	"license": "${license}",
+ 	"environment": "client",
++	"entrypoints": {
++		"client": [
++			"btw.lowercase.skyboxify.SkyboxifyClient"
++		],
++		"modmenu": [
++			"btw.lowercase.skyboxify.config.ModMenuIntegration"
++		]
++	},
++	"mixins": [
++		"${id}.mixins.json"
++	],
+ 	"depends": {
+ 		"fabricloader": ">=${fabric_loader_version}",
+ 		"minecraft": "${minecraft_version_range}",
+diff --git a/stonecutter.gradle.kts b/stonecutter.gradle.kts
+--- a/stonecutter.gradle.kts
++++ b/stonecutter.gradle.kts
+@@ -4,7 +4,7 @@
+     alias(libs.plugins.spotless)
+ }
+ 
+-stonecutter active "26.4-fabric" /* [SC] DO NOT EDIT */
++stonecutter active "26.3-fabric" /* [SC] DO NOT EDIT */
+ 
+ stonecutter {
+     tasks {

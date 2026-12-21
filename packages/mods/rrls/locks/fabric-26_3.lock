@@ -1,0 +1,2980 @@
+{
+  "at.favre.lib:hkdf:1.1.0": {
+    "hkdf-1.1.0.jar": {
+      "url": "https://plugins.gradle.org/m2/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
+      "hash": "sha256-gexMVudA1EC8lCb6YAyu5Ku26fTO/1dunOznw4F8WgY="
+    },
+    "hkdf-1.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.pom",
+      "hash": "sha256-HCRX381QzRlXEdO38sd7YLFf+8YukrOvxTujzKawfHg="
+    }
+  },
+  "at.yawk.lz4:lz4-java:1.10.1": {
+    "lz4-java-1.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/at/yawk/lz4/lz4-java/1.10.1/lz4-java-1.10.1.jar",
+      "hash": "sha256-pYqExCceUN9Mlu2RbMt+SKhp+O2c3Noa1dPUwzsCFKM="
+    },
+    "lz4-java-1.10.1.module": {
+      "url": "https://repo.maven.apache.org/maven2/at/yawk/lz4/lz4-java/1.10.1/lz4-java-1.10.1.module",
+      "hash": "sha256-GxZtrGu+3Qhzh5ECft+SZAauKXTy2gc2+xV4K5zFppg="
+    },
+    "lz4-java-1.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/at/yawk/lz4/lz4-java/1.10.1/lz4-java-1.10.1.pom",
+      "hash": "sha256-VEI2lbOnXGfp2tA4LBsw2vgIsy+deOvNMCIPAK5GaYA="
+    }
+  },
+  "com.azure:azure-client-sdk-parent:1.7.0": {
+    "azure-client-sdk-parent-1.7.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/azure/azure-client-sdk-parent/1.7.0/azure-client-sdk-parent-1.7.0.pom",
+      "hash": "sha256-wefnVlRCMD/1TD6GNXTreh9pIR2EX6Q1/thCgxNL0Uo="
+    }
+  },
+  "com.azure:azure-json:1.4.0": {
+    "azure-json-1.4.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/azure/azure-json/1.4.0/azure-json-1.4.0.jar",
+      "hash": "sha256-xQvJmM0abGifhkS1HCBiF78toJ1blJ53dJCmApDMOg0="
+    },
+    "azure-json-1.4.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/azure/azure-json/1.4.0/azure-json-1.4.0.pom",
+      "hash": "sha256-i8sJaTkZWuBRD6AMRQP9fTYGtPh031HwAzsfjk16MRc="
+    }
+  },
+  "com.azure:azure-sdk-parent:1.6.0": {
+    "azure-sdk-parent-1.6.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/azure/azure-sdk-parent/1.6.0/azure-sdk-parent-1.6.0.pom",
+      "hash": "sha256-mDP57zl7whd1s4m+gWtWpomRiCIKJa0qQ4mwk2UDnJY="
+    }
+  },
+  "com.electronwill.night-config:core:3.9.0": {
+    "core-3.9.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.9.0/core-3.9.0.jar",
+      "hash": "sha256-zYkFIL08aAz4LnnxYHHenI82cgai+EHHd9lEKJ80Prw="
+    },
+    "core-3.9.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.9.0/core-3.9.0.module",
+      "hash": "sha256-sxEMLwnUktu5woSFpnjHXBirwZCQ4ipw0FNmHHjKqVg="
+    },
+    "core-3.9.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.9.0/core-3.9.0.pom",
+      "hash": "sha256-U6FSTeroDWQfQqf+GTr7oUrI2Mkld+F/COarY3/gBBM="
+    }
+  },
+  "com.electronwill.night-config:core:3.8.4": {
+    "core-3.8.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.8.4/core-3.8.4.jar",
+      "hash": "sha256-LZUyqoUXQqbi88tHKmpbPA5+i52ih8fSCiljRm9K67Q="
+    },
+    "core-3.8.4.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.8.4/core-3.8.4.module",
+      "hash": "sha256-MJ9StvpfcTd8c5cRHhxghC+TKgRNmksj+6LfD20Oowc="
+    },
+    "core-3.8.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.8.4/core-3.8.4.pom",
+      "hash": "sha256-GvEL9KrtUtFmlTxerksoaYQoL5M20rYtFjBV5RxmZLI="
+    }
+  },
+  "com.electronwill.night-config:toml:3.9.0": {
+    "toml-3.9.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.9.0/toml-3.9.0.jar",
+      "hash": "sha256-R15vozFWGSlNWrdPLrgPBwUSnUPmUtPM1TN8d9Cimms="
+    },
+    "toml-3.9.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.9.0/toml-3.9.0.module",
+      "hash": "sha256-awaskoTw2qGUZCY4UrBMuk535tEZPMvgaTruSolkD+E="
+    },
+    "toml-3.9.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.9.0/toml-3.9.0.pom",
+      "hash": "sha256-zTqg6oElir/HMFk4ALvVp1ikD6epESMjPIbvHDxnNL8="
+    }
+  },
+  "com.electronwill.night-config:toml:3.8.4": {
+    "toml-3.8.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.8.4/toml-3.8.4.jar",
+      "hash": "sha256-Env4sCXDQRORRcVbyJfzGIBX7sGZQPmdPq5iQ5nojyo="
+    },
+    "toml-3.8.4.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.8.4/toml-3.8.4.module",
+      "hash": "sha256-4DpBYbdMCYFnA9JiaBvUtE7pvbLnUeX8TR91yJ25grA="
+    },
+    "toml-3.8.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.8.4/toml-3.8.4.pom",
+      "hash": "sha256-uWLQlPm27XzjwDN1SUV0WFlisAoSWqAVALGckxESL6U="
+    }
+  },
+  "com.fasterxml:oss-parent:69": {
+    "oss-parent-69.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/69/oss-parent-69.pom",
+      "hash": "sha256-OFbVhKqhyOM86UxnJE9x9vcFOKJZ/+jngXYbn6qth18="
+    }
+  },
+  "com.fasterxml:oss-parent:68": {
+    "oss-parent-68.pom": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/oss-parent/68/oss-parent-68.pom",
+      "hash": "sha256-Jer9ltriQra1pxCPVbLBQBW4KNqlq+I0KJ/W53Shzlc="
+    }
+  },
+  "com.fasterxml:oss-parent:55": {
+    "oss-parent-55.pom": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/oss-parent/55/oss-parent-55.pom",
+      "hash": "sha256-D14Y8rNev22Dn3/VSZcog/aWwhD5rjIwr9LCC6iGwE0="
+    }
+  },
+  "com.fasterxml.jackson:jackson-bom:2.19.2": {
+    "jackson-bom-2.19.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/jackson/jackson-bom/2.19.2/jackson-bom-2.19.2.pom",
+      "hash": "sha256-IgBr5w/QGAmemcbCesCYIyDzoPPCzgU8VXA1eaXuowM="
+    }
+  },
+  "com.fasterxml.jackson:jackson-parent:2.19.3": {
+    "jackson-parent-2.19.3.pom": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/jackson/jackson-parent/2.19.3/jackson-parent-2.19.3.pom",
+      "hash": "sha256-I9GGyNjNBgFdAixxDHFUI9Zg1J4pc7FYcLApzCYBhoI="
+    }
+  },
+  "com.fasterxml.woodstox:woodstox-core:7.1.1": {
+    "woodstox-core-7.1.1.jar": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/woodstox/woodstox-core/7.1.1/woodstox-core-7.1.1.jar",
+      "hash": "sha256-ArnQIunUdwT/inqFmg2/07KIKoMR63/x4YD3YMzaJxI="
+    },
+    "woodstox-core-7.1.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/fasterxml/woodstox/woodstox-core/7.1.1/woodstox-core-7.1.1.pom",
+      "hash": "sha256-r7XLRdQcH542dZCd5P7yQr3BzqRHagY0riD016VEM/8="
+    }
+  },
+  "com.github.depsypher:pngtastic:1.8": {
+    "pngtastic-1.8.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/depsypher/pngtastic/1.8/pngtastic-1.8.jar",
+      "hash": "sha256-T0hl0oNoNE/u++wMV4Sk1PEET79bzyTF97QOHQ44S5M="
+    },
+    "pngtastic-1.8.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/depsypher/pngtastic/1.8/pngtastic-1.8.pom",
+      "hash": "sha256-Q37BOk4Z3ev6/z6zwPOtPQx5m6MlMDDfv0KSgFtvXls="
+    }
+  },
+  "com.github.hypfvieh:dbus-java:3.2.1": {
+    "dbus-java-3.2.1.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/hypfvieh/dbus-java/3.2.1/dbus-java-3.2.1.jar",
+      "hash": "sha256-q2UFfLjhaWA8Jj4ut5B35+euBApeHXgFqIr1klNecUA="
+    },
+    "dbus-java-3.2.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/hypfvieh/dbus-java/3.2.1/dbus-java-3.2.1.pom",
+      "hash": "sha256-nTy/cvYYVZ45X9k0tzntcHLL3FoI21kjK/H5DieX9/s="
+    }
+  },
+  "com.github.hypfvieh:dbus-java-parent:3.2.1": {
+    "dbus-java-parent-3.2.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/hypfvieh/dbus-java-parent/3.2.1/dbus-java-parent-3.2.1.pom",
+      "hash": "sha256-7ynWzeDXWc5KPu7y0BeufDtZE7vF5SB4gaF6NIpEeQg="
+    }
+  },
+  "com.github.hypfvieh:java-utils:1.0.6": {
+    "java-utils-1.0.6.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/hypfvieh/java-utils/1.0.6/java-utils-1.0.6.jar",
+      "hash": "sha256-xX91WoBCUo9cd83tOWhJPg53OOcixamVCFMONZhGStg="
+    },
+    "java-utils-1.0.6.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/hypfvieh/java-utils/1.0.6/java-utils-1.0.6.pom",
+      "hash": "sha256-qBMVWUrRnwbl7+BF55lVfvICOsEmTXS422Ld/cvj78E="
+    }
+  },
+  "com.github.javakeyring:java-keyring:1.0.2": {
+    "java-keyring-1.0.2.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/javakeyring/java-keyring/1.0.2/java-keyring-1.0.2.jar",
+      "hash": "sha256-7ecl5J+KF2JaNE5LP0kajBEixG6io2xghuPY36GQLTg="
+    },
+    "java-keyring-1.0.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/javakeyring/java-keyring/1.0.2/java-keyring-1.0.2.pom",
+      "hash": "sha256-O32raa5YnN6yq0xUos+y9c9bHChhkcmE8zwTFBs+pG0="
+    }
+  },
+  "com.github.javakeyring:java-keyring-parent:1.0.2": {
+    "java-keyring-parent-1.0.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/javakeyring/java-keyring-parent/1.0.2/java-keyring-parent-1.0.2.pom",
+      "hash": "sha256-c0juIaG8oJhmevslGmRHF4VI6W9frpBjMoxO+kjFKmc="
+    }
+  },
+  "com.github.jnr:jffi:1.2.19": {
+    "jffi-1.2.19-native.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jffi/1.2.19/jffi-1.2.19-native.jar",
+      "hash": "sha256-GtgcLSeaKI1SksKsbpjNghL65kskshUDyBbxHuXgcOw="
+    },
+    "jffi-1.2.19.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jffi/1.2.19/jffi-1.2.19.jar",
+      "hash": "sha256-5DRePeg3NupntAu2lkXW+TbaqnmEYYsANSTBHjD4LPM="
+    },
+    "jffi-1.2.19.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jffi/1.2.19/jffi-1.2.19.pom",
+      "hash": "sha256-Yzrqqlk/52qMS299ALHSUqChSIMJmoFV8ACTtiJfa5o="
+    }
+  },
+  "com.github.jnr:jnr-a64asm:1.0.0": {
+    "jnr-a64asm-1.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+      "hash": "sha256-U65ep/pcKE6Ceao0jnud5FSLDK4Qv9BY+iF8eRh15M8="
+    },
+    "jnr-a64asm-1.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.pom",
+      "hash": "sha256-ndnCmco+ySh9suwmVxpcxhHcIaGk9dLvElWpJPrOR6g="
+    }
+  },
+  "com.github.jnr:jnr-constants:0.9.12": {
+    "jnr-constants-0.9.12.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-constants/0.9.12/jnr-constants-0.9.12.jar",
+      "hash": "sha256-9L6ea9Tiok8LN+6VD/iyUvoVt4aYeZM3T7FcifU8dlQ="
+    },
+    "jnr-constants-0.9.12.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-constants/0.9.12/jnr-constants-0.9.12.pom",
+      "hash": "sha256-TDkICAJOkrdpEV11+0JK+W0v0UBLNZWA+aO5hcwODZM="
+    }
+  },
+  "com.github.jnr:jnr-enxio:0.21": {
+    "jnr-enxio-0.21.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-enxio/0.21/jnr-enxio-0.21.jar",
+      "hash": "sha256-Y71iOLWXWzqmJGj3O9pY+5QGEfoxMGarfoqMQwqjR9c="
+    },
+    "jnr-enxio-0.21.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-enxio/0.21/jnr-enxio-0.21.pom",
+      "hash": "sha256-OhRdMDmemO/6gGeNveyW+sKlM57PLinM7AIndlcP+iI="
+    }
+  },
+  "com.github.jnr:jnr-ffi:2.1.10": {
+    "jnr-ffi-2.1.10.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-ffi/2.1.10/jnr-ffi-2.1.10.jar",
+      "hash": "sha256-UdwpT1IDcmi75z+LxpMiQ/sy4aQUM3RIq6fRY1ZpA28="
+    },
+    "jnr-ffi-2.1.10.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-ffi/2.1.10/jnr-ffi-2.1.10.pom",
+      "hash": "sha256-t6Hejqkj1AFdVmoeO8FNE38mK5xjFv53Nhe/sEeeBAU="
+    }
+  },
+  "com.github.jnr:jnr-posix:3.0.50": {
+    "jnr-posix-3.0.50.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-posix/3.0.50/jnr-posix-3.0.50.jar",
+      "hash": "sha256-4MtsR84gm5qg+MUreqMRbEGzx/KC/sVPFw+exR98MPk="
+    },
+    "jnr-posix-3.0.50.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-posix/3.0.50/jnr-posix-3.0.50.pom",
+      "hash": "sha256-6zBugK6wpDUq1OWXI7xrGp6NWLIObLGKzK3hBKFXFrc="
+    }
+  },
+  "com.github.jnr:jnr-unixsocket:0.23": {
+    "jnr-unixsocket-0.23.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-unixsocket/0.23/jnr-unixsocket-0.23.jar",
+      "hash": "sha256-QpH3xGouyCZM7dja9FNaWbWIaK3f9sjMoGS0i7zp2wA="
+    },
+    "jnr-unixsocket-0.23.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-unixsocket/0.23/jnr-unixsocket-0.23.pom",
+      "hash": "sha256-ADColxFfvnYCQVjc2Uq4CpPMdSIUIAvfDhfSFff3KsM="
+    }
+  },
+  "com.github.jnr:jnr-x86asm:1.0.2": {
+    "jnr-x86asm-1.0.2.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
+      "hash": "sha256-OfNnW5EObpuTgl+ChL7J9K0wRM0gpvfI/54vhpXr8h4="
+    },
+    "jnr-x86asm-1.0.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.pom",
+      "hash": "sha256-6oYs472WzLjKNrjp57rvLaP7v73CVrrqqMioc5EQdOc="
+    }
+  },
+  "com.github.jponge:lzma-java:1.3": {
+    "lzma-java-1.3.jar": {
+      "url": "https://plugins.gradle.org/m2/com/github/jponge/lzma-java/1.3/lzma-java-1.3.jar",
+      "hash": "sha256-dczA4k037VuJFuG8/60eBnwrHPohtjUof5aNtcPBljo="
+    },
+    "lzma-java-1.3.pom": {
+      "url": "https://plugins.gradle.org/m2/com/github/jponge/lzma-java/1.3/lzma-java-1.3.pom",
+      "hash": "sha256-+8uoGyGovDwHYeR5j6BShURLQ9aBwDya9J+bLh7LAYQ="
+    }
+  },
+  "com.github.oshi:oshi-core:6.9.0": {
+    "oshi-core-6.9.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/github/oshi/oshi-core/6.9.0/oshi-core-6.9.0.jar",
+      "hash": "sha256-spupvOBB5uqCIgPVtaaSZgyHVRJBUQ68du7f/mhIRMc="
+    },
+    "oshi-core-6.9.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/github/oshi/oshi-core/6.9.0/oshi-core-6.9.0.pom",
+      "hash": "sha256-TiCHGVy18bO+UjV5md7zYBzacCQPT2Swj/vD2xHT/t8="
+    }
+  },
+  "com.github.oshi:oshi-parent:6.9.0": {
+    "oshi-parent-6.9.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/github/oshi/oshi-parent/6.9.0/oshi-parent-6.9.0.pom",
+      "hash": "sha256-fpPEREL+uMe+yFvKnhY/2yjLin8QCj1En1mA64b4yPA="
+    }
+  },
+  "com.google.code.gson:gson:2.14.0": {
+    "gson-2.14.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
+      "hash": "sha256-LL0Rm/GWHCh4gxCWPcgLpl9Yze7B3ROci9sSQPqiw28="
+    },
+    "gson-2.14.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom",
+      "hash": "sha256-H6ASLA43MxkmQoYcNr5Mb3maeVMnojvdKSJpG26bpIA="
+    }
+  },
+  "com.google.code.gson:gson:2.13.2": {
+    "gson-2.13.2.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar",
+      "hash": "sha256-3QzhtVo+0ggMtw+cZVhQzahsIGhiMQAJ3LXlyVJlpeA="
+    },
+    "gson-2.13.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.pom",
+      "hash": "sha256-OqBqp8D5rwkpYaQtCVeOQyS+FGNIoO5u1HhX98Jne3Y="
+    }
+  },
+  "com.google.code.gson:gson:2.10.1": {
+    "gson-2.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+      "hash": "sha256-QkHBSncnw0/uplB+yAExij1KkPBw5FJWgQefuU7kxZM="
+    },
+    "gson-2.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom",
+      "hash": "sha256-0rEVY09cCF20ucn/wmWOieIx/b++IkISGhzZXU2Ujdc="
+    }
+  },
+  "com.google.code.gson:gson:2.8.9": {
+    "gson-2.8.9.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.pom",
+      "hash": "sha256-r97W5qaQ+/OtSuZa2jl/CpCl9jCzA9G3QbnJeSb91N4="
+    }
+  },
+  "com.google.code.gson:gson-parent:2.14.0": {
+    "gson-parent-2.14.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.14.0/gson-parent-2.14.0.pom",
+      "hash": "sha256-grD2aUxXWKuLsH4FYwII1Q9YnUteBP0KBG1Zzfe6PR0="
+    }
+  },
+  "com.google.code.gson:gson-parent:2.13.2": {
+    "gson-parent-2.13.2.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/code/gson/gson-parent/2.13.2/gson-parent-2.13.2.pom",
+      "hash": "sha256-g6tSip1Q/XauuK1vcns+6ct2ZYYlV3TtFsqMTHbZ2s0="
+    }
+  },
+  "com.google.code.gson:gson-parent:2.10.1": {
+    "gson-parent-2.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.10.1/gson-parent-2.10.1.pom",
+      "hash": "sha256-QkjgiCQmxhUYI4XWCGw+8yYudplXGJ4pMGKAuFSCuDM="
+    }
+  },
+  "com.google.code.gson:gson-parent:2.8.9": {
+    "gson-parent-2.8.9.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.8.9/gson-parent-2.8.9.pom",
+      "hash": "sha256-sW4CbmNCfBlyrQ/GhwPsN5sVduQRuknDL6mjGrC7z/s="
+    }
+  },
+  "com.google.errorprone:error_prone_annotations:2.48.0": {
+    "error_prone_annotations-2.48.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
+      "hash": "sha256-tJxclYMW7WegnGmd2pqnScr0NNUdhj3qWZ7zakm5yFU="
+    },
+    "error_prone_annotations-2.48.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom",
+      "hash": "sha256-GJ4JrQSJwyXpDaqp1cj0BjMGAvo2Zgm8oHy82tA6udo="
+    }
+  },
+  "com.google.errorprone:error_prone_annotations:2.41.0": {
+    "error_prone_annotations-2.41.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar",
+      "hash": "sha256-pW54K1tQgRrCBAc6NVoh2RWiEH/OE+xxEzGtA29mD8w="
+    },
+    "error_prone_annotations-2.41.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.pom",
+      "hash": "sha256-oVHfHi4LSGGNiwahgHSKKbOrs5sbI5b2och5pydIjG4="
+    }
+  },
+  "com.google.errorprone:error_prone_parent:2.48.0": {
+    "error_prone_parent-2.48.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom",
+      "hash": "sha256-sz+opFyfF5SlAIwLLYOoTrKLXQEXptFW8AP58JvnQQ8="
+    }
+  },
+  "com.google.errorprone:error_prone_parent:2.41.0": {
+    "error_prone_parent-2.41.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/errorprone/error_prone_parent/2.41.0/error_prone_parent-2.41.0.pom",
+      "hash": "sha256-xTg4jXYKXByY3PBvbtPP5fEaZRgn21y9LtgojHlcrUI="
+    }
+  },
+  "com.google.guava:failureaccess:1.0.3": {
+    "failureaccess-1.0.3.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+      "hash": "sha256-y/w5BrGbj1XdfP1t/gqkUy6DQlDX8IC9jSEaPiRrWcs="
+    },
+    "failureaccess-1.0.3.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom",
+      "hash": "sha256-xUvv839tQtQ+FHItVKUiya1R75f8W3knfmKj6/iC87s="
+    }
+  },
+  "com.google.guava:guava:33.6.0-jre": {
+    "guava-33.6.0-jre.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar",
+      "hash": "sha256-3Fc+H8pP1UVPSl/T19ot8DACh2pBdbr8FKlZgN13E7M="
+    },
+    "guava-33.6.0-jre.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.module",
+      "hash": "sha256-K69zzoOa5I5LngCD4law5Y/Dv4/Hj8P755e7yJARIW4="
+    },
+    "guava-33.6.0-jre.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.pom",
+      "hash": "sha256-tFt4lEKABUMRxT2pJwgJ+0Dcq8QIzmbOVXMAmbT1fTI="
+    }
+  },
+  "com.google.guava:guava:33.4.8-jre": {
+    "guava-33.4.8-jre.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.jar",
+      "hash": "sha256-89f1f2f9Yi9NRo391pKzpeOQkkbCgBesMmNAXw/mF+0="
+    },
+    "guava-33.4.8-jre.module": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.module",
+      "hash": "sha256-WKM1cwMGmiGTDnuf6bhk3ov7i9RgdDPb5IJjRZYgz/w="
+    },
+    "guava-33.4.8-jre.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/guava/33.4.8-jre/guava-33.4.8-jre.pom",
+      "hash": "sha256-BDZdS27yLIz5NJ/mKAafw+gaLIODUUAu9OlfnnV77rw="
+    }
+  },
+  "com.google.guava:guava-parent:33.6.0-jre": {
+    "guava-parent-33.6.0-jre.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.6.0-jre/guava-parent-33.6.0-jre.pom",
+      "hash": "sha256-N0vTH2Gxz2Er7pqy5NcLvfd92FpJtDH4CdT73JAfLdQ="
+    }
+  },
+  "com.google.guava:guava-parent:33.4.8-jre": {
+    "guava-parent-33.4.8-jre.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/guava-parent/33.4.8-jre/guava-parent-33.4.8-jre.pom",
+      "hash": "sha256-oDxRmaG+FEQ99/1AuoZzscaq4E3u9miM59Vz6kieOiA="
+    }
+  },
+  "com.google.guava:guava-parent:33.4.0-android": {
+    "guava-parent-33.4.0-android.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom",
+      "hash": "sha256-ciDt5hAmWW+8cg7kuTJG+i0U8ygFhTK1nvBT3jl8fYM="
+    }
+  },
+  "com.google.guava:guava-parent:26.0-android": {
+    "guava-parent-26.0-android.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom",
+      "hash": "sha256-+GmKtGypls6InBr8jKTyXrisawNNyJjUWDdCNgAWzAQ="
+    }
+  },
+  "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava": {
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "hash": "sha256-s3KgN9QjCqV/vv/e8w/WEj+cDC24XQrO0AyRuXTzP5k="
+    },
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom",
+      "hash": "sha256-GNSx2yYVPU5VB5zh92ux/gXNuGLvmVSojLzE/zi4Z5s="
+    }
+  },
+  "com.google.j2objc:j2objc-annotations:3.1": {
+    "j2objc-annotations-3.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
+      "hash": "sha256-hNOhUFGEhfgUDqmbiphWVnSWKfZDPJK4DHWzaro7CZs="
+    },
+    "j2objc-annotations-3.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom",
+      "hash": "sha256-FFcIOFAANPwbR8ggXOHJ1rJVwczdLRr9zcv3XomySjM="
+    }
+  },
+  "com.google.j2objc:j2objc-annotations:3.0.0": {
+    "j2objc-annotations-3.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar",
+      "hash": "sha256-iCQVc0Z93KRP/U10qgTCu/0Rv3wX4MNCyUyd56cKfGQ="
+    },
+    "j2objc-annotations-3.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.pom",
+      "hash": "sha256-I7PQOeForYndEUaY5t1744P0osV3uId9gsc6ZRXnShc="
+    }
+  },
+  "com.googlecode.javaewah:JavaEWAH:1.1.13": {
+    "JavaEWAH-1.1.13.jar": {
+      "url": "https://plugins.gradle.org/m2/com/googlecode/javaewah/JavaEWAH/1.1.13/JavaEWAH-1.1.13.jar",
+      "hash": "sha256-TA/aKx0xd1DX6jJONscLK8SDEMCqrme5jfCRXWltcRE="
+    },
+    "JavaEWAH-1.1.13.pom": {
+      "url": "https://plugins.gradle.org/m2/com/googlecode/javaewah/JavaEWAH/1.1.13/JavaEWAH-1.1.13.pom",
+      "hash": "sha256-lyWx/pxoENl3dQu4RBXqEILEtIjUqDn5cEu09ej8F/Q="
+    }
+  },
+  "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin:9.6.1": {
+    "com.gradleup.shadow.gradle.plugin-9.6.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/gradleup/shadow/com.gradleup.shadow.gradle.plugin/9.6.1/com.gradleup.shadow.gradle.plugin-9.6.1.pom",
+      "hash": "sha256-Pj4PpBJMMdsPCox1AspldKvAncODpaxcWCBA1TJE0RI="
+    }
+  },
+  "com.gradleup.shadow:shadow-gradle-plugin:9.6.1": {
+    "shadow-gradle-plugin-9.6.1.jar": {
+      "url": "https://plugins.gradle.org/m2/com/gradleup/shadow/shadow-gradle-plugin/9.6.1/shadow-gradle-plugin-9.6.1.jar",
+      "hash": "sha256-cFO8Q2bPgHmPIF439PZJzeUWCB5eZTo8SepnALIEexE="
+    },
+    "shadow-gradle-plugin-9.6.1.module": {
+      "url": "https://plugins.gradle.org/m2/com/gradleup/shadow/shadow-gradle-plugin/9.6.1/shadow-gradle-plugin-9.6.1.module",
+      "hash": "sha256-2r7oRq2BjQEs6wAtYfrDT7STf3Tu60yWRRkxiiomDSU="
+    },
+    "shadow-gradle-plugin-9.6.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/gradleup/shadow/shadow-gradle-plugin/9.6.1/shadow-gradle-plugin-9.6.1.pom",
+      "hash": "sha256-TyBfM3n3wluZqUwe6OgKqiEdORMFKYBbWLId9N7y0Qc="
+    }
+  },
+  "com.ibm.icu:icu4j:78.3": {
+    "icu4j-78.3.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/ibm/icu/icu4j/78.3/icu4j-78.3.jar",
+      "hash": "sha256-6WLBdY2WWeoeH7q5nFhoP2VNME4RJqzhmqq/454O2yU="
+    },
+    "icu4j-78.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/ibm/icu/icu4j/78.3/icu4j-78.3.pom",
+      "hash": "sha256-O1lA3xM8NasdURpLNOJx0VLhpRYJvFytLuIoKfrmrco="
+    }
+  },
+  "com.microsoft.azure:msal4j:1.24.1": {
+    "msal4j-1.24.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/microsoft/azure/msal4j/1.24.1/msal4j-1.24.1.jar",
+      "hash": "sha256-EuYvedGnHRdqQcFowFh/gWfwrdmbePAG85WVvXJCrr4="
+    },
+    "msal4j-1.24.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/microsoft/azure/msal4j/1.24.1/msal4j-1.24.1.pom",
+      "hash": "sha256-GzYuNQpu9l2/7q4zvWtgsY8EdlnfLKhZ7SIJ2+CmYMc="
+    }
+  },
+  "com.mojang:authlib:10.0.77": {
+    "authlib-10.0.77.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/authlib/10.0.77/authlib-10.0.77.jar",
+      "hash": "sha256-UhZyhmWCYzpBLIIXHTz6QW7KzN8FpDuvgJwW+a7AcGg="
+    },
+    "authlib-10.0.77.module": {
+      "url": "https://libraries.minecraft.net/com/mojang/authlib/10.0.77/authlib-10.0.77.module",
+      "hash": "sha256-GiCsJfvpIpmFT80w083L18iPqkcEU12kokb+mkis/FM="
+    },
+    "authlib-10.0.77.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/authlib/10.0.77/authlib-10.0.77.pom",
+      "hash": "sha256-bPsms7eMkRRPAiJmohBZU4UxOcY4SaOs/NkBXNeous4="
+    }
+  },
+  "com.mojang:blocklist:1.0.10": {
+    "blocklist-1.0.10.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar",
+      "hash": "sha256-gwv9Y5yNtJI2u9jkXTorjJbFb/ZUoQEYZUlYpiNdTEQ="
+    },
+    "blocklist-1.0.10.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/blocklist/1.0.10/blocklist-1.0.10.pom",
+      "hash": "sha256-c7SqOT6d9mRxrN1D5G0/2Eo8z9IrnKgQRYj1LfJhOdM="
+    }
+  },
+  "com.mojang:brigadier:1.3.11": {
+    "brigadier-1.3.11.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar",
+      "hash": "sha256-nQnPSBneg9/NOLyyEtXyInExeRzvOrv8ozIdb7K5pk0="
+    },
+    "brigadier-1.3.11.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/brigadier/1.3.11/brigadier-1.3.11.pom",
+      "hash": "sha256-sSf7b/UG4aWCqzcEcUwNXhcTCcAv8kAEadByJfuPLnI="
+    }
+  },
+  "com.mojang:datafixerupper:10.0.21": {
+    "datafixerupper-10.0.21.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/10.0.21/datafixerupper-10.0.21.jar",
+      "hash": "sha256-NUfLHaiZP7fr1CSU0OeJl9LPvpDEIfXv0CKGPmkJlB4="
+    },
+    "datafixerupper-10.0.21.module": {
+      "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/10.0.21/datafixerupper-10.0.21.module",
+      "hash": "sha256-lSArhqC357A0uVoaApSEeB4krNjnD0xNknpx1kiEKp8="
+    },
+    "datafixerupper-10.0.21.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/10.0.21/datafixerupper-10.0.21.pom",
+      "hash": "sha256-koG4e6mkpUbQLXO0UgEppJrVWf0N7kimZVbYgsRHHJM="
+    }
+  },
+  "com.mojang:jtracy:1.14.38": {
+    "jtracy-1.14.38-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.38/jtracy-1.14.38-natives-linux.jar",
+      "hash": "sha256-bGT0VeuqX2YxNhArdfymNQeNee/ihKoKo8YPoxzkggM="
+    },
+    "jtracy-1.14.38.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.38/jtracy-1.14.38.jar",
+      "hash": "sha256-chv/UCqWZNaJ14Gre/7RkzBgbC4e9rjk1Z+6Z+fnZdo="
+    },
+    "jtracy-1.14.38.module": {
+      "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.38/jtracy-1.14.38.module",
+      "hash": "sha256-W3QTTBkrTwXsvbyVENKZtrxkeCnYTVMbwCr4DC/lNUM="
+    },
+    "jtracy-1.14.38.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.38/jtracy-1.14.38.pom",
+      "hash": "sha256-xJijJezSA7jfetp9ka+TJtXdmhUE05naLCXcPJj78EM="
+    }
+  },
+  "com.mojang:logging:1.7.12": {
+    "logging-1.7.12.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/logging/1.7.12/logging-1.7.12.jar",
+      "hash": "sha256-PHrJdC+pjHcydTeesQRsBItdLumJFSqMaee6aWw/hTg="
+    },
+    "logging-1.7.12.module": {
+      "url": "https://libraries.minecraft.net/com/mojang/logging/1.7.12/logging-1.7.12.module",
+      "hash": "sha256-GEZAN0mS9KH2EtGq95elDV+BHqc0uD1yP5kZjhBxYVY="
+    },
+    "logging-1.7.12.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/logging/1.7.12/logging-1.7.12.pom",
+      "hash": "sha256-jyrD8LqxGcnwrARFPUE8HsQYLJJxPMRwY88YXOOjY28="
+    }
+  },
+  "com.mojang:patchy:2.2.10": {
+    "patchy-2.2.10.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/patchy/2.2.10/patchy-2.2.10.jar",
+      "hash": "sha256-FtcOeWi0XK/8gVdiaOsAD0c/tgvyVxgtNEfeqOyRnVo="
+    },
+    "patchy-2.2.10.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/patchy/2.2.10/patchy-2.2.10.pom",
+      "hash": "sha256-sMilwV8n7YgAg7vgXPri1ZVEKDHben8Ijtk+0KTQ3Xw="
+    }
+  },
+  "com.mojang:text2speech:1.19.12": {
+    "text2speech-1.19.12.jar": {
+      "url": "https://libraries.minecraft.net/com/mojang/text2speech/1.19.12/text2speech-1.19.12.jar",
+      "hash": "sha256-Y3aab2Yq2JQ632vhSkXjdddqVn17pQwqfx+VCCyTuBY="
+    },
+    "text2speech-1.19.12.module": {
+      "url": "https://libraries.minecraft.net/com/mojang/text2speech/1.19.12/text2speech-1.19.12.module",
+      "hash": "sha256-zRi3joTwZrbZurM5gT4SJ9PMfyFPR3OvwAFHvhvIbkg="
+    },
+    "text2speech-1.19.12.pom": {
+      "url": "https://libraries.minecraft.net/com/mojang/text2speech/1.19.12/text2speech-1.19.12.pom",
+      "hash": "sha256-o8e0qIvunfAoQOWC75IzE4A9K0FjAHlgQiAbF1C5u2E="
+    }
+  },
+  "com.nothome:javaxdelta:2.0.1": {
+    "javaxdelta-2.0.1.jar": {
+      "url": "https://plugins.gradle.org/m2/com/nothome/javaxdelta/2.0.1/javaxdelta-2.0.1.jar",
+      "hash": "sha256-pmHfy3SQU/wm6toqCo5hmo6tHKntop4WmGh6os3YAVI="
+    },
+    "javaxdelta-2.0.1.pom": {
+      "url": "https://plugins.gradle.org/m2/com/nothome/javaxdelta/2.0.1/javaxdelta-2.0.1.pom",
+      "hash": "sha256-k7vourxw4XXUBqxom5DmifSRXG455zjrZAb6W1Kc42w="
+    }
+  },
+  "com.salesforce.maven:MavenBase:1.0.19": {
+    "MavenBase-1.0.19.pom": {
+      "url": "https://plugins.gradle.org/m2/com/salesforce/maven/MavenBase/1.0.19/MavenBase-1.0.19.pom",
+      "hash": "sha256-K6DjALx2Etaz4MDWYiw7Jv0M1s2s2JmuRWsyaw6F8c8="
+    }
+  },
+  "com.salesforce.maven:MavenParent:1.0.19": {
+    "MavenParent-1.0.19.pom": {
+      "url": "https://plugins.gradle.org/m2/com/salesforce/maven/MavenParent/1.0.19/MavenParent-1.0.19.pom",
+      "hash": "sha256-3OlrnKlw7dinNuI9yiDal9CakdYh1mzNzGylQAdehoU="
+    }
+  },
+  "com.squareup.okio:okio:3.7.0": {
+    "okio-3.7.0.module": {
+      "url": "https://plugins.gradle.org/m2/com/squareup/okio/okio/3.7.0/okio-3.7.0.module",
+      "hash": "sha256-88rgCfC2yEL7vFLOd1QsGdGdVu6ZpeVVZH8Lr8nVDPo="
+    },
+    "okio-3.7.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/squareup/okio/okio/3.7.0/okio-3.7.0.pom",
+      "hash": "sha256-H2KMRSg726uM4DwHps+3akeLjdrhgL2PNKusJz5Id24="
+    }
+  },
+  "com.squareup.okio:okio-jvm:3.7.0": {
+    "okio-jvm-3.7.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/squareup/okio/okio-jvm/3.7.0/okio-jvm-3.7.0.jar",
+      "hash": "sha256-2LNa3Ch2j0OuWv5qfRqiqHi6UeC5ak8wiBHzsfWxPlU="
+    },
+    "okio-jvm-3.7.0.module": {
+      "url": "https://plugins.gradle.org/m2/com/squareup/okio/okio-jvm/3.7.0/okio-jvm-3.7.0.module",
+      "hash": "sha256-b64CAbCuSKGWBt4Ab/6YQtjQ/CoeQ04Hhc7Ni3Wr5HQ="
+    },
+    "okio-jvm-3.7.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/squareup/okio/okio-jvm/3.7.0/okio-jvm-3.7.0.pom",
+      "hash": "sha256-d07LnSsHlLT7J+eeCHYMpWC39U+qlRm5GDxn/rRfLJc="
+    }
+  },
+  "com.sschr15.annotations:jb-annotations-kmp:24.1.0": {
+    "jb-annotations-kmp-24.1.0.module": {
+      "url": "https://plugins.gradle.org/m2/com/sschr15/annotations/jb-annotations-kmp/24.1.0/jb-annotations-kmp-24.1.0.module",
+      "hash": "sha256-d3LMh74c7ZmnYbhCwLzQv7+xIioyvL0boaT8MRA44gs="
+    },
+    "jb-annotations-kmp-24.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/sschr15/annotations/jb-annotations-kmp/24.1.0/jb-annotations-kmp-24.1.0.pom",
+      "hash": "sha256-UNKyC6R0n0WOz1CXHTf+2saJLI5YyLR7zKJfQYymmEE="
+    }
+  },
+  "com.sschr15.annotations:jb-annotations-kmp-jvm:24.1.0": {
+    "jb-annotations-kmp-jvm-24.1.0.jar": {
+      "url": "https://plugins.gradle.org/m2/com/sschr15/annotations/jb-annotations-kmp-jvm/24.1.0/jb-annotations-kmp-jvm-24.1.0.jar",
+      "hash": "sha256-0HpTG1Ua7OqCgWe4DIeGgDpA9gJiGZloiqfZ0ALmzz4="
+    },
+    "jb-annotations-kmp-jvm-24.1.0.module": {
+      "url": "https://plugins.gradle.org/m2/com/sschr15/annotations/jb-annotations-kmp-jvm/24.1.0/jb-annotations-kmp-jvm-24.1.0.module",
+      "hash": "sha256-O/84WlZrjHlj+M4i4o2OSdOfUtDjQAfQZKyFX0QWVRM="
+    },
+    "jb-annotations-kmp-jvm-24.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/com/sschr15/annotations/jb-annotations-kmp-jvm/24.1.0/jb-annotations-kmp-jvm-24.1.0.pom",
+      "hash": "sha256-idFdjwnZ5AQ7XEHj6ySeTCO1+CxLE/PIc0oEfdYRwZQ="
+    }
+  },
+  "commons-codec:commons-codec:1.22.0": {
+    "commons-codec-1.22.0.jar": {
+      "url": "https://plugins.gradle.org/m2/commons-codec/commons-codec/1.22.0/commons-codec-1.22.0.jar",
+      "hash": "sha256-0WT+efJiwy2bGKC1stMX0cJ2U9Xpj9K5mMJL+QHHLOQ="
+    },
+    "commons-codec-1.22.0.pom": {
+      "url": "https://plugins.gradle.org/m2/commons-codec/commons-codec/1.22.0/commons-codec-1.22.0.pom",
+      "hash": "sha256-2aVl2Xj6pp0rEZX7HsJ+YPKef+sJr7ha2sePKABo+P4="
+    }
+  },
+  "commons-io:commons-io:2.22.0": {
+    "commons-io-2.22.0.jar": {
+      "url": "https://plugins.gradle.org/m2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+      "hash": "sha256-K5p7H3JvuGIW29LIMh6r4CIdvVsb6BwY4ctTgRsQR1g="
+    },
+    "commons-io-2.22.0.pom": {
+      "url": "https://plugins.gradle.org/m2/commons-io/commons-io/2.22.0/commons-io-2.22.0.pom",
+      "hash": "sha256-ZCXOwOp2ADXvp3J33oX4n6bb7RR6s92VuNLLxVNArM8="
+    }
+  },
+  "commons-io:commons-io:2.20.0": {
+    "commons-io-2.20.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar",
+      "hash": "sha256-35C7oP48tYa38WTnj+j49No/LdXCf6ZF+IgQDMwl3XI="
+    },
+    "commons-io-2.20.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.20.0/commons-io-2.20.0.pom",
+      "hash": "sha256-vb34EHLBkO6aixgaXFj1vZF6dQ+xOiVt679T9dvTOio="
+    }
+  },
+  "de.siegmar:fastcsv:2.0.0": {
+    "fastcsv-2.0.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/2.0.0/fastcsv-2.0.0.jar",
+      "hash": "sha256-Zl1Sy281yiNpGb6ayBZTwghihQf5HWvxNHm8EUltthY="
+    },
+    "fastcsv-2.0.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/2.0.0/fastcsv-2.0.0.module",
+      "hash": "sha256-pu3O1sGgAU6c3RfyMPGxPA/a+hZP/sjSKCjzH+FmwTQ="
+    },
+    "fastcsv-2.0.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/2.0.0/fastcsv-2.0.0.pom",
+      "hash": "sha256-eoqXr1YT7mwwR8RCscRiyZWAilVvccaXgTaSdSbWS5s="
+    }
+  },
+  "de.swiesend:secret-service:1.0.0": {
+    "secret-service-1.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/de/swiesend/secret-service/1.0.0/secret-service-1.0.0.jar",
+      "hash": "sha256-YHIzeW81SiuBcskxZvuT9wKY8ks4qDDwwc2UrRDXGjw="
+    },
+    "secret-service-1.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/de/swiesend/secret-service/1.0.0/secret-service-1.0.0.pom",
+      "hash": "sha256-Yo1yAR9vmQXJu4ws74lSbra4CI25RGtqN/FevyAyaX8="
+    }
+  },
+  "fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:26.3.1": {
+    "forgeconfigapiport-common-neoforgeapi-26.3.1.jar": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-common-neoforgeapi/26.3.1/forgeconfigapiport-common-neoforgeapi-26.3.1.jar",
+      "hash": "sha256-oKV3KXZbFn8cfj14p8+REwKSN5PAjSTgM95ftUxU9FA="
+    },
+    "forgeconfigapiport-common-neoforgeapi-26.3.1.module": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-common-neoforgeapi/26.3.1/forgeconfigapiport-common-neoforgeapi-26.3.1.module",
+      "hash": "sha256-NqKY37bJWzBnU+85q0rNzaDuMZ7slEcl0d4NgD+R3yM="
+    },
+    "forgeconfigapiport-common-neoforgeapi-26.3.1.pom": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-common-neoforgeapi/26.3.1/forgeconfigapiport-common-neoforgeapi-26.3.1.pom",
+      "hash": "sha256-/5sF+ZrsjdkJm4nS5dl8c1H5cvJUPD57THbNZszsno0="
+    }
+  },
+  "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.3.1": {
+    "forgeconfigapiport-fabric-26.3.1.jar": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-fabric/26.3.1/forgeconfigapiport-fabric-26.3.1.jar",
+      "hash": "sha256-6L3Dof/xyDJDeYSRHN06UdjtpraUAEdAiPhWwrPqb0Q="
+    },
+    "forgeconfigapiport-fabric-26.3.1.module": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-fabric/26.3.1/forgeconfigapiport-fabric-26.3.1.module",
+      "hash": "sha256-4CeZ7HL7n+tldHhmREubXmtpBY9jzexxfKA9OeW5Cak="
+    },
+    "forgeconfigapiport-fabric-26.3.1.pom": {
+      "url": "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/fuzs/forgeconfigapiport/forgeconfigapiport-fabric/26.3.1/forgeconfigapiport-fabric-26.3.1.pom",
+      "hash": "sha256-1nZu+fb+jGw8bwsdhPotVHTKPD7uYOJBKU/Figg692I="
+    }
+  },
+  "io.github.4drian3d:jdwebhooks:2.0.0": {
+    "jdwebhooks-2.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/io/github/4drian3d/jdwebhooks/2.0.0/jdwebhooks-2.0.0.jar",
+      "hash": "sha256-y8Rss9ztaczAYW87wxU5mKra3mO5fbj+RdW2CFe1Qg0="
+    },
+    "jdwebhooks-2.0.0.module": {
+      "url": "https://plugins.gradle.org/m2/io/github/4drian3d/jdwebhooks/2.0.0/jdwebhooks-2.0.0.module",
+      "hash": "sha256-j2St2lRkQCBinKnypYr+6QEdfTC+FIvzShrVP8izRyw="
+    },
+    "jdwebhooks-2.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/github/4drian3d/jdwebhooks/2.0.0/jdwebhooks-2.0.0.pom",
+      "hash": "sha256-KE1Y5yoYl4zEPQRJFGyekVa9gic6gc7hAVEHdBHNxRY="
+    }
+  },
+  "io.github.llamalad7:mixinextras-fabric:0.5.5": {
+    "mixinextras-fabric-0.5.5.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-fabric/0.5.5/mixinextras-fabric-0.5.5.jar",
+      "hash": "sha256-XaiD3Ev7FuTOyj8W2MStk3vfsc4zftW6FUctTYHdYkI="
+    },
+    "mixinextras-fabric-0.5.5.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-fabric/0.5.5/mixinextras-fabric-0.5.5.pom",
+      "hash": "sha256-k4YSLlB5g3E8aLF3c3acXEdB5Lj2JtQPa+E1/Joq92Y="
+    }
+  },
+  "io.github.llamalad7:mixinextras-neoforge:0.5.5": {
+    "mixinextras-neoforge-0.5.5.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-neoforge/0.5.5/mixinextras-neoforge-0.5.5.jar",
+      "hash": "sha256-8MPjwa2DW4DnDLP3g1m3HxB/dGiVI7T7OR8WDuSHz78="
+    },
+    "mixinextras-neoforge-0.5.5.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-neoforge/0.5.5/mixinextras-neoforge-0.5.5.pom",
+      "hash": "sha256-y4M3VhnUvYeZAH2ExEH+p46A7JrQikEnw3B9gcLStzg="
+    }
+  },
+  "io.github.oshai:kotlin-logging:6.0.1": {
+    "kotlin-logging-6.0.1.module": {
+      "url": "https://plugins.gradle.org/m2/io/github/oshai/kotlin-logging/6.0.1/kotlin-logging-6.0.1.module",
+      "hash": "sha256-kLtEYH6h03Vlrl82mXXtzqjx8PBka6n9dbiVHVL42CE="
+    },
+    "kotlin-logging-6.0.1.pom": {
+      "url": "https://plugins.gradle.org/m2/io/github/oshai/kotlin-logging/6.0.1/kotlin-logging-6.0.1.pom",
+      "hash": "sha256-Uj7kjtg7iAObAE/68vAsbBuA8lBq2EWmsNqincfy3Bw="
+    }
+  },
+  "io.github.oshai:kotlin-logging-jvm:6.0.1": {
+    "kotlin-logging-jvm-6.0.1.jar": {
+      "url": "https://plugins.gradle.org/m2/io/github/oshai/kotlin-logging-jvm/6.0.1/kotlin-logging-jvm-6.0.1.jar",
+      "hash": "sha256-V9cOldb/Y6Jgux6iRhI6VBSvVYUns5xCKe1kn6SMjgk="
+    },
+    "kotlin-logging-jvm-6.0.1.module": {
+      "url": "https://plugins.gradle.org/m2/io/github/oshai/kotlin-logging-jvm/6.0.1/kotlin-logging-jvm-6.0.1.module",
+      "hash": "sha256-WRDQUMXYwc7co4a/Nbab1zwQbL4AnMboA9kXrPH0uSM="
+    },
+    "kotlin-logging-jvm-6.0.1.pom": {
+      "url": "https://plugins.gradle.org/m2/io/github/oshai/kotlin-logging-jvm/6.0.1/kotlin-logging-jvm-6.0.1.pom",
+      "hash": "sha256-px3F6P/2ApFiK3c+SbrEkXyEWVHjJrcuY3MPp7vgOzU="
+    }
+  },
+  "io.jsonwebtoken:jjwt-api:0.13.0": {
+    "jjwt-api-0.13.0.jar": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-api/0.13.0/jjwt-api-0.13.0.jar",
+      "hash": "sha256-WvipccchWstsNwh5SjkSxW63Bmyjse5z+HmIyeDWwGc="
+    },
+    "jjwt-api-0.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-api/0.13.0/jjwt-api-0.13.0.pom",
+      "hash": "sha256-jNjB+Jd1BTkW5GObMviwqup/HV2mf5d8kSjLDZV+Uqg="
+    }
+  },
+  "io.jsonwebtoken:jjwt-gson:0.13.0": {
+    "jjwt-gson-0.13.0.jar": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-gson/0.13.0/jjwt-gson-0.13.0.jar",
+      "hash": "sha256-J6QRCcN0KBSMEzgHzyPnsZRyUSDVfdANiYtFYI8YZwk="
+    },
+    "jjwt-gson-0.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-gson/0.13.0/jjwt-gson-0.13.0.pom",
+      "hash": "sha256-N/7+uUPfsYFcmR2EoD4KrAOuBYU4btA3MiuDS8q1oEE="
+    }
+  },
+  "io.jsonwebtoken:jjwt-impl:0.13.0": {
+    "jjwt-impl-0.13.0.jar": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-impl/0.13.0/jjwt-impl-0.13.0.jar",
+      "hash": "sha256-s1G6qjAoiaQW6DaD8RCUgBfO5nEwMmJSLUukd2iMqJ8="
+    },
+    "jjwt-impl-0.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-impl/0.13.0/jjwt-impl-0.13.0.pom",
+      "hash": "sha256-x/fLIrSkvfRXMA0c9pVNW4F97CV3ihdNAIiEqV92wSk="
+    }
+  },
+  "io.jsonwebtoken:jjwt-root:0.13.0": {
+    "jjwt-root-0.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/jsonwebtoken/jjwt-root/0.13.0/jjwt-root-0.13.0.pom",
+      "hash": "sha256-1RQ/LH01XhRXBmg0cgHHGj4f7m0dqRFfhr0RfdfWSWo="
+    }
+  },
+  "io.netty:netty-buffer:4.2.16.Final": {
+    "netty-buffer-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.2.16.Final/netty-buffer-4.2.16.Final.jar",
+      "hash": "sha256-zDaun70LA/51XrTrRCTKU7Wc/Sl9f9R9SeWxBZvt7Ww="
+    },
+    "netty-buffer-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.2.16.Final/netty-buffer-4.2.16.Final.pom",
+      "hash": "sha256-vlW9UE+MhdG1OfKuDpRwniKk9K7Ts5LdUZnz1EoOQBo="
+    }
+  },
+  "io.netty:netty-codec-base:4.2.16.Final": {
+    "netty-codec-base-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-base/4.2.16.Final/netty-codec-base-4.2.16.Final.jar",
+      "hash": "sha256-/rQQIlk42ZcN5rYkoMAx0HmAT6XMXh7G6SmPFttZmKc="
+    },
+    "netty-codec-base-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-base/4.2.16.Final/netty-codec-base-4.2.16.Final.pom",
+      "hash": "sha256-ZkVXYbAnBBnSS0CbBylN7eVw7u17Lq5bPi+Vk1sRWdc="
+    }
+  },
+  "io.netty:netty-codec-compression:4.2.16.Final": {
+    "netty-codec-compression-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-compression/4.2.16.Final/netty-codec-compression-4.2.16.Final.jar",
+      "hash": "sha256-E8hWVBTdIRUoEwPvStH3zGm9d3HY0Sx9L7MTB9/ybRE="
+    },
+    "netty-codec-compression-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-compression/4.2.16.Final/netty-codec-compression-4.2.16.Final.pom",
+      "hash": "sha256-KwI/X/Ssk3HYJ1WnuZcR7mc4nrQpGpnMNZPzcNI9S0s="
+    }
+  },
+  "io.netty:netty-codec-http:4.2.16.Final": {
+    "netty-codec-http-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.16.Final/netty-codec-http-4.2.16.Final.jar",
+      "hash": "sha256-DRb5gd6NDTBKKrGoHwpnSJIIn7qopYMQCuu0pbAEVuw="
+    },
+    "netty-codec-http-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.16.Final/netty-codec-http-4.2.16.Final.pom",
+      "hash": "sha256-8AXeoD9FJF3QsnAUqh8c73sSu+1aUr488RTY50ERIqQ="
+    }
+  },
+  "io.netty:netty-common:4.2.16.Final": {
+    "netty-common-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.2.16.Final/netty-common-4.2.16.Final.jar",
+      "hash": "sha256-mCXuaKDcTNK1Pi9TJQJAGyIRutm3fosEiC2eZEhyg/8="
+    },
+    "netty-common-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.2.16.Final/netty-common-4.2.16.Final.pom",
+      "hash": "sha256-TWJqGdVkbPRBGRaz/pS5hwgetg2OW3/gawO4P09avCU="
+    }
+  },
+  "io.netty:netty-handler:4.2.16.Final": {
+    "netty-handler-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.2.16.Final/netty-handler-4.2.16.Final.jar",
+      "hash": "sha256-olnKSW2gWsGYH5XNhWIR+JSjKAVqYSnpzXDbvV30Afc="
+    },
+    "netty-handler-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.2.16.Final/netty-handler-4.2.16.Final.pom",
+      "hash": "sha256-K3TxgB2lbN/5DgZBkWKU+78g0BwR+NXO6EAQdKhxwoU="
+    }
+  },
+  "io.netty:netty-parent:4.2.16.Final": {
+    "netty-parent-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.2.16.Final/netty-parent-4.2.16.Final.pom",
+      "hash": "sha256-WRgTKjEV1EispZT6haJhTZuGqWk8Ti9CSpSupdkpQXI="
+    }
+  },
+  "io.netty:netty-resolver:4.2.16.Final": {
+    "netty-resolver-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.2.16.Final/netty-resolver-4.2.16.Final.jar",
+      "hash": "sha256-yeymqZA2SFzx0Ya0pqWVsKVMU4CDGe4DkkJw6uBMMrs="
+    },
+    "netty-resolver-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.2.16.Final/netty-resolver-4.2.16.Final.pom",
+      "hash": "sha256-YuLxeXHiRXTb/RQxaaegsdtXdHYZQbVawwb5fjLYnCU="
+    }
+  },
+  "io.netty:netty-transport:4.2.16.Final": {
+    "netty-transport-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.2.16.Final/netty-transport-4.2.16.Final.jar",
+      "hash": "sha256-z6P2VMr/kGZTOF9LfdqlOdeVt49XEaYiSCsX0rc0hMA="
+    },
+    "netty-transport-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.2.16.Final/netty-transport-4.2.16.Final.pom",
+      "hash": "sha256-wUroBRmAFPeewCE4EL/oxFxaPWmUoYHyM+t2wZ6UIwo="
+    }
+  },
+  "io.netty:netty-transport-classes-epoll:4.2.16.Final": {
+    "netty-transport-classes-epoll-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.16.Final/netty-transport-classes-epoll-4.2.16.Final.jar",
+      "hash": "sha256-nytTIQ25yNJOeH7UPziWqvMNaG7ScMevuymrYzDGqiM="
+    },
+    "netty-transport-classes-epoll-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.16.Final/netty-transport-classes-epoll-4.2.16.Final.pom",
+      "hash": "sha256-vb/ZFXklc5aAVemBp4NeW2sZYu8+AFQ7W6FGL1ztVeY="
+    }
+  },
+  "io.netty:netty-transport-classes-kqueue:4.2.16.Final": {
+    "netty-transport-classes-kqueue-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-kqueue/4.2.16.Final/netty-transport-classes-kqueue-4.2.16.Final.jar",
+      "hash": "sha256-ZZm0lfaUIMskCrChqmChmi3zvHJ5FykXDgmTcnY3pok="
+    },
+    "netty-transport-classes-kqueue-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-kqueue/4.2.16.Final/netty-transport-classes-kqueue-4.2.16.Final.pom",
+      "hash": "sha256-BJZ8VzolqZK1UmaFI1J0tTxUF3TBTkhgSjzAuo+7xZo="
+    }
+  },
+  "io.netty:netty-transport-native-epoll:4.2.16.Final": {
+    "netty-transport-native-epoll-4.2.16.Final-linux-aarch_64.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.16.Final/netty-transport-native-epoll-4.2.16.Final-linux-aarch_64.jar",
+      "hash": "sha256-ISzH2BOQ4xtYCh+5G2yNljtD52LtByxVXisJrUR26Sg="
+    },
+    "netty-transport-native-epoll-4.2.16.Final-linux-x86_64.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.16.Final/netty-transport-native-epoll-4.2.16.Final-linux-x86_64.jar",
+      "hash": "sha256-LgBUjnMZSIgdDHPuedLq11klTnUJKUBqHVlUhHWPAmc="
+    },
+    "netty-transport-native-epoll-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.16.Final/netty-transport-native-epoll-4.2.16.Final.pom",
+      "hash": "sha256-QRVO4MBLhXd72/rfepRzUgHoyyTXYZQJxZl9OUzYd2Q="
+    }
+  },
+  "io.netty:netty-transport-native-unix-common:4.2.16.Final": {
+    "netty-transport-native-unix-common-4.2.16.Final.jar": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.2.16.Final/netty-transport-native-unix-common-4.2.16.Final.jar",
+      "hash": "sha256-QcqP4ZIIPReRe+fdzs3tTaT8HbHRZW0D0LyxTi9DEVU="
+    },
+    "netty-transport-native-unix-common-4.2.16.Final.pom": {
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.2.16.Final/netty-transport-native-unix-common-4.2.16.Final.pom",
+      "hash": "sha256-iLtMG6+R4rBUJGu5g7mqAvtmwj+w6G5aKCOHarJGbW4="
+    }
+  },
+  "io.sigpipe:jbsdiff:1.0": {
+    "jbsdiff-1.0.jar": {
+      "url": "https://plugins.gradle.org/m2/io/sigpipe/jbsdiff/1.0/jbsdiff-1.0.jar",
+      "hash": "sha256-e3rgDiqpjDsrWsdueT4sm3Ur9RyGxUZU29RzhDol8ao="
+    },
+    "jbsdiff-1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/io/sigpipe/jbsdiff/1.0/jbsdiff-1.0.pom",
+      "hash": "sha256-m+GLRWK4csPXtIjdMRXFQXgtQxn6HMEGmLkgFnLBzsA="
+    }
+  },
+  "it.unimi.dsi:fastutil:8.5.18": {
+    "fastutil-8.5.18.jar": {
+      "url": "https://repo.maven.apache.org/maven2/it/unimi/dsi/fastutil/8.5.18/fastutil-8.5.18.jar",
+      "hash": "sha256-kJSuZ9AdCtJG+IbxGtVX/C55xyy/P+7YPhUSqK6Qp0o="
+    },
+    "fastutil-8.5.18.pom": {
+      "url": "https://repo.maven.apache.org/maven2/it/unimi/dsi/fastutil/8.5.18/fastutil-8.5.18.pom",
+      "hash": "sha256-GE28pJp9A+Oh358Pl7RiCW6En1rQXFz3s4YibsFZ73k="
+    }
+  },
+  "jakarta.platform:jakarta.jakartaee-bom:9.1.0": {
+    "jakarta.jakartaee-bom-9.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/jakarta/platform/jakarta.jakartaee-bom/9.1.0/jakarta.jakartaee-bom-9.1.0.pom",
+      "hash": "sha256-35jgJmIZ/buCVigm15o6IHdqi6Aqp4fw8HZaU4ZUyKQ="
+    }
+  },
+  "jakarta.platform:jakartaee-api-parent:9.1.0": {
+    "jakartaee-api-parent-9.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/jakarta/platform/jakartaee-api-parent/9.1.0/jakartaee-api-parent-9.1.0.pom",
+      "hash": "sha256-p3AsSHAmgCeEtXl7YjMKi41lkr8PRzeyXGel6sgmWcA="
+    }
+  },
+  "maven.modrinth:fabric-api:0.166.2+26.3": {
+    "fabric-api-0.166.2+26.3.jar": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/fabric-api/0.166.2+26.3/fabric-api-0.166.2+26.3.jar",
+      "hash": "sha256-6Kysx4NvOSN8g8KmZLA5ZH7jb5OCJ5esxAzaRGZgAuo="
+    },
+    "fabric-api-0.166.2+26.3.pom": {
+      "url": "https://api.modrinth.com/maven/maven/modrinth/fabric-api/0.166.2+26.3/fabric-api-0.166.2+26.3.pom",
+      "hash": "sha256-l+MGrzsSFfd7edMApJ8kjPAHt7Ass9+4pOcnYoBo670="
+    }
+  },
+  "net.fabricmc:class-tweaker:0.3.0": {
+    "class-tweaker-0.3.0.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/class-tweaker/0.3.0/class-tweaker-0.3.0.jar",
+      "hash": "sha256-g78oSQnRPHtK6VPD/hQWKN/tvlYSAhf2GJHDQfC+Lx8="
+    },
+    "class-tweaker-0.3.0.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/class-tweaker/0.3.0/class-tweaker-0.3.0.module",
+      "hash": "sha256-2ULMmZqIdugI3zvRJSrfqwsKAoyoqsLeSH8uL1pDk04="
+    },
+    "class-tweaker-0.3.0.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/class-tweaker/0.3.0/class-tweaker-0.3.0.pom",
+      "hash": "sha256-2uGIs5FmsGCma3tqJ3ThyTsXXqqE+R2kpSAvHwgseDo="
+    }
+  },
+  "net.fabricmc:fabric-loader:0.20.1": {
+    "fabric-loader-0.20.1.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+      "hash": "sha256-0MWgguB0EKr/neerGWqmtCNgAocPm6OtXBJg/M5REK0="
+    },
+    "fabric-loader-0.20.1.json": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.json",
+      "hash": "sha256-sZrYdtSn8Rp46/cmsc6IsUqTH5HSdvNistfocTdPOUQ="
+    },
+    "fabric-loader-0.20.1.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.pom",
+      "hash": "sha256-cXwq/yg8y5sxnfmA9vqUxGgph5FXgKncYpLd27mZmj4="
+    }
+  },
+  "net.fabricmc:mapping-io:0.7.1": {
+    "mapping-io-0.7.1.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/mapping-io/0.7.1/mapping-io-0.7.1.jar",
+      "hash": "sha256-FBno7nlco8+G9wemovEOYTJX6cHOkaEQFgLAe3z/ekg="
+    },
+    "mapping-io-0.7.1.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/mapping-io/0.7.1/mapping-io-0.7.1.pom",
+      "hash": "sha256-/aPWtbhGGzJ4fdbZ2kiXw14usvGi093bSYRQu4t4SGs="
+    }
+  },
+  "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7": {
+    "sponge-mixin-0.17.5+mixin.0.8.7.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+      "hash": "sha256-A/AGUCO/wwRdcb+5mHJFHZrVoIAKWg2sNKuMfVwTT10="
+    },
+    "sponge-mixin-0.17.5+mixin.0.8.7.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.pom",
+      "hash": "sha256-KVy+8tQCoBiGELifxQ6UW2l5/lSGDJJv7XMZkwfwxuI="
+    }
+  },
+  "net.fabricmc:tiny-remapper:0.11.2": {
+    "tiny-remapper-0.11.2.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/tiny-remapper/0.11.2/tiny-remapper-0.11.2.jar",
+      "hash": "sha256-N8FWcNtdoX5v/Mw/ztFFbhfGVNN4eNH4Wk7vS9oiBTY="
+    },
+    "tiny-remapper-0.11.2.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/tiny-remapper/0.11.2/tiny-remapper-0.11.2.module",
+      "hash": "sha256-c9guVZGKFisoLcBLg4QzYjMPAug7mmz7HnWX2XxIp7A="
+    },
+    "tiny-remapper-0.11.2.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/tiny-remapper/0.11.2/tiny-remapper-0.11.2.pom",
+      "hash": "sha256-11AKaeu9423ffdWfO24N/Jc9Pj320wh1vkejbQXr0MA="
+    }
+  },
+  "net.fabricmc:tiny-remapper:0.11.1": {
+    "tiny-remapper-0.11.1.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/tiny-remapper/0.11.1/tiny-remapper-0.11.1.module",
+      "hash": "sha256-dQ9o6tcDDZiL4Eksqv/+Zf5V8FK48MfDKw7gCN/7co8="
+    },
+    "tiny-remapper-0.11.1.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/fabricmc/tiny-remapper/0.11.1/tiny-remapper-0.11.1.pom",
+      "hash": "sha256-r6Ag10psioAzbIowmEJdicTu6bntmXrYZ/tgCkX5ig4="
+    }
+  },
+  "net.fabricmc.fabric-api:fabric-api-base:2.0.6+fcdff87f5d": {
+    "fabric-api-base-2.0.6+fcdff87f5d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.jar",
+      "hash": "sha256-iEhbHtvLZC+ii49T4XODWxn2tuSapbCI4/4WZT72ehM="
+    },
+    "fabric-api-base-2.0.6+fcdff87f5d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.pom",
+      "hash": "sha256-l0ey/f8xxORG9qbLJl7ecpdeXGtCNpweWDA7sxG+foc="
+    }
+  },
+  "net.fabricmc.fabric-api:fabric-resource-loader-v1:3.1.0+5af7744b5d": {
+    "fabric-resource-loader-v1-3.1.0+5af7744b5d.jar": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.1.0+5af7744b5d/fabric-resource-loader-v1-3.1.0+5af7744b5d.jar",
+      "hash": "sha256-FYXIWX3vL7WdhksZRqTJ0XqMw9C24vTD5zrd97AUufE="
+    },
+    "fabric-resource-loader-v1-3.1.0+5af7744b5d.pom": {
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-resource-loader-v1/3.1.0+5af7744b5d/fabric-resource-loader-v1-3.1.0+5af7744b5d.pom",
+      "hash": "sha256-vajactUHNRnEQDtcOCOqqYq8hYlYlT1V0WIWcl4nNhs="
+    }
+  },
+  "net.java.dev.jna:jna:5.17.0": {
+    "jna-5.17.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar",
+      "hash": "sha256-s6lAjnxR4I7w47/MCPRD9uwPYZG6jNfBjVPSsi5b28A="
+    },
+    "jna-5.17.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.17.0/jna-5.17.0.pom",
+      "hash": "sha256-UBoP8F2EpK0Q9t4lvpT0k5i3CjG+jzoO2fTGtE++/uQ="
+    }
+  },
+  "net.java.dev.jna:jna:5.13.0": {
+    "jna-5.13.0.jar": {
+      "url": "https://plugins.gradle.org/m2/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
+      "hash": "sha256-ZtT4GaBipRodVie//CP6xV0Wd/Dgof66FEqr3WcKZLs="
+    },
+    "jna-5.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/net/java/dev/jna/jna/5.13.0/jna-5.13.0.pom",
+      "hash": "sha256-9RXCV4F49FJH7Mp6nh2xCVMbHELyQk4lPO6w9rjUI3Q="
+    }
+  },
+  "net.java.dev.jna:jna-platform:5.17.0": {
+    "jna-platform-5.17.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.17.0/jna-platform-5.17.0.jar",
+      "hash": "sha256-t+PUbIe60utAmw5wSRa82BIGFo41cxLf3dDiU2ec2eA="
+    },
+    "jna-platform-5.17.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.17.0/jna-platform-5.17.0.pom",
+      "hash": "sha256-CjC3l622giFH75jLJJ7z+/SiQ1QqqGv59C+tnmgwWkQ="
+    }
+  },
+  "net.java.dev.jna:jna-platform:5.13.0": {
+    "jna-platform-5.13.0.jar": {
+      "url": "https://plugins.gradle.org/m2/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
+      "hash": "sha256-R017iPbpcAm27B2YwwJN2VwjGHxl2r+8NTMbysPRc90="
+    },
+    "jna-platform-5.13.0.pom": {
+      "url": "https://plugins.gradle.org/m2/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.pom",
+      "hash": "sha256-Y7IMivBXyYGW+HieGiGm3d8Cqo84XmsEtLT58N8lcGY="
+    }
+  },
+  "net.jodah:typetools:0.6.3": {
+    "typetools-0.6.3.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/jodah/typetools/0.6.3/typetools-0.6.3.jar",
+      "hash": "sha256-QIMAhngEvgXRCDzAKH3TohKVqedgkOKIATulpBgtyW0="
+    },
+    "typetools-0.6.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/jodah/typetools/0.6.3/typetools-0.6.3.pom",
+      "hash": "sha256-tBBr3YJ/hop/G/x2Neq6+kHkdtyhILb3MkjXyJnBH3U="
+    }
+  },
+  "net.lenni0451.commons:httpclient:1.7.1": {
+    "httpclient-1.7.1.jar": {
+      "url": "https://plugins.gradle.org/m2/net/lenni0451/commons/httpclient/1.7.1/httpclient-1.7.1.jar",
+      "hash": "sha256-OYKwUJj/tAxKm218AD6ah0zuRyurpjF47SbRWQjLgv4="
+    },
+    "httpclient-1.7.1.module": {
+      "url": "https://plugins.gradle.org/m2/net/lenni0451/commons/httpclient/1.7.1/httpclient-1.7.1.module",
+      "hash": "sha256-JVEt2GNH+wSJ30nXNjEG1fax7zd5P7NRSTgt8JpPvGA="
+    },
+    "httpclient-1.7.1.pom": {
+      "url": "https://plugins.gradle.org/m2/net/lenni0451/commons/httpclient/1.7.1/httpclient-1.7.1.pom",
+      "hash": "sha256-buZtVvph2wCzZ0y2GD11dEzeRYZZfF23Ewq6TDi5iQY="
+    }
+  },
+  "net.minecraftforge:binarypatcher:1.1.1": {
+    "binarypatcher-1.1.1.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1.jar",
+      "hash": "sha256-5uheC3gXnQaDdR9nHn3IruaGaIg8G1CiA2gTo3eGgXc="
+    },
+    "binarypatcher-1.1.1.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/minecraftforge/binarypatcher/1.1.1/binarypatcher-1.1.1.pom",
+      "hash": "sha256-odsWuArLatAsZTPSNKtHgaIxr1UwSFfJZgXOr5XWNVc="
+    }
+  },
+  "net.minecrell:terminalconsoleappender:1.3.0": {
+    "terminalconsoleappender-1.3.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/minecrell/terminalconsoleappender/1.3.0/terminalconsoleappender-1.3.0.jar",
+      "hash": "sha256-Gv6hvKCVBo9/RIPwYf7tlHU740Iz3bDfnsOA/BTVqYU="
+    },
+    "terminalconsoleappender-1.3.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/minecrell/terminalconsoleappender/1.3.0/terminalconsoleappender-1.3.0.module",
+      "hash": "sha256-7GWxbMkrkElhuvLsZAFBAOt7HJXkUQjw2LgmY260aoI="
+    },
+    "terminalconsoleappender-1.3.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/minecrell/terminalconsoleappender/1.3.0/terminalconsoleappender-1.3.0.pom",
+      "hash": "sha256-wzbQod6xYk6k0YpZ+csv21R8sy3A3+emAWDgqXj5NaU="
+    }
+  },
+  "net.neoforged:AutoRenamingTool:2.0.16": {
+    "AutoRenamingTool-2.0.16.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/AutoRenamingTool/2.0.16/AutoRenamingTool-2.0.16.jar",
+      "hash": "sha256-rzhCU/QRyaBl47fA0sd6rsOcqf2YzrgpIQtaoEWHDRg="
+    },
+    "AutoRenamingTool-2.0.16.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/AutoRenamingTool/2.0.16/AutoRenamingTool-2.0.16.module",
+      "hash": "sha256-EgPzMZQ9KHesZbx5VJzgAZZY9uvXMv8SRPufgGget5U="
+    },
+    "AutoRenamingTool-2.0.16.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/AutoRenamingTool/2.0.16/AutoRenamingTool-2.0.16.pom",
+      "hash": "sha256-xk+/gbk+UfVIggOuF7ZBIIi8JcZOztgzHIPKN6ByAic="
+    }
+  },
+  "net.neoforged:JarJarMetadata:0.5.3": {
+    "JarJarMetadata-0.5.3.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarMetadata/0.5.3/JarJarMetadata-0.5.3.jar",
+      "hash": "sha256-s/Hitouetsxz7gI8Y/zYdduSBVwre2nIM+ilgRk6bNE="
+    },
+    "JarJarMetadata-0.5.3.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarMetadata/0.5.3/JarJarMetadata-0.5.3.module",
+      "hash": "sha256-+KzhHZHEmxiZtYBl95oZtGceC5lKy05YznQHrwfPsbc="
+    },
+    "JarJarMetadata-0.5.3.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarMetadata/0.5.3/JarJarMetadata-0.5.3.pom",
+      "hash": "sha256-xoVlbgEfflEGlsUSlBHYN3xzIqM/gJ6Wt+m2kaeriKI="
+    }
+  },
+  "net.neoforged:JarJarSelector:0.5.3": {
+    "JarJarSelector-0.5.3.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarSelector/0.5.3/JarJarSelector-0.5.3.jar",
+      "hash": "sha256-zW6rKX+iabsjm39+ytWcgx/j83vwLei93GqdYzTG6hA="
+    },
+    "JarJarSelector-0.5.3.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarSelector/0.5.3/JarJarSelector-0.5.3.module",
+      "hash": "sha256-WFq1P8DUBCe94U3Z7DDoLPTlG66Y+rECzEzVOQNAHrk="
+    },
+    "JarJarSelector-0.5.3.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/JarJarSelector/0.5.3/JarJarSelector-0.5.3.pom",
+      "hash": "sha256-/0Y5fWn/y+8jZ6flC1TQ8geSyDuPledILdU//leH5iQ="
+    }
+  },
+  "net.neoforged:accesstransformers:13.0.3": {
+    "accesstransformers-13.0.3.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.3/accesstransformers-13.0.3.jar",
+      "hash": "sha256-ZHqcWv7VP+7D/8jIuvG+Z59DzD8u9byZPEtVm7rSeSY="
+    },
+    "accesstransformers-13.0.3.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.3/accesstransformers-13.0.3.module",
+      "hash": "sha256-HF3eEgJ5L4TMnaZA+W+jupb1hgaPsCdqWYQYlspYCQs="
+    },
+    "accesstransformers-13.0.3.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.3/accesstransformers-13.0.3.pom",
+      "hash": "sha256-I49Kabj4rnoXmlOTEuO2bDUviKLfTfPg96UJZwXRmBE="
+    }
+  },
+  "net.neoforged:accesstransformers:13.0.1": {
+    "accesstransformers-13.0.1.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.1/accesstransformers-13.0.1.jar",
+      "hash": "sha256-1zVNNDsnZGbWiFbZOnjpCDjrLnKfsaENlCXbyxhvWiI="
+    },
+    "accesstransformers-13.0.1.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.1/accesstransformers-13.0.1.module",
+      "hash": "sha256-+hRsRN00UrLcglTI4/3qVwFpfZBIhVvn9yfyftKfL0s="
+    },
+    "accesstransformers-13.0.1.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/13.0.1/accesstransformers-13.0.1.pom",
+      "hash": "sha256-hxxXHNWISNJjIFRzOfdaHfIxmAuaVj92CWXcAJqTJsk="
+    }
+  },
+  "net.neoforged:accesstransformers:11.0.2": {
+    "accesstransformers-11.0.2.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/11.0.2/accesstransformers-11.0.2.jar",
+      "hash": "sha256-5fF17KBPOraNq0V0IyP1w40bYc+aCYta2FvR0ZYhzbo="
+    },
+    "accesstransformers-11.0.2.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/11.0.2/accesstransformers-11.0.2.module",
+      "hash": "sha256-Z8fgDyVy8lWlrkeGxFohVlTDXoziu/vhJevMLsoC0Zo="
+    },
+    "accesstransformers-11.0.2.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/11.0.2/accesstransformers-11.0.2.pom",
+      "hash": "sha256-6MxlKDtr1slHaPP/2nI3thamK7HxNuVZZWvM/hxLTaU="
+    }
+  },
+  "net.neoforged:bus:8.0.5": {
+    "bus-8.0.5.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/bus/8.0.5/bus-8.0.5.jar",
+      "hash": "sha256-cF4k83dSgJSZpc0MfdMeqr89kzxdOyBgFo6U6e9iWTo="
+    },
+    "bus-8.0.5.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/bus/8.0.5/bus-8.0.5.module",
+      "hash": "sha256-2Igibe9iIMsvJ6Orb7RzI3Cl7JV94BOk/ig91M9+TwI="
+    },
+    "bus-8.0.5.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/bus/8.0.5/bus-8.0.5.pom",
+      "hash": "sha256-sjy5qfoxFSBEWge6Ks2MYPqYkWSfWS8t1MY+9NHiw6I="
+    }
+  },
+  "net.neoforged:mergetool:2.0.7": {
+    "mergetool-2.0.7-api.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.7/mergetool-2.0.7-api.jar",
+      "hash": "sha256-549YbghSBuO1aZvwqN4+6UxZ3TTYzVtAM+jFjlrJwuw="
+    },
+    "mergetool-2.0.7.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.7/mergetool-2.0.7.module",
+      "hash": "sha256-PUZ6ia29y6agBvuASA8qd87kLOW4Oq9WvAGdOAzzbjM="
+    },
+    "mergetool-2.0.7.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/mergetool/2.0.7/mergetool-2.0.7.pom",
+      "hash": "sha256-IPP332KkOQL3e7bqyRWSaV3uVKWe90o3rp4Gz1THX1M="
+    }
+  },
+  "net.neoforged:neoforge:26.3.0.115": {
+    "neoforge-26.3.0.115-universal.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115-universal.jar",
+      "hash": "sha256-dKV/K2jaMCFQX9qhD+5lk6riDlbHWhYkeFDd5ZEefSc="
+    },
+    "neoforge-26.3.0.115-userdev.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115-userdev.jar",
+      "hash": "sha256-A9Z/zr4S3EXB4twT2JAQNygO9BpQIsAPOuhgD3mMQ3k="
+    },
+    "neoforge-26.3.0.115.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115.module",
+      "hash": "sha256-iB4nWKK7tV37lfo6BD0YAbU1oit28kwELJG/2Xcl7Ws="
+    },
+    "neoforge-26.3.0.115.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.115/neoforge-26.3.0.115.pom",
+      "hash": "sha256-QyCNZXrd6yP8TaWzCnGMlFQCLDK7qOdER/CZfsFbJ1U="
+    }
+  },
+  "net.neoforged:neoform:26.3-1": {
+    "neoform-26.3-1.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform/26.3-1/neoform-26.3-1.module",
+      "hash": "sha256-yMnAr7eaEmIloND26UsCw6e3hxZxiAgbqbBwC4sC9UE="
+    },
+    "neoform-26.3-1.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform/26.3-1/neoform-26.3-1.pom",
+      "hash": "sha256-pzmPJWjGJuH+UN8IujXeTv6464rIrtXNzLEQllMrO0c="
+    },
+    "neoform-26.3-1.zip": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform/26.3-1/neoform-26.3-1.zip",
+      "hash": "sha256-31/2c68tkrd5bzEBTT08br3b9SBsqNvNrAVTdc++lFA="
+    }
+  },
+  "net.neoforged:srgutils:1.0.10": {
+    "srgutils-1.0.10.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.10/srgutils-1.0.10.jar",
+      "hash": "sha256-5MvIeLxEYnGWsFBykdCaRF/Mi6hAdgGUSgbRuqA63Fw="
+    },
+    "srgutils-1.0.10.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.10/srgutils-1.0.10.module",
+      "hash": "sha256-Exl0cNGbx3LA+fX9lcdvb6QMCxrf7phOtYQtlK1NpG8="
+    },
+    "srgutils-1.0.10.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.10/srgutils-1.0.10.pom",
+      "hash": "sha256-s+DdfFIYLADmi8Y/TjZceQu4/ASfjdgHTW6MyZtz7Cw="
+    }
+  },
+  "net.neoforged:srgutils:1.0.0": {
+    "srgutils-1.0.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.0/srgutils-1.0.0.jar",
+      "hash": "sha256-FmY64lBKBSLMo4avbBEoHT/eYdJba9JpDXIA6QCybDY="
+    },
+    "srgutils-1.0.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.0/srgutils-1.0.0.module",
+      "hash": "sha256-thhYAndQztAWvfiRQAm6OZ+46lzdPk1SQYdiNqyOwpw="
+    },
+    "srgutils-1.0.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/srgutils/1.0.0/srgutils-1.0.0.pom",
+      "hash": "sha256-sA3fDsxgs7yH25cHn99N/RnvDG0oUasRndOWpqF4+kI="
+    }
+  },
+  "net.neoforged.accesstransformers:at-cli:13.0.3": {
+    "at-cli-13.0.3.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-cli/13.0.3/at-cli-13.0.3.jar",
+      "hash": "sha256-mLESjAExkQCX01OnkjzdeQuB0JSM05YVFdfOHkD2pbw="
+    },
+    "at-cli-13.0.3.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-cli/13.0.3/at-cli-13.0.3.module",
+      "hash": "sha256-zF27tKcqPgFkNFPgNg2/lUEEq4x6xeTokn4vLHTXTjw="
+    },
+    "at-cli-13.0.3.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-cli/13.0.3/at-cli-13.0.3.pom",
+      "hash": "sha256-AlkQC+y7zay/GkxRN4NEDUhxoBre1l+2uL3n65a8u64="
+    }
+  },
+  "net.neoforged.accesstransformers:at-parser:13.0.3": {
+    "at-parser-13.0.3.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.3/at-parser-13.0.3.jar",
+      "hash": "sha256-+TF0+ChOGWpsSaVhwXkS2wfTAX3xw0YxuyYNRTFQV24="
+    },
+    "at-parser-13.0.3.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.3/at-parser-13.0.3.module",
+      "hash": "sha256-twIvINlKR7Itc6Vjuw1REr+hpPQYDPJTD12bL9pp36g="
+    },
+    "at-parser-13.0.3.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.3/at-parser-13.0.3.pom",
+      "hash": "sha256-iXPQ+OkmZc/9nBdwrIOZPPziEh79OXJkHPU0/IDkHPI="
+    }
+  },
+  "net.neoforged.accesstransformers:at-parser:13.0.1": {
+    "at-parser-13.0.1.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.1/at-parser-13.0.1.jar",
+      "hash": "sha256-RXZQdjX9Q0pHZovROrESCboDbKtoJhaz4QgmN5Ofsvw="
+    },
+    "at-parser-13.0.1.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.1/at-parser-13.0.1.module",
+      "hash": "sha256-E1Pw84lEpWSkhgkzmBtTms6Zb7s8AT8PRpIfGiD04LU="
+    },
+    "at-parser-13.0.1.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/13.0.1/at-parser-13.0.1.pom",
+      "hash": "sha256-XsSRIyJxZUhy2Ufx+CEoCQdpXJD9FCT/9WF3/UeFzYo="
+    }
+  },
+  "net.neoforged.accesstransformers:at-parser:11.0.2": {
+    "at-parser-11.0.2.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/11.0.2/at-parser-11.0.2.jar",
+      "hash": "sha256-VGvzZTfGBrTRTLGjE4c/QfuhODfQZ5h6MhcMSjGZ8Io="
+    },
+    "at-parser-11.0.2.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/11.0.2/at-parser-11.0.2.module",
+      "hash": "sha256-quTNFSRrjPobb5wT9iKXlVkdMI6+bnxoL6qyHKrcK+Y="
+    },
+    "at-parser-11.0.2.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/accesstransformers/at-parser/11.0.2/at-parser-11.0.2.pom",
+      "hash": "sha256-xam+tfuuIkPBkDXZ0CsCe7YPVK2fRnlxOz7sX/gVVUg="
+    }
+  },
+  "net.neoforged.fancymodloader:earlydisplay:12.0.16": {
+    "earlydisplay-12.0.16.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.16/earlydisplay-12.0.16.jar",
+      "hash": "sha256-GbkUBZygmbg2AOgKNCYDfcr/DrgJTLm8ndv8sM+dmQw="
+    },
+    "earlydisplay-12.0.16.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.16/earlydisplay-12.0.16.module",
+      "hash": "sha256-/PlNBIVHuXCW8LreODa1VXi/j54F6R4dDtx4FP6EnpM="
+    },
+    "earlydisplay-12.0.16.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.16/earlydisplay-12.0.16.pom",
+      "hash": "sha256-XwitqQ3SSpPxHYQg0LCKddGCC9idhSlP6sUcQdQ5crk="
+    }
+  },
+  "net.neoforged.fancymodloader:loader:12.0.16": {
+    "loader-12.0.16.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.16/loader-12.0.16.jar",
+      "hash": "sha256-FjeZmyn/ghJBJjBuI+dXLXIBzj/7mPX32jmfuB9PgT0="
+    },
+    "loader-12.0.16.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.16/loader-12.0.16.module",
+      "hash": "sha256-2JBvKGPC5xiwneJDDFlRLn+C67OUH+pQWifhi8PUM/w="
+    },
+    "loader-12.0.16.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.16/loader-12.0.16.pom",
+      "hash": "sha256-lFcv2swTAWsLw/2TUurC9dj6+WleGcLHSVg73XTpLMs="
+    }
+  },
+  "net.neoforged.installertools:binarypatcher:4.0.17": {
+    "binarypatcher-4.0.17.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17.jar",
+      "hash": "sha256-QZAVJL0Z8h720ba4dZy6t/9gkvbaxWBi6wpCr2N5uTc="
+    },
+    "binarypatcher-4.0.17.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17.module",
+      "hash": "sha256-eumH2GtfgWlrngvQ+KBJUyfduPBJXCGTiydhGW9UagQ="
+    },
+    "binarypatcher-4.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17.pom",
+      "hash": "sha256-iHp3Fdz9Ot8vlrtRXFfjdW3bd5R3R6OoK5tpKmkGysk="
+    }
+  },
+  "net.neoforged.installertools:binarypatcher:4.0.7": {
+    "binarypatcher-4.0.7.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/binarypatcher/4.0.7/binarypatcher-4.0.7.jar",
+      "hash": "sha256-B9AjFACJIgVVv3tK4L8u2P6ytEPRdkbxXxUMEx2tOyo="
+    },
+    "binarypatcher-4.0.7.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/binarypatcher/4.0.7/binarypatcher-4.0.7.module",
+      "hash": "sha256-IxRh/BalMJ04AHgH0sQrbn2CWg5niQXBSb/HcK+cr5U="
+    },
+    "binarypatcher-4.0.7.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/binarypatcher/4.0.7/binarypatcher-4.0.7.pom",
+      "hash": "sha256-vaM26ioFraKxCAVIozzzhYDOa7IOs8qPyLwkPTwNt4w="
+    }
+  },
+  "net.neoforged.installertools:cli-utils:4.0.17": {
+    "cli-utils-4.0.17.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/cli-utils/4.0.17/cli-utils-4.0.17.jar",
+      "hash": "sha256-8S52Zrqg3ZNftm574nIS2mM/HVOOvvzLEb5FBvKQCYQ="
+    },
+    "cli-utils-4.0.17.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/cli-utils/4.0.17/cli-utils-4.0.17.module",
+      "hash": "sha256-SDWI5xfluah31xDv9S7ZFK+4+P2wP7CJ+TeQfVN4CYA="
+    },
+    "cli-utils-4.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/cli-utils/4.0.17/cli-utils-4.0.17.pom",
+      "hash": "sha256-3K1AOU1MGz7NuaPa5/yuMo8SC0+GVpxoF9p38TSulJI="
+    }
+  },
+  "net.neoforged.installertools:cli-utils:4.0.7": {
+    "cli-utils-4.0.7.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/cli-utils/4.0.7/cli-utils-4.0.7.jar",
+      "hash": "sha256-5lRnT7AD107iSmcrhOLz0LMlHlD6aw4324AKY7IxO+s="
+    },
+    "cli-utils-4.0.7.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/cli-utils/4.0.7/cli-utils-4.0.7.module",
+      "hash": "sha256-7Mx81lY4FJ/3GMunjTo4594aCdkVFD0OW4CRT2pYqmw="
+    },
+    "cli-utils-4.0.7.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/installertools/cli-utils/4.0.7/cli-utils-4.0.7.pom",
+      "hash": "sha256-FOEcJ1UfHCgUcJMUBk2ver2sgDzmJSprrJqATKI2E2Q="
+    }
+  },
+  "net.neoforged.installertools:installertools:4.0.17": {
+    "installertools-4.0.17-fatjar.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17-fatjar.jar",
+      "hash": "sha256-QSxfW9dHF9YkQaPVkUlFEi9/RPBjyQKEVFuwubqHUbk="
+    },
+    "installertools-4.0.17.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17.module",
+      "hash": "sha256-aGwqF9vxbHXk6YrhHdmFUOPkhg0RXWUtgqse+pVnMmU="
+    },
+    "installertools-4.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/installertools/installertools/4.0.17/installertools-4.0.17.pom",
+      "hash": "sha256-Ku2vSZku0MPKg2UdrNVcgk4H7qPBGkghgtTw5d4TmtE="
+    }
+  },
+  "net.neoforged.javadoctor:gson-io:2.0.17": {
+    "gson-io-2.0.17.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/gson-io/2.0.17/gson-io-2.0.17.jar",
+      "hash": "sha256-3kChCttYEF6Ehk3/QePvSQ2HQRr6OQ2GqUDHSmv2mCE="
+    },
+    "gson-io-2.0.17.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/gson-io/2.0.17/gson-io-2.0.17.module",
+      "hash": "sha256-GzqwSTSmK8HVdnB9+7JgTr8P10GBTxHi6ABbAuGs/lk="
+    },
+    "gson-io-2.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/gson-io/2.0.17/gson-io-2.0.17.pom",
+      "hash": "sha256-UDhTuExpBJF+3xdEOi4xipmGWSzpQF2nS1zRhq4/r+Q="
+    }
+  },
+  "net.neoforged.javadoctor:spec:2.0.17": {
+    "spec-2.0.17.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/spec/2.0.17/spec-2.0.17.jar",
+      "hash": "sha256-Z9b93ph3DpHoIwP94c5VYPEggbcz2ge/p7rHGWipPf8="
+    },
+    "spec-2.0.17.module": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/spec/2.0.17/spec-2.0.17.module",
+      "hash": "sha256-ThVZo+tPLzzew/wspjklnXGlWBG+3Y7R4T/RwOFx7nw="
+    },
+    "spec-2.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/neoforged/javadoctor/spec/2.0.17/spec-2.0.17.pom",
+      "hash": "sha256-zuw2pBXP1xsxklMfxvXolOOgGrRPfGiDYJlJduxxNqY="
+    }
+  },
+  "net.neoforged.licenser:licenser:0.7.5": {
+    "licenser-0.7.5.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/licenser/licenser/0.7.5/licenser-0.7.5.jar",
+      "hash": "sha256-KGTphDmdbI7Pl5xX7boIipjMgA9oOlu5M4NT2uyDvJk="
+    },
+    "licenser-0.7.5.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/licenser/licenser/0.7.5/licenser-0.7.5.module",
+      "hash": "sha256-wEDY8WEdosTIfYrqFv+2LCwmkZz0hhjKnfDRqMzzUWc="
+    },
+    "licenser-0.7.5.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/licenser/licenser/0.7.5/licenser-0.7.5.pom",
+      "hash": "sha256-+L/r+XrmzTtmjYKEl7VGixJBM6y5uUxDGcM7xhH9Bgg="
+    }
+  },
+  "net.neoforged.licenser:net.neoforged.licenser.gradle.plugin:0.7.5": {
+    "net.neoforged.licenser.gradle.plugin-0.7.5.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/net/neoforged/licenser/net.neoforged.licenser.gradle.plugin/0.7.5/net.neoforged.licenser.gradle.plugin-0.7.5.pom",
+      "hash": "sha256-gLlFl2rkAzCvNePh5RdjlZxW+96h+SXsjQqTARagy7A="
+    }
+  },
+  "net.raphimc:MinecraftAuth:4.1.2": {
+    "MinecraftAuth-4.1.2.jar": {
+      "url": "https://plugins.gradle.org/m2/net/raphimc/MinecraftAuth/4.1.2/MinecraftAuth-4.1.2.jar",
+      "hash": "sha256-5Sei+KdL5kVYJeJh9R5LK8DhPIc9dGE7v5ScVofZOxc="
+    },
+    "MinecraftAuth-4.1.2.module": {
+      "url": "https://plugins.gradle.org/m2/net/raphimc/MinecraftAuth/4.1.2/MinecraftAuth-4.1.2.module",
+      "hash": "sha256-eYTPv0SRWbtkfBaPJB+6RAU9SoIZix0wt9FAKUK1Q1o="
+    },
+    "MinecraftAuth-4.1.2.pom": {
+      "url": "https://plugins.gradle.org/m2/net/raphimc/MinecraftAuth/4.1.2/MinecraftAuth-4.1.2.pom",
+      "hash": "sha256-4BwT4COZ80p+fpeMJcfbylRNqQVRQG9YHMGBdTkqlO0="
+    }
+  },
+  "net.sf.jopt-simple:jopt-simple:6.0-alpha-3": {
+    "jopt-simple-6.0-alpha-3.jar": {
+      "url": "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/6.0-alpha-3/jopt-simple-6.0-alpha-3.jar",
+      "hash": "sha256-1EDOuDnWrbXPqBqjIYE9YCVeaKPpylZMkRJlmTEKveU="
+    },
+    "jopt-simple-6.0-alpha-3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/6.0-alpha-3/jopt-simple-6.0-alpha-3.pom",
+      "hash": "sha256-wTAtZV+AMPqkzRYATFLGX39cr2XbAZU9/CXSQ9thq+Q="
+    }
+  },
+  "net.sf.jopt-simple:jopt-simple:5.0.4": {
+    "jopt-simple-5.0.4.jar": {
+      "url": "https://plugins.gradle.org/m2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+      "hash": "sha256-3ybMWPI19HfbB/dTulo6skPr5Xidn4ns9o3WLqmmbCg="
+    },
+    "jopt-simple-5.0.4.pom": {
+      "url": "https://plugins.gradle.org/m2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.pom",
+      "hash": "sha256-amd2O3avzZyAuV5cXiR4LRjMGw49m0VK0/h1THa3aBU="
+    }
+  },
+  "org.apache:apache:40": {
+    "apache-40.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/apache/40/apache-40.pom",
+      "hash": "sha256-nHn1daWatbYi9ZEWlBGk/c+rcfjcBEC+rth6xrm5Qfc="
+    }
+  },
+  "org.apache:apache:37": {
+    "apache-37.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/apache/37/apache-37.pom",
+      "hash": "sha256-Uk7EeHr/c69rOp+voVTH8YgbZIKZtmP9v8rdoShvI1M="
+    }
+  },
+  "org.apache:apache:35": {
+    "apache-35.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom",
+      "hash": "sha256-6il9zRFBNui46LYwIw1Sp2wvxp9sXbJdZysYVwAHKLg="
+    }
+  },
+  "org.apache:apache:21": {
+    "apache-21.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom",
+      "hash": "sha256-rxDBCNoBTxfK+se1KytLWjocGCZfoq+XoyXZFDU3s4A="
+    }
+  },
+  "org.apache.ant:ant:1.10.17": {
+    "ant-1.10.17.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/ant/ant/1.10.17/ant-1.10.17.jar",
+      "hash": "sha256-i+aS4Cg39BpHo9Ic3mZVeSFC/fQv4jvLFtcSnK2bIoQ="
+    },
+    "ant-1.10.17.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/ant/ant/1.10.17/ant-1.10.17.pom",
+      "hash": "sha256-Y6briOLg/NdpZ6rn5vWBGwLz+cUtltt2a2tJBXaPxis="
+    }
+  },
+  "org.apache.ant:ant-launcher:1.10.17": {
+    "ant-launcher-1.10.17.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/ant/ant-launcher/1.10.17/ant-launcher-1.10.17.jar",
+      "hash": "sha256-9uPeBtwOo5ZjgATxoAP1X9vSDD58z7m3pST0n9CuhWg="
+    },
+    "ant-launcher-1.10.17.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/ant/ant-launcher/1.10.17/ant-launcher-1.10.17.pom",
+      "hash": "sha256-9AC2o10TvZ5x6sSDWfHZH799QMhtnHduwxZ/cQh5Xs0="
+    }
+  },
+  "org.apache.ant:ant-parent:1.10.17": {
+    "ant-parent-1.10.17.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/ant/ant-parent/1.10.17/ant-parent-1.10.17.pom",
+      "hash": "sha256-mp73BzK+4Ro0oIZDqmlGPRwlhlhAHXJ5pU9zrQoVqeQ="
+    }
+  },
+  "org.apache.commons:commons-compress:1.28.0": {
+    "commons-compress-1.28.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
+      "hash": "sha256-4VIpRSGEVvNkmjm8Sv1wzkvUZiIVGdun03jyFBpGQso="
+    },
+    "commons-compress-1.28.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.pom",
+      "hash": "sha256-Az9MeNYy2ojQ646tl0/BSiZDks6/EqtsaNbOp63wxko="
+    }
+  },
+  "org.apache.commons:commons-lang3:3.20.0": {
+    "commons-lang3-3.20.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
+      "hash": "sha256-aeXJ+jXaelGl/SCZ3+VqLY0yzyM+L213DnlhRkQCY/Q="
+    },
+    "commons-lang3-3.20.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.pom",
+      "hash": "sha256-fKg7JwnB56ngO1ds1BQiGQN5SJqAhm5UL4yLlVQRoqo="
+    }
+  },
+  "org.apache.commons:commons-lang3:3.18.0": {
+    "commons-lang3-3.18.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar",
+      "hash": "sha256-Tu6ujSDAeKu2SwFewVit04OsWBVxzdxFxo8MmuAjByA="
+    },
+    "commons-lang3-3.18.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.pom",
+      "hash": "sha256-qiVLNztvbUa8ncqGMxsHKoq4brJeqZIf1Dlhg5LpihY="
+    }
+  },
+  "org.apache.commons:commons-parent:98": {
+    "commons-parent-98.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-parent/98/commons-parent-98.pom",
+      "hash": "sha256-1AMYUn9WAz4P8HiZccw4yFaqmaaF7qEScIFOfx7an7o="
+    }
+  },
+  "org.apache.commons:commons-parent:92": {
+    "commons-parent-92.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/92/commons-parent-92.pom",
+      "hash": "sha256-lPbAJ7FfZAKZXdGyx+o1v+HryItoMrMTQ2i0GZhyGVM="
+    }
+  },
+  "org.apache.commons:commons-parent:85": {
+    "commons-parent-85.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-parent/85/commons-parent-85.pom",
+      "hash": "sha256-0Yn/LAAn6Wu2XTHm8iftKvlmFps2rx6XPdW6CJJtx7U="
+    }
+  },
+  "org.apache.groovy:groovy-bom:4.0.27": {
+    "groovy-bom-4.0.27.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.27/groovy-bom-4.0.27.module",
+      "hash": "sha256-1sIlTINHuEzahMr3SRShh8Lzd+QoTo2Ls/kBUhgQqos="
+    },
+    "groovy-bom-4.0.27.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.27/groovy-bom-4.0.27.pom",
+      "hash": "sha256-qkTrUr/f5h0ns+RQ0rNI2I3qo0N6tNnUmoQJU0j59vs="
+    }
+  },
+  "org.apache.logging.log4j:log4j:2.26.1": {
+    "log4j-2.26.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j/2.26.1/log4j-2.26.1.pom",
+      "hash": "sha256-6kcFcl/ZS/XevikR1Op68giYYD9oNU5kskYaDySeRF0="
+    }
+  },
+  "org.apache.logging.log4j:log4j:2.26.0": {
+    "log4j-2.26.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.26.0/log4j-2.26.0.pom",
+      "hash": "sha256-5fqx/dFG24mAzuDdE4P1+vinkmYG+si9qpv+8XyY1cQ="
+    }
+  },
+  "org.apache.logging.log4j:log4j:2.12.4": {
+    "log4j-2.12.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.12.4/log4j-2.12.4.pom",
+      "hash": "sha256-wPur8KnkixNe9Xl/8DCIVwjvCMTiwoRGwiNPsujMNFg="
+    }
+  },
+  "org.apache.logging.log4j:log4j-api:2.26.1": {
+    "log4j-api-2.26.1.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar",
+      "hash": "sha256-8YEKRwTMzgGdArugKdwCpPKsDJl/ZHtGXn1AnBkn+CI="
+    },
+    "log4j-api-2.26.1.module": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.module",
+      "hash": "sha256-Xtk/b7UzS/fuUpQ9GmVLw6Hz8Qdlri/Uu9OHMzvmZ4o="
+    },
+    "log4j-api-2.26.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.pom",
+      "hash": "sha256-yKuGj5xTIjO9EvMRzqkKP23mXqB6eqRww+K7+Dtcefs="
+    }
+  },
+  "org.apache.logging.log4j:log4j-api:2.26.0": {
+    "log4j-api-2.26.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.0/log4j-api-2.26.0.jar",
+      "hash": "sha256-gg3nu69DDq8uPlzLkvI+IIV5fFrE1Pf8bItmD776Hbw="
+    },
+    "log4j-api-2.26.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.0/log4j-api-2.26.0.module",
+      "hash": "sha256-oSTwJk9jCkX7b0GfRhR0KXi1tRco8J5kAwNfHWPcTCE="
+    },
+    "log4j-api-2.26.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.0/log4j-api-2.26.0.pom",
+      "hash": "sha256-pLhyPB5gXu3Cs5bdtTL6BhryQufi4mmOytUCsMNcV7I="
+    }
+  },
+  "org.apache.logging.log4j:log4j-api:2.12.4": {
+    "log4j-api-2.12.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.12.4/log4j-api-2.12.4.jar",
+      "hash": "sha256-66YyUn29mt1Ou7x1lhUL9z3tvd3+F3v1ALHqayCtnG0="
+    },
+    "log4j-api-2.12.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.12.4/log4j-api-2.12.4.pom",
+      "hash": "sha256-57jenipjUaoHTlrOmUxqFaH0QJnNV8f+5T9qfAF+E1s="
+    }
+  },
+  "org.apache.logging.log4j:log4j-bom:2.26.1": {
+    "log4j-bom-2.26.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-bom/2.26.1/log4j-bom-2.26.1.pom",
+      "hash": "sha256-RBWtGJ3QTbVJWKQ+I7N8w5eh7e6eiIIUuL1H++gZBy4="
+    }
+  },
+  "org.apache.logging.log4j:log4j-bom:2.26.0": {
+    "log4j-bom-2.26.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-bom/2.26.0/log4j-bom-2.26.0.pom",
+      "hash": "sha256-1K8Y0C3O/GV/Wkl/M5wUuf3lVGhsfIHF+Acr4WXbdXg="
+    }
+  },
+  "org.apache.logging.log4j:log4j-core:2.26.1": {
+    "log4j-core-2.26.1.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar",
+      "hash": "sha256-LsjDv1ptfIm+hiARai/Jc/fdoa0CYa05PE1HJu39Pcs="
+    },
+    "log4j-core-2.26.1.module": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.module",
+      "hash": "sha256-A7/Yrb4wasRgAeyd5mj45dJPZlnyEvxk5iobZypaL2o="
+    },
+    "log4j-core-2.26.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.pom",
+      "hash": "sha256-Gj/ZpEZ8OrmxJ+cUG+8Sm2JCj+Ey9/klw69/Uk3XqLU="
+    }
+  },
+  "org.apache.logging.log4j:log4j-core:2.26.0": {
+    "log4j-core-2.26.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.0/log4j-core-2.26.0.jar",
+      "hash": "sha256-QGuzEyxHpdMi5cVx/rB4fKhElkafNG61Hx7y7kVJmQI="
+    },
+    "log4j-core-2.26.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.0/log4j-core-2.26.0.module",
+      "hash": "sha256-l9KA4YMBLdiYgQpxdqI4EntnyCUX7CvUXCPEHOB5kLs="
+    },
+    "log4j-core-2.26.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.0/log4j-core-2.26.0.pom",
+      "hash": "sha256-pAJ6Ewgiftxul2LUHNIAqueglUL917rrR6l0EJ5WduM="
+    }
+  },
+  "org.apache.logging.log4j:log4j-core:2.12.4": {
+    "log4j-core-2.12.4.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.12.4/log4j-core-2.12.4.jar",
+      "hash": "sha256-VC1cZMW5RWkJ+yZxp9CWCXP7bOxh8AqOlTCzOZy6J80="
+    },
+    "log4j-core-2.12.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.12.4/log4j-core-2.12.4.pom",
+      "hash": "sha256-70MRk74JCRDQ+DGCuq5khi3yjMLNa6laSr0nVikHCJM="
+    }
+  },
+  "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.0": {
+    "log4j-slf4j2-impl-2.26.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.26.0/log4j-slf4j2-impl-2.26.0.jar",
+      "hash": "sha256-z8G929OeaEtpiuloKR2KOzpV7g7C7z0+pcIzap4VFZg="
+    },
+    "log4j-slf4j2-impl-2.26.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.26.0/log4j-slf4j2-impl-2.26.0.module",
+      "hash": "sha256-KT7CmLbfDlHBOibm/r/IjoDZvj1WJsPXCRuy7x34O2M="
+    },
+    "log4j-slf4j2-impl-2.26.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.26.0/log4j-slf4j2-impl-2.26.0.pom",
+      "hash": "sha256-kGxQhfOYyeT5psxrpWxeVbjgpxXx5ytXT8qkkkO67Gw="
+    }
+  },
+  "org.apache.maven:maven:4.0.0-rc-5": {
+    "maven-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven/4.0.0-rc-5/maven-4.0.0-rc-5.pom",
+      "hash": "sha256-hRSh6zmY8SItJFgJCcRXbVzw31PUBp27tMptNDE4AvU="
+    }
+  },
+  "org.apache.maven:maven:3.10.0": {
+    "maven-3.10.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven/3.10.0/maven-3.10.0.pom",
+      "hash": "sha256-ZXge1fcIi5affT1494gyD6W24K0SPSILub1Hb+OZ+Xg="
+    }
+  },
+  "org.apache.maven:maven-api:4.0.0-rc-5": {
+    "maven-api-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-api/4.0.0-rc-5/maven-api-4.0.0-rc-5.pom",
+      "hash": "sha256-YQwETwFZpuFcV57QV5QDJw+/ngDoPtsnaSaxz3f1rKk="
+    }
+  },
+  "org.apache.maven:maven-api-annotations:4.0.0-rc-5": {
+    "maven-api-annotations-4.0.0-rc-5.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-api-annotations/4.0.0-rc-5/maven-api-annotations-4.0.0-rc-5.jar",
+      "hash": "sha256-H3MlwBoKxaUgbK/wn6OIUgxlBdq4UBePRS0saq09PIM="
+    },
+    "maven-api-annotations-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-api-annotations/4.0.0-rc-5/maven-api-annotations-4.0.0-rc-5.pom",
+      "hash": "sha256-KUsXWzHbZT0YahLB+cEqvDDOJNhP0I7Y7nrNP/z/c1I="
+    }
+  },
+  "org.apache.maven:maven-api-xml:4.0.0-rc-5": {
+    "maven-api-xml-4.0.0-rc-5.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-api-xml/4.0.0-rc-5/maven-api-xml-4.0.0-rc-5.jar",
+      "hash": "sha256-NYhRqH7dDd1WakN0cOoCG6hRoEh+xNFIJf8E2wP/WHc="
+    },
+    "maven-api-xml-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-api-xml/4.0.0-rc-5/maven-api-xml-4.0.0-rc-5.pom",
+      "hash": "sha256-ipJVq+4mRj+acwxara70LVkUk1mAUJvRZ3f4hfJzLRs="
+    }
+  },
+  "org.apache.maven:maven-artifact:3.10.0": {
+    "maven-artifact-3.10.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/3.10.0/maven-artifact-3.10.0.jar",
+      "hash": "sha256-X5fVi1B81JiHzl9Q5BgyVz6iBOnPZwXJGHpRuK3ptUM="
+    },
+    "maven-artifact-3.10.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/3.10.0/maven-artifact-3.10.0.pom",
+      "hash": "sha256-gfGmHRtbI8RpUkNzjokpjCl3JhPSMCCzSBwd3CM3wno="
+    }
+  },
+  "org.apache.maven:maven-impl-modules:4.0.0-rc-5": {
+    "maven-impl-modules-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-impl-modules/4.0.0-rc-5/maven-impl-modules-4.0.0-rc-5.pom",
+      "hash": "sha256-lzSkwzOHhsbmqv59tDdsrQufTt6mPZ78yOnybyBiXzU="
+    }
+  },
+  "org.apache.maven:maven-parent:50": {
+    "maven-parent-50.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/50/maven-parent-50.pom",
+      "hash": "sha256-z59c3dCUdA3riRLP4G3e2oH4vZFHeaqQN0iMJ9CP59o="
+    }
+  },
+  "org.apache.maven:maven-parent:45": {
+    "maven-parent-45.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-parent/45/maven-parent-45.pom",
+      "hash": "sha256-lP6Gnrm0zp/OOZXQXqhrFoyF2Sf50XvrgUoZYMdtfm8="
+    }
+  },
+  "org.apache.maven:maven-xml:4.0.0-rc-5": {
+    "maven-xml-4.0.0-rc-5.jar": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-xml/4.0.0-rc-5/maven-xml-4.0.0-rc-5.jar",
+      "hash": "sha256-pLetPjQQ4P62Q467YjHI4CRJzQL89kUbrtggAIoQNWQ="
+    },
+    "maven-xml-4.0.0-rc-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/apache/maven/maven-xml/4.0.0-rc-5/maven-xml-4.0.0-rc-5.pom",
+      "hash": "sha256-pQMKSVjqpDsGfONgwpcxkL14uknuzOXq828ZaFPvyS8="
+    }
+  },
+  "org.bouncycastle:bc-jdk18on-bom:1.84": {
+    "bc-jdk18on-bom-1.84.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bc-jdk18on-bom/1.84/bc-jdk18on-bom-1.84.module",
+      "hash": "sha256-iKuIhKXnQS6Y8JHBRu7BRNeej4yVjzgLwtTNDwrUaGk="
+    },
+    "bc-jdk18on-bom-1.84.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bc-jdk18on-bom/1.84/bc-jdk18on-bom-1.84.pom",
+      "hash": "sha256-8O7pMr+yRrDfvrwIkmE2TGA9ut6tGPxV/WNCwXxW80w="
+    }
+  },
+  "org.codehaus.plexus:plexus:27": {
+    "plexus-27.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+      "hash": "sha256-28fYDXnTdg/td3vqnkGxwKNwRC6o7Pkw0EpqViDTa24="
+    }
+  },
+  "org.codehaus.plexus:plexus:25": {
+    "plexus-25.pom": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/plexus/plexus/25/plexus-25.pom",
+      "hash": "sha256-+qeUfCAglnrQySslnun6Nh0F6QzQNtF8NwmLse2uo6M="
+    }
+  },
+  "org.codehaus.plexus:plexus-utils:4.0.3": {
+    "plexus-utils-4.0.3.jar": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.jar",
+      "hash": "sha256-Qh/27RRsU6nU6q3o9im1KxKvcYcQHxvQbCxk6QQBnzw="
+    },
+    "plexus-utils-4.0.3.pom": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.pom",
+      "hash": "sha256-NXNmWPP+Hvo5UIbJHfJZJmT6+iTD8mCP2roRNtF/02A="
+    }
+  },
+  "org.codehaus.plexus:plexus-utils:3.6.2": {
+    "plexus-utils-3.6.2.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.6.2/plexus-utils-3.6.2.jar",
+      "hash": "sha256-fCzfi0oCou4/BRS410rV624jZe6wc6XKvW8tYdj4cd8="
+    },
+    "plexus-utils-3.6.2.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.6.2/plexus-utils-3.6.2.pom",
+      "hash": "sha256-XuJrnwUpA4gC/BwgWlzlW+Xv8kevCl5bVc+DFlLBc+0="
+    }
+  },
+  "org.codehaus.plexus:plexus-xml:4.1.1": {
+    "plexus-xml-4.1.1.jar": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/plexus/plexus-xml/4.1.1/plexus-xml-4.1.1.jar",
+      "hash": "sha256-4JsfzEbadEoOTavnA/KHzhM7Yx6pXG4aioLrrSsaKBU="
+    },
+    "plexus-xml-4.1.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/plexus/plexus-xml/4.1.1/plexus-xml-4.1.1.pom",
+      "hash": "sha256-z4hxHMW/kIkzRxDnJ2FglUB88EuWg3Vnfg3aqYqlfg0="
+    }
+  },
+  "org.codehaus.woodstox:stax2-api:4.2.2": {
+    "stax2-api-4.2.2.jar": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/woodstox/stax2-api/4.2.2/stax2-api-4.2.2.jar",
+      "hash": "sha256-phxI1VPvrXi8Af/8SsUovruuZMuuwXCypeOc9h61Gr4="
+    },
+    "stax2-api-4.2.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/codehaus/woodstox/stax2-api/4.2.2/stax2-api-4.2.2.pom",
+      "hash": "sha256-TpAuxVb8ZZi0HClS7BVz7cgVA35zMOxJIuq2GUImhuI="
+    }
+  },
+  "org.eclipse.ee4j:project:1.0.7": {
+    "project-1.0.7.pom": {
+      "url": "https://plugins.gradle.org/m2/org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom",
+      "hash": "sha256-IFwDmkLLrjVW776wSkg+s6PPlVC9db+EJg3I8oIY8QU="
+    }
+  },
+  "org.eclipse.jgit:org.eclipse.jgit:5.13.3.202401111512-r": {
+    "org.eclipse.jgit-5.13.3.202401111512-r.jar": {
+      "url": "https://plugins.gradle.org/m2/org/eclipse/jgit/org.eclipse.jgit/5.13.3.202401111512-r/org.eclipse.jgit-5.13.3.202401111512-r.jar",
+      "hash": "sha256-2st0wosIm8N4+MKh3NpREMIPUhJPWgIK7yaE1w738bs="
+    },
+    "org.eclipse.jgit-5.13.3.202401111512-r.pom": {
+      "url": "https://plugins.gradle.org/m2/org/eclipse/jgit/org.eclipse.jgit/5.13.3.202401111512-r/org.eclipse.jgit-5.13.3.202401111512-r.pom",
+      "hash": "sha256-inan72s3SAx8/Uq8iDiX91KCUWeS/wt6qJnbJ/hXlt8="
+    }
+  },
+  "org.eclipse.jgit:org.eclipse.jgit-parent:5.13.3.202401111512-r": {
+    "org.eclipse.jgit-parent-5.13.3.202401111512-r.pom": {
+      "url": "https://plugins.gradle.org/m2/org/eclipse/jgit/org.eclipse.jgit-parent/5.13.3.202401111512-r/org.eclipse.jgit-parent-5.13.3.202401111512-r.pom",
+      "hash": "sha256-h/d52RwFAmJDm6CAf856MyW22N1+hlZdC8WnEGpLnMk="
+    }
+  },
+  "org.jcraft:jorbis:0.0.17": {
+    "jorbis-0.0.17.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
+      "hash": "sha256-4GfymjcBQmtn7ZcwNpScbljKW7U+73JAsuceKG0lKp4="
+    },
+    "jorbis-0.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.pom",
+      "hash": "sha256-GN47DZMq+Zgy202DL2g1B/vdWgsMJN1oDoTOb1cYLiQ="
+    }
+  },
+  "org.jdom:jdom2:2.0.6.1": {
+    "jdom2-2.0.6.1.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.jar",
+      "hash": "sha256-CyD0XjoP2PDRLNxTFrBndukCsTZdsAEYh2+RdcYPMCw="
+    },
+    "jdom2-2.0.6.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom",
+      "hash": "sha256-VXleEBi4rmR7k3lnz4EKmbCFgsI3TnhzwShzTIyRS/M="
+    }
+  },
+  "org.jetbrains:annotations:26.0.2-1": {
+    "annotations-26.0.2-1.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar",
+      "hash": "sha256-IDe+N4mA07qTM+l5VfOyzeOSqhJNBMpzzi7uZlcZkpc="
+    },
+    "annotations-26.0.2-1.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.module",
+      "hash": "sha256-n+hq62S4YyPo5XlQOxGgOKFAaUwTtoBDQ/ik3Jo6RrE="
+    },
+    "annotations-26.0.2-1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.pom",
+      "hash": "sha256-mn4e3huQFzBSwebtck+w8OvMiP9oLQI/DJs0PhN3p/8="
+    }
+  },
+  "org.jetbrains:annotations:24.0.1": {
+    "annotations-24.0.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/24.0.1/annotations-24.0.1.jar",
+      "hash": "sha256-YWZtvOfkLmyFtDwE/PuCk6Idy1WzyA6GknDOQsAaazU="
+    },
+    "annotations-24.0.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/24.0.1/annotations-24.0.1.pom",
+      "hash": "sha256-mb7eKcAzHBlS7uBL+ZeN5TWpDJfi3v/6XgCTNRcZJbA="
+    }
+  },
+  "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.10": {
+    "kotlin-metadata-jvm-2.4.10.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.jar",
+      "hash": "sha256-IzqqhMomjibW06mc4wQB5twRGnrhDgoLR5TOY1HXrcQ="
+    },
+    "kotlin-metadata-jvm-2.4.10.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.4.10/kotlin-metadata-jvm-2.4.10.pom",
+      "hash": "sha256-aUkVuGhi29YGDGkjlpBZTx9S3yVDuxEKARZmJCpBBgs="
+    }
+  },
+  "org.jetbrains.kotlin:kotlin-stdlib:2.4.10": {
+    "kotlin-stdlib-2.4.10.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.jar",
+      "hash": "sha256-TsApO8N1FCOyA/HYSTJRxXxC5z62N3prhWDQl0/wpt8="
+    },
+    "kotlin-stdlib-2.4.10.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.module",
+      "hash": "sha256-HASpjxIAyHBdAV3wiXchFYnuy8h88cTG0oqSaC/oRG4="
+    },
+    "kotlin-stdlib-2.4.10.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom",
+      "hash": "sha256-n4HyXpa5GRUzkt7VO9MyFudmJJCc/QgKPtsnjUT8NPA="
+    }
+  },
+  "org.jetbrains.kotlin:kotlin-stdlib:2.1.20": {
+    "kotlin-stdlib-2.1.20.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.module",
+      "hash": "sha256-VdKW5FRF9siGmbCJZwbqlVCvh62Uhz3BO2W+u9VmCm8="
+    },
+    "kotlin-stdlib-2.1.20.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.pom",
+      "hash": "sha256-Z1DheZ7lAgd9rlw9WZeW9mdgb2DTXpXLeQRI3HkStAs="
+    }
+  },
+  "org.jetbrains.kotlin:kotlin-stdlib-common:2.4.10": {
+    "kotlin-stdlib-common-2.4.10.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib-common/2.4.10/kotlin-stdlib-common-2.4.10.module",
+      "hash": "sha256-Xa9+3NbWMF0LASG+WXqdUElrq/0pkL32sI/XACWpTdE="
+    },
+    "kotlin-stdlib-common-2.4.10.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib-common/2.4.10/kotlin-stdlib-common-2.4.10.pom",
+      "hash": "sha256-AG6dbnsq+nfK5w4W2Ak1yeaqv1r/WUOClXrgcV8tNoc="
+    }
+  },
+  "org.jetbrains.kotlinx:atomicfu:0.27.0": {
+    "atomicfu-0.27.0.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/atomicfu/0.27.0/atomicfu-0.27.0.module",
+      "hash": "sha256-umecB1fjmeaKmfl9c4QosvtwB3F93/Dx3uuoYrr0RpA="
+    },
+    "atomicfu-0.27.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/atomicfu/0.27.0/atomicfu-0.27.0.pom",
+      "hash": "sha256-e3Fbn9t9MTr8hRjV/Kv0LrSfzNbNf/RHNqEF6AmUBdg="
+    }
+  },
+  "org.jetbrains.kotlinx:atomicfu-jvm:0.27.0": {
+    "atomicfu-jvm-0.27.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/atomicfu-jvm/0.27.0/atomicfu-jvm-0.27.0.jar",
+      "hash": "sha256-K2hGQXAHCosIXYpyJMfAAtvWXqFOH4uXqWBRFaJS9/s="
+    },
+    "atomicfu-jvm-0.27.0.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/atomicfu-jvm/0.27.0/atomicfu-jvm-0.27.0.module",
+      "hash": "sha256-zi6Gt1JxP/5nAUvdHhLvKQxwLom/rLh6sn+/3X4Tusk="
+    },
+    "atomicfu-jvm-0.27.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/atomicfu-jvm/0.27.0/atomicfu-jvm-0.27.0.pom",
+      "hash": "sha256-WyUzVczAbyUcuFKuBHKkLV+9TQKZWebXgj6dE56gPZk="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0": {
+    "kotlinx-coroutines-bom-1.11.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.11.0/kotlinx-coroutines-bom-1.11.0.pom",
+      "hash": "sha256-9lhgvOWKK/rfBf3FFtODM0IfDjh/74fiREnAOUyA0lQ="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0-RC": {
+    "kotlinx-coroutines-bom-1.9.0-RC.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.9.0-RC/kotlinx-coroutines-bom-1.9.0-RC.pom",
+      "hash": "sha256-GlgeenMsqC8ZykeXC4b9rHW/Fsy/4XXUV7MoXIfsvyo="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0": {
+    "kotlinx-coroutines-core-1.11.0.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.module",
+      "hash": "sha256-Hhl4XTRyi3Ul16d/8y6tRUfVHMekXUrETU3mCBabDA0="
+    },
+    "kotlinx-coroutines-core-1.11.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.pom",
+      "hash": "sha256-QbbnjBsNEbyZ3nlTkN+eTs5k3BE/SC1uMI8bekIcHTA="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0-RC": {
+    "kotlinx-coroutines-core-1.9.0-RC.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0-RC/kotlinx-coroutines-core-1.9.0-RC.module",
+      "hash": "sha256-KCwzLHFvKDkZ9778L1jsfxBq1VbIjWiEz/sSHAm2G94="
+    },
+    "kotlinx-coroutines-core-1.9.0-RC.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0-RC/kotlinx-coroutines-core-1.9.0-RC.pom",
+      "hash": "sha256-ry/1jktSKubeTwSsqBP/3ZV+xReUn2vFN768Ek0Tjrg="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0": {
+    "kotlinx-coroutines-core-jvm-1.11.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+      "hash": "sha256-0ddaoB3/u00cUg5n5MTn9fYXRxjny0YyQSUD8vDmBPo="
+    },
+    "kotlinx-coroutines-core-jvm-1.11.0.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.module",
+      "hash": "sha256-WyVWU61rHyHgxGEIYF8SnjqlbtlBSEnMn1tDZEFRdSg="
+    },
+    "kotlinx-coroutines-core-jvm-1.11.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.pom",
+      "hash": "sha256-3VS5eqP6uR/CT13ykWwivpQpoznS9Ft/8JIzL2wZ3Dk="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-datetime:0.6.2": {
+    "kotlinx-datetime-0.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-datetime/0.6.2/kotlinx-datetime-0.6.2.module",
+      "hash": "sha256-F5UTkzbHp4fwwvvyHSFc/1mRxx+AIZyjyiYOA0eIzCg="
+    },
+    "kotlinx-datetime-0.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-datetime/0.6.2/kotlinx-datetime-0.6.2.pom",
+      "hash": "sha256-6LX1lHxGTDyHzUJEdZ1odW/Db3pvZGQAFHGmXEX0z6U="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.6.2": {
+    "kotlinx-datetime-jvm-0.6.2.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.6.2/kotlinx-datetime-jvm-0.6.2.jar",
+      "hash": "sha256-ECdkkhEp4eRKdPQIt6C42sbRiSxgQuDkj4vbu/eMbS4="
+    },
+    "kotlinx-datetime-jvm-0.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.6.2/kotlinx-datetime-jvm-0.6.2.module",
+      "hash": "sha256-NU2xXaMv4YfblMbCNe96hDNrLdx5PQw3JEOZ320Kx9M="
+    },
+    "kotlinx-datetime-jvm-0.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.6.2/kotlinx-datetime-jvm-0.6.2.pom",
+      "hash": "sha256-OnOPkC80uNtLRGTRs9kj0mVuLKzEY2woadrFIO/Rbik="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.6.2": {
+    "kotlinx-serialization-bom-1.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.6.2/kotlinx-serialization-bom-1.6.2.pom",
+      "hash": "sha256-ew4dde6GIUmc+VQwyhL9qjL0p/kg1cMBv+lfoYfyczc="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-core:1.6.2": {
+    "kotlinx-serialization-core-1.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.6.2/kotlinx-serialization-core-1.6.2.module",
+      "hash": "sha256-arz0gTrJTfA3AS4xZzaKNEUHD9+OqyHQjYhtTtnC+2c="
+    },
+    "kotlinx-serialization-core-1.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.6.2/kotlinx-serialization-core-1.6.2.pom",
+      "hash": "sha256-BibddZLIUwKToOPoHgiBltNRh3o422hHaTY3S6ZJ+S8="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.2": {
+    "kotlinx-serialization-core-jvm-1.6.2.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.6.2/kotlinx-serialization-core-jvm-1.6.2.jar",
+      "hash": "sha256-jm/AThou/SrLvFUDodydmIFm+Z5PH1Hva5HDpSB3vbE="
+    },
+    "kotlinx-serialization-core-jvm-1.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.6.2/kotlinx-serialization-core-jvm-1.6.2.module",
+      "hash": "sha256-oRSjT2SjAnNkMqWOCOY8qehpWy6CtycO+ltm4Bpm4DI="
+    },
+    "kotlinx-serialization-core-jvm-1.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.6.2/kotlinx-serialization-core-jvm-1.6.2.pom",
+      "hash": "sha256-aPgoyUU6M3xuhNv+f9BDZxrGWpRBfRShKMfRIG+q+v0="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2": {
+    "kotlinx-serialization-json-1.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.6.2/kotlinx-serialization-json-1.6.2.module",
+      "hash": "sha256-3bDwQzG0A0QOP8lYxGG/HuS46Ox5heeIXjG5/aR4AWw="
+    },
+    "kotlinx-serialization-json-1.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.6.2/kotlinx-serialization-json-1.6.2.pom",
+      "hash": "sha256-I+ukBlWEzmzf1oQzgWOSADm1DcTaH/HNRYFLanatyik="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.2": {
+    "kotlinx-serialization-json-jvm-1.6.2.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.6.2/kotlinx-serialization-json-jvm-1.6.2.jar",
+      "hash": "sha256-jScYuwQugwsSt/sQrybQ+6Q94fH5/+CmsTHU0lGqwsw="
+    },
+    "kotlinx-serialization-json-jvm-1.6.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.6.2/kotlinx-serialization-json-jvm-1.6.2.module",
+      "hash": "sha256-EPn2v5KQC0WH3hV5eknGnx/dX311ctOANX/UbwzcSPo="
+    },
+    "kotlinx-serialization-json-jvm-1.6.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.6.2/kotlinx-serialization-json-jvm-1.6.2.pom",
+      "hash": "sha256-E2cHdYMiLPDCDYiqFMAFBjYA0WDnXdvJGa4+g6AsPmo="
+    }
+  },
+  "org.jline:jline-parent:3.20.0": {
+    "jline-parent-3.20.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-parent/3.20.0/jline-parent-3.20.0.pom",
+      "hash": "sha256-cXjGACAsS8Jux6S2IlXu829wVsrSpeYjnFdL7qXCEMo="
+    }
+  },
+  "org.jline:jline-reader:3.20.0": {
+    "jline-reader-3.20.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-reader/3.20.0/jline-reader-3.20.0.jar",
+      "hash": "sha256-rNHJTR4iiqe3li9psh7Tqf2CjrOmPkuvkIaVTmJq8fA="
+    },
+    "jline-reader-3.20.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-reader/3.20.0/jline-reader-3.20.0.pom",
+      "hash": "sha256-2fF+3XIcAqExcgN21sB4eHgutrb6/rX/QkBKtXFD4TY="
+    }
+  },
+  "org.jline:jline-terminal:3.20.0": {
+    "jline-terminal-3.20.0.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-terminal/3.20.0/jline-terminal-3.20.0.jar",
+      "hash": "sha256-EhJRcOeVUZum3IAQwHC1PHaq6StIXB43Uw5Uq13QjUM="
+    },
+    "jline-terminal-3.20.0.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jline/jline-terminal/3.20.0/jline-terminal-3.20.0.pom",
+      "hash": "sha256-EMo7z1F48YUH8hCmOtljeJaFM0OtHBKRoBmhFvIWpUg="
+    }
+  },
+  "org.joml:joml:1.10.9": {
+    "joml-1.10.9.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/joml/joml/1.10.9/joml-1.10.9.jar",
+      "hash": "sha256-/spNuFM3FwQzhiHBIKzFzDIwDYr2NfpCQUtiEzAeIWs="
+    },
+    "joml-1.10.9.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/joml/joml/1.10.9/joml-1.10.9.module",
+      "hash": "sha256-ddIRZPJkx5wzGmBjSw5evcb905G1Njaa10/aSwaNcdg="
+    },
+    "joml-1.10.9.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/joml/joml/1.10.9/joml-1.10.9.pom",
+      "hash": "sha256-1eBH6Mrn4CGnsKlupAb6aDG+d0EXIzHjwyti1xW88BY="
+    }
+  },
+  "org.jspecify:jspecify:1.0.1": {
+    "jspecify-1.0.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+      "hash": "sha256-Bw118mH+TFuCAlCDZnFffy1GYPiMjvfm01deSMloO2Y="
+    },
+    "jspecify-1.0.1.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module",
+      "hash": "sha256-aDXWrHYqmchebDumyUK+LGmXquyY8H3t/pkX2uIr2pY="
+    },
+    "jspecify-1.0.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom",
+      "hash": "sha256-VbOL8aex2OpRjPL0866aqiNuYbvwtr0x/7SXU6BZ3V4="
+    }
+  },
+  "org.jspecify:jspecify:1.0.0": {
+    "jspecify-1.0.0.jar": {
+      "url": "https://plugins.gradle.org/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+      "hash": "sha256-H61ua+dVd4Hk0zcp1Jrhzcj92m/kd7sMxozjUer9+6s="
+    },
+    "jspecify-1.0.0.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.module",
+      "hash": "sha256-0wfKd6VOGKwe8artTlu+AUvS9J8p4dL4E+R8J4KDGVs="
+    },
+    "jspecify-1.0.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom",
+      "hash": "sha256-zauSmjuVIR9D0gkMXi0N/oRllg43i8MrNYQdqzJEM6Y="
+    }
+  },
+  "org.junit:junit-bom:5.14.4": {
+    "junit-bom-5.14.4.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.module",
+      "hash": "sha256-il6Y0THefXqtse6Iv9htZuYqfC4qQHSjskmLA9I262Q="
+    },
+    "junit-bom-5.14.4.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.pom",
+      "hash": "sha256-Vwbo8poKB/Vu+76koGcHk0FBlLuNJNgUO6Hnh6LzKFY="
+    }
+  },
+  "org.junit:junit-bom:5.14.2": {
+    "junit-bom-5.14.2.module": {
+      "url": "https://plugins.gradle.org/m2/org/junit/junit-bom/5.14.2/junit-bom-5.14.2.module",
+      "hash": "sha256-XSb0RAOSMm3SSDz0kBQ+6hSV1QlUWaC5ZRp7GzjiTr8="
+    },
+    "junit-bom-5.14.2.pom": {
+      "url": "https://plugins.gradle.org/m2/org/junit/junit-bom/5.14.2/junit-bom-5.14.2.pom",
+      "hash": "sha256-7S3MeFW9RgvMyTob8Mli5jtWb/fY8d7Q8fJZO6gYOq8="
+    }
+  },
+  "org.junit:junit-bom:5.14.1": {
+    "junit-bom-5.14.1.module": {
+      "url": "https://plugins.gradle.org/m2/org/junit/junit-bom/5.14.1/junit-bom-5.14.1.module",
+      "hash": "sha256-J4rLEczJmYaUIkOG+W+0lBoi7bQstEbJLg8fMwFLa0g="
+    },
+    "junit-bom-5.14.1.pom": {
+      "url": "https://plugins.gradle.org/m2/org/junit/junit-bom/5.14.1/junit-bom-5.14.1.pom",
+      "hash": "sha256-AbAd+jZlULQKxXYFSKfXKLYQnRfEUeg4ZNHl4M6GLJQ="
+    }
+  },
+  "org.junit:junit-bom:5.13.4": {
+    "junit-bom-5.13.4.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.4/junit-bom-5.13.4.module",
+      "hash": "sha256-6Vkoj94bGwUNm8CC/HhniRKNpdKFMJFGj8pQQQS99AA="
+    },
+    "junit-bom-5.13.4.pom": {
+      "url": "https://plugins.gradle.org/m2/org/junit/junit-bom/5.13.4/junit-bom-5.13.4.pom",
+      "hash": "sha256-16CKmbJQLwu2jNTh+YTwv2kySqogi9D3M2bAP8NUikI="
+    }
+  },
+  "org.junit:junit-bom:5.13.1": {
+    "junit-bom-5.13.1.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.1/junit-bom-5.13.1.module",
+      "hash": "sha256-M8B6uXJHkKblhZugfWkResUwQ5ckVFqBxBeeMnLHXeg="
+    },
+    "junit-bom-5.13.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.1/junit-bom-5.13.1.pom",
+      "hash": "sha256-+mhFHqgwVy7UP/5R11tqBfel5mWmAqUfSda+AgY6ZfM="
+    }
+  },
+  "org.lwjgl:lwjgl:3.4.3": {
+    "lwjgl-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-linux.jar",
+      "hash": "sha256-1xnlRabbTqh+tk1VYwumKHVVcrtbVtUaFUg0e1NUyts="
+    },
+    "lwjgl-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar",
+      "hash": "sha256-Ru7KVHGDPDz12jwdoBW0Hjuz6xbdPaA/NmiG2hAJZ1E="
+    },
+    "lwjgl-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.pom",
+      "hash": "sha256-119y53vSBpx+hNPlIZmNP9fl9ywtMaGolsvjIoUnV7w="
+    }
+  },
+  "org.lwjgl:lwjgl-bom:3.4.3": {
+    "lwjgl-bom-3.4.3.module": {
+      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-bom/3.4.3/lwjgl-bom-3.4.3.module",
+      "hash": "sha256-uq78zPJi1mJumB8xLfanfHJREvNjCGD5NXQE7lnebCc="
+    },
+    "lwjgl-bom-3.4.3.pom": {
+      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-bom/3.4.3/lwjgl-bom-3.4.3.pom",
+      "hash": "sha256-lM81+G1stvQ/PpTRV/m8dnIg7vjw/RvqDGg2Ld0S/2E="
+    }
+  },
+  "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0": {
+    "lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar",
+      "hash": "sha256-2aMN7ATa2WVEzpi+jv8cOIfQ4FZqvVfMAuYt4RUgD3Q="
+    },
+    "lwjgl-freetype-3.4.3-mojang-2.15.0.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar",
+      "hash": "sha256-vARofo/RA0VsReT+vT8yW02XA6AbO2xkInem9yh7GCk="
+    },
+    "lwjgl-freetype-3.4.3-mojang-2.15.0.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.pom",
+      "hash": "sha256-RWAqiPSkAGhYNUCXaz10fNAdln+SRwWSjOI8iSL2W3I="
+    }
+  },
+  "org.lwjgl:lwjgl-jemalloc:3.4.3": {
+    "lwjgl-jemalloc-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3-natives-linux.jar",
+      "hash": "sha256-HH/CcfEy49YG0wRLJSD8tmNIHlXleDxu9CcuO65zp9k="
+    },
+    "lwjgl-jemalloc-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.jar",
+      "hash": "sha256-80BitkiUVPfiw79ZeeN2Z+YsfIXNAPc3YPRBVXyxl4o="
+    },
+    "lwjgl-jemalloc-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.pom",
+      "hash": "sha256-OYbz6pQZdfszJTgPQLKj+HtUtN3ik3NlkvC85mHfeTw="
+    }
+  },
+  "org.lwjgl:lwjgl-openal:3.4.3": {
+    "lwjgl-openal-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3-natives-linux.jar",
+      "hash": "sha256-Qzy/GbFrF33RKJfvJMNxF9n//0hza2yBYW78cq1Gkfk="
+    },
+    "lwjgl-openal-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.jar",
+      "hash": "sha256-SgBJyFVNaJBxj+52UHVy8vn48/YUTSXX0up2vMwtlgU="
+    },
+    "lwjgl-openal-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.pom",
+      "hash": "sha256-rNOToMdApurCjAe9noiskozb4kR0HIPLOIvKYOFCAv0="
+    }
+  },
+  "org.lwjgl:lwjgl-opengl:3.4.3": {
+    "lwjgl-opengl-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3-natives-linux.jar",
+      "hash": "sha256-QFboHBF0IB9j6YD3a5lVdGwPE9cS5NMO4Cw4rmvM1M4="
+    },
+    "lwjgl-opengl-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.jar",
+      "hash": "sha256-qSzzDyW2+2Bm81CFEfg8XE/ioM/xT8LnNzvB9scmN08="
+    },
+    "lwjgl-opengl-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.pom",
+      "hash": "sha256-tXsPgT66BXUJ0j/WshMc2ALaa9klLh7mQ+R+WhMCEq4="
+    }
+  },
+  "org.lwjgl:lwjgl-sdl:3.4.3": {
+    "lwjgl-sdl-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3-natives-linux.jar",
+      "hash": "sha256-4YgGg6SvMymemhuNfsF5m+2PtwkGTqCNzCoVzREBwLM="
+    },
+    "lwjgl-sdl-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar",
+      "hash": "sha256-3LM6vL2UZVMXa7ZovoDXrcYMudkZq1xx+wH8UcrMTI8="
+    },
+    "lwjgl-sdl-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.pom",
+      "hash": "sha256-9bx8et8FyCpn+urkaT1wy+dH+MGch8IVc49P76BbE+M="
+    }
+  },
+  "org.lwjgl:lwjgl-shaderc:3.4.3": {
+    "lwjgl-shaderc-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3-natives-linux.jar",
+      "hash": "sha256-Dc7W0zYsvNaNismgfyzgRcYEqavONx4fZsd8+4N/f9c="
+    },
+    "lwjgl-shaderc-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.jar",
+      "hash": "sha256-gse1Jw0seEWPVyDGOUWXEMjwhsoFDuqasMRCVv7npiY="
+    },
+    "lwjgl-shaderc-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.pom",
+      "hash": "sha256-pWM29Vwik2BcwMoyEgNxrmf568I9D2h/l6B6JFKqWW4="
+    }
+  },
+  "org.lwjgl:lwjgl-spvc:3.4.3": {
+    "lwjgl-spvc-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3-natives-linux.jar",
+      "hash": "sha256-iJgWWpCRG/1r4KoRaESdkJLxdH9rehbCJw2CZZgXJbM="
+    },
+    "lwjgl-spvc-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.jar",
+      "hash": "sha256-1zfrqFEsqi9T23qNvqTAjZw9lEk7sKJE5tZK+VVB90I="
+    },
+    "lwjgl-spvc-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.pom",
+      "hash": "sha256-yFuRKkNl7h+0qph618Q3DHup9qM0p8D8cOG2inuj0LQ="
+    }
+  },
+  "org.lwjgl:lwjgl-stb:3.4.3": {
+    "lwjgl-stb-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3-natives-linux.jar",
+      "hash": "sha256-XGai8RsYBiti75xkM/dTcg972tRLGKtAeKCmQEpkpyA="
+    },
+    "lwjgl-stb-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar",
+      "hash": "sha256-VEdT9eScU1gJSbnx/DQfDkNJkTA8k9WkKPuq+qzCzWk="
+    },
+    "lwjgl-stb-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.pom",
+      "hash": "sha256-4+hT6ChTfXx6KNVTjQkKUAyTEJCrNYfiHUzRCYuDL6M="
+    }
+  },
+  "org.lwjgl:lwjgl-vma:3.4.3": {
+    "lwjgl-vma-3.4.3-natives-linux.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3-natives-linux.jar",
+      "hash": "sha256-+GkHEchC3lqhV1lFm4KU/WguRSRBsGO9f5AnENuAGAQ="
+    },
+    "lwjgl-vma-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.jar",
+      "hash": "sha256-JUFi75S9ITZjpBc2iQLqkW1R4OD6MFTQfqDOmot6yeY="
+    },
+    "lwjgl-vma-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.pom",
+      "hash": "sha256-CwAyNaM40s4seUxyc7LkTrfTdSgJ2bRg/tDiVu6EDoQ="
+    }
+  },
+  "org.lwjgl:lwjgl-vulkan:3.4.3": {
+    "lwjgl-vulkan-3.4.3.jar": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.jar",
+      "hash": "sha256-rNtAdnd17RIj3DsqjJ0850DJ48SvB0REzi3+Lqm6YuA="
+    },
+    "lwjgl-vulkan-3.4.3.pom": {
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.pom",
+      "hash": "sha256-IvCwWAAqEwZu6W9sUYTohXCVEwrRjSCBNyTeoIMh+r0="
+    }
+  },
+  "org.mockito:mockito-bom:5.20.0": {
+    "mockito-bom-5.20.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/mockito/mockito-bom/5.20.0/mockito-bom-5.20.0.pom",
+      "hash": "sha256-YmvA9584nSxBVD0W2NnbC1OtCEjMN6bgtM53Gk/gvEk="
+    }
+  },
+  "org.mockito:mockito-bom:4.11.0": {
+    "mockito-bom-4.11.0.pom": {
+      "url": "https://plugins.gradle.org/m2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom",
+      "hash": "sha256-2FMadGyYj39o7V8YjN6pRQBq6pk+xd+eUk4NJ9YUkdo="
+    }
+  },
+  "org.ow2:ow2:1.5.1": {
+    "ow2-1.5.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom",
+      "hash": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
+    }
+  },
+  "org.ow2.asm:asm:9.11": {
+    "asm-9.11.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.11/asm-9.11.jar",
+      "hash": "sha256-X+O0abhkblvFOol4QJUtY7cS1JI9KnomrrxYXx/sdnY="
+    },
+    "asm-9.11.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.11/asm-9.11.pom",
+      "hash": "sha256-xqVcmd9VTjppSW3hhKUH4dOwz64aX0FUKApgDwQlLR8="
+    }
+  },
+  "org.ow2.asm:asm:9.10.1": {
+    "asm-9.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+      "hash": "sha256-7YJdEKsTmcjAy2aeaIzwyMgmKbTIOZtYNSto6SyhD8s="
+    },
+    "asm-9.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.pom",
+      "hash": "sha256-4bHDgyyjrAqeVjxAX0x2ARi1VWpJINruFAWIhhl+CU0="
+    }
+  },
+  "org.ow2.asm:asm:9.9.1": {
+    "asm-9.9.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar",
+      "hash": "sha256-bzgoohXJIAWaXvovtVwjPWxU7FytypnOGxvdEAd8fd0="
+    },
+    "asm-9.9.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.pom",
+      "hash": "sha256-rKaN7pui9s2Q/95yjv3H4+v89Z8/Qfv+JI0tAdW4Zq8="
+    }
+  },
+  "org.ow2.asm:asm:9.8": {
+    "asm-9.8.pom": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm/9.8/asm-9.8.pom",
+      "hash": "sha256-wTZ8O7OD12Gef3l+ON91E4hfLu8ErntZCPaCImV7W6o="
+    }
+  },
+  "org.ow2.asm:asm:9.5": {
+    "asm-9.5.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.5/asm-9.5.pom",
+      "hash": "sha256-LJzOuVHMZYbejZoWxnKtPkwwucMjAo16PDNmVg1WJ7E="
+    }
+  },
+  "org.ow2.asm:asm-analysis:9.11": {
+    "asm-analysis-9.11.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.11/asm-analysis-9.11.jar",
+      "hash": "sha256-oUIcIJeMoKMw8kGxeSOnUaI/sclCP9oaunWRuwhrAdg="
+    },
+    "asm-analysis-9.11.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.11/asm-analysis-9.11.pom",
+      "hash": "sha256-FL4u2BF+Lpc3DvkYbQjPmsdswQ9bxYu2xuaiQGzc5qo="
+    }
+  },
+  "org.ow2.asm:asm-analysis:9.10.1": {
+    "asm-analysis-9.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+      "hash": "sha256-3t51ohMGtll07Nj4cRT/aXDwn7eUFXpMoJqyXIiMK/w="
+    },
+    "asm-analysis-9.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.pom",
+      "hash": "sha256-U0+7hfZDwjMGkekmUuxA3Ul7Tyee8T2CnYWFiQXTO6M="
+    }
+  },
+  "org.ow2.asm:asm-analysis:9.8": {
+    "asm-analysis-9.8.jar": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-analysis/9.8/asm-analysis-9.8.jar",
+      "hash": "sha256-5kBzL7zTxicZJaUE8SXjg4Roj037v5LIYi387g0J7bk="
+    },
+    "asm-analysis-9.8.pom": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-analysis/9.8/asm-analysis-9.8.pom",
+      "hash": "sha256-xXR+JccuGwfVJjx1x4rWGmJt0kWPr8r8I/gdMlPuQu0="
+    }
+  },
+  "org.ow2.asm:asm-commons:9.11": {
+    "asm-commons-9.11.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.11/asm-commons-9.11.jar",
+      "hash": "sha256-/P835qAiep9e6Bp8B/USSTB/oViJtWo1mub3c8Fkwis="
+    },
+    "asm-commons-9.11.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.11/asm-commons-9.11.pom",
+      "hash": "sha256-y5iIOxRRv0mC9snny/tKlsOekV0hq7Sfzl2c6PdjXks="
+    }
+  },
+  "org.ow2.asm:asm-commons:9.10.1": {
+    "asm-commons-9.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+      "hash": "sha256-bQq++3y/ly6hbts37BSDU3JQUGOkX5dqt+qIntlJeJU="
+    },
+    "asm-commons-9.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.pom",
+      "hash": "sha256-zrLEPzonPbiK+GUtie1jEvPpGhoeD/xveCMWknjPeVw="
+    }
+  },
+  "org.ow2.asm:asm-commons:9.9.1": {
+    "asm-commons-9.9.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar",
+      "hash": "sha256-wjGeAUznGZ8rf31W1ruZGGMWjD9LbNbJ9UKkk37374g="
+    },
+    "asm-commons-9.9.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.pom",
+      "hash": "sha256-3vcPp9Oku3FmC8ZhUjMpV5pLwxzMlsQtOlw7n3amtkk="
+    }
+  },
+  "org.ow2.asm:asm-commons:9.8": {
+    "asm-commons-9.8.pom": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.pom",
+      "hash": "sha256-95PnjwH3A3F9CUcuVs3yEv4piXDIguIRbo5Un7bRQMI="
+    }
+  },
+  "org.ow2.asm:asm-tree:9.11": {
+    "asm-tree-9.11.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.11/asm-tree-9.11.jar",
+      "hash": "sha256-2orSTQv377BnSpBvWafUQWkrZBcYNx87zmdisZGhaf0="
+    },
+    "asm-tree-9.11.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.11/asm-tree-9.11.pom",
+      "hash": "sha256-ejfZfpPdBVANJwokB0rbNN9Qt0hMdB056YS1sqqXh30="
+    }
+  },
+  "org.ow2.asm:asm-tree:9.10.1": {
+    "asm-tree-9.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+      "hash": "sha256-PfsNW2oQbNQLWyUOOZNfvy+Sf0R3VGpTaaOsYJzwUGs="
+    },
+    "asm-tree-9.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.pom",
+      "hash": "sha256-lj7r3qbi4f8lyQaLZKI44Vhcmfis1FVZWsFZp/UrbEE="
+    }
+  },
+  "org.ow2.asm:asm-tree:9.9.1": {
+    "asm-tree-9.9.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar",
+      "hash": "sha256-DzVVCWtyC4ILusqwtRVYm+4CAL7gmb2hTFYXOK6De6E="
+    },
+    "asm-tree-9.9.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.pom",
+      "hash": "sha256-Z/7kRrpRKHEwBzjw+Vb2GlAKhS9oYf9w8KPHvwwPpAU="
+    }
+  },
+  "org.ow2.asm:asm-tree:9.8": {
+    "asm-tree-9.8.pom": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.pom",
+      "hash": "sha256-cUnn+qDhkSlvh5ru2SCciULTmPBpjSzKGpxijy4qj3c="
+    }
+  },
+  "org.ow2.asm:asm-tree:9.5": {
+    "asm-tree-9.5.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.5/asm-tree-9.5.pom",
+      "hash": "sha256-pyqq+N0FGJn6CJ54PsfUgnrE19GHYgHG3uy6qUoNyVY="
+    }
+  },
+  "org.ow2.asm:asm-util:9.11": {
+    "asm-util-9.11.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.11/asm-util-9.11.jar",
+      "hash": "sha256-1aI6Z38xuKfSQZiVkG4fy9msmVvv+yCUTIYQwbw3dgk="
+    },
+    "asm-util-9.11.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.11/asm-util-9.11.pom",
+      "hash": "sha256-G1xELBDEwAsHZO+JY+gBUv33J2DWQ/pW9HzXOscU3Ek="
+    }
+  },
+  "org.ow2.asm:asm-util:9.10.1": {
+    "asm-util-9.10.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+      "hash": "sha256-G7mdCR+6JZfcbVEZPpu88NhEfn7Za9jwGYsYFS8JZVw="
+    },
+    "asm-util-9.10.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.pom",
+      "hash": "sha256-/OorrXho7RiUmi5xxAzybeFRbRZEDmP1hcPgXShcDSs="
+    }
+  },
+  "org.ow2.asm:asm-util:9.8": {
+    "asm-util-9.8.jar": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-util/9.8/asm-util-9.8.jar",
+      "hash": "sha256-i6BGDsso/Q4pgOXz7zQzpROkV7wHf4GlO9x1tYegjRU="
+    },
+    "asm-util-9.8.pom": {
+      "url": "https://plugins.gradle.org/m2/org/ow2/asm/asm-util/9.8/asm-util-9.8.pom",
+      "hash": "sha256-JNCXDhceKRe4Oo8PBdUKHNtcguUIVVtS28ydM2HE8Ow="
+    }
+  },
+  "org.redlance.common-utils:services:1.5.0": {
+    "services-1.5.0.jar": {
+      "url": "https://repo.redlance.org/public/org/redlance/common-utils/services/1.5.0/services-1.5.0.jar",
+      "hash": "sha256-mE1fUlSHO0/CgCS5RbjPbhZeVHspwWMEImkZWL0xf0Y="
+    },
+    "services-1.5.0.module": {
+      "url": "https://repo.redlance.org/public/org/redlance/common-utils/services/1.5.0/services-1.5.0.module",
+      "hash": "sha256-fK/kY/xqr+S75iuUT43sylo5uL0b6huwQJrci99pLfk="
+    },
+    "services-1.5.0.pom": {
+      "url": "https://repo.redlance.org/public/org/redlance/common-utils/services/1.5.0/services-1.5.0.pom",
+      "hash": "sha256-qNP0C1ajmp5DdZAwz3Z6miklSmpnCq/SwXLWzcgtEgw="
+    }
+  },
+  "org.redlance.dima_dencep.gradle:Machete:2.0.0": {
+    "Machete-2.0.0.jar": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/Machete/2.0.0/Machete-2.0.0.jar",
+      "hash": "sha256-RMkWkQQXtL2JUwTdLiIL5CQvFPwYTYH7NGocXxRGun0="
+    },
+    "Machete-2.0.0.pom": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/Machete/2.0.0/Machete-2.0.0.pom",
+      "hash": "sha256-UonGUILyJoSwMwRV3W7t06tQsNFFHy3E16jDcbAsGQs="
+    }
+  },
+  "org.redlance.dima_dencep.gradle:PublishToDiscord:1.0.8": {
+    "PublishToDiscord-1.0.8.jar": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/PublishToDiscord/1.0.8/PublishToDiscord-1.0.8.jar",
+      "hash": "sha256-rXKox8OcIm3/WEbAOeLdpG1MOoRszSda+B9NHWaXahA="
+    },
+    "PublishToDiscord-1.0.8.module": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/PublishToDiscord/1.0.8/PublishToDiscord-1.0.8.module",
+      "hash": "sha256-M8TfJ7jxfDBc+5T3raYYLH+pLTBIh0o1wSgZLOF9BsY="
+    },
+    "PublishToDiscord-1.0.8.pom": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/PublishToDiscord/1.0.8/PublishToDiscord-1.0.8.pom",
+      "hash": "sha256-It8v3nCg0hl2BlZ1Yb55vxiKKEHE7lYyw9p/H9R81mM="
+    }
+  },
+  "org.redlance.dima_dencep.gradle.PublishToDiscord:org.redlance.dima_dencep.gradle.PublishToDiscord.gradle.plugin:1.0.8": {
+    "org.redlance.dima_dencep.gradle.PublishToDiscord.gradle.plugin-1.0.8.pom": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/PublishToDiscord/org.redlance.dima_dencep.gradle.PublishToDiscord.gradle.plugin/1.0.8/org.redlance.dima_dencep.gradle.PublishToDiscord.gradle.plugin-1.0.8.pom",
+      "hash": "sha256-pzUxyG/a1HXowXxNB5U/MGY83XHLa7jWhtLfBjZmvB8="
+    }
+  },
+  "org.redlance.dima_dencep.gradle.machete:org.redlance.dima_dencep.gradle.machete.gradle.plugin:2.0.0": {
+    "org.redlance.dima_dencep.gradle.machete.gradle.plugin-2.0.0.pom": {
+      "url": "https://repo.redlance.org/public/org/redlance/dima_dencep/gradle/machete/org.redlance.dima_dencep.gradle.machete.gradle.plugin/2.0.0/org.redlance.dima_dencep.gradle.machete.gradle.plugin-2.0.0.pom",
+      "hash": "sha256-pVf1yG2NMmTgzT6gmxE5z7jJOg20tOGkHTSlC1BHPN8="
+    }
+  },
+  "org.slf4j:slf4j-api:2.0.17": {
+    "slf4j-api-2.0.17.jar": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+      "hash": "sha256-e3UdlSBhlU1av+1xgcH2RdM2CRtnmJFZHWMynGIuuDI="
+    },
+    "slf4j-api-2.0.17.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom",
+      "hash": "sha256-FQxAKH987NwhuTgMqsmOkoxPM8Aj22s0jfHFrJdwJr8="
+    }
+  },
+  "org.slf4j:slf4j-api:2.0.13": {
+    "slf4j-api-2.0.13.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.pom",
+      "hash": "sha256-UYBc/agMoqyCBBuQbZhl056YI+NYoO62I3nf7UdcFXE="
+    }
+  },
+  "org.slf4j:slf4j-bom:2.0.17": {
+    "slf4j-bom-2.0.17.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom",
+      "hash": "sha256-940ntkK0uIbrg5/BArXNn+fzDzdZn/5oGFvk4WCQMek="
+    }
+  },
+  "org.slf4j:slf4j-bom:2.0.13": {
+    "slf4j-bom-2.0.13.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-bom/2.0.13/slf4j-bom-2.0.13.pom",
+      "hash": "sha256-evJy16c44rmHY3kf/diWBA6L6ymKiP1gYhRAeXbNMQo="
+    }
+  },
+  "org.slf4j:slf4j-parent:2.0.17": {
+    "slf4j-parent-2.0.17.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom",
+      "hash": "sha256-lc1x6FLf2ykSbli3uTnVfsKy5gJDkYUuC1Rd7ggrvzs="
+    }
+  },
+  "org.slf4j:slf4j-parent:2.0.13": {
+    "slf4j-parent-2.0.13.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-parent/2.0.13/slf4j-parent-2.0.13.pom",
+      "hash": "sha256-Z/rP1R8Gk1zqhWFaBHddcNgL/QOtDzdnA1H5IO0LtYo="
+    }
+  },
+  "org.slf4j:slf4j-simple:2.0.13": {
+    "slf4j-simple-2.0.13.jar": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-simple/2.0.13/slf4j-simple-2.0.13.jar",
+      "hash": "sha256-MVP+HWic/7lPFTC1hHDDBmhbpohE3ohXEW47bruB2fc="
+    },
+    "slf4j-simple-2.0.13.pom": {
+      "url": "https://plugins.gradle.org/m2/org/slf4j/slf4j-simple/2.0.13/slf4j-simple-2.0.13.pom",
+      "hash": "sha256-Sk1Lskz4q+LLh0qDb150PTSFt9sE/P9vwHFJUlO1z6g="
+    }
+  },
+  "org.sonatype.oss:oss-parent:9": {
+    "oss-parent-9.pom": {
+      "url": "https://plugins.gradle.org/m2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom",
+      "hash": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
+    }
+  },
+  "org.sonatype.oss:oss-parent:7": {
+    "oss-parent-7.pom": {
+      "url": "https://plugins.gradle.org/m2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom",
+      "hash": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
+    }
+  },
+  "org.sonatype.oss:oss-parent:5": {
+    "oss-parent-5.pom": {
+      "url": "https://plugins.gradle.org/m2/org/sonatype/oss/oss-parent/5/oss-parent-5.pom",
+      "hash": "sha256-FnjUEgpYXYpjATGu7ExSTZKDmFg7fqthbufVqH9SDT0="
+    }
+  },
+  "org.springframework:spring-framework-bom:5.3.39": {
+    "spring-framework-bom-5.3.39.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.module",
+      "hash": "sha256-+ItA4qUDM7QLQvGB7uJyt17HXdhmbLFFvZCxW5fhg+M="
+    },
+    "spring-framework-bom-5.3.39.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+      "hash": "sha256-9tSBCT51dny6Gsfh2zj49pLL4+OHRGkzcada6yHGFIs="
+    }
+  },
+  "org.tukaani:xz:1.10": {
+    "xz-1.10.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/tukaani/xz/1.10/xz-1.10.jar",
+      "hash": "sha256-lcY8GlWyLdZFOJCkGcwaZA95C799iugtseMK7++wiIg="
+    },
+    "xz-1.10.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/tukaani/xz/1.10/xz-1.10.pom",
+      "hash": "sha256-72CLg8O7bI4+azvqo4hCuhWWO0ZJXkr5GwdGyLdQ87k="
+    }
+  },
+  "org.vafer:jdependency:2.16": {
+    "jdependency-2.16.jar": {
+      "url": "https://plugins.gradle.org/m2/org/vafer/jdependency/2.16/jdependency-2.16.jar",
+      "hash": "sha256-hpgdL1CrFe6+GpD4Q6GV8o8L0e5SJV12pz7AtLfsec0="
+    },
+    "jdependency-2.16.pom": {
+      "url": "https://plugins.gradle.org/m2/org/vafer/jdependency/2.16/jdependency-2.16.pom",
+      "hash": "sha256-+jUpmw0MRzE9cDZKddILmsOoh0Q8Yyx+z1C6ffiHG+U="
+    }
+  },
+  "pt.davidafsilva.apple:jkeychain:1.1.0": {
+    "jkeychain-1.1.0.jar": {
+      "url": "https://plugins.gradle.org/m2/pt/davidafsilva/apple/jkeychain/1.1.0/jkeychain-1.1.0.jar",
+      "hash": "sha256-DBAKBPcAbxpuRxOFMF2IORIFaO29gPV7eHtxq415sXM="
+    },
+    "jkeychain-1.1.0.module": {
+      "url": "https://plugins.gradle.org/m2/pt/davidafsilva/apple/jkeychain/1.1.0/jkeychain-1.1.0.module",
+      "hash": "sha256-jMj9dmUna3xQ+fSqQtV4t40JKzy8ts0F/TKffE36A40="
+    },
+    "jkeychain-1.1.0.pom": {
+      "url": "https://plugins.gradle.org/m2/pt/davidafsilva/apple/jkeychain/1.1.0/jkeychain-1.1.0.pom",
+      "hash": "sha256-McjawxJZPkNy5BS90l5/ggozTuwD/itb0p4daocwRKg="
+    }
+  },
+  "trove:trove:1.0.2": {
+    "trove-1.0.2.jar": {
+      "url": "https://plugins.gradle.org/m2/trove/trove/1.0.2/trove-1.0.2.jar",
+      "hash": "sha256-rWiobP0CVaK8BSXOEexJZAyup+NP+R64nDGT3MzXfwU="
+    },
+    "trove-1.0.2.pom": {
+      "url": "https://plugins.gradle.org/m2/trove/trove/1.0.2/trove-1.0.2.pom",
+      "hash": "sha256-g/JoK9Pe0f5Be36Y56yGUQzXRzeOrn46XR01x8fw0uo="
+    }
+  },
+  "xyz.wagyourtail.commons:commons-kt:1.0.2": {
+    "commons-kt-1.0.2.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/commons/commons-kt/1.0.2/commons-kt-1.0.2.module",
+      "hash": "sha256-Kh4SfPfgAIE4qhhfLbiJCY1tnLyRT0grSUQPZwS0RX0="
+    },
+    "commons-kt-1.0.2.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/commons/commons-kt/1.0.2/commons-kt-1.0.2.pom",
+      "hash": "sha256-l0jK75aM8uvpNX2aZCtbrvHu3STVMFw6lyr8njRj7jc="
+    }
+  },
+  "xyz.wagyourtail.commons:commons-kt-jvm:1.0.2": {
+    "commons-kt-jvm-1.0.2.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/commons/commons-kt-jvm/1.0.2/commons-kt-jvm-1.0.2.jar",
+      "hash": "sha256-KNrmaU9Gk2jzVkds/OSLHzUZt2U9A9rfcFo3WqPo33w="
+    },
+    "commons-kt-jvm-1.0.2.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/commons/commons-kt-jvm/1.0.2/commons-kt-jvm-1.0.2.module",
+      "hash": "sha256-4IpWQ0YNhOS7VrcTHNWJK7l1GvOiS19A4VS2oDn7OZs="
+    },
+    "commons-kt-jvm-1.0.2.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/commons/commons-kt-jvm/1.0.2/commons-kt-jvm-1.0.2.pom",
+      "hash": "sha256-2ikBMuqj115n2KvMhE5aycRUxG3hAkuEPIkN5VmrPo0="
+    }
+  },
+  "xyz.wagyourtail.unimined:unimined:1.4.2-SNAPSHOT": {
+    "unimined-1.4.2-SNAPSHOT.jar": {
+      "url": "https://maven.wagyourtail.xyz/snapshots/xyz/wagyourtail/unimined/unimined/1.4.2-SNAPSHOT/unimined-1.4.2-20261203.105736-33.jar",
+      "hash": "sha256-Qg1oPs0mjRzcI2jlajtMDFGxCqnzKI+Ye6At4IeiBT4="
+    },
+    "unimined-1.4.2-SNAPSHOT.module": {
+      "url": "https://maven.wagyourtail.xyz/snapshots/xyz/wagyourtail/unimined/unimined/1.4.2-SNAPSHOT/unimined-1.4.2-20261203.105736-33.module",
+      "hash": "sha256-IeX/yC4+u5tjFQs3mPyVgYVMdiMHgm43uc8IKLcAj5Q="
+    },
+    "unimined-1.4.2-SNAPSHOT.pom": {
+      "url": "https://maven.wagyourtail.xyz/snapshots/xyz/wagyourtail/unimined/unimined/1.4.2-SNAPSHOT/unimined-1.4.2-20261203.105736-33.pom",
+      "hash": "sha256-JXyD+kLtg9k2n2zbKGZYrMV9TOOAGmJ4UvPWemZbrXY="
+    }
+  },
+  "xyz.wagyourtail.unimined:xyz.wagyourtail.unimined.gradle.plugin:1.4.2-SNAPSHOT": {
+    "xyz.wagyourtail.unimined.gradle.plugin-1.4.2-SNAPSHOT.pom": {
+      "url": "https://maven.wagyourtail.xyz/snapshots/xyz/wagyourtail/unimined/xyz.wagyourtail.unimined.gradle.plugin/1.4.2-SNAPSHOT/xyz.wagyourtail.unimined.gradle.plugin-1.4.2-20261203.105736-35.pom",
+      "hash": "sha256-MXlUmCq2MY8Ic8rN/G1YKOTnTKe+72wPrqTwwkiCuFE="
+    }
+  },
+  "xyz.wagyourtail.unimined.mapping:unimined-mapping-library-jvm:1.2.2": {
+    "unimined-mapping-library-jvm-1.2.2.jar": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/unimined/mapping/unimined-mapping-library-jvm/1.2.2/unimined-mapping-library-jvm-1.2.2.jar",
+      "hash": "sha256-Q0B034+TNT87QuWkrngoVg/MMfhLjtUlpj44OLI1/hI="
+    },
+    "unimined-mapping-library-jvm-1.2.2.module": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/unimined/mapping/unimined-mapping-library-jvm/1.2.2/unimined-mapping-library-jvm-1.2.2.module",
+      "hash": "sha256-ttf+rIUUEsWFgK3xzsyb0cKsjUXO3jFG+6wQ6K0J5dE="
+    },
+    "unimined-mapping-library-jvm-1.2.2.pom": {
+      "url": "https://maven.wagyourtail.xyz/releases/xyz/wagyourtail/unimined/mapping/unimined-mapping-library-jvm/1.2.2/unimined-mapping-library-jvm-1.2.2.pom",
+      "hash": "sha256-vTa1VCNGEYoXGRNf6GZ8so2egcZ2SYJ8aoCzle9SMK0="
+    }
+  }
+}
