@@ -8,7 +8,8 @@
   versions."26.3" = {
     version = "1.12.10";
     src = fetchFromGitHub {
-      owner = "kleiwright";
+      # Mirror fork; upstream kleiwright/matcha-flavoured returns 404.
+      owner = "galact1cdev";
       repo = "matcha-flavoured";
       rev = "61e8de50bb6cb36c67291c430a915cc138a5dc1d"; # 1.12.10: main
       hash = "sha256-rV3mUVmLlryxhZQST8SIK0MnyVS8NLCu98H56ANJSbg=";
