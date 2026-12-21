@@ -26,17 +26,15 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 
 - Single loader: `versions."<mc>".loaders.<loader> = { ... };`.
 - Multiple loaders: one `versions."<mc>" = { common = ...; loaders = { ... }; };` block. Use `common` only for values shared by every loader; differing `version`/`src` stays per loader.
-- Loader fields in this order: `withLoomCache`/`withNeoFormCache`, `gradleFlags`, `gradleBuildFlags`, `gradleInstallFlags`, `overrides`, `patches`, `postPatch`, `postInstall`.
+- Loader fields in this order: `withLoomCache`/`withNeoFormCache`/`withNeoGradleCache`/`withStonecutter`, `gradleFlags`, `gradleBuildFlags`, `gradleInstallFlags`, `overrides`, `patches`, `postPatch`, `postConfigureExtra`, `jarDir`, `excludeJars`, `postInstall`.
 - Put multi-line source edits in a checked-in patch applied with `patches = [ ./patches/<loader>.patch ];` (or `common.patch` for universal builds); use `postPatch` only for commands that cannot be a patch. Lock runs also honor `patches`.
-- Access shared helpers (`loaders`, `caches`, `gradleJdk8`/`gradleJdk21`/`gradleJdk25`, `gradle_*`) via `scope` function arguments rather than `../` relative imports.
+- Access shared helpers (`loaders`, `caches`, `builderHelpers`, `gradleJdk8`/`gradleJdk21`/`gradleJdk25`, `gradle_*`) via `scope` function arguments rather than `../` relative imports.
 - Use `tag =` for upstream tags. Use `rev =` with a commit SHA only when the required source has no useful tag, and append `# <version or ref>: <reason>` to the `rev` line. Tags do not need a comment.
-- The builders' default `postInstall` copies `build/libs/*.jar` except `*-sources.jar`, `*-javadoc.jar` and `*-raw.jar`. Do not repeat it. Override only for a different path or classifier, and keep the same three exclusions.
-- Builds that also emit an API jar (e.g. AppleSkin) override `postInstall` to exclude `*-api.jar`; the default only filters sources, javadoc and raw jars.
+- The builders' default `postInstall` (`builders/common.nix`) copies `${jarDir}/*.jar` (default `build/libs`) except `*-sources.jar`, `*-javadoc.jar`, `*-raw.jar`, plus any patterns in `excludeJars`. Use `jarDir` and `excludeJars` instead of repeating `postInstall`; override `postInstall` only for non-standard layouts or explicit filenames.
 - Write `sed` patterns with single quotes unless they contain a single quote. Escape dots in version strings. Anchor whole-line patterns with `^...$` or `^[[:space:]]*...` when the file format allows it.
 - Package-specific workarounds (patches, artifact overrides, helper files) live under `packages/mods/<mod>/`; builders expose only generic hooks.
 - Prebuilt jars (no usable source) set `prebuilt = { src = fetchurl { ... }; name = "..."; };` on the loader; `builders/prebuilt.nix` installs that file. Keep source builds as the default and declare the upstream license (All Rights Reserved is `free = false`).
-- Universal jars (MixinTrace Reborn, Cubes Without Borders) build once as a spec-local `commonBuild` and expose `prebuilt` wrappers for both loaders; Controlify uses the same pattern with loader-specific jars. Set `lockTarget = commonBuild` so `scripts/lock-mod.sh` locks the shared build instead of the wrapper.
-- Controlify builds once with the NeoForge builder (`withLoomCache`, `withNeoGradleCache`) and exposes `prebuilt` wrappers that install the loader-specific `-fabric.jar` / `-neoforge.jar`; both wrappers share the NeoForge lock.
+- Universal / multi-jar shared builds (`controlify`, `cubes-without-borders`, `lambdynamiclights`, `main-menu-credits`, `mixintrace-reborn`, `rrls`, `zoomify`) declare `versions."<mc>".shared = { loader = "..."; jar = "..."; ... };` (or per-loader `loaders.<l>.jar` when jar names differ, as in `controlify`). `lib/mkMod.nix` builds the shared derivation once, exposes `prebuilt` wrappers for each loader, and attaches `passthru.lockTarget` automatically for `scripts/lock-mod.sh`.
 - AmbientSounds builds both loaders from source via CreativeMD's public parent harnesses (`CreativeMD/FabricMods` and `CreativeMD/ForgeMods`) combined with `AmbientSounds` and `CreativeCore` submodules (details in `docs/CreativeCore.md`).
 - Crash Assistant builds both loaders from source in two stages (`app-common-config` branch -> `26.2` branch with `buildMinecraftVersion = "26.2"`); packages remain unfree (details in `docs/CrashAssistant.md`).
 - e4mc's `rererewrite` branch builds both loaders from source against MC 1.20.2 (`buildMinecraftVersion = "1.20.2"`); NeoForge overrides `DownloadManifestFileLogic` in `architectury-loom` to read cached mappings and copies `gradle-maven-repo` writable (details in `docs/e4mc.md`).
@@ -47,7 +45,7 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Cubes Without Borders builds one universal jar from `:26.3:build`; one common build is referenced by both `prebuilt` loaders.
 - Dynamic FPS lives on Codeberg (`stable/26.3.0` branch), so use `fetchgit`; the Fabric and NeoForge platforms build separately.
 - Architectury multiloader builds (Better Advancements, Better Clouds) use per-loader source stripping and shadow/root tasks; details in `docs/Architectury.md`.
-- `common.postInstall` is only for identical loader output paths (e.g. Sodium `build/mods`).
+- `common.postInstall` is only for identical loader output rules that `jarDir`/`excludeJars` cannot express (e.g. `scalablelux` `*-all.jar`).
 - Every mod and pack asset sets a mod-level `common.license` from `lib.licenses`; loaders set `meta.license` directly. Sodium defines PolyForm Shield inline because nixpkgs lacks it. Do not add unfree allowances or predicates to the flake: unfree packages (Argentum, the CC BY-NC-SA Matcha packs) are declared in `meta.license` and users must allow them explicitly. Local verification needs `NIXPKGS_ALLOW_UNFREE=1 nix flake check --no-build --impure`.
 - Every mod sets `common.purpose` to the side(s) it functionally supports: `environment: "*"` and a missing `clientSideOnly` only mean both when the mod has server behavior (AppleSkin, No Chat Restrictions and AmbientSounds stay client despite their manifests). Builders map it to `meta.purpose`.
 
@@ -96,7 +94,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - Stonecutter 0.9 central-script builds (Animatica 0.9.8 + ModStitch) switch inside the normal task graph instead: make `build` depend on `stonecutterMerge` and put every non-Stonecutter task after it with `mustRunAfter`. `scripts/lock-mod.sh` needs no change; details in `docs/Stonecutter.md`.
 - BetterGrassify removes Fletching Table from `buildSrc` and pins its `modrinth()` lookups to `maven.modrinth` coordinates; the plugin needs network at configuration time and its `-api.jar` is not in the gradle2nix lock.
 - Better Block Entities strips the other loader from `settings.gradle.kts`, builds `:<loader>:build` with `-Pbuild.release`, and copies the mod jar from root `build/mod`; the NeoForge build also sets `withLoomCache` because `:common` applies Loom.
-- Stonecutter 0.10 + gradle2nix: the tool's reproducibility init runs at `projectsLoaded`, realizes Stonecutter root tasks too early and throws `Flags for ':' are not initialized`; set `postConfigureExtra` to rewrite that init to `projectsEvaluated`. Pin the project's Gradle (`gradle_9_7`) because the Kotlin DSL stdlib is a buildscript dependency and must match the lock's Gradle. Details in `docs/Stonecutter.md`.
+- Stonecutter 0.10 + gradle2nix: the tool's reproducibility init runs at `projectsLoaded`, realizes Stonecutter root tasks too early and throws `Flags for ':' are not initialized`; set `withStonecutter = true` so the builder rewrites that init to `projectsEvaluated`. Pin the project's Gradle (`gradle_9_7`) because the Kotlin DSL stdlib is a buildscript dependency and must match the lock's Gradle. Details in `docs/Stonecutter.md`.
 
 ## Fuzs multiloader conventions
 

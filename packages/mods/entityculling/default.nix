@@ -41,12 +41,6 @@ let
         rm -rf .git .template
       '';
 
-  stonecutterInit = ''
-    for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-      sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-    done
-  '';
-
   mkPostPatch = target: ''
     touch skipLegacy
     printf '{\n  "versions": [\n    "%s"\n  ]\n}\n' '${target}' > modern.json
@@ -69,35 +63,24 @@ in
     common = {
       version = "1.12.3";
       src = composedSrc;
-      postConfigureExtra = stonecutterInit;
+      withStonecutter = true;
+      gradleFlags = [ "-Pbuild.release=true" ];
+      excludeJars = [ "*-all.jar" ];
     };
 
     loaders = {
       fabric = {
-        buildJdk = gradleJdk25;
-        gradleFlags = [
-          "-Pbuild.release=true"
-          "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":26.3-fabric:jar" ];
         patches = [ ./patches/fabric.patch ];
         postPatch = mkPostPatch "26.3-fabric";
-        postInstall = ''
-          mkdir -p $out/share/java
-          find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -name '*-all.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "versions/26.3-fabric/build/libs";
       };
 
       neoforge = {
-        gradleFlags = [ "-Pbuild.release=true" ];
         gradleInstallFlags = [ ":26.3-neoforge:jar" ];
         patches = [ ./patches/neoforge.patch ];
         postPatch = mkPostPatch "26.3-neoforge";
-        postInstall = ''
-          mkdir -p $out/share/java
-          find versions/26.3-neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -name '*-all.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "versions/26.3-neoforge/build/libs";
       };
     };
   };

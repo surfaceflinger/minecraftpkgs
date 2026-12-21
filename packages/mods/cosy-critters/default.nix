@@ -20,18 +20,9 @@
       hash = "sha256-ea+FnUFGyB4qVyaNNkZvKmSwOryjc1tJT/OneyIFtyA=";
     };
     gradle = gradle_9_7;
+    withStonecutter = true;
     gradleInstallFlags = [ ":26.3-fabric:assemble" ];
     patches = [ ./patches/fabric.patch ];
-    postConfigureExtra = ''
-      if [ -f stonecutter.gradle.kts ]; then
-        for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-          sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-        done
-      fi
-    '';
-    postInstall = ''
-      mkdir -p $out/share/java
-      find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-    '';
+    jarDir = "versions/26.3-fabric/build/libs";
   };
 }

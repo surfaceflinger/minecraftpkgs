@@ -70,10 +70,8 @@ in
             fi
           done
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -name '*-dev-shadow.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "neoforge/build/libs";
+        excludeJars = [ "*-dev-shadow.jar" ];
       };
     };
   };

@@ -17,10 +17,7 @@
         hash = "sha256-M+X45rqK8voSpnyWvaISyt4nR9qOTqC3su6zD2QmD7s=";
       };
       gradleFlags = [ "-Pbuild.release" ];
-      postInstall = ''
-        mkdir -p $out/share/java
-        find build/mod -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-      '';
+      jarDir = "build/mod";
     };
 
     loaders = {

@@ -1,8 +1,4 @@
-{
-  fetchFromGitHub,
-  lib,
-  gradleJdk25,
-}:
+{ fetchFromGitHub, lib }:
 
 {
   common = {
@@ -18,10 +14,5 @@
       tag = "1.2.1+mc26.3";
       hash = "sha256-wYSWCX+ZRCXDTCmDCZMc02f62vXGMuss8o8eJOw7/IE=";
     };
-    buildJdk = gradleJdk25;
-    gradleFlags = [
-      "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-      "-Porg.gradle.java.installations.auto-detect=false"
-    ];
   };
 }

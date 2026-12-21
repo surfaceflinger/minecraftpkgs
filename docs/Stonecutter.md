@@ -63,29 +63,18 @@ version projects removed.
    `src/` against the unmodified source tree.
 
 4. The package spec applies the patch, builds the target project, pins Gradle
-   9.7.0, and moves the tool init to `projectsEvaluated`:
+   9.7.0, and enables `withStonecutter = true` to move the tool init to
+   `projectsEvaluated`:
 
    ```nix
    loaders.fabric = {
      gradle = gradle_9_7;
+     withStonecutter = true;
      gradleInstallFlags = [ ":26.3-fabric:assemble" ];
      patches = [ ./patches/fabric.patch ];
-     postConfigureExtra = ''
-       if [ -f stonecutter.gradle.kts ]; then
-         for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-           sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-         done
-       fi
-     '';
-     postInstall = ''
-       mkdir -p $out/share/java
-       find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-     '';
+     jarDir = "versions/26.3-fabric/build/libs";
    };
    ```
-
-   `postConfigureExtra` is a generic builder hook. The init rewrite is needed
-   only for Stonecutter projects.
 
 5. If the build uses a different Fabric API version, patch
    `stonecutter.properties.toml` after applying the source patch rather than
@@ -142,10 +131,10 @@ enough:
   task after it with `mustRunAfter`; that switches the source and keeps the
   lock run's combined invocation valid.
 - Build `:26.3:build`; the jar set lands in `versions/26.3/build/libs`.
-- The spec runs one common build with the NeoForge builder and exposes
-  `prebuilt` wrappers that install only `-fabric.jar` or `-neoforge.jar`.
-  Both wrappers share the NeoForge lock and set `lockTarget = commonBuild`
-  so `lock-mod.sh` regenerates that lock.
+- The spec uses `versions."26.3".shared` with `loader = "neoforge"` and
+  per-loader `jar` names so `lib/mkMod.nix` builds once, wraps only
+  `-fabric.jar` or `-neoforge.jar`, and sets `passthru.lockTarget`
+  automatically for `lock-mod.sh`.
 
 Leave `dep.fapi` at the upstream `0.161.0+26.3`: 0.166.2 changed
 `HudElementRegistry` and `ScreenEvents`, and this source targets the older API.
@@ -165,16 +154,16 @@ one universal jar for all loaders:
   its flags exist (`Flags for ':' are not initialized`). Delete that block
   from the init and set `isPreserveFileTimestamps`/`isReproducibleFileOrder`
   on the project's Jar tasks instead.
-- Build `:26.3:build`; both loaders are `prebuilt` wrappers over the one
-  common build, with `lockTarget = commonBuild`.
+- Build `:26.3:build` via `versions."26.3".shared` (`loader = "fabric"`) so
+  both loaders wrap the single universal jar and inherit `passthru.lockTarget`.
 
 ## Files
 
 - `packages/mods/particle-rain/patches/fabric.patch` and
   `neoforge.patch`: switched source for each loader.
 - `packages/devel/gradle_9_7`: Gradle 9.7.0 for Stonecutter 0.10 projects.
-- `builders/fabric/build.nix` and `builders/neoforge/build.nix`: the
-  `postConfigureExtra` hook.
+- `builders/common.nix`: shared `stonecutterInit` helper wired via
+  `withStonecutter = true` in `builders/{fabric,neoforge}/build.nix`.
 
 Cosy Critters uses the same procedure. Upstream only defines `26.2-fabric`;
 the package renames that target to `26.3-fabric`, updates

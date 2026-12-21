@@ -29,10 +29,7 @@
           sed -i '/include(":platforms:neoforge")/d' settings.gradle.kts
           sed -i 's/^fabric_api = ".*"/fabric_api = "0.166.2+26.3"/' gradle/libs.versions.toml
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find platforms/fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "platforms/fabric/build/libs";
       };
 
       neoforge = {
@@ -41,10 +38,7 @@
         postPatch = ''
           sed -i '/include(":platforms:fabric")/d' settings.gradle.kts
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find platforms/neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "platforms/neoforge/build/libs";
       };
     };
   };

@@ -1,14 +1,5 @@
 { fetchFromGitHub, lib }:
 
-let
-  stonecutterInit = ''
-    if [ -f stonecutter.gradle.kts ]; then
-      for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-        sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-      done
-    fi
-  '';
-in
 {
   common = {
     license = lib.licenses.lgpl3Only;
@@ -24,8 +15,8 @@ in
         tag = "4.7.1";
         hash = "sha256-1z3x4QIn/mTmEIDtB+3ds5yIiAAqLTKpm0Jr1lRWGi8=";
       };
+      withStonecutter = true;
       gradleFlags = [ "--no-configuration-cache" ];
-      postConfigureExtra = stonecutterInit;
     };
 
     loaders = {

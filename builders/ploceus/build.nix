@@ -1,5 +1,6 @@
 {
   buildGradlePackage,
+  builderHelpers,
   caches,
   jdk25,
   gradle_9,
@@ -19,10 +20,9 @@
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
   postPatch ? "",
-  postInstall ? ''
-    mkdir -p $out/share/java
-    find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-  '',
+  jarDir ? "build/libs",
+  excludeJars ? [ ],
+  postInstall ? builderHelpers.mkPostInstall { inherit jarDir excludeJars; },
 }:
 
 buildGradlePackage {

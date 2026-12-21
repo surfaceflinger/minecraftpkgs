@@ -1,8 +1,4 @@
-{
-  fetchFromGitHub,
-  lib,
-  gradleJdk25,
-}:
+{ fetchFromGitHub, lib }:
 
 {
   common = {
@@ -20,16 +16,11 @@
         rev = "a396565ebed5bf46c8156c64a720a7b0e5526dc6"; # 1.12.3+26.3: 26.3-new head
         hash = "sha256-JeUdl0i1TDbxvkZlz2xrxmjhrB/5u/aoOqkHBOXC8xU=";
       };
+      gradleFlags = [ "-Pbuild.release=true" ];
     };
 
     loaders = {
       fabric = {
-        buildJdk = gradleJdk25;
-        gradleFlags = [
-          "-Pbuild.release=true"
-          "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":fabric:assemble" ];
         postPatch = ''
           sed -i 's/include("common", "fabric", "neoforge")/include("common", "fabric")/' settings.gradle.kts
@@ -39,7 +30,6 @@
 
       neoforge = {
         withLoomCache = true;
-        gradleFlags = [ "-Pbuild.release=true" ];
         gradleInstallFlags = [ ":neoforge:assemble" ];
         postPatch = ''
           sed -i 's/include("common", "fabric", "neoforge")/include("common", "neoforge")/' settings.gradle.kts

@@ -10,10 +10,7 @@
   versions."26.3" = {
     common = {
       version = "3.0.10";
-      postInstall = ''
-        mkdir -p $out/share/java
-        find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -name '*-api.jar' -exec cp {} $out/share/java/ \;
-      '';
+      excludeJars = [ "*-api.jar" ];
     };
 
     loaders = {

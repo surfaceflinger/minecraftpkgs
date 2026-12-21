@@ -21,10 +21,7 @@
         hash = "sha256-ekRgzVxp+5SZ0HXLX0K5i0APoCqKeWagD5SRjq00Wos=";
       };
       fabricApiVersion = "0.166.2+26.3";
-      postInstall = ''
-        mkdir -p $out/share/java
-        find build/mods -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-      '';
+      jarDir = "build/mods";
     };
 
     loaders = {

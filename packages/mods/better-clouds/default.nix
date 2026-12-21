@@ -30,19 +30,13 @@
       fabric = {
         withNeoFormCache = true;
         gradleInstallFlags = [ ":fabric:build" ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "fabric/build/libs";
       };
 
       neoforge = {
         withLoomCache = true;
         gradleInstallFlags = [ ":neoforge:build" ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "neoforge/build/libs";
       };
     };
   };

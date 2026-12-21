@@ -2,7 +2,6 @@
   fetchFromGitHub,
   lib,
   runCommand,
-  gradleJdk25,
 }:
 
 let
@@ -53,20 +52,13 @@ in
   versions."26.3" = {
     common = {
       version = "6.3.11";
-      postInstall = ''
-        mkdir -p $out/share/java
-        find AmbientSounds/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*_SOURCE_*.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-      '';
+      jarDir = "AmbientSounds/build/libs";
+      excludeJars = [ "*_SOURCE_*.jar" ];
     };
 
     loaders = {
       fabric = {
         src = mkCombinedSrc "ambientsounds-fabric-src" fabricRoot;
-        buildJdk = gradleJdk25;
-        gradleFlags = [
-          "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":AmbientSounds:assemble" ];
         postPatch = ''
           sed -i '/EnhancedVisuals\|ItemPhysic\|OpticManager\|NoDurabilityLost\|SOLOnion/d' settings.gradle

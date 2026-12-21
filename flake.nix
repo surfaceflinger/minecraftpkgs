@@ -46,6 +46,7 @@
             caches = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
               name: self.callPackage (./builders + "/${name}/caches.nix") { }
             );
+            builderHelpers = self.callPackage ./builders/common.nix { };
             loaders = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
               name: self.callPackage (./builders + "/${name}/build.nix") { }
             );

@@ -26,10 +26,7 @@
         postPatch = ''
           sed -i "/include 'neoforge'/d; /include 'neoforge_coremod'/d" settings.gradle
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "fabric/build/libs";
       };
 
       neoforge = {
@@ -38,10 +35,7 @@
         postPatch = ''
           sed -i "/include 'fabric'/d" settings.gradle
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find neoforge_coremod/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "neoforge_coremod/build/libs";
       };
     };
   };

@@ -25,10 +25,7 @@
           sed -i "/^include('neoforge')$/d" settings.gradle
           sed -i 's/^cloth_config_version=.*/cloth_config_version=26.3.172/' gradle.properties
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "fabric/build/libs";
       };
 
       neoforge = {
@@ -37,10 +34,7 @@
           sed -i "/^include('fabric')$/d" settings.gradle
           sed -i 's/^cloth_config_version=.*/cloth_config_version=26.3.172/' gradle.properties
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "neoforge/build/libs";
       };
     };
   };

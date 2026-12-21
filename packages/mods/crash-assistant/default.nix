@@ -4,7 +4,6 @@
   gradle_8,
   gradleJdk8,
   gradleJdk21,
-  gradleJdk25,
   lib,
   runCommand,
 }:
@@ -75,21 +74,13 @@ in
 
     loaders = {
       fabric = {
-        buildJdk = gradleJdk25;
-        gradleFlags = [
-          "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":fabric:jar" ];
         postPatch = ''
           sed -i "/include 'neoforge'/d; /include 'neoforge_coremod'/d; /include 'forge'/d; /include 'forge_coremod'/d" settings.gradle
           sed -i '/net\.minecraftforge\.gradle/d; /net\.neoforged\.moddev/d' build.gradle
           sed -i 's/^loom_version=.*/loom_version=1.19-SNAPSHOT/' gradle.properties
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "fabric/build/libs";
       };
 
       neoforge = {
@@ -102,10 +93,7 @@ in
           sed -i "s/compileOnly project(':common')\.sourceSets\.main\.output/compileOnly project.project(':common').sourceSets.main.output/" neoforge/build.gradle
           sed -i "s/compileOnly project(':neoforge')\.sourceSets\.main\.output/compileOnly project.project(':neoforge').sourceSets.main.output/" neoforge_coremod/build.gradle
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find neoforge_coremod/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "neoforge_coremod/build/libs";
       };
     };
   };

@@ -1,47 +1,6 @@
-{
-  fetchFromGitHub,
-  lib,
-  loaders,
-}:
+{ fetchFromGitHub, lib }:
 
-let
-  commonBuild = loaders.neoforge {
-    pname = "controlify";
-    version = "4.1.0";
-    license = lib.licenses.lgpl3Plus;
-    purpose = [
-      "client"
-      "server"
-    ];
-    src = fetchFromGitHub {
-      owner = "isXander";
-      repo = "Controlify";
-      tag = "4.1.0";
-      hash = "sha256-gR+OV8Lz5WkNp6Td4z+4cvRn0L1rnFxFlnmCvdhTKxc=";
-    };
-    lockFile = ./locks/neoforge-26_3.lock;
-    minecraftVersion = "26.3";
-    withLoomCache = true;
-    withNeoGradleCache = true;
-    gradleFlags = [ "--no-configuration-cache" ];
-    gradleInstallFlags = [ ":26.3:build" ];
-    patches = [ ./patches/common.patch ];
-    postConfigureExtra = ''
-      if [ -f stonecutter.gradle.kts ]; then
-        for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-          sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-        done
-      fi
-    '';
-    postInstall = ''
-      mkdir -p $out/share/java
-      find versions/26.3/build/libs -maxdepth 1 \( -name '*-fabric.jar' -o -name '*-neoforge.jar' \) -exec cp {} $out/share/java/ \;
-    '';
-  };
-in
 {
-  lockTarget = commonBuild;
-
   common = {
     license = lib.licenses.lgpl3Plus;
     purpose = [
@@ -51,18 +10,33 @@ in
   };
 
   versions."26.3" = {
-    common.version = "4.1.0";
+    common = {
+      version = "4.1.0";
+      src = fetchFromGitHub {
+        owner = "isXander";
+        repo = "Controlify";
+        tag = "4.1.0";
+        hash = "sha256-gR+OV8Lz5WkNp6Td4z+4cvRn0L1rnFxFlnmCvdhTKxc=";
+      };
+    };
+
+    shared = {
+      loader = "neoforge";
+      withLoomCache = true;
+      withNeoGradleCache = true;
+      withStonecutter = true;
+      gradleFlags = [ "--no-configuration-cache" ];
+      gradleInstallFlags = [ ":26.3:build" ];
+      patches = [ ./patches/common.patch ];
+      postInstall = ''
+        mkdir -p $out/share/java
+        find versions/26.3/build/libs -maxdepth 1 \( -name '*-fabric.jar' -o -name '*-neoforge.jar' \) -exec cp {} $out/share/java/ \;
+      '';
+    };
 
     loaders = {
-      fabric.prebuilt = {
-        src = "${commonBuild}/share/java/controlify-4.1.0+mc26.3-fabric.jar";
-        name = "controlify-4.1.0+mc26.3-fabric.jar";
-      };
-
-      neoforge.prebuilt = {
-        src = "${commonBuild}/share/java/controlify-4.1.0+mc26.3-neoforge.jar";
-        name = "controlify-4.1.0+mc26.3-neoforge.jar";
-      };
+      fabric.jar = "controlify-4.1.0+mc26.3-fabric.jar";
+      neoforge.jar = "controlify-4.1.0+mc26.3-neoforge.jar";
     };
   };
 }

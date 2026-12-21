@@ -24,19 +24,13 @@
       fabric = {
         gradleInstallFlags = [ ":26.3-fabric:assemble" ];
         patches = [ ./patches/fabric.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "versions/26.3-fabric/build/libs";
       };
 
       neoforge = {
         gradleInstallFlags = [ ":26.3-neoforge:assemble" ];
         patches = [ ./patches/neoforge.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find versions/26.3-neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "versions/26.3-neoforge/build/libs";
       };
     };
   };

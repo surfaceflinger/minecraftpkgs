@@ -1,8 +1,4 @@
-{
-  fetchFromGitHub,
-  lib,
-  gradleJdk25,
-}:
+{ fetchFromGitHub, lib }:
 
 {
   common = {
@@ -21,11 +17,6 @@
           rev = "f5eb9075936c7e3daee57c6cb10597d2a6745178"; # 2.9.0+26.3: 26.3-fabric head, no tag
           hash = "sha256-j5hA3FCnOx1DLfgefHhKa9qoc2oidIjusHQoriba9Fk=";
         };
-        buildJdk = gradleJdk25;
-        gradleFlags = [
-          "-Porg.gradle.java.installations.paths=${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
       };
 
       neoforge = {

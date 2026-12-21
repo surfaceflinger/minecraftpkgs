@@ -30,20 +30,14 @@
         withNeoFormCache = true;
         gradleInstallFlags = [ ":Fabric:assemble" ];
         patches = [ ./patches/fabric.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find Fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "Fabric/build/libs";
       };
 
       neoforge = {
         gradleInstallFlags = [ ":NeoForge:assemble" ];
         # 26.3-v5 matches the 26.3.1 release; later catalogs moved past FML's SERVER enum.
         patches = [ ./patches/neoforge.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find NeoForge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
+        jarDir = "NeoForge/build/libs";
       };
     };
   };

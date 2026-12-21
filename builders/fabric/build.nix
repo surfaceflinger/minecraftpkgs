@@ -1,9 +1,8 @@
 {
   lib,
   buildGradlePackage,
+  builderHelpers,
   caches,
-  jdk25,
-  gradleJdk21,
   gradleJdk25,
   gradle_9,
 }:
@@ -18,18 +17,18 @@
   minecraftVersion,
   buildMinecraftVersion ? minecraftVersion,
   withNeoFormCache ? false,
+  withStonecutter ? false,
   fabricApiVersion ? null,
-  buildJdk ? if withNeoFormCache then gradleJdk25 else jdk25,
+  buildJdk ? gradleJdk25,
   gradle ? gradle_9,
   gradleInstallFlags ? [ "assemble" ],
   gradleFlags ? [ ],
   patches ? [ ],
   postPatch ? "",
   postConfigureExtra ? "",
-  postInstall ? ''
-    mkdir -p $out/share/java
-    find build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-  '',
+  jarDir ? "build/libs",
+  excludeJars ? [ ],
+  postInstall ? builderHelpers.mkPostInstall { inherit jarDir excludeJars; },
 }:
 
 let
@@ -56,26 +55,17 @@ buildGradlePackage {
   gradleFlags = [
     "--offline"
   ]
-  ++ lib.optionals withNeoFormCache [
-    "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-    "-Porg.gradle.java.installations.auto-detect=false"
-    "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
-  ]
+  ++ builderHelpers.toolchainFlags
+  ++ lib.optional withNeoFormCache "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
   ++ gradleFlags;
 
   loomDependencies = caches.fabric {
     inherit fabricApiVersion;
     minecraftVersion = buildMinecraftVersion;
   };
-  postConfigure = ''
-    mkdir -p "$GRADLE_USER_HOME/caches"
-    cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
-    chmod -R u+w "$GRADLE_USER_HOME/caches/fabric-loom"
-  ''
-  + lib.optionalString (neoformArtifacts != null) ''
-    mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
-    cp -rL "$neoformArtifacts" "$GRADLE_USER_HOME/caches/neoformruntime/artifacts"
-    chmod -R u+w "$GRADLE_USER_HOME/caches/neoformruntime"
-  ''
-  + postConfigureExtra;
+  postConfigure =
+    builderHelpers.copyLoomCache
+    + lib.optionalString (neoformArtifacts != null) builderHelpers.copyNeoFormCache
+    + lib.optionalString withStonecutter builderHelpers.stonecutterInit
+    + postConfigureExtra;
 }
