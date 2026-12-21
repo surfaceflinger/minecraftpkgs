@@ -1,11 +1,12 @@
 {
   lib,
+  buildGradlePackage,
   caches,
   gradleJdk21,
   gradleJdk25,
 }:
 
-{
+let
   toolchainFlags = [
     "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
     "-Porg.gradle.java.installations.auto-detect=false"
@@ -30,11 +31,13 @@
       find ${jarDir} -maxdepth 1 -name '*.jar' ${excludeArgs} -exec cp {} $out/share/java/ \;
     '';
 
-  copyLoomCache = ''
+  copyLoom = dir: deref: ''
     mkdir -p "$GRADLE_USER_HOME/caches"
-    cp -r "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"
-    chmod -R u+w "$GRADLE_USER_HOME/caches/fabric-loom"
+    cp ${if deref then "-rL" else "-r"} "$loomDependencies" "$GRADLE_USER_HOME/caches/${dir}"
+    chmod -R u+w "$GRADLE_USER_HOME/caches/${dir}"
   '';
+
+  copyLoomCache = copyLoom "fabric-loom" false;
 
   copyNeoFormCache = ''
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
@@ -73,4 +76,92 @@
         chmod -R u+w "$target"
       done
     '';
+
+  mkModBuild =
+    {
+      pname,
+      version,
+      license,
+      purpose,
+      src,
+      lockFile,
+      minecraftVersion,
+      buildMinecraftVersion ? minecraftVersion,
+      withToolchains ? false,
+      withLoomCache ? false,
+      withNeoFormCache ? false,
+      withStonecutter ? false,
+      fabricApiVersion ? null,
+      loomDependencies ? (
+        if withLoomCache then
+          caches.fabric {
+            inherit fabricApiVersion;
+            minecraftVersion = buildMinecraftVersion;
+          }
+        else
+          null
+      ),
+      buildJdk,
+      gradle,
+      gradleBuildFlags ? [ ],
+      gradleInstallFlags ? [ "assemble" ],
+      gradleFlags ? [ ],
+      overrides ? { },
+      patches ? [ ],
+      postPatch ? "",
+      postConfigure ? "",
+      postConfigureExtra ? "",
+      jarDir ? "build/libs",
+      excludeJars ? [ ],
+      postInstall ? mkPostInstall { inherit jarDir excludeJars; },
+    }:
+    let
+      neoformArtifacts =
+        if withNeoFormCache then caches.neoforge { minecraftVersion = buildMinecraftVersion; } else null;
+    in
+    buildGradlePackage (
+      {
+        inherit
+          pname
+          version
+          src
+          lockFile
+          gradleInstallFlags
+          buildJdk
+          gradle
+          postPatch
+          postInstall
+          ;
+        meta = { inherit license purpose; };
+        gradleFlags = [
+          "--offline"
+        ]
+        ++ lib.optionals withToolchains toolchainFlags
+        ++ lib.optional withNeoFormCache "-PneoForge.neoFormRuntime.launcherManifestUrl=file://${neoformArtifacts}/minecraft_launcher_manifest.json"
+        ++ gradleFlags;
+        postConfigure =
+          lib.optionalString withLoomCache copyLoomCache
+          + lib.optionalString withNeoFormCache copyNeoFormCache
+          + postConfigure
+          + lib.optionalString withStonecutter stonecutterInit
+          + postConfigureExtra;
+      }
+      // lib.optionalAttrs (loomDependencies != null) { inherit loomDependencies; }
+      // lib.optionalAttrs (neoformArtifacts != null) { inherit neoformArtifacts; }
+      // lib.optionalAttrs (gradleBuildFlags != [ ]) { inherit gradleBuildFlags; }
+      // lib.optionalAttrs (overrides != { }) { inherit overrides; }
+      // lib.optionalAttrs (patches != [ ]) { inherit patches; }
+    );
+in
+{
+  inherit
+    toolchainFlags
+    mkPostInstall
+    copyLoom
+    copyLoomCache
+    copyNeoFormCache
+    stonecutterInit
+    mkEssentialLoomCache
+    mkModBuild
+    ;
 }
