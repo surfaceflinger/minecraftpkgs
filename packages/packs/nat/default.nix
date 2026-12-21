@@ -76,7 +76,6 @@
       particles = lib.mkForce 0;
       renderClouds = lib.mkForce "\"true\"";
       renderDistance = lib.mkForce 32;
-      simulationDistance = lib.mkForce 32;
       textureFiltering = lib.mkForce 2;
       vignette = true;
       weatherRadius = lib.mkForce 10;
@@ -84,7 +83,13 @@
       # Frame cap & fullscreen
       enableVsync = false;
       exclusiveFullscreen = true;
+      guiScale = lib.mkForce 2;
       maxFps = 250;
+
+      # Audio
+      directionalAudio = true;
+      soundCategory_master = 0.294558;
+      soundCategory_music = 0.0;
 
       # Controls, accessibility & Iris keybinds
       mouseSensitivity = 0.2535211267605634;
