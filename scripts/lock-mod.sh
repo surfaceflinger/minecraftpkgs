@@ -44,6 +44,9 @@ chmod -R u+w "$work"
 
 mapfile -t patches < <(nix eval --json "${lock_attr}.patches" 2>/dev/null | jq -r '.[]?' || true)
 for p in "${patches[@]}"; do
+  if [ ! -e "$p" ] && [[ "$p" == /nix/store/*-source/* ]]; then
+    p="${repo}/${p#/nix/store/*-source/}"
+  fi
   (cd "$work" && patch -p1 < "$p")
 done
 
