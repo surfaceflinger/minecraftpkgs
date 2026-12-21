@@ -1,0 +1,65 @@
+--- a/buildSrc/src/main/java/net/neoforged/neodev/installer/LibraryCollector.java
++++ b/buildSrc/src/main/java/net/neoforged/neodev/installer/LibraryCollector.java
+@@ -98,50 +98,18 @@
+         var sha1 = sha1Hash(file.toPath());
+         var fileSize = Files.size(file.toPath());
+ 
+-        // Try each configured repository in-order to find the file
+-        CompletableFuture<Library> libraryFuture = null;
+-        for (var repositoryUrl : repositoryUrls) {
+-            var artifactUri = joinUris(repositoryUrl, path);
+-            var request = HttpRequest.newBuilder(artifactUri)
+-                    .method("HEAD", HttpRequest.BodyPublishers.noBody())
+-                    .build();
+-
+-            Function<String, CompletableFuture<Library>> makeRequest = (String previousError) -> {
+-                return httpClient.sendAsync(request, HttpResponse.BodyHandlers.discarding())
+-                        .thenApply(response -> {
+-                            if (response.statusCode() != 200) {
+-                                LOGGER.info("  Got {} for {}", response.statusCode(), artifactUri);
+-                                String message = "Could not find %s: %d".formatted(artifactUri, response.statusCode());
+-                                // Prepend error message from previous repo if they all fail
+-                                if (previousError != null) {
+-                                    message = previousError + "\n" + message;
+-                                }
+-                                throw new RuntimeException(message);
+-                            }
+-                            LOGGER.info("  Found {} -> {}", name, artifactUri);
+-                            return new Library(
+-                                    name,
+-                                    new LibraryDownload(new LibraryArtifact(
+-                                            sha1,
+-                                            fileSize,
+-                                            artifactUri.toString(),
+-                                            path)));
+-                        });
+-            };
+-
+-            if (libraryFuture == null) {
+-                libraryFuture = makeRequest.apply(null);
+-            } else {
+-                libraryFuture = libraryFuture.exceptionallyCompose(error -> {
+-                    if (error instanceof CompletionException e) {
+-                        return makeRequest.apply(e.getCause().getMessage());
+-                    }
+-                    return makeRequest.apply(error.getMessage());
+-                });
+-            }
+-        }
+-
+-        libraries.add(libraryFuture);
++        var artifactsDir = System.getenv("neoformArtifacts");
++        var repoUrl = (artifactsDir != null && Files.exists(Path.of(artifactsDir, path)))
++                ? MOJANG_MAVEN
++                : NEOFORGED_MAVEN;
++        var artifactUri = joinUris(repoUrl, path);
++        libraries.add(CompletableFuture.completedFuture(new Library(
++                name,
++                new LibraryDownload(new LibraryArtifact(
++                        sha1,
++                        fileSize,
++                        artifactUri.toString(),
++                        path)))));
+     }
+ 
+     static String sha1Hash(Path path) throws IOException {

@@ -20,6 +20,8 @@ buildGradlePackage {
 
   lockFile = ./gradle.lock;
 
+  GITHUB_ACTIONS = "true";
+
   # :jar is disabled upstream; the deliverable chain is fatJar -> proguardJar -> finalJar.
   gradleInstallFlags = [ ":finalJar" ];
 
@@ -33,7 +35,7 @@ buildGradlePackage {
 
   postInstall = ''
     mkdir -p $out/share/java
-    cp build/libs/fabric-loader-*.jar $out/share/java/
+    cp build/libs/fabric-loader-0.20.1.jar $out/share/java/
   '';
 
   meta = {

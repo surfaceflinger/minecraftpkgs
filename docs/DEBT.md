@@ -36,7 +36,7 @@ are minimum-version floors, not ceilings — do not rename.
 Loaders run across MC versions, so no matrix: `version + src + lock`.
 
 - [x] `packages/loaders/fabric-loader/`
-- [x] `packages/loaders/neoforge/` (universal jar only)
+- [x] `packages/loaders/neoforge/` (universal + installer jars)
 - [ ] `packages/loaders/quilt-loader/`
 - [ ] Forge — prebuilt fat jar, plain `fetchurl`
 

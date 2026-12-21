@@ -40,6 +40,8 @@ buildGradlePackage {
     "--no-configuration-cache"
   ];
 
+  patches = [ ./patches/offline-library-collector.patch ];
+
   # buildSrc is also resolved standalone when locking, where gradle.parent is
   # null; pin the versions it would otherwise read from the parent settings.
   postPatch = ''
@@ -55,11 +57,14 @@ buildGradlePackage {
   postConfigure = builderHelpers.copyNeoFormCache;
 
   gradleBuildFlags = [ ":neoforge:setup" ];
-  gradleInstallFlags = [ ":neoforge:universalJar" ];
+  gradleInstallFlags = [
+    ":neoforge:universalJar"
+    ":neoforge:installerJar"
+  ];
 
   postInstall = ''
     mkdir -p $out/share/java
-    find projects/neoforge/build/libs -name "*-universal.jar" -exec cp {} $out/share/java/ \;
+    find projects/neoforge/build/libs \( -name "*-universal.jar" -o -name "*-installer.jar" \) -exec cp {} $out/share/java/ \;
   '';
 
   meta = {

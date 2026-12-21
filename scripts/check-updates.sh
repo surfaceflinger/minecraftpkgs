@@ -22,6 +22,7 @@ SLUGS = {
 GITHUB_ONLY = {
     "chat-reporting-helper",
     "matcha-flavoured-mod-tweaks",
+    "mod-menu-helper",
     "sodium-translations",
 }
 
