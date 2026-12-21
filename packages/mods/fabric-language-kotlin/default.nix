@@ -19,6 +19,7 @@
     };
     postPatch = ''
       sed -i 's/^minecraftVersion=26\.2$/minecraftVersion=26.3/' gradle.properties
+      sed -i 's/ENV\.GITHUB_ACTIONS/true/' build.gradle
     '';
   };
 }

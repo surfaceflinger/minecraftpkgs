@@ -15,5 +15,8 @@
       rev = "e9150b5ffa3d7ef680ed9eceb2b8415afd893fc2"; # 2.0.0: no tags
       hash = "sha256-ibDqThsSJOXOxZmhljh8YpnifM9OVZYlFaJt+DkSQ+s=";
     };
+    postPatch = ''
+      sed -i 's/"''${version}"/"2.0.0"/' src/client/resources/fabric.mod.json
+    '';
   };
 }

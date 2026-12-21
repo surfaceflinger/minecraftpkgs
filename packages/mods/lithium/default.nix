@@ -26,6 +26,7 @@
         postPatch = ''
           sed -i '/^include("neoforge")$/d' settings.gradle.kts
           sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
+          sed -i 's/providers\.environmentVariable("RELEASE_WORKFLOW")\.isPresent/true/' build.gradle.kts
         '';
       };
 
@@ -35,6 +36,7 @@
         postPatch = ''
           sed -i '/^include("fabric")$/d' settings.gradle.kts
           sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
+          sed -i 's/providers\.environmentVariable("RELEASE_WORKFLOW")\.isPresent/true/' build.gradle.kts
         '';
       };
     };
