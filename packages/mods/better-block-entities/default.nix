@@ -16,33 +16,28 @@
         tag = "mc26.3-1.5.0";
         hash = "sha256-M+X45rqK8voSpnyWvaISyt4nR9qOTqC3su6zD2QmD7s=";
       };
+      gradleFlags = [ "-Pbuild.release" ];
+      postInstall = ''
+        mkdir -p $out/share/java
+        find build/mod -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
+      '';
     };
 
     loaders = {
       fabric = {
-        gradleFlags = [ "-Pbuild.release" ];
         gradleInstallFlags = [ ":fabric:build" ];
         postPatch = ''
           sed -i '/include("neoforge")/d' settings.gradle.kts
           sed -i 's/0.160.5+26.3/0.166.2+26.3/' buildSrc/src/main/kotlin/BuildConfig.kt
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find build/mod -maxdepth 1 -name '*.jar' -exec cp {} $out/share/java/ \;
-        '';
       };
 
       neoforge = {
         withLoomCache = true;
-        gradleFlags = [ "-Pbuild.release" ];
         gradleInstallFlags = [ ":neoforge:build" ];
         postPatch = ''
           sed -i '/include("fabric")/d' settings.gradle.kts
           sed -i 's/0.160.5+26.3/0.166.2+26.3/' buildSrc/src/main/kotlin/BuildConfig.kt
-        '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find build/mod -maxdepth 1 -name '*.jar' -exec cp {} $out/share/java/ \;
         '';
       };
     };

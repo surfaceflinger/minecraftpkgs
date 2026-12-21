@@ -1,14 +1,5 @@
 { fetchFromGitHub, lib }:
 
-let
-  stonecutterInit = ''
-    if [ -f stonecutter.gradle.kts ]; then
-      for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
-        sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
-      done
-    fi
-  '';
-in
 {
   common = {
     license = lib.licenses.lgpl3Only;
@@ -25,12 +16,18 @@ in
         rev = "35630d62638eb1b6639b4a3d2dd6ca990681c90d"; # 0.7.1+beta.1: main head
         hash = "sha256-nOoZY0k/yc4h7713WuKkUi/SOfZCgaxHu3xw+u0X75E=";
       };
+      postConfigureExtra = ''
+        if [ -f stonecutter.gradle.kts ]; then
+          for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
+            sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
+          done
+        fi
+      '';
     };
 
     loaders = {
       fabric = {
         gradleInstallFlags = [ ":26.3-fabric:build" ];
-        postConfigureExtra = stonecutterInit;
         patches = [ ./patches/fabric.patch ];
         postInstall = ''
           mkdir -p $out/share/java
@@ -40,7 +37,6 @@ in
 
       neoforge = {
         gradleInstallFlags = [ ":26.3-neoforge:build" ];
-        postConfigureExtra = stonecutterInit;
         patches = [ ./patches/neoforge.patch ];
         postInstall = ''
           mkdir -p $out/share/java

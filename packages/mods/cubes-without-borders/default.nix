@@ -1,16 +1,11 @@
 {
   fetchFromGitHub,
   lib,
-  callPackage,
-  buildGradlePackage,
-  jdk25,
-  gradleJdk21,
-  gradleJdk25,
-  gradle_9,
+  loaders,
 }:
 
 let
-  source = {
+  commonBuild = loaders.fabric {
     pname = "cubes-without-borders";
     version = "5.0.1";
     license = lib.licenses.mit;
@@ -24,30 +19,20 @@ let
     lockFile = ./locks/fabric-26_3.lock;
     minecraftVersion = "26.3";
     gradleInstallFlags = [ ":26.3:build" ];
+    patches = [ ./patches/common.patch ];
     postConfigureExtra = ''
       for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
         sed -i '/^gradle\.projectsLoaded {/,/^}/d' "$f"
       done
     '';
-    patches = [ ./patches/common.patch ];
     postInstall = ''
       mkdir -p $out/share/java
       find versions/26.3/build/libs -maxdepth 1 -name '*.jar' \
-        -not -name '*-sources.jar' -not -name '*-javadoc.jar' \
+        -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' \
         -not -name '*-dev.jar' -not -name '*-shadow.jar' \
         -exec cp {} $out/share/java/ \;
     '';
   };
-
-  commonBuild = callPackage ../../../builders/fabric/build.nix {
-    inherit
-      buildGradlePackage
-      jdk25
-      gradleJdk21
-      gradleJdk25
-      gradle_9
-      ;
-  } source;
 in
 {
   lockTarget = commonBuild;

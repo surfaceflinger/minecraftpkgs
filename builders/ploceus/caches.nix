@@ -45,5 +45,5 @@ linkFarm "ploceus-loom-cache-${minecraftVersion}" {
   "${minecraftVersion}/calamus-gen2-intermediary-v2.tiny" = calamus;
   "${minecraftVersion}/minecraft-client.jar" = mc.clientJar;
   "${minecraftVersion}/minecraft-server.jar" = mc.serverJar;
-  "${minecraftVersion}/osl-versions.json" = ./osl-versions/1.8.9.json;
+  "${minecraftVersion}/osl-versions.json" = ./osl-versions/${minecraftVersion}.json;
 }

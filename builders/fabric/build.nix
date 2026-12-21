@@ -1,7 +1,7 @@
 {
   lib,
   buildGradlePackage,
-  callPackage,
+  caches,
   jdk25,
   gradleJdk21,
   gradleJdk25,
@@ -34,7 +34,7 @@
 
 let
   neoformArtifacts =
-    if withNeoFormCache then callPackage ../neoforge/caches.nix { inherit minecraftVersion; } else null;
+    if withNeoFormCache then caches.neoforge { minecraftVersion = buildMinecraftVersion; } else null;
 in
 buildGradlePackage {
   inherit
@@ -63,7 +63,7 @@ buildGradlePackage {
   ]
   ++ gradleFlags;
 
-  loomDependencies = callPackage ./caches.nix { } {
+  loomDependencies = caches.fabric {
     inherit fabricApiVersion;
     minecraftVersion = buildMinecraftVersion;
   };

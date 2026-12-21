@@ -1,6 +1,6 @@
 {
   buildGradlePackage,
-  callPackage,
+  caches,
   jdk17,
   gradle_7,
 }:
@@ -41,7 +41,7 @@ buildGradlePackage {
 
   gradleFlags = [ "--offline" ] ++ gradleFlags;
 
-  loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion; };
+  loomDependencies = caches.ornithe { inherit minecraftVersion; };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"
     cp -rL "$loomDependencies" "$GRADLE_USER_HOME/caches/ornithe-loom"

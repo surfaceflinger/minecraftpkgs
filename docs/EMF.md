@@ -1,7 +1,6 @@
 # Entity Model Features source build
 
-Fabric and NeoForge 26.3 build from tag `v3.3.16` (commit
-`2a31d447c36c22a2fa1d679f875eca8db7054b7c`). The project uses Essential's
+Fabric and NeoForge 26.3 build from tag `v3.3.17`. The project uses Essential's
 `gg.essential.multi-version` preprocessor, so the 26.3 source is generated from
 the 1.21.9 main project through the chain:
 
@@ -57,8 +56,8 @@ builder's `neoformArtifacts` cache for 26.3. Build task:
 ## Results
 
 ```text
-versions/26.3-fabric/build/libs/entity_model_features-3.3.16-26.3-fabric.jar
-versions/26.3-neoforge/build/libs/entity_model_features-3.3.16-26.3-neoforge.jar
+versions/26.3-fabric/build/libs/entity_model_features-3.3.17-26.3-fabric.jar
+versions/26.3-neoforge/build/libs/entity_model_features-3.3.17-26.3-neoforge.jar
 ```
 
 Locks: `packages/mods/entity-model-features/locks/fabric-26_3.lock` and

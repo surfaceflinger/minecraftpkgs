@@ -64,10 +64,10 @@ buildGradlePackage {
     find projects/neoforge/build/libs -name "*-universal.jar" -exec cp {} $out/share/java/ \;
   '';
 
-  meta = with lib; {
+  meta = {
     description = "NeoForge mod loader, built from source";
     homepage = "https://neoforged.net";
-    license = licenses.lgpl21Only;
-    platforms = platforms.all;
+    license = lib.licenses.lgpl21Only;
+    platforms = lib.platforms.all;
   };
 }

@@ -15,7 +15,7 @@
       tag = "v21.0.3";
       hash = "sha256-UN+aU0WjYyoV+ELW9PzY+FgoGlDem3Wv/KIDDaasQyY=";
     };
-    patches = [ ./patches/offline-build.patch ];
+    patches = [ ./patches/fabric.patch ];
     postPatch = ''
       sed -i 's/^fabric_version=.*/fabric_version=0.166.2+26.3/' gradle.properties
     '';

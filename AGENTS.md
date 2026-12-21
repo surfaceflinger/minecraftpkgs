@@ -27,7 +27,8 @@ New files must be `git add -N` before nix sees them (flake requires tracked file
 - Single loader: `versions."<mc>".loaders.<loader> = { ... };`.
 - Multiple loaders: one `versions."<mc>" = { common = ...; loaders = { ... }; };` block. Use `common` only for values shared by every loader; differing `version`/`src` stays per loader.
 - Loader fields in this order: `withLoomCache`/`withNeoFormCache`, `gradleFlags`, `gradleBuildFlags`, `gradleInstallFlags`, `overrides`, `patches`, `postPatch`, `postInstall`.
-- Put multi-line source edits in a checked-in patch applied with `patches = [ ./patches/<name>.patch ];`; use `postPatch` only for commands that cannot be a patch. Lock runs also honor `patches`.
+- Put multi-line source edits in a checked-in patch applied with `patches = [ ./patches/<loader>.patch ];` (or `common.patch` for universal builds); use `postPatch` only for commands that cannot be a patch. Lock runs also honor `patches`.
+- Access shared helpers (`loaders`, `caches`, `gradleJdk8`/`gradleJdk21`/`gradleJdk25`, `gradle_*`) via `scope` function arguments rather than `../` relative imports.
 - Use `tag =` for upstream tags. Use `rev =` with a commit SHA only when the required source has no useful tag, and append `# <version or ref>: <reason>` to the `rev` line. Tags do not need a comment.
 - The builders' default `postInstall` copies `build/libs/*.jar` except `*-sources.jar`, `*-javadoc.jar` and `*-raw.jar`. Do not repeat it. Override only for a different path or classifier, and keep the same three exclusions.
 - Builds that also emit an API jar (e.g. AppleSkin) override `postInstall` to exclude `*-api.jar`; the default only filters sources, javadoc and raw jars.

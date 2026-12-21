@@ -29,14 +29,14 @@
       };
 
       neoforge = {
-        withNeoGradleCache = true;
         src = fetchFromGitHub {
           owner = "DaFuqs";
           repo = "PaginatedAdvancements";
           rev = "316daf55cfe49511a58a96db393e0dbb476bff1f"; # 2.9.0+26.3: 26.3-neoforge head, patched to match 2.9.0+26.3
           hash = "sha256-PFq+hYBf8FVDFgOeU7tkuYwimCOs4MmvCvGv2z0htno=";
         };
-        patches = [ ./patches/neoforge-26_3.patch ];
+        withNeoGradleCache = true;
+        patches = [ ./patches/neoforge.patch ];
       };
     };
   };

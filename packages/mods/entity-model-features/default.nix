@@ -1,22 +1,14 @@
 {
+  caches,
   fetchFromGitHub,
-  lib,
-  callPackage,
   gradleJdk21,
   gradleJdk25,
   gradle_9_4,
+  lib,
 }:
 
 let
-  cache =
-    version: callPackage ../../../builders/fabric/caches.nix { } { minecraftVersion = version; };
-
-  src = fetchFromGitHub {
-    owner = "Traben-0";
-    repo = "Entity_Model_Features";
-    tag = "v3.3.17";
-    hash = "sha256-t2f03GYzYSHlaAxus0YTbvs5GXYrJuwWKRC27iJjVtw=";
-  };
+  cache = version: caches.fabric { minecraftVersion = version; };
 
   essentialLoomCache = ''
     mkdir -p "$GRADLE_USER_HOME/caches/essential-loom"
@@ -47,20 +39,27 @@ in
   };
 
   versions."26.3" = {
-    common.version = "3.3.17";
+    common = {
+      version = "3.3.17";
+      src = fetchFromGitHub {
+        owner = "Traben-0";
+        repo = "Entity_Model_Features";
+        tag = "v3.3.17";
+        hash = "sha256-t2f03GYzYSHlaAxus0YTbvs5GXYrJuwWKRC27iJjVtw=";
+      };
+      gradle = gradle_9_4;
+      gradleFlags = [
+        "--no-configuration-cache"
+        "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
+        "-Porg.gradle.java.installations.auto-detect=false"
+      ];
+      postConfigureExtra = essentialLoomCache;
+    };
 
     loaders = {
       fabric = {
-        inherit src;
-        gradle = gradle_9_4;
         gradleInstallFlags = [ ":26.3-fabric:build" ];
-        gradleFlags = [
-          "--no-configuration-cache"
-          "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         patches = [ ./patches/fabric.patch ];
-        postConfigureExtra = essentialLoomCache;
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3-fabric/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
@@ -68,16 +67,8 @@ in
       };
 
       neoforge = {
-        inherit src;
-        gradle = gradle_9_4;
         gradleInstallFlags = [ ":26.3-neoforge:build" ];
-        gradleFlags = [
-          "--no-configuration-cache"
-          "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         patches = [ ./patches/neoforge.patch ];
-        postConfigureExtra = essentialLoomCache;
         postInstall = ''
           mkdir -p $out/share/java
           find versions/26.3-neoforge/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;

@@ -1,4 +1,6 @@
-{ fetchFromGitHub, lib }: {
+{ fetchFromGitHub, lib }:
+
+{
   common = {
     license = lib.licenses.mpl20;
     purpose = [
@@ -17,15 +19,15 @@
         tag = "v26.3.1-mc26.3.x";
         hash = "sha256-TYiegCSwj6ZVBh1lP+jLGIuyCUpC4gAc60JyP5COqDI=";
       };
+      gradleFlags = [
+        "-I"
+        "toolchain.gradle"
+      ];
     };
 
     loaders = {
       fabric = {
         withNeoFormCache = true;
-        gradleFlags = [
-          "-I"
-          "toolchain.gradle"
-        ];
         gradleInstallFlags = [ ":Fabric:assemble" ];
         patches = [ ./patches/fabric.patch ];
         postInstall = ''
@@ -35,10 +37,6 @@
       };
 
       neoforge = {
-        gradleFlags = [
-          "-I"
-          "toolchain.gradle"
-        ];
         gradleInstallFlags = [ ":NeoForge:assemble" ];
         # 26.3-v5 matches the 26.3.1 release; later catalogs moved past FML's SERVER enum.
         patches = [ ./patches/neoforge.patch ];

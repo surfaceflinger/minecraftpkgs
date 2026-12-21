@@ -46,6 +46,7 @@ only has a generic `overrides` pass-through.
 
 ```nix
 {
+  caches,
   callPackage,
   gradleJdk25,
 }:
@@ -60,9 +61,7 @@ in
     src:
     callPackage ./nfrt-offline.nix { jdk = gradleJdk25; } {
       inherit src sourcesHash version;
-      launcherManifest = callPackage ../../../builders/neoforge/caches.nix {
-        minecraftVersion = "26.3";
-      };
+      launcherManifest = caches.neoforge { minecraftVersion = "26.3"; };
     };
 }
 ```
@@ -197,9 +196,7 @@ else
       src:
       callPackage ./nfrt-offline.nix { jdk = gradleJdk25; } {
         inherit src version;
-        launcherManifest = callPackage ../../../builders/neoforge/caches.nix {
-          minecraftVersion = "26.3";
-        };
+        launcherManifest = caches.neoforge { minecraftVersion = "26.3"; };
       };
   }
 ```

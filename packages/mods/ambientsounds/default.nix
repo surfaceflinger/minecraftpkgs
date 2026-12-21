@@ -51,7 +51,13 @@ in
   };
 
   versions."26.3" = {
-    common.version = "6.3.11";
+    common = {
+      version = "6.3.11";
+      postInstall = ''
+        mkdir -p $out/share/java
+        find AmbientSounds/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*_SOURCE_*.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
+      '';
+    };
 
     loaders = {
       fabric = {
@@ -66,10 +72,6 @@ in
           sed -i '/EnhancedVisuals\|ItemPhysic\|OpticManager\|NoDurabilityLost\|SOLOnion/d' settings.gradle
           sed -i 's/^javaVersion=.*/javaVersion=25/' gradle.properties
         '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find AmbientSounds/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*_SOURCE_*.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
-        '';
       };
 
       neoforge = {
@@ -79,10 +81,6 @@ in
         postPatch = ''
           sed -i '/CMDCam\|EnhancedVisuals\|Friendermite\|ItemPhysic\|OpticManager\|PlayerRevive\|Spice-of-Life\|NoDurabilityLost/d' settings.gradle
           touch buildSrc/build.gradle
-        '';
-        postInstall = ''
-          mkdir -p $out/share/java
-          find AmbientSounds/build/libs -maxdepth 1 -name '*.jar' -not -name '*-sources.jar' -not -name '*_SOURCE_*.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -exec cp {} $out/share/java/ \;
         '';
       };
     };

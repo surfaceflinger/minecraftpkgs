@@ -21,11 +21,11 @@
         rev = "aeb99d07e624336c62559a0555b45d1d64d41d2c"; # 0.6.0.81: master head
         hash = "sha256-MbkyV6Z2NqyXGLdoZsem+zgGY3fEcgljax2ouR5xAkc=";
       };
+      gradle = gradle_9_7;
     };
 
     loaders = {
       fabric = {
-        gradle = gradle_9_7;
         gradleInstallFlags = [ ":Fabric:shadowJar" ];
         patches = [ ./patches/fabric.patch ];
         postInstall = ''
@@ -36,7 +36,6 @@
 
       neoforge = {
         withLoomCache = true;
-        gradle = gradle_9_7;
         gradleInstallFlags = [ ":NeoForge:shadowJar" ];
         patches = [ ./patches/neoforge.patch ];
         postInstall = ''

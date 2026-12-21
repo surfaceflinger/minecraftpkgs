@@ -81,7 +81,7 @@ in
           "-Porg.gradle.java.installations.auto-detect=false"
         ];
         gradleInstallFlags = [ ":26.3-fabric:jar" ];
-        patches = [ ./patches/fabric-26_3.patch ];
+        patches = [ ./patches/fabric.patch ];
         postPatch = mkPostPatch "26.3-fabric";
         postInstall = ''
           mkdir -p $out/share/java
@@ -92,7 +92,7 @@ in
       neoforge = {
         gradleFlags = [ "-Pbuild.release=true" ];
         gradleInstallFlags = [ ":26.3-neoforge:jar" ];
-        patches = [ ./patches/neoforge-26_3.patch ];
+        patches = [ ./patches/neoforge.patch ];
         postPatch = mkPostPatch "26.3-neoforge";
         postInstall = ''
           mkdir -p $out/share/java

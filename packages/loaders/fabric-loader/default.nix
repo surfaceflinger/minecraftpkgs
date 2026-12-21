@@ -13,7 +13,7 @@ buildGradlePackage {
   src = fetchFromGitHub {
     owner = "FabricMC";
     repo = "fabric-loader";
-    rev = "0.20.1";
+    tag = "0.20.1";
     hash = "sha256-I8nWWRsLtomEYVL+rSPdAL5ZvPiIfpaXt4MGPufvA84=";
   };
 
@@ -39,10 +39,10 @@ buildGradlePackage {
     cp build/libs/fabric-loader-*.jar $out/share/java/
   '';
 
-  meta = with lib; {
+  meta = {
     description = "Mod loader for Fabric mods";
     homepage = "https://fabricmc.net";
-    license = licenses.asl20;
-    platforms = platforms.all;
+    license = lib.licenses.asl20;
+    platforms = lib.platforms.all;
   };
 }

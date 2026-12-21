@@ -29,8 +29,8 @@ stdenv.mkDerivation {
     grep -q '^JAVA_VERSION=' $out/release || echo "JAVA_VERSION=\"${javaVersion}\"" >> $out/release
   '';
 
-  meta = with lib; {
+  meta = {
     description = "JDK wrapped for Gradle toolchain detection";
-    platforms = platforms.all;
+    platforms = lib.platforms.all;
   };
 }

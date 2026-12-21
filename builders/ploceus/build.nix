@@ -1,6 +1,6 @@
 {
   buildGradlePackage,
-  callPackage,
+  caches,
   jdk25,
   gradle_9,
 }:
@@ -42,7 +42,7 @@ buildGradlePackage {
 
   gradleFlags = [ "--offline" ] ++ gradleFlags;
 
-  loomDependencies = callPackage ./caches.nix { } { inherit minecraftVersion oslVersion; };
+  loomDependencies = caches.ploceus { inherit minecraftVersion oslVersion; };
   postConfigure = ''
     mkdir -p "$GRADLE_USER_HOME/caches"
     cp -rL "$loomDependencies" "$GRADLE_USER_HOME/caches/fabric-loom"

@@ -1,22 +1,14 @@
 {
+  caches,
   fetchFromGitHub,
-  lib,
-  callPackage,
   gradleJdk21,
   gradleJdk25,
   gradle_9_4,
+  lib,
 }:
 
 let
-  cache =
-    version: callPackage ../../../builders/fabric/caches.nix { } { minecraftVersion = version; };
-
-  src = fetchFromGitHub {
-    owner = "Traben-0";
-    repo = "Entity_Texture_Features";
-    tag = "v7.2.11";
-    hash = "sha256-Sz5ToVUc8ytaqAT/OFcRCet6zAu3K2bZfB3bTp/Xpkk=";
-  };
+  cache = version: caches.fabric { minecraftVersion = version; };
 
   essentialLoomCache = ''
     mkdir -p "$GRADLE_USER_HOME/caches/essential-loom"
@@ -49,18 +41,23 @@ in
   versions."26.3" = {
     common = {
       version = "7.2.11";
-      inherit src;
+      src = fetchFromGitHub {
+        owner = "Traben-0";
+        repo = "Entity_Texture_Features";
+        tag = "v7.2.11";
+        hash = "sha256-Sz5ToVUc8ytaqAT/OFcRCet6zAu3K2bZfB3bTp/Xpkk=";
+      };
       gradle = gradle_9_4;
+      gradleFlags = [
+        "--no-configuration-cache"
+        "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
+        "-Porg.gradle.java.installations.auto-detect=false"
+      ];
       postConfigureExtra = essentialLoomCache;
     };
 
     loaders = {
       fabric = {
-        gradleFlags = [
-          "--no-configuration-cache"
-          "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":26.3-fabric:build" ];
         patches = [ ./patches/fabric.patch ];
         postInstall = ''
@@ -70,11 +67,6 @@ in
       };
 
       neoforge = {
-        gradleFlags = [
-          "--no-configuration-cache"
-          "-Porg.gradle.java.installations.paths=${gradleJdk21},${gradleJdk25}"
-          "-Porg.gradle.java.installations.auto-detect=false"
-        ];
         gradleInstallFlags = [ ":26.3-neoforge:build" ];
         patches = [ ./patches/neoforge.patch ];
         postInstall = ''

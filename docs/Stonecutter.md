@@ -49,7 +49,7 @@ version projects removed.
    Capture that as a patch and check it into the package:
 
    ```sh
-   git diff > patches/particle-fabric.patch
+   git diff > patches/fabric.patch
    ```
 
    Reset (`git checkout -- .`) and repeat for the next loader. Keep one patch
@@ -69,7 +69,7 @@ version projects removed.
    loaders.fabric = {
      gradle = gradle_9_7;
      gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-     patches = [ ./patches/particle-fabric.patch ];
+     patches = [ ./patches/fabric.patch ];
      postConfigureExtra = ''
        if [ -f stonecutter.gradle.kts ]; then
          for f in "$GRADLE_USER_HOME"/init.d/*-init.gradle; do
@@ -170,8 +170,8 @@ one universal jar for all loaders:
 
 ## Files
 
-- `packages/mods/particle-rain/patches/particle-fabric.patch` and
-  `particle-neoforge.patch`: switched source for each loader.
+- `packages/mods/particle-rain/patches/fabric.patch` and
+  `neoforge.patch`: switched source for each loader.
 - `packages/devel/gradle_9_7`: Gradle 9.7.0 for Stonecutter 0.10 projects.
 - `builders/fabric/build.nix` and `builders/neoforge/build.nix`: the
   `postConfigureExtra` hook.

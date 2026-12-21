@@ -4,6 +4,9 @@
   fetchurl,
   linkFarm,
   mojang,
+}:
+
+{
   minecraftVersion ? "26.3",
 }:
 

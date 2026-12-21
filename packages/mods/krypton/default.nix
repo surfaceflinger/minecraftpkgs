@@ -9,17 +9,13 @@
     ];
   };
 
-  versions."26.3" = {
-    common = {
-      version = "0.3.2";
-      src = fetchFromGitHub {
-        owner = "astei";
-        repo = "krypton";
-        tag = "v0.3.2";
-        hash = "sha256-EHU9rI4cb+l3cAXcXaDBjkuYFJ4PDhCueDLsmCYDK5o=";
-      };
+  versions."26.3".loaders.fabric = {
+    version = "0.3.2";
+    src = fetchFromGitHub {
+      owner = "astei";
+      repo = "krypton";
+      tag = "v0.3.2";
+      hash = "sha256-EHU9rI4cb+l3cAXcXaDBjkuYFJ4PDhCueDLsmCYDK5o=";
     };
-
-    loaders.fabric = { };
   };
 }

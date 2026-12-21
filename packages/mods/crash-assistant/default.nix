@@ -1,21 +1,15 @@
 {
   buildGradlePackage,
-  callPackage,
   fetchFromGitHub,
   gradle_8,
+  gradleJdk8,
   gradleJdk21,
   gradleJdk25,
-  jdk8,
   lib,
   runCommand,
 }:
 
 let
-  gradleJdk8 = callPackage ../../devel/gradle-jdk {
-    jdk = jdk8;
-    javaVersion = "1.8.0";
-  };
-
   commonConfigSrc = fetchFromGitHub {
     owner = "KostromDan";
     repo = "Crash-Assistant";

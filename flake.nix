@@ -31,6 +31,10 @@
             gradle_7 = self.callPackage ./packages/devel/gradle_7 { };
             gradle_9_4 = self.callPackage ./packages/devel/gradle_9_4 { };
             gradle_9_7 = self.callPackage ./packages/devel/gradle_9_7 { };
+            gradleJdk8 = self.callPackage ./packages/devel/gradle-jdk {
+              jdk = pkgs.jdk8;
+              javaVersion = "1.8.0";
+            };
             gradleJdk21 = self.callPackage ./packages/devel/gradle-jdk {
               jdk = pkgs.jdk21;
               javaVersion = "21";
@@ -39,14 +43,15 @@
               jdk = pkgs.jdk25;
               javaVersion = "25";
             };
+            caches = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
+              name: self.callPackage (./builders + "/${name}/caches.nix") { }
+            );
+            loaders = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
+              name: self.callPackage (./builders + "/${name}/build.nix") { }
+            );
+            prebuiltBuilder = self.callPackage ./builders/prebuilt.nix { };
           });
-          loaders = pkgs.lib.genAttrs [ "fabric" "neoforge" "ornithe" "ploceus" ] (
-            name: scope.callPackage (./builders + "/${name}/build.nix") { }
-          );
-          mods = scope.callPackage ./lib/mkMod.nix {
-            inherit loaders;
-            prebuiltBuilder = scope.callPackage ./builders/prebuilt.nix { };
-          } ./packages/mods;
+          mods = scope.callPackage ./lib/mkMod.nix { } ./packages/mods;
           resourcepacks =
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
               ./packages/resourcepacks;
@@ -57,10 +62,10 @@
             inherit (inputs.gradle2nix.packages.${system}) gradle2nix;
             inherit (scope) gradle_7;
             neoforge = scope.callPackage ./packages/loaders/neoforge {
-              neoformArtifacts = scope.callPackage ./builders/neoforge/caches.nix { };
+              neoformArtifacts = scope.caches.neoforge { };
             };
             fabric-loader = scope.callPackage ./packages/loaders/fabric-loader {
-              loomCache = scope.callPackage ./builders/fabric/caches.nix { } { minecraftVersion = "1.20.2"; };
+              loomCache = scope.caches.fabric { minecraftVersion = "1.20.2"; };
             };
           }
           // mods.packages
