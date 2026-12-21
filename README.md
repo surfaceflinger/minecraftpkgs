@@ -42,10 +42,12 @@ NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-o
 # Server directory (mods/, config/, datapacks/, loader/)
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#functionally-optimized-server
 
-# Server .zip archive and NixOS/nix-minecraft symlinks attrset
+# Server .zip archive, runnable launcher, and offline sandboxed boot smoke test
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.functionally-optimized.server.zip
+NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#modpackConfigurations.matcha-delightful-optimized.server.run -- ./my-server
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.matcha-delightful-optimized.server.smokeTest
 
-# Diff two packs (or two manifest.json files)
+# Diff two packs (including license audit)
 NIXPKGS_ALLOW_UNFREE=1 ./scripts/diff-pack.sh .#functionally-optimized-client .#nat-client
 ```
 
@@ -113,10 +115,12 @@ You can also extend an already-evaluated pack with `.extendModules { modules = [
 - `name`, `pname`, `version`, `autoVersion`, `notes`, `icon`: pack metadata (`autoVersion` defaults to `true` for content-hashed `.mrpack` `versionId`s).
 - `minecraftVersion`, `loader`, `loaderPackage`, `loaderVersion`: target environment (`loaderPackage` and `loaderVersion` default to our `fabric-loader` / `neoforge` packages).
 - `mods`, `clientMods`, `serverMods`: attrsets of packages (identical derivations deduplicate across modules). Entries in `mods` are filtered automatically for `.client` and `.server` using each mod's `meta.purpose`. Set an entry to `lib.mkForce null` to drop it from a composed pack.
-- `resourcepacks`, `extraResourcePacks`, `shaderpacks`, `activeShaderpack`, `datapacks`: pack assets (`resourcepacks` + `extraResourcePacks` auto-populate `options.txt`'s `resourcePacks` list; `activeShaderpack` defaults `config/iris.properties`'s `shaderPack`).
+- `resourcepacks`, `extraResourcePacks`, `shaderpacks`, `activeShaderpack`, `datapacks`: pack assets (`resourcepacks` + `extraResourcePacks` auto-populate `options.txt`'s `resourcePacks` list; `activeShaderpack` defaults `config/iris.properties`'s `shaderPack`; `datapacks` are installed into both `.server/datapacks/` and client `datapacks/` with `global-datapacks` auto-injected so singleplayer worlds load them automatically).
 - `configManager.enable` / `configManager.package`: enabled by default on client; copies `managed = true` files into `config/modpack_defaults/`.
-- `verify.enable` / `verify.ignoreMissing`: enabled by default; checks mod dependencies, SemVer/Maven ranges, conflicts, side restrictions, and clean release versions at build time.
-- `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, and one of `settings` (auto-formatted as JSON, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
+- `globalDatapacks.enable` / `globalDatapacks.package`: enabled by default when `datapacks` is non-empty; injects our minimal MIT-licensed `packages/devel/global-datapacks` mod.
+- `verify.enable` / `verify.ignoreMissing`: enabled by default; checks mod dependencies, SemVer/Maven ranges, conflicts, side restrictions, and clean release versions at build time and emits `passthru.manifest` (with per-mod `license` and `free` flags).
+- `prism`: optional `minMemory`, `maxMemory`, `jvmArgs`, `wrapperCommand`, `enableGamemode`, `useDiscreteGpu` written to `.client.prism`'s `instance.cfg`.
+- `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, and one of `settings` (auto-formatted as JSON, `fabric-deps` for `fabric_loader_dependencies.json`, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
 - `servers`: list of `{ name, ip, resourcePack ? "prompt", hidden ? false, icon ? null, viaFabricPlus.forcedVersion ? null }`, compiled into `servers.dat` with `mk-servers-dat`.
 
 ## Adding or updating a mod

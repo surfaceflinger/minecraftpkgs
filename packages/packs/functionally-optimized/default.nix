@@ -70,24 +70,20 @@ in
   ];
 
   files = {
-    # Unmanaged: Fabric Loader reads this before Config Manager starts and requires "version" first.
+    # Unmanaged: Fabric Loader reads this before Config Manager starts.
     "config/fabric_loader_dependencies.json" = {
       managed = false;
-      text = ''
-        {
-          "version": 1,
-          "overrides": ${
-            builtins.toJSON {
-              minecraft."+recommends" = {
-                ${config.name} = ">=${config.version}";
-                minecraft = config.minecraftVersion;
-                fabricloader = ">=${config.loaderVersion}";
-              };
-              polytone.recommends = { };
-            }
-          }
-        }
-      '';
+      settings = {
+        version = 1;
+        overrides = {
+          minecraft."+recommends" = {
+            ${config.name} = ">=${config.version}";
+            minecraft = config.minecraftVersion;
+            fabricloader = ">=${config.loaderVersion}";
+          };
+          polytone.recommends = { };
+        };
+      };
     };
 
     "debug-profile.json".settings = {

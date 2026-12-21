@@ -32,21 +32,27 @@ def main() -> int:
     removed = sorted(set(om) - set(nm))
     updated = sorted(k for k in (set(om) & set(nm)) if om[k]["version"] != nm[k]["version"] or om[k]["sha256"] != nm[k]["sha256"])
 
+    def fmt_lic(info: dict) -> str:
+        return "" if info.get("free", True) else f" [unfree: {info.get('license', 'unfree')}]"
+
     print(f"{old['name']} ({old['version']}, {old['side']}) -> {new['name']} ({new['version']}, {new['side']})")
     if added:
         print(f"\nAdded ({len(added)}):")
         for k in added:
-            print(f"  + {k} {nm[k]['version']}")
+            print(f"  + {k} {nm[k]['version']}{fmt_lic(nm[k])}")
     if removed:
         print(f"\nRemoved ({len(removed)}):")
         for k in removed:
-            print(f"  - {k} {om[k]['version']}")
+            print(f"  - {k} {om[k]['version']}{fmt_lic(om[k])}")
     if updated:
         print(f"\nUpdated ({len(updated)}):")
         for k in updated:
-            print(f"  ~ {k}: {om[k]['version']} -> {nm[k]['version']}")
+            print(f"  ~ {k}: {om[k]['version']} -> {nm[k]['version']}{fmt_lic(nm[k])}")
     if not (added or removed or updated):
         print("\nNo mod changes.")
+    unfree = new.get("unfreeMods", [])
+    if unfree:
+        print(f"\nUnfree mods in target ({len(unfree)}): {', '.join(unfree)}")
     return 0
 
 

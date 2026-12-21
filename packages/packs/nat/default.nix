@@ -28,6 +28,19 @@
   # mru is only pulled in here as a dependency of client-only Sounds.
   serverMods.mru = lib.mkDefault null;
 
+  prism = {
+    minMemory = 8192;
+    maxMemory = 8192;
+    jvmArgs = [
+      "-Dlog4j2.formatMsgNoLookups=true"
+      "-XX:+UseZGC"
+      "-DPREFER_WAYLAND=true"
+    ];
+    wrapperCommand = "mangohud";
+    enableGamemode = true;
+    useDiscreteGpu = true;
+  };
+
   servers = [
     {
       name = "Hypixel 1.8.x";

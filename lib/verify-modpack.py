@@ -284,9 +284,17 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("--java-version", default="25")
     ap.add_argument("--ignore-missing", action="append", default=[])
+    ap.add_argument("--licenses", default="")
     ap.add_argument("--manifest-out", default="")
     ap.add_argument("--no-verify", action="store_true")
     args = ap.parse_args()
+
+    licenses: dict[str, tuple[str, bool]] = {}
+    if args.licenses and pathlib.Path(args.licenses).is_file():
+        for line in pathlib.Path(args.licenses).read_text().splitlines():
+            parts = line.split("\t")
+            if len(parts) == 3:
+                licenses[parts[0]] = (parts[1], parts[2] == "true")
 
     mods_dir = pathlib.Path(args.mods_dir)
     ignore_missing = set(args.ignore_missing)
@@ -318,14 +326,19 @@ def main() -> int:
                 scan_neoforge_jar(zf, jar.name, True, mods_found, provided)
         for m in mods_found[before:]:
             if m["top_level"]:
+                lic_name, lic_free = licenses.get(jar.name, ("unknown", True))
                 manifest_mods[m["id"]] = {
                     "name": m["name"],
                     "version": m["version"],
                     "file": jar.name,
                     "sha256": h,
+                    "license": lic_name,
+                    "free": lic_free,
                 }
 
     if args.manifest_out:
+        sorted_mods = dict(sorted(manifest_mods.items()))
+        unfree_mods = [mid for mid, info in sorted_mods.items() if not info["free"]]
         manifest = {
             "name": args.name,
             "version": args.version,
@@ -333,7 +346,9 @@ def main() -> int:
             "loader": args.loader,
             "loaderVersion": args.loader_version,
             "side": args.side,
-            "mods": dict(sorted(manifest_mods.items())),
+            "free": len(unfree_mods) == 0,
+            "unfreeMods": unfree_mods,
+            "mods": sorted_mods,
         }
         pathlib.Path(args.manifest_out).write_text(
             json.dumps(manifest, indent=2) + "\n"

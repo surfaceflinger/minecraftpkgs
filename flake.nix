@@ -65,11 +65,12 @@
             self:
             let
               devel = callDir self.callPackage ./packages/devel;
+              loaderPackages = callDir self.callPackage ./packages/loaders;
             in
             {
               inherit (inputs.gradle2nix.builders.${system}) buildGradlePackage;
               inherit (inputs) minecraftManifests;
-              inherit devel;
+              inherit devel loaderPackages;
               mojang = self.callPackage ./builders/mojang.nix { };
               caches = lib.genAttrs builderNames (
                 name: self.callPackage (./builders + "/${name}/caches.nix") { }
@@ -83,7 +84,7 @@
             // devel
           );
           develPackages = lib.filterAttrs (_: lib.isDerivation) scope.devel;
-          loaderPackages = callDir scope.callPackage ./packages/loaders;
+          inherit (scope) loaderPackages;
           mods = scope.callPackage ./lib/mkMod.nix { } ./packages/mods;
           resourcepacks =
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"

@@ -1,8 +1,11 @@
 {
   lib,
   pkgs,
+  global-datapacks,
+  jdk25,
   jq,
   mk-servers-dat,
+  mojang,
   python3,
   runCommand,
   unzip,
@@ -73,6 +76,8 @@ let
       fmt =
         if f.format != null then
           f.format
+        else if fileName == "fabric_loader_dependencies.json" then
+          "fabric-deps"
         else if lib.hasSuffix ".json" relPath || lib.hasSuffix ".json5" relPath then
           "json"
         else if lib.hasSuffix ".toml" relPath then
@@ -91,6 +96,14 @@ let
       f.source
     else if f.text != null then
       pkgs.writeText fileName f.text
+    else if fmt == "fabric-deps" then
+      # Fabric Loader's streaming parser requires `"version"` as the first JSON key.
+      pkgs.writeText fileName ''
+        {
+          "version": ${toString (f.settings.version or 1)},
+          "overrides": ${builtins.toJSON (f.settings.overrides or { })}
+        }
+      ''
     else if fmt == "json" then
       jsonFormat.generate fileName f.settings
     else if fmt == "toml" then
@@ -161,6 +174,7 @@ let
         type = lib.types.nullOr (
           lib.types.enum [
             "json"
+            "fabric-deps"
             "toml"
             "properties"
             "colon"
@@ -221,6 +235,19 @@ let
     '';
 
   rpEntry = pkg: "file/${pkg.pname}-${pkg.version}.zip";
+
+  licenseInfo =
+    pkg:
+    let
+      lic = pkg.meta.license or null;
+      list = if lic == null then [ ] else lib.toList lic;
+      names = map (l: l.spdxId or l.shortName or l.fullName or "unknown") list;
+      free = lib.all (l: l.free or true) list;
+    in
+    {
+      name = if names == [ ] then "unknown" else lib.concatStringsSep " & " names;
+      inherit free;
+    };
 
   baseModule =
     { config, ... }:
@@ -300,6 +327,16 @@ let
             default = loaderMods.configmanager or null;
           };
         };
+        globalDatapacks = {
+          enable = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+          };
+          package = lib.mkOption {
+            type = lib.types.nullOr lib.types.package;
+            default = global-datapacks;
+          };
+        };
         verify = {
           enable = lib.mkOption {
             type = lib.types.bool;
@@ -308,6 +345,32 @@ let
           ignoreMissing = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [ ];
+          };
+        };
+        prism = {
+          minMemory = lib.mkOption {
+            type = lib.types.nullOr lib.types.int;
+            default = null;
+          };
+          maxMemory = lib.mkOption {
+            type = lib.types.nullOr lib.types.int;
+            default = null;
+          };
+          jvmArgs = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+          };
+          wrapperCommand = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+          };
+          enableGamemode = lib.mkOption {
+            type = lib.types.nullOr lib.types.bool;
+            default = null;
+          };
+          useDiscreteGpu = lib.mkOption {
+            type = lib.types.nullOr lib.types.bool;
+            default = null;
           };
         };
         mods = lib.mkOption {
@@ -489,6 +552,13 @@ let
         );
       nonNull = lib.filterAttrs (_: v: v != null);
 
+      resourcepackList = builtins.attrValues (nonNull cfg.resourcepacks);
+      shaderpackList = builtins.attrValues (nonNull cfg.shaderpacks);
+      datapackList = builtins.attrValues (nonNull cfg.datapacks);
+
+      needGlobalDatapacks =
+        cfg.globalDatapacks.enable && datapackList != [ ] && cfg.globalDatapacks.package != null;
+
       clientModList = builtins.attrValues (
         nonNull (
           lib.filterAttrs (_: v: v != null && hasPurpose "client" v) cfg.mods
@@ -499,24 +569,25 @@ let
               else
                 throw "modpack '${cfg.name}': configManager.enable is true, but no configmanager package exists for ${cfg.minecraftVersion}/${cfg.loader}";
           }
+          // lib.optionalAttrs needGlobalDatapacks { global-datapacks = cfg.globalDatapacks.package; }
           // cfg.clientMods
         )
       );
 
       serverModList = builtins.attrValues (
-        nonNull (lib.filterAttrs (_: v: v != null && hasPurpose "server" v) cfg.mods // cfg.serverMods)
+        nonNull (
+          lib.filterAttrs (_: v: v != null && hasPurpose "server" v) cfg.mods
+          // lib.optionalAttrs needGlobalDatapacks { global-datapacks = cfg.globalDatapacks.package; }
+          // cfg.serverMods
+        )
       );
-
-      resourcepackList = builtins.attrValues (nonNull cfg.resourcepacks);
-      shaderpackList = builtins.attrValues (nonNull cfg.shaderpacks);
-      datapackList = builtins.attrValues (nonNull cfg.datapacks);
 
       enabledFiles = lib.filterAttrs (_: f: f.enable) cfg.files;
       clientFiles = lib.filterAttrs (_: f: f.side == "client" || f.side == "both") enabledFiles;
       serverFiles = lib.filterAttrs (_: f: f.side == "server" || f.side == "both") enabledFiles;
 
-      verifyCmd =
-        side: modsDir: manifestOut:
+      mkManifest =
+        side: modList:
         let
           ignoreArgs = lib.concatMapStringsSep " " (
             m: "--ignore-missing ${lib.escapeShellArg m}"
@@ -524,10 +595,31 @@ let
           loaderJarArg = lib.optionalString (cfg.loader == "fabric" && cfg.loaderPackage != null) ''
             --loader-jar "$(echo "${cfg.loaderPackage}/share/java"/fabric-loader-*.jar)" \
           '';
+          emitLicenses = lib.concatMapStringsSep "\n" (
+            pkg:
+            let
+              info = licenseInfo pkg;
+              freeStr = lib.boolToString info.free;
+            in
+            ''
+              if [ -d "${pkg}/share/java" ]; then
+                for f in "${pkg}/share/java"/*.jar; do
+                  [ -e "$f" ] || continue
+                  printf '%s\t%s\t%s\n' "$(basename "$f")" ${lib.escapeShellArg info.name} "${freeStr}" >> "$licenses"
+                done
+              else
+                printf '%s\t%s\t%s\n' "$(basename "${pkg}")" ${lib.escapeShellArg info.name} "${freeStr}" >> "$licenses"
+              fi
+            ''
+          ) modList;
         in
-        ''
+        runCommand "${cfg.pname}-${side}-manifest-${cfg.version}.json" { } ''
+          mods=$(mktemp -d)
+          licenses=$(mktemp)
+          ${installAssets "ln -s" "share/java" "*.jar" "$mods" modList}
+          ${emitLicenses}
           ${python3}/bin/python3 ${./verify-modpack.py} \
-            --mods-dir "${modsDir}" \
+            --mods-dir "$mods" \
             --loader ${lib.escapeShellArg cfg.loader} \
             --loader-version ${lib.escapeShellArg cfg.loaderVersion} \
             ${loaderJarArg} \
@@ -535,33 +627,49 @@ let
             --side ${side} \
             --name ${lib.escapeShellArg cfg.name} \
             --version ${lib.escapeShellArg cfg.version} \
+            --licenses "$licenses" \
             ${ignoreArgs} \
             ${lib.optionalString (!cfg.verify.enable) "--no-verify"} \
-            ${lib.optionalString (manifestOut != "") ''--manifest-out "${manifestOut}"''}
-        '';
-
-      mkManifest =
-        side: modList:
-        runCommand "${cfg.pname}-${side}-manifest-${cfg.version}.json" { } ''
-          mods=$(mktemp -d)
-          ${installAssets "ln -s" "share/java" "*.jar" "$mods" modList}
-          ${verifyCmd side "$mods" "$out"}
+            --manifest-out "$out"
         '';
 
       clientManifest = mkManifest "client" clientModList;
       serverManifest = mkManifest "server" serverModList;
 
-      instanceCfg = pkgs.writeText "instance.cfg" (
-        lib.concatStringsSep "\n" (
-          [
-            "InstanceType=OneSix"
-            "name=${cfg.name}"
-          ]
-          ++ lib.optional (cfg.icon != null) "iconKey=pack"
-          ++ lib.optional (cfg.notes != "") "notes=${builtins.replaceStrings [ "\n" ] [ "\\n" ] cfg.notes}"
+      prismLines =
+        let
+          p = cfg.prism;
+          hasMem = p.minMemory != null || p.maxMemory != null;
+          hasPerf = p.enableGamemode != null || p.useDiscreteGpu != null;
+        in
+        [
+          "InstanceType=OneSix"
+          "name=${cfg.name}"
+        ]
+        ++ lib.optional (cfg.icon != null) "iconKey=pack"
+        ++ lib.optional (cfg.notes != "") "notes=${builtins.replaceStrings [ "\n" ] [ "\\n" ] cfg.notes}"
+        ++ lib.optionals hasMem (
+          [ "OverrideMemory=true" ]
+          ++ lib.optional (p.minMemory != null) "MinMemAlloc=${toString p.minMemory}"
+          ++ lib.optional (p.maxMemory != null) "MaxMemAlloc=${toString p.maxMemory}"
         )
-        + "\n"
-      );
+        ++ lib.optionals (p.jvmArgs != [ ]) [
+          "OverrideJavaArgs=true"
+          ''JvmArgs="${lib.concatStringsSep " " p.jvmArgs}"''
+        ]
+        ++ lib.optionals (p.wrapperCommand != null) [
+          "OverrideCommands=true"
+          "WrapperCommand=${p.wrapperCommand}"
+        ]
+        ++ lib.optionals hasPerf (
+          [ "OverridePerformance=true" ]
+          ++ lib.optional (
+            p.enableGamemode != null
+          ) "EnableFeralGamemode=${lib.boolToString p.enableGamemode}"
+          ++ lib.optional (p.useDiscreteGpu != null) "UseDiscreteGpu=${lib.boolToString p.useDiscreteGpu}"
+        );
+
+      instanceCfg = pkgs.writeText "instance.cfg" (lib.concatStringsSep "\n" prismLines + "\n");
 
       mmcPack = jsonFormat.generate "mmc-pack.json" {
         formatVersion = 1;
@@ -608,6 +716,10 @@ let
             mkdir -p "${dest}/shaderpacks"
             ${installAssets "cp" "share/minecraft/shaderpacks" "*.zip" "${dest}/shaderpacks" shaderpackList}
           ''}
+          ${lib.optionalString (datapackList != [ ]) ''
+            mkdir -p "${dest}/datapacks"
+            ${installAssets "cp" "share/minecraft/datapacks" "*.zip" "${dest}/datapacks" datapackList}
+          ''}
         ''
         + lib.concatStringsSep "\n" (
           lib.mapAttrsToList (
@@ -650,7 +762,6 @@ let
             };
           }
           ''
-            # Force build-time verification before packing.
             test -s ${clientManifest}
             work=$(mktemp -d)
             ${lib.optionalString (cfg.icon != null) ''
@@ -700,8 +811,61 @@ let
       serverSymlinks = {
         mods = "${serverDir}/mods";
       }
-      // lib.optionalAttrs (datapackList != [ ]) { "world/datapacks" = "${serverDir}/datapacks"; }
+      // lib.optionalAttrs (datapackList != [ ]) { datapacks = "${serverDir}/datapacks"; }
       // renderedServerFiles;
+
+      canRunFabricServer =
+        cfg.loader == "fabric" && cfg.loaderPackage != null && cfg.loaderPackage ? runtimeLibs;
+
+      mcServerUnpacked =
+        runCommand "minecraft-server-unpacked-${cfg.minecraftVersion}" { nativeBuildInputs = [ unzip ]; }
+          ''
+            work=$(mktemp -d)
+            unzip -q ${(mojang.getVersion cfg.minecraftVersion).serverJar} -d "$work"
+            mkdir -p "$out/libs"
+            cp "$work/META-INF/versions/${cfg.minecraftVersion}/server-${cfg.minecraftVersion}.jar" "$out/server.jar"
+            find "$work/META-INF/libraries" -name '*.jar' -exec cp {} "$out/libs/" \;
+          '';
+
+      serverRun = pkgs.writeShellApplication {
+        name = "run-${cfg.pname}-server";
+        text = ''
+          dir="''${1:-./server-data}"
+          if [ $# -gt 0 ]; then shift; fi
+          mkdir -p "$dir"
+          cd "$dir"
+          ln -sfn "${serverDir}/mods" mods
+          if [ -d "${serverDir}/datapacks" ]; then
+            ln -sfn "${serverDir}/datapacks" datapacks
+          fi
+          if [ -d "${serverDir}/config" ]; then
+            (cd "${serverDir}" && find config -type f) | while IFS= read -r rel; do
+              mkdir -p "$(dirname "$rel")"
+              ln -sfn "${serverDir}/$rel" "$rel"
+            done
+          fi
+          # shellcheck disable=SC2086
+          exec ${jdk25}/bin/java ''${JAVA_OPTS:-} \
+            -Dfabric.gameJarPath="${mcServerUnpacked}/server.jar" \
+            -cp "${cfg.loaderPackage}/share/java/*:${cfg.loaderPackage.runtimeLibs}/*:${mcServerUnpacked}/libs/*:${mcServerUnpacked}/server.jar" \
+            net.fabricmc.loader.impl.launch.knot.KnotServer --nogui "$@"
+        '';
+      };
+
+      serverSmokeTest =
+        let
+          dpFlags = lib.concatMapStringsSep " " (
+            dp: "--expect-datapack ${lib.escapeShellArg "${dp.pname}-${dp.version}.zip"}"
+          ) datapackList;
+        in
+        runCommand "${cfg.pname}-smoke-test-${cfg.version}" { } ''
+          mkdir -p "$out"
+          ${python3}/bin/python3 ${./smoke-test.py} \
+            --runner ${lib.getExe serverRun} \
+            --workdir "$(mktemp -d)" \
+            --log-out "$out/smoke.log" \
+            ${dpFlags}
+        '';
 
       serverDir =
         runCommand "${cfg.pname}-server-${cfg.version}"
@@ -714,6 +878,10 @@ let
               loader = cfg.loaderPackage;
               manifest = serverManifest;
               symlinks = serverSymlinks;
+            }
+            // lib.optionalAttrs canRunFabricServer {
+              run = serverRun;
+              smokeTest = serverSmokeTest;
             };
           }
           ''
