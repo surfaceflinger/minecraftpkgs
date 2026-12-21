@@ -1,0 +1,202 @@
+diff --git i/build-logic/src/main/kotlin/imb11.mod.gradle.kts w/build-logic/src/main/kotlin/imb11.mod.gradle.kts
+index 1dc7b51..fa6dcf8 100644
+--- i/build-logic/src/main/kotlin/imb11.mod.gradle.kts
++++ w/build-logic/src/main/kotlin/imb11.mod.gradle.kts
+@@ -158,7 +158,7 @@ repositories {
+             includeGroupAndSubgroups("fuzs")
+         }
+     }
+-    maven("https://maven.ladysnake.org/releases")
++    maven("https://maven.ladysnake.org/releases") { content { includeGroupAndSubgroups("org.ladysnake") } }
+     maven {
+         name = "Fabricators of Create (Snapshots)"
+         url = uri("https://mvn.devos.one/snapshots")
+diff --git i/build-logic/src/main/kotlin/imb11.root.gradle.kts w/build-logic/src/main/kotlin/imb11.root.gradle.kts
+index 3fcf773..c2c3bd0 100644
+--- i/build-logic/src/main/kotlin/imb11.root.gradle.kts
++++ w/build-logic/src/main/kotlin/imb11.root.gradle.kts
+@@ -88,13 +88,6 @@ tasks.register("publishAllMods") {
+     dependsOn(modProjects.map { "${it.path}:publishMods" })
+ }
+ 
+-listOf(":sounds", ":fog", ":snow").forEach { mod ->
+-    project(mod).pluginManager.withPlugin("imb11.publish-mod") {
+-        project(mod).tasks.withType<PublishModTask>().configureEach {
+-            mustRunAfter(":mru:publishMods")
+-        }
+-    }
+-}
+ 
+ tasks.register("prepareSourcesFabric") {
+     group = "ide"
+diff --git i/gradle/minecraft/26.3.versions.toml w/gradle/minecraft/26.3.versions.toml
+index 766c777..a14a3c9 100644
+--- i/gradle/minecraft/26.3.versions.toml
++++ w/gradle/minecraft/26.3.versions.toml
+@@ -6,7 +6,7 @@ accessories-neoforge = "1.3.7-beta+1.21.8"
+ cca = "8.0.0"
+ cloth = "26.1.154"
+ curios-neoforge = "17.0.0-beta.2+26.3"
+-fabric-api = "0.160.4+26.3"
++fabric-api = "0.166.2+26.3"
+ fabric-loader = "0.19.5"
+ forge-config-api-port-fabric = "26.2.1"
+ forgified-fabric-api = "0.154.0+3.2.6+26.1.2"
+diff --git i/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java w/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
+index 8f83814..5f3921f 100644
+--- i/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
++++ w/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
+@@ -25,10 +25,10 @@ public class ClientUtil {
+ 	public static float getOverworldTime() {
+ 		var level = Minecraft.getInstance().level;
+ 		//? if >26.2 {
+-		/*return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
+-		 *///?} else if >26 {
+-		return level.clockManager().getTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD));
+-		//?} else
++		return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
++		 //?} else if >26 {
++		/*return level.clockManager().getTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD));
++		*///?} else
+ 		//return level.getDayTime();
+ 	}
+ }
+diff --git i/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java w/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
+index 3b95f2a..19d7616 100644
+--- i/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
++++ w/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
+@@ -18,12 +18,12 @@ public class CuriosCompat {
+                     //.resolve()
+                     .get().getEquippedCurios();
+             //~ if >26.2 'getSlots'->'size'
+-            for (int i = 0; i < allEquipped.getSlots(); i++) {
++            for (int i = 0; i < allEquipped.size(); i++) {
+                 //? if >26.2 {
+-                /*isImportantItemOrContainer.accept(allEquipped.getResource(i).toStack());
+-                *///?} else {
+-                isImportantItemOrContainer.accept(allEquipped.getStackInSlot(i));
+-                //?}
++                isImportantItemOrContainer.accept(allEquipped.getResource(i).toStack());
++                //?} else {
++                /*isImportantItemOrContainer.accept(allEquipped.getStackInSlot(i));
++                *///?}
+             }
+         }
+         //?}
+diff --git i/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java w/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
+index 3374694..b684b49 100644
+--- i/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
++++ w/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
+@@ -3,31 +3,31 @@ package cc.cassian.mru.fabric;
+ import net.minecraft.world.level.ItemLike;
+ import net.minecraft.world.level.block.Block;
+ //? if >26.2 {
+-/*import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
++import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+ import net.minecraft.core.component.DataComponents;
+ import net.minecraft.world.item.component.Compostable;
+ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+ import java.util.Collections;
+-*///?}
++//?}
+ 
+ public class VersionedUtil {
+ 	public static void registerCompostable(ItemLike itemLike, float f) {
+ 		//? if >26.2 {
+-		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
++		DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+ 			modifyContext.modify(Collections.singleton(itemLike.asItem()), (builder, item) -> {
+ 				builder.set(DataComponents.COMPOSTABLE, new Compostable(new ResolvableInt.Constant((int) (f*100))));
+ 			});
+ 		});
+-		*///?} else {
+-		//~ if >26 'CompostingChanceRegistry'->'CompostableRegistry'
++		//?} else {
++		/*//~ if >26 'CompostingChanceRegistry'->'CompostableRegistry'
+ 		net.fabricmc.fabric.api.registry.CompostableRegistry.INSTANCE.add(itemLike, f);
+-		//?}
++		*///?}
+ 	}
+ 
+ 	//? fabric || <26.3 {
+ 	public static void registerStrippable(Block input, Block output) {
+ 		//~ if >26.2 'registry.StrippableBlockRegistry.register'->'item.v1.BlockTransformerHelper.registerStripping'
+-		net.fabricmc.fabric.api.registry.StrippableBlockRegistry.register(input, output);
++		net.fabricmc.fabric.api.item.v1.BlockTransformerHelper.registerStripping(input, output);
+ 	}
+ 	//?}
+ 
+diff --git i/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java w/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
+index dc94d2a..dd07558 100644
+--- i/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
++++ w/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
+@@ -175,17 +175,17 @@ public class ItemContainerUtils {
+ 			BundleContents bundleContents = components.get(DataComponents.BUNDLE_CONTENTS);
+ 			if (bundleContents != null) {
+ 				//~ if >26.2 'itemCopyStream'->'itemCopies'
+-				return bundleContents.itemCopyStream();
++				return bundleContents.itemCopies();
+ 			}
+ 		}
+ 		else if (components.has(DataComponents.CONTAINER)) {
+ 			ItemContainerContents containerContents = components.get(DataComponents.CONTAINER);
+ 			if (containerContents != null) {
+ 				//? >26.2 {
+-				/*return containerContents.itemCopies();
+-				*///?} else if >26 {
+-				return containerContents.allItemsCopyStream();
+-				 //?} else {
++				return containerContents.itemCopies();
++				//?} else if >26 {
++				/*return containerContents.allItemsCopyStream();
++				 *///?} else {
+ 				/*return containerContents.stream();
+ 				*///?}
+ 			}
+diff --git i/settings.gradle.kts w/settings.gradle.kts
+index d212a50..82433d1 100644
+--- i/settings.gradle.kts
++++ w/settings.gradle.kts
+@@ -18,12 +18,7 @@ plugins {
+ rootProject.name = "JavaEditionMods"
+ 
+ val modTargets = mapOf(
+-    "fog" to listOf("26.2", "26.3"),
+-    "mru" to listOf("26.2", "26.3"),
+-    "sounds" to listOf("26.3"),
+-    "shields" to listOf("26.2", "26.3"),
+-    "glass" to listOf("26.2"),
+-    "snow" to listOf("26.2", "26.3")
++    "mru" to listOf("26.3")
+ )
+ 
+ dependencyResolutionManagement {
+@@ -41,13 +36,13 @@ stonecutter {
+         modTargets.forEach { (mod, targets) ->
+             branch(mod) {
+                 targets.forEach { minecraft ->
+-                    listOf("fabric", "neoforge").forEach { loader ->
++                    listOf("fabric").forEach { loader ->
+                         version("$minecraft-$loader", minecraft.split('.').take(2).joinToString("."))
+                             .buildscript("build.$loader.gradle.kts")
+                     }
+                 }
+             }
+         }
+-        vcsVersion.set("26.2-fabric")
++        vcsVersion.set("26.3-fabric")
+     }
+ }
+diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
+index bd1c2f1..e37c251 100644
+--- i/stonecutter.gradle.kts
++++ w/stonecutter.gradle.kts
+@@ -3,7 +3,7 @@ plugins {
+     id("imb11.root")
+ }
+ 
+-stonecutter active "26.2-fabric"
++stonecutter active "26.3-fabric"
+ 
+ stonecutter parameters {
+     constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge")

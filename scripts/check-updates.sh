@@ -17,6 +17,7 @@ SLUGS = {
     "matchologics": "matchologics-matcha-flavoured-x-ecologics-compat",
     "more-matchas-delight": "more-matchas-delight-matcha-flavoured-x-more-delight-compat",
     "naturalist-matcha": "natural-matcha-matcha-flavoured-compat-x-naturalist",
+    "sounds": "sound",
 }
 
 GITHUB_ONLY = {

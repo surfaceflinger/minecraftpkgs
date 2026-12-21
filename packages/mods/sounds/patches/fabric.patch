@@ -1,0 +1,747 @@
+diff --git i/build-logic/src/main/kotlin/imb11.mod.gradle.kts w/build-logic/src/main/kotlin/imb11.mod.gradle.kts
+index 1dc7b51..fa6dcf8 100644
+--- i/build-logic/src/main/kotlin/imb11.mod.gradle.kts
++++ w/build-logic/src/main/kotlin/imb11.mod.gradle.kts
+@@ -158,7 +158,7 @@ repositories {
+             includeGroupAndSubgroups("fuzs")
+         }
+     }
+-    maven("https://maven.ladysnake.org/releases")
++    maven("https://maven.ladysnake.org/releases") { content { includeGroupAndSubgroups("org.ladysnake") } }
+     maven {
+         name = "Fabricators of Create (Snapshots)"
+         url = uri("https://mvn.devos.one/snapshots")
+diff --git i/build-logic/src/main/kotlin/imb11.root.gradle.kts w/build-logic/src/main/kotlin/imb11.root.gradle.kts
+index 3fcf773..c2c3bd0 100644
+--- i/build-logic/src/main/kotlin/imb11.root.gradle.kts
++++ w/build-logic/src/main/kotlin/imb11.root.gradle.kts
+@@ -88,13 +88,6 @@ tasks.register("publishAllMods") {
+     dependsOn(modProjects.map { "${it.path}:publishMods" })
+ }
+ 
+-listOf(":sounds", ":fog", ":snow").forEach { mod ->
+-    project(mod).pluginManager.withPlugin("imb11.publish-mod") {
+-        project(mod).tasks.withType<PublishModTask>().configureEach {
+-            mustRunAfter(":mru:publishMods")
+-        }
+-    }
+-}
+ 
+ tasks.register("prepareSourcesFabric") {
+     group = "ide"
+diff --git i/gradle/minecraft/26.3.versions.toml w/gradle/minecraft/26.3.versions.toml
+index 766c777..a14a3c9 100644
+--- i/gradle/minecraft/26.3.versions.toml
++++ w/gradle/minecraft/26.3.versions.toml
+@@ -6,7 +6,7 @@ accessories-neoforge = "1.3.7-beta+1.21.8"
+ cca = "8.0.0"
+ cloth = "26.1.154"
+ curios-neoforge = "17.0.0-beta.2+26.3"
+-fabric-api = "0.160.4+26.3"
++fabric-api = "0.166.2+26.3"
+ fabric-loader = "0.19.5"
+ forge-config-api-port-fabric = "26.2.1"
+ forgified-fabric-api = "0.154.0+3.2.6+26.1.2"
+diff --git i/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java w/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
+index 8f83814..5f3921f 100644
+--- i/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
++++ w/mru/src/main/java/cc/cassian/mru/client/util/ClientUtil.java
+@@ -25,10 +25,10 @@ public class ClientUtil {
+ 	public static float getOverworldTime() {
+ 		var level = Minecraft.getInstance().level;
+ 		//? if >26.2 {
+-		/*return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
+-		 *///?} else if >26 {
+-		return level.clockManager().getTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD));
+-		//?} else
++		return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
++		 //?} else if >26 {
++		/*return level.clockManager().getTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD));
++		*///?} else
+ 		//return level.getDayTime();
+ 	}
+ }
+diff --git i/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java w/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
+index 3b95f2a..19d7616 100644
+--- i/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
++++ w/mru/src/main/java/cc/cassian/mru/compat/CuriosCompat.java
+@@ -18,12 +18,12 @@ public class CuriosCompat {
+                     //.resolve()
+                     .get().getEquippedCurios();
+             //~ if >26.2 'getSlots'->'size'
+-            for (int i = 0; i < allEquipped.getSlots(); i++) {
++            for (int i = 0; i < allEquipped.size(); i++) {
+                 //? if >26.2 {
+-                /*isImportantItemOrContainer.accept(allEquipped.getResource(i).toStack());
+-                *///?} else {
+-                isImportantItemOrContainer.accept(allEquipped.getStackInSlot(i));
+-                //?}
++                isImportantItemOrContainer.accept(allEquipped.getResource(i).toStack());
++                //?} else {
++                /*isImportantItemOrContainer.accept(allEquipped.getStackInSlot(i));
++                *///?}
+             }
+         }
+         //?}
+diff --git i/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java w/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
+index 3374694..b684b49 100644
+--- i/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
++++ w/mru/src/main/java/cc/cassian/mru/fabric/VersionedUtil.java
+@@ -3,31 +3,31 @@ package cc.cassian.mru.fabric;
+ import net.minecraft.world.level.ItemLike;
+ import net.minecraft.world.level.block.Block;
+ //? if >26.2 {
+-/*import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
++import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+ import net.minecraft.core.component.DataComponents;
+ import net.minecraft.world.item.component.Compostable;
+ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+ import java.util.Collections;
+-*///?}
++//?}
+ 
+ public class VersionedUtil {
+ 	public static void registerCompostable(ItemLike itemLike, float f) {
+ 		//? if >26.2 {
+-		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
++		DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+ 			modifyContext.modify(Collections.singleton(itemLike.asItem()), (builder, item) -> {
+ 				builder.set(DataComponents.COMPOSTABLE, new Compostable(new ResolvableInt.Constant((int) (f*100))));
+ 			});
+ 		});
+-		*///?} else {
+-		//~ if >26 'CompostingChanceRegistry'->'CompostableRegistry'
++		//?} else {
++		/*//~ if >26 'CompostingChanceRegistry'->'CompostableRegistry'
+ 		net.fabricmc.fabric.api.registry.CompostableRegistry.INSTANCE.add(itemLike, f);
+-		//?}
++		*///?}
+ 	}
+ 
+ 	//? fabric || <26.3 {
+ 	public static void registerStrippable(Block input, Block output) {
+ 		//~ if >26.2 'registry.StrippableBlockRegistry.register'->'item.v1.BlockTransformerHelper.registerStripping'
+-		net.fabricmc.fabric.api.registry.StrippableBlockRegistry.register(input, output);
++		net.fabricmc.fabric.api.item.v1.BlockTransformerHelper.registerStripping(input, output);
+ 	}
+ 	//?}
+ 
+diff --git i/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java w/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
+index dc94d2a..dd07558 100644
+--- i/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
++++ w/mru/src/main/java/cc/cassian/mru/util/ItemContainerUtils.java
+@@ -175,17 +175,17 @@ public class ItemContainerUtils {
+ 			BundleContents bundleContents = components.get(DataComponents.BUNDLE_CONTENTS);
+ 			if (bundleContents != null) {
+ 				//~ if >26.2 'itemCopyStream'->'itemCopies'
+-				return bundleContents.itemCopyStream();
++				return bundleContents.itemCopies();
+ 			}
+ 		}
+ 		else if (components.has(DataComponents.CONTAINER)) {
+ 			ItemContainerContents containerContents = components.get(DataComponents.CONTAINER);
+ 			if (containerContents != null) {
+ 				//? >26.2 {
+-				/*return containerContents.itemCopies();
+-				*///?} else if >26 {
+-				return containerContents.allItemsCopyStream();
+-				 //?} else {
++				return containerContents.itemCopies();
++				//?} else if >26 {
++				/*return containerContents.allItemsCopyStream();
++				 *///?} else {
+ 				/*return containerContents.stream();
+ 				*///?}
+ 			}
+diff --git i/settings.gradle.kts w/settings.gradle.kts
+index d212a50..7c49e63 100644
+--- i/settings.gradle.kts
++++ w/settings.gradle.kts
+@@ -18,12 +18,8 @@ plugins {
+ rootProject.name = "JavaEditionMods"
+ 
+ val modTargets = mapOf(
+-    "fog" to listOf("26.2", "26.3"),
+-    "mru" to listOf("26.2", "26.3"),
+-    "sounds" to listOf("26.3"),
+-    "shields" to listOf("26.2", "26.3"),
+-    "glass" to listOf("26.2"),
+-    "snow" to listOf("26.2", "26.3")
++    "mru" to listOf("26.3"),
++    "sounds" to listOf("26.3")
+ )
+ 
+ dependencyResolutionManagement {
+@@ -41,13 +37,13 @@ stonecutter {
+         modTargets.forEach { (mod, targets) ->
+             branch(mod) {
+                 targets.forEach { minecraft ->
+-                    listOf("fabric", "neoforge").forEach { loader ->
++                    listOf("fabric").forEach { loader ->
+                         version("$minecraft-$loader", minecraft.split('.').take(2).joinToString("."))
+                             .buildscript("build.$loader.gradle.kts")
+                     }
+                 }
+             }
+         }
+-        vcsVersion.set("26.2-fabric")
++        vcsVersion.set("26.3-fabric")
+     }
+ }
+diff --git i/sounds/src/main/java/dev/imb11/sounds/api/config/ConfiguredSound.java w/sounds/src/main/java/dev/imb11/sounds/api/config/ConfiguredSound.java
+index f46b3d7..c03c64c 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/api/config/ConfiguredSound.java
++++ w/sounds/src/main/java/dev/imb11/sounds/api/config/ConfiguredSound.java
+@@ -174,14 +174,14 @@ public class ConfiguredSound {
+                     Minecraft client = Minecraft.getInstance();
+ 
+                     //? if <26.3 {
+-                    var toastManager = client.getToastManager();
++                    /*var toastManager = client.getToastManager();
+ 
+                     toastManager.addToast(SystemToast.multiline(client,
+-                    //?} else {
+-                    /*var toastManager = client.gui.toastManager();
++                    *///?} else {
++                    var toastManager = client.gui.toastManager();
+ 
+                     toastManager.addToast(new SystemToast(
+-                    *///?}
++                    //?}
+                             SystemToast.SystemToastId.WORLD_ACCESS_FAILURE,
+                             Component.translatable("sounds.config.play.error.title"),
+                             Component.translatable("sounds.config.play.error.description", this.getId())));
+@@ -199,14 +199,14 @@ public class ConfiguredSound {
+                 Minecraft client = Minecraft.getInstance();
+ 
+                 //? if <26.3 {
+-                var toastManager = client.getToastManager();
++                /*var toastManager = client.getToastManager();
+ 
+                 toastManager.addToast(SystemToast.multiline(client,
+-                //?} else {
+-                /*var toastManager = client.gui.toastManager();
++                *///?} else {
++                var toastManager = client.gui.toastManager();
+ 
+                 toastManager.addToast(new SystemToast(
+-                *///?}
++                //?}
+                         SystemToast.SystemToastId.WORLD_ACCESS_FAILURE,
+                         Component.translatable("sounds.config.preview.error.title"),
+                         Component.translatable("sounds.config.preview.error.description")));
+diff --git i/sounds/src/main/java/dev/imb11/sounds/config/WorldSoundsConfig.java w/sounds/src/main/java/dev/imb11/sounds/config/WorldSoundsConfig.java
+index 4a2c891..591bb7a 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/config/WorldSoundsConfig.java
++++ w/sounds/src/main/java/dev/imb11/sounds/config/WorldSoundsConfig.java
+@@ -1,9 +1,9 @@
+ package dev.imb11.sounds.config;
+ 
+ //? if >=26.3 {
+-/*import com.mojang.blaze3d.Blaze3D;
++import com.mojang.blaze3d.Blaze3D;
+ import java.net.URI;
+-*///?}
++//?}
+ import dev.imb11.mru.yacl.EntryType;
+ import dev.imb11.sounds.api.config.ConfiguredSound;
+ import dev.imb11.sounds.api.config.DynamicConfiguredSound;
+@@ -99,10 +99,10 @@ public class WorldSoundsConfig extends ConfigGroup<WorldSoundsConfig> implements
+                         .name(Component.literal("Open Wiki"))
+                         .description(OptionDescription.EMPTY)
+                         //? if <26.3 {
+-                        .action((screen, option) -> Util.getPlatform().openUri("https://github.com/IMB11-Mods/JavaEditionMods/wiki"))
+-                        //?} else {
+-                        /*.action((screen, option) -> Blaze3D.openUri(URI.create("https://github.com/IMB11-Mods/JavaEditionMods/wiki")))
+-                        *///?}
++                        /*.action((screen, option) -> Util.getPlatform().openUri("https://github.com/IMB11-Mods/JavaEditionMods/wiki"))
++                        *///?} else {
++                        .action((screen, option) -> Blaze3D.openUri(URI.create("https://github.com/IMB11-Mods/JavaEditionMods/wiki")))
++                        //?}
+                         .build())
+                 .option(LabelOption.create(Component.empty()))
+                 .option(ListOption.<String>createBuilder()
+diff --git i/sounds/src/main/java/dev/imb11/sounds/gui/SoundsConfigScreen.java w/sounds/src/main/java/dev/imb11/sounds/gui/SoundsConfigScreen.java
+index 836645b..1bf108b 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/gui/SoundsConfigScreen.java
++++ w/sounds/src/main/java/dev/imb11/sounds/gui/SoundsConfigScreen.java
+@@ -1,9 +1,9 @@
+ package dev.imb11.sounds.gui;
+ 
+ //? if >=26.3 {
+-/*import com.mojang.blaze3d.Blaze3D;
++import com.mojang.blaze3d.Blaze3D;
+ import java.net.URI;
+-*///?}
++//?}
+ import dev.imb11.mru.RenderUtils;
+ import dev.imb11.sounds.SoundsClient;
+ import dev.imb11.sounds.config.*;
+@@ -32,10 +32,10 @@ public class SoundsConfigScreen extends Screen {
+     public void onClose() {
+         assert this.minecraft != null;
+         //? if <26.3 {
+-        this.minecraft.setScreen(this.parent);
+-        //?} else {
+-        /*this.minecraft.gui.setScreen(this.parent);
+-        *///?}
++        /*this.minecraft.setScreen(this.parent);
++        *///?} else {
++        this.minecraft.gui.setScreen(this.parent);
++        //?}
+     }
+ 
+     public float timeSinceLastSupporter = -1;
+@@ -106,10 +106,10 @@ public class SoundsConfigScreen extends Screen {
+                 gridX + 0 * cellWidth, gridY + 0 * cellHeight, 2 * cellWidth - 6, 2 * cellHeight - 6, // -6 for padding of 3 on each side
+                 worldSoundsConfig.getName(), worldSoundsConfig.getIcon(), btn -> {
+             //? if <26.3 {
+-            this.minecraft.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
+-            *///?}
++            /*this.minecraft.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
++            *///?} else {
++            this.minecraft.gui.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
++            //?}
+         });
+         addRenderableWidget(worldSoundsButton);
+ 
+@@ -118,10 +118,10 @@ public class SoundsConfigScreen extends Screen {
+                 gridX + 2 * cellWidth, gridY + 0 * cellHeight, 2 * cellWidth - 6, cellHeight - 6,
+                 chatSoundsConfig.getName(), chatSoundsConfig.getIcon(), btn -> {
+             //? if <26.3 {
+-            this.minecraft.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
+-            *///?}
++            /*this.minecraft.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
++            *///?} else {
++            this.minecraft.gui.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
++            //?}
+         });
+         addRenderableWidget(chatSoundsButton);
+ 
+@@ -130,10 +130,10 @@ public class SoundsConfigScreen extends Screen {
+                 gridX + 2 * cellWidth, gridY + 1 * cellHeight, cellWidth - 6, cellHeight - 6,
+                 eventSoundsConfig.getName(), eventSoundsConfig.getIcon(), btn -> {
+             //? if <26.3 {
+-            this.minecraft.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
+-            *///?}
++            /*this.minecraft.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
++            *///?} else {
++            this.minecraft.gui.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
++            //?}
+         });
+         addRenderableWidget(eventSoundsButton);
+ 
+@@ -142,10 +142,10 @@ public class SoundsConfigScreen extends Screen {
+                 gridX + 3 * cellWidth, gridY + 1 * cellHeight, cellWidth - 6, 2 * cellHeight - 6,
+                 modConfig.getName(), modConfig.getIcon(), btn -> {
+             //? if <26.3 {
+-            this.minecraft.setScreen(modConfig.getYACL().generateScreen(this));
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(modConfig.getYACL().generateScreen(this));
+-            *///?}
++            /*this.minecraft.setScreen(modConfig.getYACL().generateScreen(this));
++            *///?} else {
++            this.minecraft.gui.setScreen(modConfig.getYACL().generateScreen(this));
++            //?}
+         });
+         addRenderableWidget(modConfigButton);
+ 
+@@ -154,30 +154,30 @@ public class SoundsConfigScreen extends Screen {
+                 gridX + 0 * cellWidth, gridY + 2 * cellHeight, 3 * cellWidth - 6, cellHeight - 6,
+                 uiSoundsConfig.getName(), uiSoundsConfig.getIcon(), btn -> {
+             //? if <26.3 {
+-            this.minecraft.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
+-            *///?}
++            /*this.minecraft.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
++            *///?} else {
++            this.minecraft.gui.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
++            //?}
+         });
+         addRenderableWidget(uiSoundsButton);
+ 
+         int discordAndKoFiButtonsWidth = 80 + 80 + 33; // button widths + left margin of Ko-Fi button + right margin of Discord button
+         int doneButtonWidth = this.width - discordAndKoFiButtonsWidth;
+         //? if <26.3 {
+-        Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.setScreen(this.parent), Supplier::get);
+-        //?} else {
+-        /*Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.gui.setScreen(this.parent), Supplier::get);
+-        *///?}
++        /*Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.setScreen(this.parent), Supplier::get);
++        *///?} else {
++        Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.gui.setScreen(this.parent), Supplier::get);
++        //?}
+         //? if <26.3 {
+-        Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://ko-fi.com/imb11"), Supplier::get);
+-        //?} else {
+-        /*Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://ko-fi.com/imb11")), Supplier::get);
+-        *///?}
++        /*Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://ko-fi.com/imb11"), Supplier::get);
++        *///?} else {
++        Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://ko-fi.com/imb11")), Supplier::get);
++        //?}
+         //? if <26.3 {
+-        Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://discord.imb11.dev/"), Supplier::get);
+-        //?} else {
+-        /*Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://discord.imb11.dev/")), Supplier::get);
+-        *///?}
++        /*Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://discord.imb11.dev/"), Supplier::get);
++        *///?} else {
++        Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://discord.imb11.dev/")), Supplier::get);
++        //?}
+         this.addRenderableWidget(buttonWidget);
+         this.addRenderableWidget(koFiButton);
+         this.addRenderableWidget(discordButton);
+diff --git i/sounds/src/main/java/dev/imb11/sounds/loaders/fabric/datagen/DynamicTagPairs.java w/sounds/src/main/java/dev/imb11/sounds/loaders/fabric/datagen/DynamicTagPairs.java
+index c9e2cf2..1626ade 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/loaders/fabric/datagen/DynamicTagPairs.java
++++ w/sounds/src/main/java/dev/imb11/sounds/loaders/fabric/datagen/DynamicTagPairs.java
+@@ -236,7 +236,7 @@ public class DynamicTagPairs extends TagPairProvider {
+         provider.accept("lapis_block", TagPair.Builder.create()
+                 .addKey(Blocks.LAPIS_BLOCK)
+                 //? if <26.3 {
+-                .addKey(Blocks.BLACK_GLAZED_TERRACOTTA)
++                /*.addKey(Blocks.BLACK_GLAZED_TERRACOTTA)
+                 .addKey(Blocks.BLUE_GLAZED_TERRACOTTA)
+                 .addKey(Blocks.BROWN_GLAZED_TERRACOTTA)
+                 .addKey(Blocks.CYAN_GLAZED_TERRACOTTA)
+@@ -252,9 +252,9 @@ public class DynamicTagPairs extends TagPairProvider {
+                 .addKey(Blocks.RED_GLAZED_TERRACOTTA)
+                 .addKey(Blocks.WHITE_GLAZED_TERRACOTTA)
+                 .addKey(Blocks.YELLOW_GLAZED_TERRACOTTA)
+-                //?} else {
+-                /*.addMultipleKeys(Blocks.GLAZED_TERRACOTTA.asList())
+-                *///?}
++                *///?} else {
++                .addMultipleKeys(Blocks.GLAZED_TERRACOTTA.asList())
++                //?}
+                 .group(1.0F, 1.2F, SoundEvents.BONE_BLOCK_BREAK, SoundEvents.BONE_BLOCK_STEP, SoundEvents.BONE_BLOCK_PLACE, SoundEvents.BONE_BLOCK_HIT, SoundEvents.BONE_BLOCK_FALL));
+ 
+         provider.accept("loom", TagPair.Builder.create()
+@@ -426,7 +426,7 @@ public class DynamicTagPairs extends TagPairProvider {
+ 
+         provider.accept("terracotta", TagPair.Builder.create()
+                 //? if <26.3 {
+-                .addKey(Blocks.WHITE_TERRACOTTA)
++                /*.addKey(Blocks.WHITE_TERRACOTTA)
+                 .addKey(Blocks.ORANGE_TERRACOTTA)
+                 .addKey(Blocks.MAGENTA_TERRACOTTA)
+                 .addKey(Blocks.LIGHT_BLUE_TERRACOTTA)
+@@ -442,9 +442,9 @@ public class DynamicTagPairs extends TagPairProvider {
+                 .addKey(Blocks.GREEN_TERRACOTTA)
+                 .addKey(Blocks.RED_TERRACOTTA)
+                 .addKey(Blocks.BLACK_TERRACOTTA)
+-                //?} else {
+-                /*.addMultipleKeys(Blocks.DYED_TERRACOTTA.asList())
+-                *///?}
++                *///?} else {
++                .addMultipleKeys(Blocks.DYED_TERRACOTTA.asList())
++                //?}
+                 .addKey(Blocks.TERRACOTTA)
+                 .addKey(Blocks.BEDROCK)
+                 .group(1.0F, 0.6F, SoundEvents.CALCITE_BREAK, SoundEvents.CALCITE_STEP, SoundEvents.CALCITE_PLACE, SoundEvents.CALCITE_HIT, SoundEvents.CALCITE_FALL));
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/SoundsOptionsScreenMixin.java w/sounds/src/main/java/dev/imb11/sounds/mixin/SoundsOptionsScreenMixin.java
+index 990bdb3..ecd696d 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/SoundsOptionsScreenMixin.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/SoundsOptionsScreenMixin.java
+@@ -28,10 +28,10 @@ public class SoundsOptionsScreenMixin extends Screen {
+                 Button
+                         .builder(Component.translatable("sounds.config.static"), (btn) -> {
+                             //? if <26.3 {
+-                            this.minecraft.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
+-                            //?} else {
+-                            /*this.minecraft.gui.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
+-                            *///?}
++                            /*this.minecraft.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
++                            *///?} else {
++                            this.minecraft.gui.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
++                            //?}
+                         })
+                         .bounds(this.width - textWidth - 20, 5, textWidth + 10, 20)
+                         .build()
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/TitleScreenWidget.java w/sounds/src/main/java/dev/imb11/sounds/mixin/TitleScreenWidget.java
+index d10d4d3..a7e46f7 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/TitleScreenWidget.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/TitleScreenWidget.java
+@@ -22,10 +22,10 @@ public abstract class TitleScreenWidget extends Screen {
+ 
+         if(LoaderUtils.isModInstalled("qualitysounds")) {
+             //? if <26.3 {
+-            this.minecraft.setScreen(new IncompatibilityScreen());
+-            //?} else {
+-            /*this.minecraft.gui.setScreen(new IncompatibilityScreen());
+-            *///?}
++            /*this.minecraft.setScreen(new IncompatibilityScreen());
++            *///?} else {
++            this.minecraft.gui.setScreen(new IncompatibilityScreen());
++            //?}
+         }
+     }
+ }
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/CreativeInventorySoundEffects.java w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/CreativeInventorySoundEffects.java
+index 552f1a7..d51cbf3 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/CreativeInventorySoundEffects.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/CreativeInventorySoundEffects.java
+@@ -12,10 +12,10 @@ import dev.imb11.sounds.util.MixinStatics;
+ import net.minecraft.world.inventory.ContainerInput;
+ import org.jetbrains.annotations.Nullable;
+ //? if <26.3 {
+-import org.lwjgl.glfw.GLFW;
+-//?} else {
+-/*import net.minecraft.util.Util;
+-*///?}
++/*import org.lwjgl.glfw.GLFW;
++*///?} else {
++import net.minecraft.util.Util;
++//?}
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.Shadow;
+ import org.spongepowered.asm.mixin.Unique;
+@@ -78,10 +78,10 @@ public abstract class CreativeInventorySoundEffects extends net.minecraft.client
+     @Inject(method = "slotClicked", at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;handleCreativeModeItemAdd(Lnet/minecraft/world/item/ItemStack;I)V"), cancellable = false)
+     public void $mass_item_delete_sound_effect(Slot slot, int slotId, int button, ContainerInput actionType, CallbackInfo ci) {
+         //? if <26.3 {
+-        double currentTime = GLFW.glfwGetTime();
+-        //?} else {
+-        /*double currentTime = Util.getMillis() / 1000.0;
+-        *///?}
++        /*double currentTime = GLFW.glfwGetTime();
++        *///?} else {
++        double currentTime = Util.getMillis() / 1000.0;
++        //?}
+         double timeElapsed = currentTime - sounds$prevDeleteAllTime;
+         if (this.originalSlots != null && originalSlots.stream().anyMatch(Slot::hasItem) && timeElapsed >= 0.1)
+             SoundsConfig.get(UISoundsConfig.class).itemDeleteSoundEffect.playSound(true);
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ItemDropSoundEffect.java w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ItemDropSoundEffect.java
+index c5a7061..519b41e 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ItemDropSoundEffect.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ItemDropSoundEffect.java
+@@ -5,9 +5,9 @@ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.player.LocalPlayer;
+ import net.minecraft.sounds.SoundEvent;
+ //? if >=26.3 {
+-/*import net.minecraft.util.Prediction;
++import net.minecraft.util.Prediction;
+ import net.minecraft.world.entity.Entity;
+-*///?}
++//?}
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.item.ItemEntity;
+@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+ 
+ //? if <26.3 {
+-@Pseudo
++/*@Pseudo
+ @Mixin(Player.class)
+ abstract class PlayerEntityMixin extends LivingEntity {
+     protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, Level world) {
+@@ -40,22 +40,22 @@ abstract class PlayerEntityMixin extends LivingEntity {
+             CallbackInfoReturnable<ItemEntity> cir) {
+     }
+ }
+-//?}
++*///?}
+ 
+ @Pseudo
+ //? if <26.3 {
+-@Mixin(LocalPlayer.class)
++/*@Mixin(LocalPlayer.class)
+ public abstract class ItemDropSoundEffect extends PlayerEntityMixin {
+     @Shadow @Final protected Minecraft minecraft;
+ 
+     @Shadow public abstract void playSound(@NotNull SoundEvent sound, float volume, float pitch);
+ 
+     protected ItemDropSoundEffect(EntityType<? extends LivingEntity> entityType, Level world) {
+-//?} else {
+-/*@Mixin(LivingEntity.class)
++*///?} else {
++@Mixin(LivingEntity.class)
+ public abstract class ItemDropSoundEffect extends Entity {
+     protected ItemDropSoundEffect(EntityType<? extends Entity> entityType, Level world) {
+-*///?}
++//?}
+         super(entityType, world);
+     }
+ 
+@@ -81,7 +81,7 @@ public abstract class ItemDropSoundEffect extends Entity {
+     }
+ 
+     //? if <26.3 {
+-    @Inject(method = "drop", at = @At("HEAD"))
++    /*@Inject(method = "drop", at = @At("HEAD"))
+     private void $drop_selected_item_sound_effect(boolean entireStack, CallbackInfoReturnable<Boolean> cir) {
+         ItemStack stack = this.getMainHandItem();
+         sounds$playSound(stack);
+@@ -95,13 +95,13 @@ public abstract class ItemDropSoundEffect extends Entity {
+         if (!this.level().isClientSide()) return;
+         sounds$playSound(stack);
+     }
+-    //?} else {
+-    /*@Inject(method = "drop", at = @At("HEAD"))
++    *///?} else {
++    @Inject(method = "drop", at = @At("HEAD"))
+     private void $drop_selected_item_sound_effect(ItemStack itemStack, boolean thrownFromHand, Prediction prediction, CallbackInfoReturnable<ItemEntity> cir) {
+         if (!this.level().isClientSide()) return;
+         if ((Object) this instanceof LocalPlayer) {
+             sounds$playSound(itemStack);
+         }
+     }
+-    *///?}
++    //?}
+ }
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ScreenSoundEffect.java w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ScreenSoundEffect.java
+index f511ba0..0e21fa0 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ScreenSoundEffect.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/ui/ScreenSoundEffect.java
+@@ -4,10 +4,10 @@ import dev.imb11.sounds.config.SoundsConfig;
+ import dev.imb11.sounds.config.UISoundsConfig;
+ import dev.imb11.sounds.sound.context.ScreenHandlerSoundContext;
+ //? if <26.3 {
+-import net.minecraft.client.Minecraft;
+-//?} else {
+-/*import net.minecraft.client.gui.Gui;
+-*///?}
++/*import net.minecraft.client.Minecraft;
++*///?} else {
++import net.minecraft.client.gui.Gui;
++//?}
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+ import net.minecraft.client.gui.screens.inventory.BookEditScreen;
+@@ -21,10 +21,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ 
+ //? if <26.3 {
+-@Mixin(Minecraft.class)
+-//?} else {
+-/*@Mixin(Gui.class)
+-*///?}
++/*@Mixin(Minecraft.class)
++*///?} else {
++@Mixin(Gui.class)
++//?}
+ public abstract class ScreenSoundEffect {
+     @Shadow
+     @Nullable
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/RepeaterBlockMixin.java w/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/RepeaterBlockMixin.java
+index bb7fd0a..ba138c6 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/RepeaterBlockMixin.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/RepeaterBlockMixin.java
+@@ -18,10 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+ @Mixin(RepeaterBlock.class)
+ public class RepeaterBlockMixin {
+     //? if <26.3 {
+-    @Inject(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", shift = At.Shift.AFTER))
+-    //?} else {
+-    /*@Inject(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z", shift = At.Shift.AFTER))
+-    *///?}
++    /*@Inject(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", shift = At.Shift.AFTER))
++    *///?} else {
++    @Inject(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z", shift = At.Shift.AFTER))
++    //?}
+     public void $repeater_use_sound_effect(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+         if (world.isClientSide()) {
+             int delayLevel = state.getValue(RepeaterBlock.DELAY);
+diff --git i/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/SwordSwingSoundEffect.java w/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/SwordSwingSoundEffect.java
+index d0cbd27..157a222 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/SwordSwingSoundEffect.java
++++ w/sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/SwordSwingSoundEffect.java
+@@ -9,10 +9,10 @@ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.entity.LivingEntity;
+ import org.spongepowered.asm.mixin.Mixin;
+ //? if <26.3 {
+-import org.spongepowered.asm.mixin.Shadow;
+-//?} else {
+-/*import net.minecraft.world.item.component.SwingAnimation;
+-*///?}
++/*import org.spongepowered.asm.mixin.Shadow;
++*///?} else {
++import net.minecraft.world.item.component.SwingAnimation;
++//?}
+ import org.spongepowered.asm.mixin.Unique;
+ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.Inject;
+@@ -21,21 +21,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ @Mixin(LivingEntity.class)
+ public class SwordSwingSoundEffect {
+     //? if <26.3 {
+-    @Shadow
++    /*@Shadow
+     public int swingTime;
+-    //?}
++    *///?}
+     @Unique
+     private static long lastPlayed = 0;
+     @Unique
+     private static final long COOLDOWN = 250;
+ 
+     //? if <26.3 {
+-    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At(value = "HEAD"))
++    /*@Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At(value = "HEAD"))
+     public void $start_sword_swoosh_sound(InteractionHand interactionHand, boolean bl, CallbackInfo ci) {
+-    //?} else {
+-    /*@Inject(method = "swingAndResetAttackStrength", at = @At(value = "HEAD"))
++    *///?} else {
++    @Inject(method = "swingAndResetAttackStrength", at = @At(value = "HEAD"))
+     public void $start_sword_swoosh_sound(InteractionHand interactionHand, SwingAnimation animation, boolean sendToSwingingEntity, CallbackInfo ci) {
+-    *///?}
++    //?}
+         long currentTime = System.currentTimeMillis();
+         var entity =  (LivingEntity) (Object) this;
+         if (!entity.level().isClientSide()) return;
+diff --git i/sounds/src/main/java/dev/imb11/sounds/util/MixinStatics.java w/sounds/src/main/java/dev/imb11/sounds/util/MixinStatics.java
+index f05558e..130fae3 100644
+--- i/sounds/src/main/java/dev/imb11/sounds/util/MixinStatics.java
++++ w/sounds/src/main/java/dev/imb11/sounds/util/MixinStatics.java
+@@ -4,10 +4,10 @@ import net.minecraft.resources.Identifier;
+ import net.minecraft.world.inventory.ContainerInput;
+ import net.minecraft.world.inventory.Slot;
+ //? if <26.3 {
+-import org.lwjgl.glfw.GLFW;
+-//?} else {
+-/*import com.mojang.blaze3d.platform.InputConstants;
+-*///?}
++/*import org.lwjgl.glfw.GLFW;
++*///?} else {
++import com.mojang.blaze3d.platform.InputConstants;
++//?}
+ 
+ import java.util.HashSet;
+ 
+@@ -22,10 +22,10 @@ public class MixinStatics {
+     public static boolean isNotSpecialKey(int keycode) {
+         return switch (keycode) {
+             //? if <26.3 {
+-            case GLFW.GLFW_KEY_LEFT_SHIFT, GLFW.GLFW_KEY_RIGHT_SHIFT, GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL, GLFW.GLFW_KEY_CAPS_LOCK, GLFW.GLFW_KEY_TAB, GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_INSERT, GLFW.GLFW_KEY_DELETE, GLFW.GLFW_KEY_END, GLFW.GLFW_KEY_HOME, GLFW.GLFW_KEY_PAGE_DOWN, GLFW.GLFW_KEY_PAGE_UP, GLFW.GLFW_KEY_PAUSE, GLFW.GLFW_KEY_SCROLL_LOCK, GLFW.GLFW_KEY_PRINT_SCREEN, GLFW.GLFW_KEY_ESCAPE, GLFW.GLFW_KEY_LEFT_ALT, GLFW.GLFW_KEY_RIGHT_ALT, GLFW.GLFW_KEY_NUM_LOCK, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_F1, GLFW.GLFW_KEY_F2, GLFW.GLFW_KEY_F3, GLFW.GLFW_KEY_F4, GLFW.GLFW_KEY_F5, GLFW.GLFW_KEY_F6, GLFW.GLFW_KEY_F7, GLFW.GLFW_KEY_F8, GLFW.GLFW_KEY_F9, GLFW.GLFW_KEY_F10, GLFW.GLFW_KEY_F11, GLFW.GLFW_KEY_F12 ->
+-            //?} else {
+-            /*case InputConstants.KEY_LSHIFT, InputConstants.KEY_RSHIFT, InputConstants.KEY_LCONTROL, InputConstants.KEY_RCONTROL, InputConstants.KEY_CAPSLOCK, InputConstants.KEY_TAB, InputConstants.KEY_RETURN, InputConstants.KEY_INSERT, InputConstants.KEY_DELETE, InputConstants.KEY_END, InputConstants.KEY_HOME, InputConstants.KEY_PAGEDOWN, InputConstants.KEY_PAGEUP, InputConstants.KEY_PAUSE, InputConstants.KEY_SCROLLLOCK, InputConstants.KEY_PRINTSCREEN, InputConstants.KEY_ESCAPE, InputConstants.KEY_LALT, InputConstants.KEY_RALT, InputConstants.KEY_NUMLOCK, InputConstants.KEYCODE_NUMPADENTER, InputConstants.KEY_F1, InputConstants.KEY_F2, InputConstants.KEY_F3, InputConstants.KEY_F4, InputConstants.KEY_F5, InputConstants.KEY_F6, InputConstants.KEY_F7, InputConstants.KEY_F8, InputConstants.KEY_F9, InputConstants.KEY_F10, InputConstants.KEY_F11, InputConstants.KEY_F12 ->
+-            *///?}
++            /*case GLFW.GLFW_KEY_LEFT_SHIFT, GLFW.GLFW_KEY_RIGHT_SHIFT, GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL, GLFW.GLFW_KEY_CAPS_LOCK, GLFW.GLFW_KEY_TAB, GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_INSERT, GLFW.GLFW_KEY_DELETE, GLFW.GLFW_KEY_END, GLFW.GLFW_KEY_HOME, GLFW.GLFW_KEY_PAGE_DOWN, GLFW.GLFW_KEY_PAGE_UP, GLFW.GLFW_KEY_PAUSE, GLFW.GLFW_KEY_SCROLL_LOCK, GLFW.GLFW_KEY_PRINT_SCREEN, GLFW.GLFW_KEY_ESCAPE, GLFW.GLFW_KEY_LEFT_ALT, GLFW.GLFW_KEY_RIGHT_ALT, GLFW.GLFW_KEY_NUM_LOCK, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_F1, GLFW.GLFW_KEY_F2, GLFW.GLFW_KEY_F3, GLFW.GLFW_KEY_F4, GLFW.GLFW_KEY_F5, GLFW.GLFW_KEY_F6, GLFW.GLFW_KEY_F7, GLFW.GLFW_KEY_F8, GLFW.GLFW_KEY_F9, GLFW.GLFW_KEY_F10, GLFW.GLFW_KEY_F11, GLFW.GLFW_KEY_F12 ->
++            *///?} else {
++            case InputConstants.KEY_LSHIFT, InputConstants.KEY_RSHIFT, InputConstants.KEY_LCONTROL, InputConstants.KEY_RCONTROL, InputConstants.KEY_CAPSLOCK, InputConstants.KEY_TAB, InputConstants.KEY_RETURN, InputConstants.KEY_INSERT, InputConstants.KEY_DELETE, InputConstants.KEY_END, InputConstants.KEY_HOME, InputConstants.KEY_PAGEDOWN, InputConstants.KEY_PAGEUP, InputConstants.KEY_PAUSE, InputConstants.KEY_SCROLLLOCK, InputConstants.KEY_PRINTSCREEN, InputConstants.KEY_ESCAPE, InputConstants.KEY_LALT, InputConstants.KEY_RALT, InputConstants.KEY_NUMLOCK, InputConstants.KEYCODE_NUMPADENTER, InputConstants.KEY_F1, InputConstants.KEY_F2, InputConstants.KEY_F3, InputConstants.KEY_F4, InputConstants.KEY_F5, InputConstants.KEY_F6, InputConstants.KEY_F7, InputConstants.KEY_F8, InputConstants.KEY_F9, InputConstants.KEY_F10, InputConstants.KEY_F11, InputConstants.KEY_F12 ->
++            //?}
+                     false;
+             default -> true;
+         };
+diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
+index bd1c2f1..e37c251 100644
+--- i/stonecutter.gradle.kts
++++ w/stonecutter.gradle.kts
+@@ -3,7 +3,7 @@ plugins {
+     id("imb11.root")
+ }
+ 
+-stonecutter active "26.2-fabric"
++stonecutter active "26.3-fabric"
+ 
+ stonecutter parameters {
+     constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge")
