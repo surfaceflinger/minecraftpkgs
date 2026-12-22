@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) reeses-sodium-options; };
-
   files."config/reeses_sodium_options.json" = {
-    enable = lib.mkDefault (config.mods.reeses-sodium-options != null);
+    mod = "reeses-sodium-options";
     settings = {
       enabled = true;
       tabHeaderIcons = true;

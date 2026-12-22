@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) iris; };
-
   files."config/iris.properties" = {
-    enable = lib.mkDefault (config.mods.iris != null);
+    mod = "iris";
     settings = {
       disableUpdateMessage = true;
       maxShadowRenderDistance = 6;

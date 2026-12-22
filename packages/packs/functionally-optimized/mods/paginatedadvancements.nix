@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) paginatedadvancements; };
-
   files."config/PaginatedAdvancements.json5" = {
-    enable = lib.mkDefault (config.mods.paginatedadvancements != null);
+    mod = "paginatedadvancements";
     settings = {
       PinningEnabled = false;
       ShowAdvancementIDInDebugTooltip = false;

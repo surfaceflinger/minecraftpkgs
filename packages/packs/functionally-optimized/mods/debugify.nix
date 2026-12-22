@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) debugify; };
-
   files."config/debugify.json" = {
-    enable = lib.mkDefault (config.mods.debugify != null);
+    mod = "debugify";
     side = "both";
     settings = {
       MC-577 = true;

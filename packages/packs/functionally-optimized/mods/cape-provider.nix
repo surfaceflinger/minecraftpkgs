@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) cape-provider; };
-
   files."config/cape-provider/config.json" = {
-    enable = lib.mkDefault (config.mods.cape-provider != null);
+    mod = "cape-provider";
     settings = {
       activeProviderIds = [
         "minecraftcapes"

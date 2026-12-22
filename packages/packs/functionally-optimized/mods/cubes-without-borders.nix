@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) cubes-without-borders; };
-
   files."config/cwb.json" = {
-    enable = lib.mkDefault (config.mods.cubes-without-borders != null);
+    mod = "cubes-without-borders";
     settings = {
       preferredFullscreenMode = "ON";
       pauseOnLostFocusDuringMultiplayer = false;

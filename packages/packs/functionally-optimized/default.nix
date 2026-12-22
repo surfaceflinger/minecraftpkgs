@@ -7,14 +7,14 @@
 }:
 
 let
-  modModules = map (f: ./mods + "/${f}") (
+  modNames = map (f: lib.removeSuffix ".nix" f) (
     builtins.attrNames (
       lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n) (builtins.readDir ./mods)
     )
   );
 in
 {
-  imports = modModules;
+  imports = map (n: ./mods + "/${n}.nix") modNames;
 
   name = lib.mkDefault "Functionally Optimized";
   version = lib.mkDefault "15.0.0";
@@ -23,7 +23,7 @@ in
   loader = lib.mkDefault "fabric";
 
   # Mods with their own config live under ./mods/<mod>.nix.
-  mods = {
+  mods = lib.genAttrs modNames (n: mods.${n}) // {
     inherit (mods)
       # Core / server + client
       cloth-config

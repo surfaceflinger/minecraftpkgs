@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) moreculling; };
-
   files."config/moreculling.toml" = {
-    enable = lib.mkDefault (config.mods.moreculling != null);
+    mod = "moreculling";
     settings = {
       version = 1;
       enableSodiumMenu = true;

@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) modernfix-mvus; };
-
   files."config/modernfix-mixins.properties" = {
-    enable = lib.mkDefault (config.mods.modernfix-mvus != null);
+    mod = "modernfix-mvus";
     side = "both";
     settings = {
       "mixin.feature.branding" = false;

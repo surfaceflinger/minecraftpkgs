@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) renice-shot; };
-
   files."config/renice-shot.properties" = {
-    enable = lib.mkDefault (config.mods.renice-shot != null);
+    mod = "renice-shot";
     settings = {
       custom_file_name = "%time%_4K";
       hide_hud = false;

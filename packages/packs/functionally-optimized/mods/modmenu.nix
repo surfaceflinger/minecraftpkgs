@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) modmenu; };
-
   files."config/modmenu.json" = {
-    enable = lib.mkDefault (config.mods.modmenu != null);
+    mod = "modmenu";
     settings = {
       sorting = "ascending";
       count_libraries = false;

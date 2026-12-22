@@ -119,7 +119,7 @@ You can also extend an already-evaluated pack with `.extendModules { modules = [
 - `globalDatapacks.enable` / `globalDatapacks.package`: enabled by default when `datapacks` is non-empty; injects our minimal MIT-licensed `packages/devel/global-datapacks` mod.
 - `verify.enable` / `verify.ignoreMissing`: enabled by default; checks mod dependencies, SemVer/Maven ranges, conflicts, side restrictions, and clean release versions at build time and emits `passthru.manifest` (with per-mod `license` and `free` flags).
 - `prism`: optional `minMemory`, `maxMemory`, `jvmArgs`, `wrapperCommand`, `enableGamemode`, `useDiscreteGpu` written to `.zip`'s `instance.cfg`.
-- `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, and one of `settings` (auto-formatted as JSON, `fabric-deps` for `fabric_loader_dependencies.json`, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
+- `files.<relative-path>`: set `enable`, `side` (`"client"`, `"server"`, or `"both"`), `managed`, optional `mod` (skips the file when `mods.<mod>` is `null`), and one of `settings` (auto-formatted as JSON, `fabric-deps` for `fabric_loader_dependencies.json`, TOML, Java `.properties`, or `options.txt` colon format; merges across modules), `text`, or `source`.
 - `servers`: list of `{ name, ip, resourcePack ? "prompt", hidden ? false, icon ? null, viaFabricPlus.forcedVersion ? null }`, compiled into `servers.dat` with `mk-servers-dat`.
 
 ## Adding or updating a mod

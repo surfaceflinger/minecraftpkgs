@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) dynamic-fps; };
-
   files."config/dynamic_fps.json" = {
-    enable = lib.mkDefault (config.mods.dynamic-fps != null);
+    mod = "dynamic-fps";
     settings = {
       idle.condition = "none";
       battery_tracker.notifications = false;

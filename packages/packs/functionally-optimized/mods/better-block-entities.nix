@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) better-block-entities; };
-
   files."config/BBEConfig.json" = {
-    enable = lib.mkDefault (config.mods.better-block-entities != null);
+    mod = "better-block-entities";
     settings = {
       "bbe.config.storage.main" = [
         {

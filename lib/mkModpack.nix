@@ -17,26 +17,53 @@
 }:
 
 let
+  inherit (lib) mkOption optionalAttrs optionalString;
+  inherit (lib.types)
+    bool
+    enum
+    int
+    lines
+    listOf
+    nullOr
+    path
+    package
+    str
+    ;
+
   jsonFormat = formats.json { };
   tomlFormat = formats.toml { };
   propertiesFormat = formats.javaProperties { };
 
-  loaderUids = {
-    fabric = "net.fabricmc.fabric-loader";
-    neoforge = "net.neoforged";
-    quilt = "org.quiltmc.quilt-loader";
-    forge = "net.minecraftforge";
-    ornithe = "net.fabricmc.fabric-loader";
-    ploceus = "net.fabricmc.fabric-loader";
-  };
+  req = type: mkOption { inherit type; };
+  opt = type: default: mkOption { inherit type default; };
+  attrsOpt = names: lib.genAttrs names (_: opt (lib.types.attrsOf pkgType) { });
+  listOpt = names: lib.genAttrs names (_: opt (listOf str) [ ]);
 
-  mrpackLoaderKeys = {
-    fabric = "fabric-loader";
-    neoforge = "neoforge";
-    quilt = "quilt-loader";
-    forge = "forge";
-    ornithe = "fabric-loader";
-    ploceus = "fabric-loader";
+  loaderIds = {
+    fabric = {
+      uid = "net.fabricmc.fabric-loader";
+      key = "fabric-loader";
+    };
+    neoforge = {
+      uid = "net.neoforged";
+      key = "neoforge";
+    };
+    quilt = {
+      uid = "org.quiltmc.quilt-loader";
+      key = "quilt-loader";
+    };
+    forge = {
+      uid = "net.minecraftforge";
+      key = "forge";
+    };
+    ornithe = {
+      uid = "net.fabricmc.fabric-loader";
+      key = "fabric-loader";
+    };
+    ploceus = {
+      uid = "net.fabricmc.fabric-loader";
+      key = "fabric-loader";
+    };
   };
 
   defaultLoaderPackages = {
@@ -52,17 +79,6 @@ let
       url = "https://files.prismlauncher.org/maven/io/github/zekerzhayard/ForgeWrapper/prism-2026-08-01/ForgeWrapper-prism-2026-08-01.jar";
     };
   };
-
-  stringifyProp = v: if builtins.isBool v then lib.boolToString v else toString v;
-
-  formatColonVal =
-    v:
-    if builtins.isBool v then
-      lib.boolToString v
-    else if builtins.isList v then
-      builtins.toJSON v
-    else
-      toString v;
 
   renderFile =
     packName: relPath: f:
@@ -89,6 +105,7 @@ let
           "colon"
         else
           throw "modpack '${packName}': cannot infer format for files.\"${relPath}\"; set `format` explicitly";
+      strVal = v: if builtins.isBool v then lib.boolToString v else toString v;
     in
     assert lib.assertMsg (!badPath) "modpack '${packName}': invalid relative file path '${relPath}'";
     assert lib.assertMsg (sourcesSet == 1)
@@ -110,10 +127,15 @@ let
     else if fmt == "toml" then
       tomlFormat.generate fileName f.settings
     else if fmt == "properties" then
-      propertiesFormat.generate fileName (lib.mapAttrs (_: stringifyProp) f.settings)
+      propertiesFormat.generate fileName (lib.mapAttrs (_: strVal) f.settings)
     else
       pkgs.writeText fileName (
-        lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}:${formatColonVal v}") f.settings) + "\n"
+        lib.concatStringsSep "\n" (
+          lib.mapAttrsToList (
+            k: v: "${k}:${if builtins.isList v then builtins.toJSON v else strVal v}"
+          ) f.settings
+        )
+        + "\n"
       );
 
   pkgType = lib.mkOptionType {
@@ -143,73 +165,39 @@ let
 
   fileSubmodule = lib.types.submodule {
     options = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-      };
-      side = lib.mkOption {
-        type = lib.types.enum [
-          "client"
-          "server"
-          "both"
-        ];
-        default = "client";
-      };
-      managed = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-      };
-      source = lib.mkOption {
-        type = lib.types.nullOr lib.types.path;
-        default = null;
-      };
-      text = lib.mkOption {
-        type = lib.types.nullOr lib.types.lines;
-        default = null;
-      };
-      settings = lib.mkOption {
-        type = lib.types.nullOr jsonFormat.type;
-        default = null;
-      };
-      format = lib.mkOption {
-        type = lib.types.nullOr (
-          lib.types.enum [
-            "json"
-            "fabric-deps"
-            "toml"
-            "properties"
-            "colon"
-          ]
-        );
-        default = null;
-      };
+      enable = opt bool true;
+      mod = opt (nullOr str) null;
+      side = opt (enum [
+        "client"
+        "server"
+        "both"
+      ]) "client";
+      managed = opt bool true;
+      source = opt (nullOr path) null;
+      text = opt (nullOr lines) null;
+      settings = opt (nullOr jsonFormat.type) null;
+      format = opt (nullOr (enum [
+        "json"
+        "fabric-deps"
+        "toml"
+        "properties"
+        "colon"
+      ])) null;
     };
   };
 
   serverSubmodule = lib.types.submodule {
     options = {
-      name = lib.mkOption { type = lib.types.str; };
-      ip = lib.mkOption { type = lib.types.str; };
-      resourcePack = lib.mkOption {
-        type = lib.types.enum [
-          "prompt"
-          "enabled"
-          "disabled"
-        ];
-        default = "prompt";
-      };
-      hidden = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-      };
-      icon = lib.mkOption {
-        type = lib.types.nullOr lib.types.path;
-        default = null;
-      };
-      viaFabricPlus.forcedVersion = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
-        default = null;
-      };
+      name = req str;
+      ip = req str;
+      resourcePack = opt (enum [
+        "prompt"
+        "enabled"
+        "disabled"
+      ]) "prompt";
+      hidden = opt bool false;
+      icon = opt (nullOr path) null;
+      viaFabricPlus.forcedVersion = opt (nullOr str) null;
     };
   };
 
@@ -224,31 +212,14 @@ let
             resourcePack
             hidden
             ;
-          iconPath = lib.optionalString (s.icon != null) "${s.icon}";
-          viaFabricPlusForcedVersion = lib.optionalString (
+          iconPath = optionalString (s.icon != null) "${s.icon}";
+          viaFabricPlusForcedVersion = optionalString (
             s.viaFabricPlus.forcedVersion != null
           ) s.viaFabricPlus.forcedVersion;
         }) servers
       );
     in
-    runCommand "servers.dat" { } ''
-      ${lib.getExe mk-servers-dat} ${spec} $out
-    '';
-
-  rpEntry = pkg: "file/${pkg.pname}-${pkg.version}.zip";
-
-  licenseInfo =
-    pkg:
-    let
-      lic = pkg.meta.license or null;
-      list = if lic == null then [ ] else lib.toList lic;
-      names = map (l: l.spdxId or l.shortName or l.fullName or "unknown") list;
-      free = lib.all (l: l.free or true) list;
-    in
-    {
-      name = if names == [ ] then "unknown" else lib.concatStringsSep " & " names;
-      inherit free;
-    };
+    runCommand "servers.dat" { } "${lib.getExe mk-servers-dat} ${spec} $out";
 
   baseModule =
     { config, ... }:
@@ -256,6 +227,7 @@ let
       mcPkgs = legacyPackages.${config.minecraftVersion} or { };
       loaderMods = mcPkgs.${config.loader} or { };
       activeRps = builtins.attrValues (lib.filterAttrs (_: v: v != null) config.resourcepacks);
+      rpEntry = pkg: "file/${pkg.pname}-${pkg.version}.zip";
     in
     {
       config = {
@@ -284,34 +256,25 @@ let
       };
 
       options = {
-        name = lib.mkOption { type = lib.types.str; };
-        pname = lib.mkOption {
-          type = lib.types.str;
+        name = req str;
+        pname = mkOption {
+          type = str;
           default = lib.strings.sanitizeDerivationName (
             lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] config.name)
           );
         };
-        version = lib.mkOption { type = lib.types.str; };
-        autoVersion = lib.mkOption {
-          type = lib.types.bool;
-          default = true;
-        };
-        notes = lib.mkOption {
-          type = lib.types.str;
-          default = "";
-        };
-        icon = lib.mkOption {
-          type = lib.types.nullOr lib.types.path;
-          default = null;
-        };
-        minecraftVersion = lib.mkOption { type = lib.types.str; };
-        loader = lib.mkOption { type = lib.types.enum (builtins.attrNames loaderUids); };
-        loaderPackage = lib.mkOption {
-          type = lib.types.nullOr lib.types.package;
+        version = req str;
+        autoVersion = opt bool true;
+        notes = opt str "";
+        icon = opt (nullOr path) null;
+        minecraftVersion = req str;
+        loader = req (enum (builtins.attrNames loaderIds));
+        loaderPackage = mkOption {
+          type = nullOr package;
           default = defaultLoaderPackages.${config.loader} or null;
         };
-        loaderVersion = lib.mkOption {
-          type = lib.types.str;
+        loaderVersion = mkOption {
+          type = str;
           default =
             if config.loaderPackage != null then
               config.loaderPackage.version
@@ -319,102 +282,41 @@ let
               throw "modpack '${config.name}': no default loaderVersion for '${config.loader}'; set it explicitly";
         };
         configManager = {
-          enable = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-          };
-          package = lib.mkOption {
-            type = lib.types.nullOr lib.types.package;
+          enable = opt bool true;
+          package = mkOption {
+            type = nullOr package;
             default = loaderMods.configmanager or null;
           };
         };
         globalDatapacks = {
-          enable = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-          };
-          package = lib.mkOption {
-            type = lib.types.nullOr lib.types.package;
-            default = global-datapacks;
-          };
+          enable = opt bool true;
+          package = opt (nullOr package) global-datapacks;
         };
         verify = {
-          enable = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-          };
-          ignoreMissing = lib.mkOption {
-            type = lib.types.listOf lib.types.str;
-            default = [ ];
-          };
+          enable = opt bool true;
+          ignoreMissing = opt (listOf str) [ ];
         };
         prism = {
-          minMemory = lib.mkOption {
-            type = lib.types.nullOr lib.types.int;
-            default = null;
-          };
-          maxMemory = lib.mkOption {
-            type = lib.types.nullOr lib.types.int;
-            default = null;
-          };
-          jvmArgs = lib.mkOption {
-            type = lib.types.listOf lib.types.str;
-            default = [ ];
-          };
-          wrapperCommand = lib.mkOption {
-            type = lib.types.nullOr lib.types.str;
-            default = null;
-          };
-          enableGamemode = lib.mkOption {
-            type = lib.types.nullOr lib.types.bool;
-            default = null;
-          };
-          useDiscreteGpu = lib.mkOption {
-            type = lib.types.nullOr lib.types.bool;
-            default = null;
-          };
+          minMemory = opt (nullOr int) null;
+          maxMemory = opt (nullOr int) null;
+          jvmArgs = opt (listOf str) [ ];
+          wrapperCommand = opt (nullOr str) null;
+          enableGamemode = opt (nullOr bool) null;
+          useDiscreteGpu = opt (nullOr bool) null;
         };
-        mods = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        clientMods = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        serverMods = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        resourcepacks = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        extraResourcePacks = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-        };
-        shaderpacks = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        activeShaderpack = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
-          default = null;
-        };
-        datapacks = lib.mkOption {
-          type = lib.types.attrsOf pkgType;
-          default = { };
-        };
-        files = lib.mkOption {
-          type = lib.types.attrsOf fileSubmodule;
-          default = { };
-        };
-        servers = lib.mkOption {
-          type = lib.types.listOf serverSubmodule;
-          default = [ ];
-        };
-      };
+        activeShaderpack = opt (nullOr str) null;
+        files = opt (lib.types.attrsOf fileSubmodule) { };
+        servers = opt (listOf serverSubmodule) [ ];
+      }
+      // attrsOpt [
+        "mods"
+        "clientMods"
+        "serverMods"
+        "resourcepacks"
+        "shaderpacks"
+        "datapacks"
+      ]
+      // listOpt [ "extraResourcePacks" ];
     };
 
   installAssets =
@@ -441,102 +343,90 @@ let
     TZ=UTC find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -@ "${outFile}"
   '';
 
+  conflictsJson =
+    selfUid:
+    builtins.toJSON (
+      map (u: { uid = u; }) (
+        builtins.filter (u: u != selfUid) [
+          "net.neoforged"
+          "net.minecraftforge"
+          "net.fabricmc.fabric-loader"
+          "org.quiltmc.quilt-loader"
+          "com.mumfrey.liteloader"
+        ]
+      )
+    );
+
   installLoaderPatch =
     cfg:
     if cfg.loaderPackage == null then
       ""
-    else if cfg.loader == "fabric" then
-      ''
-        mkdir -p "$work/libraries" "$work/patches"
-        loaderJar=$(echo "${cfg.loaderPackage}/share/java"/fabric-loader-*.jar)
-        loaderFile="fabric-loader-${cfg.loaderVersion}.jar"
-        cp "$loaderJar" "$work/libraries/$loaderFile"
-        unzip -p "$loaderJar" fabric-installer.json | jq \
-          --arg ver "${cfg.loaderVersion}" \
-          --arg file "$loaderFile" \
-          '{
-            formatVersion: 1,
-            name: "Fabric Loader",
-            uid: "net.fabricmc.fabric-loader",
-            version: $ver,
-            order: 10,
-            type: "release",
-            mainClass: .mainClass.client,
-            requires: [{ uid: "net.fabricmc.intermediary" }],
-            conflicts: [
-              { uid: "net.neoforged" },
-              { uid: "net.minecraftforge" },
-              { uid: "org.quiltmc.quilt-loader" },
-              { uid: "com.mumfrey.liteloader" }
-            ],
-            libraries: (
-              (.libraries.common | map({ name, url }))
-              + [{
-                "MMC-hint": "local",
-                "MMC-filename": $file,
-                name: ("net.fabricmc:fabric-loader:" + $ver)
-              }]
-            )
-          }' > "$work/patches/net.fabricmc.fabric-loader.json"
-      ''
-    else if cfg.loader == "neoforge" then
-      ''
-        mkdir -p "$work/libraries" "$work/patches"
-        installerJar=$(echo "${cfg.loaderPackage}/share/java"/neoforge-*-installer.jar)
-        universalJar=$(echo "${cfg.loaderPackage}/share/java"/neoforge-*-universal.jar)
-        installerFile="neoforge-${cfg.loaderVersion}-installer.jar"
-        universalFile="neoforge-${cfg.loaderVersion}-universal.jar"
-        cp "$installerJar" "$work/libraries/$installerFile"
-        cp "$universalJar" "$work/libraries/$universalFile"
-        jq -n \
-          --arg mc "${cfg.minecraftVersion}" \
-          --arg ver "${cfg.loaderVersion}" \
-          --arg installerFile "$installerFile" \
-          --arg universalFile "$universalFile" \
-          --argjson wrapper '${builtins.toJSON forgeWrapperLib}' \
-          --argjson vj "$(unzip -p "$installerJar" version.json)" \
-          --argjson ip "$(unzip -p "$installerJar" install_profile.json)" \
-          '{
-            formatVersion: 1,
-            name: "NeoForge",
-            uid: "net.neoforged",
-            version: $ver,
-            order: 5,
-            type: "release",
-            mainClass: "io.github.zekerzhayard.forgewrapper.installer.Main",
-            "+jvmArgs": [("-Dforgewrapper.installer=../libraries/" + $installerFile)],
-            minecraftArguments: (
-              "--username ''${auth_player_name} --version ''${version_name} --gameDir ''${game_directory} --assetsDir ''${assets_root} --assetIndex ''${assets_index_name} --uuid ''${auth_uuid} --accessToken ''${auth_access_token} --userType ''${user_type} --versionType ''${version_type} "
-              + ($vj.arguments.game | join(" "))
-            ),
-            requires: [{ uid: "net.minecraft", equals: $mc }],
-            conflicts: [
-              { uid: "net.minecraftforge" },
-              { uid: "net.fabricmc.fabric-loader" },
-              { uid: "org.quiltmc.quilt-loader" },
-              { uid: "com.mumfrey.liteloader" }
-            ],
-            libraries: ([$wrapper] + $vj.libraries),
-            mavenFiles: (
-              [{
-                "MMC-hint": "local",
-                "MMC-filename": $installerFile,
-                name: ("net.neoforged:neoforge:" + $ver + ":installer")
-              }]
-              + ($ip.libraries | map(
-                if .name == ("net.neoforged:neoforge:" + $ver + ":universal") then
-                  {
-                    "MMC-hint": "local",
-                    "MMC-filename": $universalFile,
-                    name: .name
-                  }
-                else . end
-              ))
-            )
-          }' > "$work/patches/net.neoforged.json"
-      ''
     else
-      "";
+      let
+        commonHeader = ''
+          mkdir -p "$work/libraries" "$work/patches"
+        '';
+      in
+      commonHeader
+      + (
+        if cfg.loader == "fabric" then
+          ''
+            loaderJar=$(echo "${cfg.loaderPackage}/share/java"/fabric-loader-*.jar)
+            loaderFile="fabric-loader-${cfg.loaderVersion}.jar"
+            cp "$loaderJar" "$work/libraries/$loaderFile"
+            unzip -p "$loaderJar" fabric-installer.json | jq \
+              --arg ver "${cfg.loaderVersion}" \
+              --arg file "$loaderFile" \
+              --argjson conflicts '${conflictsJson "net.fabricmc.fabric-loader"}' \
+              '{
+                formatVersion: 1, name: "Fabric Loader", uid: "net.fabricmc.fabric-loader",
+                version: $ver, order: 10, type: "release", mainClass: .mainClass.client,
+                requires: [{ uid: "net.fabricmc.intermediary" }], conflicts: $conflicts,
+                libraries: (
+                  (.libraries.common | map({ name, url }))
+                  + [{ "MMC-hint": "local", "MMC-filename": $file, name: ("net.fabricmc:fabric-loader:" + $ver) }]
+                )
+              }' > "$work/patches/net.fabricmc.fabric-loader.json"
+          ''
+        else if cfg.loader == "neoforge" then
+          ''
+            installerJar=$(echo "${cfg.loaderPackage}/share/java"/neoforge-*-installer.jar)
+            universalJar=$(echo "${cfg.loaderPackage}/share/java"/neoforge-*-universal.jar)
+            installerFile="neoforge-${cfg.loaderVersion}-installer.jar"
+            universalFile="neoforge-${cfg.loaderVersion}-universal.jar"
+            cp "$installerJar" "$work/libraries/$installerFile"
+            cp "$universalJar" "$work/libraries/$universalFile"
+            jq -n \
+              --arg mc "${cfg.minecraftVersion}" --arg ver "${cfg.loaderVersion}" \
+              --arg installerFile "$installerFile" --arg universalFile "$universalFile" \
+              --argjson wrapper '${builtins.toJSON forgeWrapperLib}' \
+              --argjson conflicts '${conflictsJson "net.neoforged"}' \
+              --argjson vj "$(unzip -p "$installerJar" version.json)" \
+              --argjson ip "$(unzip -p "$installerJar" install_profile.json)" \
+              '{
+                formatVersion: 1, name: "NeoForge", uid: "net.neoforged",
+                version: $ver, order: 5, type: "release",
+                mainClass: "io.github.zekerzhayard.forgewrapper.installer.Main",
+                "+jvmArgs": [("-Dforgewrapper.installer=../libraries/" + $installerFile)],
+                minecraftArguments: (
+                  "--username ''${auth_player_name} --version ''${version_name} --gameDir ''${game_directory} --assetsDir ''${assets_root} --assetIndex ''${assets_index_name} --uuid ''${auth_uuid} --accessToken ''${auth_access_token} --userType ''${user_type} --versionType ''${version_type} "
+                  + ($vj.arguments.game | join(" "))
+                ),
+                requires: [{ uid: "net.minecraft", equals: $mc }], conflicts: $conflicts,
+                libraries: ([$wrapper] + $vj.libraries),
+                mavenFiles: (
+                  [{ "MMC-hint": "local", "MMC-filename": $installerFile, name: ("net.neoforged:neoforge:" + $ver + ":installer") }]
+                  + ($ip.libraries | map(
+                    if .name == ("net.neoforged:neoforge:" + $ver + ":universal")
+                    then { "MMC-hint": "local", "MMC-filename": $universalFile, name: .name }
+                    else . end
+                  ))
+                )
+              }' > "$work/patches/net.neoforged.json"
+          ''
+        else
+          ""
+      );
 
   mkPack =
     eval:
@@ -552,125 +442,113 @@ let
           ]
         );
       nonNull = lib.filterAttrs (_: v: v != null);
+      values = attrs: builtins.attrValues (nonNull attrs);
 
-      resourcepackList = builtins.attrValues (nonNull cfg.resourcepacks);
-      shaderpackList = builtins.attrValues (nonNull cfg.shaderpacks);
-      datapackList = builtins.attrValues (nonNull cfg.datapacks);
+      resourcepackList = values cfg.resourcepacks;
+      shaderpackList = values cfg.shaderpacks;
+      datapackList = values cfg.datapacks;
 
       needGlobalDatapacks =
         cfg.globalDatapacks.enable && datapackList != [ ] && cfg.globalDatapacks.package != null;
 
-      clientModList = builtins.attrValues (
-        nonNull (
-          lib.filterAttrs (_: v: v != null && hasPurpose "client" v) cfg.mods
-          // lib.optionalAttrs cfg.configManager.enable {
-            configmanager =
-              if cfg.configManager.package != null then
-                cfg.configManager.package
-              else
-                throw "modpack '${cfg.name}': configManager.enable is true, but no configmanager package exists for ${cfg.minecraftVersion}/${cfg.loader}";
-          }
+      mkModList =
+        side: extra:
+        values (
+          lib.filterAttrs (_: v: hasPurpose side v) cfg.mods
           // lib.optionalAttrs needGlobalDatapacks { global-datapacks = cfg.globalDatapacks.package; }
-          // cfg.clientMods
-        )
-      );
+          // extra
+        );
 
-      serverModList = builtins.attrValues (
-        nonNull (
-          lib.filterAttrs (_: v: v != null && hasPurpose "server" v) cfg.mods
-          // lib.optionalAttrs needGlobalDatapacks { global-datapacks = cfg.globalDatapacks.package; }
-          // cfg.serverMods
-        )
+      clientModList = mkModList "client" (
+        lib.optionalAttrs cfg.configManager.enable {
+          configmanager =
+            if cfg.configManager.package != null then
+              cfg.configManager.package
+            else
+              throw "modpack '${cfg.name}': configManager.enable is true, but no configmanager package exists for ${cfg.minecraftVersion}/${cfg.loader}";
+        }
+        // cfg.clientMods
       );
+      serverModList = mkModList "server" cfg.serverMods;
 
-      enabledFiles = lib.filterAttrs (_: f: f.enable) cfg.files;
-      clientFiles = lib.filterAttrs (_: f: f.side == "client" || f.side == "both") enabledFiles;
-      serverFiles = lib.filterAttrs (_: f: f.side == "server" || f.side == "both") enabledFiles;
+      enabledFiles = lib.filterAttrs (
+        _: f: f.enable && (f.mod == null || cfg.mods.${f.mod} != null)
+      ) cfg.files;
+      clientFiles = lib.filterAttrs (_: f: f.side != "server") enabledFiles;
+      serverFiles = lib.filterAttrs (_: f: f.side != "client") enabledFiles;
 
       mkManifest =
         side: modList:
         let
-          ignoreArgs = lib.concatMapStringsSep " " (
-            m: "--ignore-missing ${lib.escapeShellArg m}"
-          ) cfg.verify.ignoreMissing;
-          loaderJarArg = lib.optionalString (cfg.loader == "fabric" && cfg.loaderPackage != null) ''
-            --loader-jar "$(echo "${cfg.loaderPackage}/share/java"/fabric-loader-*.jar)" \
-          '';
-          emitLicenses = lib.concatMapStringsSep "\n" (
-            pkg:
-            let
-              info = licenseInfo pkg;
-              freeStr = lib.boolToString info.free;
-            in
-            ''
-              if [ -d "${pkg}/share/java" ]; then
-                for f in "${pkg}/share/java"/*.jar; do
-                  [ -e "$f" ] || continue
-                  printf '%s\t%s\t%s\n' "$(basename "$f")" ${lib.escapeShellArg info.name} "${freeStr}" >> "$licenses"
-                done
-              else
-                printf '%s\t%s\t%s\n' "$(basename "${pkg}")" ${lib.escapeShellArg info.name} "${freeStr}" >> "$licenses"
-              fi
-            ''
-          ) modList;
+          spec = jsonFormat.generate "${cfg.pname}-${side}-verify.json" {
+            inherit (cfg)
+              name
+              version
+              minecraftVersion
+              loader
+              loaderVersion
+              ;
+            inherit side;
+            loaderDir = optionalString (
+              cfg.loader == "fabric" && cfg.loaderPackage != null
+            ) "${cfg.loaderPackage}/share/java";
+            inherit (cfg.verify) ignoreMissing;
+            noVerify = !cfg.verify.enable;
+            packages = map (
+              pkg:
+              let
+                lics = lib.toList (pkg.meta.license or [ ]);
+                names = map (l: l.spdxId or l.shortName or l.fullName or "unknown") lics;
+              in
+              {
+                dir = "${pkg}";
+                license = if names == [ ] then "unknown" else lib.concatStringsSep " & " names;
+                free = lib.all (l: l.free or true) lics;
+              }
+            ) modList;
+          };
         in
         runCommand "${cfg.pname}-${side}-manifest-${cfg.version}.json" { } ''
-          mods=$(mktemp -d)
-          licenses=$(mktemp)
-          ${installAssets "ln -s" "share/java" "*.jar" "$mods" modList}
-          ${emitLicenses}
-          ${python3}/bin/python3 ${./verify-modpack.py} \
-            --mods-dir "$mods" \
-            --loader ${lib.escapeShellArg cfg.loader} \
-            --loader-version ${lib.escapeShellArg cfg.loaderVersion} \
-            ${loaderJarArg} \
-            --mc-version ${lib.escapeShellArg cfg.minecraftVersion} \
-            --side ${side} \
-            --name ${lib.escapeShellArg cfg.name} \
-            --version ${lib.escapeShellArg cfg.version} \
-            --licenses "$licenses" \
-            ${ignoreArgs} \
-            ${lib.optionalString (!cfg.verify.enable) "--no-verify"} \
-            --manifest-out "$out"
+          ${python3}/bin/python3 ${./verify-modpack.py} --spec ${spec} --manifest-out "$out"
         '';
 
       clientManifest = mkManifest "client" clientModList;
       serverManifest = mkManifest "server" serverModList;
 
-      prismLines =
-        let
-          p = cfg.prism;
-          hasMem = p.minMemory != null || p.maxMemory != null;
-          hasPerf = p.enableGamemode != null || p.useDiscreteGpu != null;
-        in
-        [
-          "InstanceType=OneSix"
-          "name=${cfg.name}"
-        ]
-        ++ lib.optional (cfg.icon != null) "iconKey=pack"
-        ++ lib.optional (cfg.notes != "") "notes=${builtins.replaceStrings [ "\n" ] [ "\\n" ] cfg.notes}"
-        ++ lib.optionals hasMem (
-          [ "OverrideMemory=true" ]
-          ++ lib.optional (p.minMemory != null) "MinMemAlloc=${toString p.minMemory}"
-          ++ lib.optional (p.maxMemory != null) "MaxMemAlloc=${toString p.maxMemory}"
+      instanceCfg = pkgs.writeText "instance.cfg" (
+        lib.concatStringsSep "\n" (
+          let
+            p = cfg.prism;
+          in
+          [
+            "InstanceType=OneSix"
+            "name=${cfg.name}"
+          ]
+          ++ lib.optional (cfg.icon != null) "iconKey=pack"
+          ++ lib.optional (cfg.notes != "") "notes=${builtins.replaceStrings [ "\n" ] [ "\\n" ] cfg.notes}"
+          ++ lib.optionals (p.minMemory != null || p.maxMemory != null) (
+            [ "OverrideMemory=true" ]
+            ++ lib.optional (p.minMemory != null) "MinMemAlloc=${toString p.minMemory}"
+            ++ lib.optional (p.maxMemory != null) "MaxMemAlloc=${toString p.maxMemory}"
+          )
+          ++ lib.optionals (p.jvmArgs != [ ]) [
+            "OverrideJavaArgs=true"
+            ''JvmArgs="${lib.concatStringsSep " " p.jvmArgs}"''
+          ]
+          ++ lib.optionals (p.wrapperCommand != null) [
+            "OverrideCommands=true"
+            "WrapperCommand=${p.wrapperCommand}"
+          ]
+          ++ lib.optionals (p.enableGamemode != null || p.useDiscreteGpu != null) (
+            [ "OverridePerformance=true" ]
+            ++ lib.optional (
+              p.enableGamemode != null
+            ) "EnableFeralGamemode=${lib.boolToString p.enableGamemode}"
+            ++ lib.optional (p.useDiscreteGpu != null) "UseDiscreteGpu=${lib.boolToString p.useDiscreteGpu}"
+          )
         )
-        ++ lib.optionals (p.jvmArgs != [ ]) [
-          "OverrideJavaArgs=true"
-          ''JvmArgs="${lib.concatStringsSep " " p.jvmArgs}"''
-        ]
-        ++ lib.optionals (p.wrapperCommand != null) [
-          "OverrideCommands=true"
-          "WrapperCommand=${p.wrapperCommand}"
-        ]
-        ++ lib.optionals hasPerf (
-          [ "OverridePerformance=true" ]
-          ++ lib.optional (
-            p.enableGamemode != null
-          ) "EnableFeralGamemode=${lib.boolToString p.enableGamemode}"
-          ++ lib.optional (p.useDiscreteGpu != null) "UseDiscreteGpu=${lib.boolToString p.useDiscreteGpu}"
-        );
-
-      instanceCfg = pkgs.writeText "instance.cfg" (lib.concatStringsSep "\n" prismLines + "\n");
+        + "\n"
+      );
 
       mmcPack = jsonFormat.generate "mmc-pack.json" {
         formatVersion = 1;
@@ -681,7 +559,7 @@ let
             version = cfg.minecraftVersion;
           }
           {
-            uid = loaderUids.${cfg.loader};
+            uid = loaderIds.${cfg.loader}.uid;
             version = cfg.loaderVersion;
           }
         ];
@@ -696,31 +574,50 @@ let
           files = [ ];
           dependencies = {
             minecraft = cfg.minecraftVersion;
-            ${mrpackLoaderKeys.${cfg.loader}} = cfg.loaderVersion;
+            ${loaderIds.${cfg.loader}.key} = cfg.loaderVersion;
           };
         }
-        // lib.optionalAttrs (cfg.notes != "") { summary = cfg.notes; }
+        // optionalAttrs (cfg.notes != "") { summary = cfg.notes; }
       );
+
+      assetStageLines =
+        dest:
+        lib.concatMapStringsSep "\n"
+          (
+            {
+              sub,
+              dir,
+              list,
+            }:
+            optionalString (list != [ ]) ''
+              mkdir -p "${dest}/${sub}"
+              ${installAssets "cp" dir "*.zip" "${dest}/${sub}" list}
+            ''
+          )
+          [
+            {
+              sub = "resourcepacks";
+              dir = "share/minecraft/resourcepacks";
+              list = resourcepackList;
+            }
+            {
+              sub = "shaderpacks";
+              dir = "share/minecraft/shaderpacks";
+              list = shaderpackList;
+            }
+            {
+              sub = "datapacks";
+              dir = "share/minecraft/datapacks";
+              list = datapackList;
+            }
+          ];
 
       stageClientPayload =
         dest:
         ''
           mkdir -p "${dest}/mods"
           ${installAssets "cp" "share/java" "*.jar" "${dest}/mods" clientModList}
-          ${lib.optionalString (resourcepackList != [ ]) ''
-            mkdir -p "${dest}/resourcepacks"
-            ${installAssets "cp" "share/minecraft/resourcepacks" "*.zip" "${dest}/resourcepacks"
-              resourcepackList
-            }
-          ''}
-          ${lib.optionalString (shaderpackList != [ ]) ''
-            mkdir -p "${dest}/shaderpacks"
-            ${installAssets "cp" "share/minecraft/shaderpacks" "*.zip" "${dest}/shaderpacks" shaderpackList}
-          ''}
-          ${lib.optionalString (datapackList != [ ]) ''
-            mkdir -p "${dest}/datapacks"
-            ${installAssets "cp" "share/minecraft/datapacks" "*.zip" "${dest}/datapacks" datapackList}
-          ''}
+          ${assetStageLines dest}
         ''
         + lib.concatStringsSep "\n" (
           lib.mapAttrsToList (
@@ -732,9 +629,7 @@ let
                 else
                   "${dest}/${relPath}";
             in
-            ''
-              install -Dm644 ${renderFile cfg.name relPath f} "${target}"
-            ''
+            "install -Dm644 ${renderFile cfg.name relPath f} \"${target}\""
           ) clientFiles
         );
 
@@ -765,9 +660,7 @@ let
               ''
                 test -s ${clientManifest}
                 work=$(mktemp -d)
-                ${lib.optionalString (cfg.icon != null) ''
-                  cp ${cfg.icon} "$work/icon.png"
-                ''}
+                ${optionalString (cfg.icon != null) ''cp ${cfg.icon} "$work/icon.png"''}
                 ${stageClientPayload "$work/overrides"}
                 ${
                   if cfg.autoVersion then
@@ -802,7 +695,7 @@ let
             work=$(mktemp -d)
             cp ${instanceCfg} "$work/instance.cfg"
             cp ${mmcPack} "$work/mmc-pack.json"
-            ${lib.optionalString (cfg.icon != null) ''
+            ${optionalString (cfg.icon != null) ''
               cp ${cfg.icon} "$work/pack.${lib.last (lib.splitString "." (baseNameOf (toString cfg.icon)))}"
             ''}
             ${installLoaderPatch cfg}
@@ -813,7 +706,7 @@ let
       serverSymlinks = {
         mods = "${serverDir}/mods";
       }
-      // lib.optionalAttrs (datapackList != [ ]) { datapacks = "${serverDir}/datapacks"; }
+      // optionalAttrs (datapackList != [ ]) { datapacks = "${serverDir}/datapacks"; }
       // renderedServerFiles;
 
       mcServerJar = (mojang.getVersion cfg.minecraftVersion).serverJar;
@@ -832,8 +725,6 @@ let
         cfg.loader == "fabric" && cfg.loaderPackage != null && cfg.loaderPackage ? runtimeLibs;
       canRunNeoforgeServer = cfg.loader == "neoforge" && cfg.loaderPackage != null;
 
-      installertoolsJar = lib.optionalString canRunNeoforgeServer cfg.loaderPackage.installertoolsJar;
-
       neoforgeServerRuntime =
         let
           vj = lib.importJSON "${cfg.loaderPackage}/share/java/version.json";
@@ -842,12 +733,10 @@ let
             let
               art = l.downloads.artifact;
             in
-            ''
-              install -Dm644 ${fetchurl { inherit (art) url sha1; }} "$out/libraries/${art.path}"
-            ''
+            "install -Dm644 ${fetchurl { inherit (art) url sha1; }} \"$out/libraries/${art.path}\""
           ) vj.libraries;
         in
-        lib.optionalString canRunNeoforgeServer (
+        optionalString canRunNeoforgeServer (
           runCommand "neoforge-server-runtime-${cfg.loaderVersion}"
             {
               nativeBuildInputs = [
@@ -863,7 +752,7 @@ let
               ${libInstalls}
               unzip -p "$installer" data/client.lzma > client.lzma
               unzip -p "$installer" data/unix_args.txt > unix_args.txt
-              java -cp "${installertoolsJar}" net.neoforged.installertools.ConsoleTool \
+              java -cp "${cfg.loaderPackage.installertoolsJar}" net.neoforged.installertools.ConsoleTool \
                 --task PROCESS_MINECRAFT_JAR \
                 --no-mod-manifest \
                 --input "${mcServerJar}" \
@@ -941,7 +830,7 @@ let
               manifest = serverManifest;
               symlinks = serverSymlinks;
             }
-            // lib.optionalAttrs (canRunFabricServer || canRunNeoforgeServer) {
+            // optionalAttrs (canRunFabricServer || canRunNeoforgeServer) {
               run = serverRun;
               smokeTest = serverSmokeTest;
             };

@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) rrls; };
-
   files."config/rrls.toml" = {
-    enable = lib.mkDefault (config.mods.rrls != null);
+    mod = "rrls";
     settings = {
       global = {
         hideOverlays = "RELOADING";

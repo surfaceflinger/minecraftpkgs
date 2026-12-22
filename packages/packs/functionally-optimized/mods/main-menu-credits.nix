@@ -1,16 +1,9 @@
-{
-  config,
-  lib,
-  mods,
-  ...
-}:
+{ config, ... }:
 
 {
-  mods = { inherit (mods) main-menu-credits; };
-
   # Unmanaged: main menu credits should track pack version updates.
   files."config/isxander-main-menu-credits.json" = {
-    enable = lib.mkDefault (config.mods.main-menu-credits != null);
+    mod = "main-menu-credits";
     managed = false;
     settings = {
       main_menu.bottom_right = [ { text = "${config.name} ${config.version}"; } ];

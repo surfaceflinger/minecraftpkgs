@@ -4,12 +4,12 @@
 import argparse
 import pathlib
 import re
-import selectors
+import select
 import subprocess
 import sys
 import time
 
-DONE_RE = re.compile(r"Done \([0-9.,]+s\)! For help, type \"help\"")
+DONE_RE = re.compile(r'Done \([0-9.,]+s\)! For help, type "help"')
 FATAL_MARKERS = (
     "MixinApplyError",
     "MixinTransformerError",
@@ -57,54 +57,49 @@ def main() -> int:
         text=True,
         bufsize=1,
     )
-    assert proc.stdout is not None and proc.stdin is not None
-
-    sel = selectors.DefaultSelector()
-    sel.register(proc.stdout, selectors.EVENT_READ)
     deadline = time.monotonic() + args.timeout
-    lines: list[str] = []
-    saw_done = False
+    lines, timed_out, saw_done = [], False, False
 
     while True:
         remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            proc.kill()
-            pathlib.Path(args.log_out).write_text("".join(lines))
-            print(f"smoke test timed out after {args.timeout}s", file=sys.stderr)
-            return 1
-        events = sel.select(timeout=min(remaining, 1.0))
-        if not events:
-            if proc.poll() is not None:
+        ready, _, _ = select.select(
+            [proc.stdout], [], [], max(0.0, min(remaining, 1.0))
+        )
+        if ready:
+            line = proc.stdout.readline()
+            if not line:
                 break
-            continue
-        line = proc.stdout.readline()
-        if not line:
+            lines.append(line)
+            sys.stdout.write(line)
+            if not saw_done and DONE_RE.search(line):
+                saw_done = True
+                try:
+                    proc.stdin.write("stop\n")
+                    proc.stdin.flush()
+                except BrokenPipeError:
+                    pass
+        elif time.monotonic() >= deadline:
+            timed_out = True
+            proc.kill()
             break
-        lines.append(line)
-        sys.stdout.write(line)
-        if not saw_done and DONE_RE.search(line):
-            saw_done = True
-            try:
-                proc.stdin.write("stop\n")
-                proc.stdin.flush()
-            except BrokenPipeError:
-                pass
+        elif proc.poll() is not None:
+            break
 
     rc = proc.wait(timeout=30)
     full_log = "".join(lines)
     pathlib.Path(args.log_out).write_text(full_log)
 
     errors = []
-    if not saw_done:
-        errors.append("server never reached Done (...)")
+    if timed_out or not saw_done:
+        errors.append(f"server did not reach Done (...) (timed out={timed_out})")
     if rc != 0:
         errors.append(f"server exited with code {rc}")
-    for marker in FATAL_MARKERS:
-        if marker in full_log:
-            errors.append(f"fatal marker in log: {marker}")
-    for dp in args.expect_datapack:
-        if f"file/{dp}" not in full_log:
-            errors.append(f"expected datapack 'file/{dp}' not seen in server log")
+    errors += [f"fatal marker in log: {m}" for m in FATAL_MARKERS if m in full_log]
+    errors += [
+        f"expected datapack 'file/{dp}' not seen in server log"
+        for dp in args.expect_datapack
+        if f"file/{dp}" not in full_log
+    ]
 
     if errors:
         print("smoke test failed:", file=sys.stderr)

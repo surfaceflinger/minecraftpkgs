@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) fastquit; };
-
   files."config/fastquit.toml" = {
-    enable = lib.mkDefault (config.mods.fastquit != null);
+    mod = "fastquit";
     settings = {
       renderSavingScreen = false;
       showToasts = false;

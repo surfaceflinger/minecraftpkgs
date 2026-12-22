@@ -1,15 +1,6 @@
 {
-  config,
-  lib,
-  mods,
-  ...
-}:
-
-{
-  mods = { inherit (mods) lambdynamiclights; };
-
   files."config/lambdynlights.toml" = {
-    enable = lib.mkDefault (config.mods.lambdynamiclights != null);
+    mod = "lambdynamiclights";
     settings = {
       mode = "fastest";
       light_sources = {
