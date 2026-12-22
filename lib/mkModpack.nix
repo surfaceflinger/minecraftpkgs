@@ -11,6 +11,7 @@
   unzip,
   zip,
   formats,
+  fetchurl,
   legacyPackages,
   loaderPackages,
 }:
@@ -747,52 +748,53 @@ let
       );
 
       clientMrpack =
-        runCommand "${cfg.pname}-client-${cfg.version}"
-          {
-            pname = "${cfg.pname}-client";
-            inherit (cfg) version;
-            nativeBuildInputs = [
-              jq
-              zip
-            ];
-            meta.description = "${cfg.name} client .mrpack for Minecraft ${cfg.minecraftVersion}";
-            passthru = {
-              prism = clientPrism;
-              manifest = clientManifest;
-            };
-          }
-          ''
-            test -s ${clientManifest}
-            work=$(mktemp -d)
-            ${lib.optionalString (cfg.icon != null) ''
-              cp ${cfg.icon} "$work/icon.png"
-            ''}
-            ${stageClientPayload "$work/overrides"}
-            ${
-              if cfg.autoVersion then
-                ''
-                  hash=$(cd "$work/overrides" && LC_ALL=C find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-8)
-                  jq --arg v "${cfg.version}+$hash" '.versionId = $v' ${mrpackIndexBase} > "$work/modrinth.index.json"
-                ''
-              else
-                ''
-                  cp ${mrpackIndexBase} "$work/modrinth.index.json"
-                ''
-            }
-            ${mkReproZip "$work" "$out/${cfg.pname}-${cfg.version}.mrpack"}
-          '';
+        lib.warn
+          "modpack '${cfg.name}' (.mrpack): the ${cfg.loader} ${cfg.loaderVersion} loader is fetched outside of Nix and is NOT source-built by minecraftpkgs; use .zip for the archive that bundles our source-built loader jars"
+          (
+            runCommand "${cfg.pname}-mrpack-${cfg.version}"
+              {
+                pname = "${cfg.pname}-mrpack";
+                inherit (cfg) version;
+                nativeBuildInputs = [
+                  jq
+                  zip
+                ];
+                meta.description = "${cfg.name} client .mrpack for Minecraft ${cfg.minecraftVersion}";
+                passthru.manifest = clientManifest;
+              }
+              ''
+                test -s ${clientManifest}
+                work=$(mktemp -d)
+                ${lib.optionalString (cfg.icon != null) ''
+                  cp ${cfg.icon} "$work/icon.png"
+                ''}
+                ${stageClientPayload "$work/overrides"}
+                ${
+                  if cfg.autoVersion then
+                    ''
+                      hash=$(cd "$work/overrides" && LC_ALL=C find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-8)
+                      jq --arg v "${cfg.version}+$hash" '.versionId = $v' ${mrpackIndexBase} > "$work/modrinth.index.json"
+                    ''
+                  else
+                    ''
+                      cp ${mrpackIndexBase} "$work/modrinth.index.json"
+                    ''
+                }
+                ${mkReproZip "$work" "$out/${cfg.pname}-${cfg.version}.mrpack"}
+              ''
+          );
 
-      clientPrism =
-        runCommand "${cfg.pname}-prism-${cfg.version}"
+      clientZip =
+        runCommand "${cfg.pname}-zip-${cfg.version}"
           {
-            pname = "${cfg.pname}-prism";
+            pname = "${cfg.pname}-zip";
             inherit (cfg) version;
             nativeBuildInputs = [
               jq
               unzip
               zip
             ];
-            meta.description = "${cfg.name} client Prism/MultiMC instance for Minecraft ${cfg.minecraftVersion}";
+            meta.description = "${cfg.name} client MultiMC/Prism .zip for Minecraft ${cfg.minecraftVersion}";
             passthru.manifest = clientManifest;
           }
           ''
@@ -814,18 +816,82 @@ let
       // lib.optionalAttrs (datapackList != [ ]) { datapacks = "${serverDir}/datapacks"; }
       // renderedServerFiles;
 
-      canRunFabricServer =
-        cfg.loader == "fabric" && cfg.loaderPackage != null && cfg.loaderPackage ? runtimeLibs;
+      mcServerJar = (mojang.getVersion cfg.minecraftVersion).serverJar;
 
       mcServerUnpacked =
         runCommand "minecraft-server-unpacked-${cfg.minecraftVersion}" { nativeBuildInputs = [ unzip ]; }
           ''
             work=$(mktemp -d)
-            unzip -q ${(mojang.getVersion cfg.minecraftVersion).serverJar} -d "$work"
+            unzip -q ${mcServerJar} -d "$work"
             mkdir -p "$out/libs"
             cp "$work/META-INF/versions/${cfg.minecraftVersion}/server-${cfg.minecraftVersion}.jar" "$out/server.jar"
             find "$work/META-INF/libraries" -name '*.jar' -exec cp {} "$out/libs/" \;
           '';
+
+      canRunFabricServer =
+        cfg.loader == "fabric" && cfg.loaderPackage != null && cfg.loaderPackage ? runtimeLibs;
+      canRunNeoforgeServer = cfg.loader == "neoforge" && cfg.loaderPackage != null;
+
+      installertoolsJar = lib.optionalString canRunNeoforgeServer cfg.loaderPackage.installertoolsJar;
+
+      neoforgeServerRuntime =
+        let
+          vj = lib.importJSON "${cfg.loaderPackage}/share/java/version.json";
+          libInstalls = lib.concatMapStringsSep "\n" (
+            l:
+            let
+              art = l.downloads.artifact;
+            in
+            ''
+              install -Dm644 ${fetchurl { inherit (art) url sha1; }} "$out/libraries/${art.path}"
+            ''
+          ) vj.libraries;
+        in
+        lib.optionalString canRunNeoforgeServer (
+          runCommand "neoforge-server-runtime-${cfg.loaderVersion}"
+            {
+              nativeBuildInputs = [
+                jdk25
+                unzip
+              ];
+            }
+            ''
+              installer=$(echo "${cfg.loaderPackage}/share/java"/*-installer.jar)
+              universal=$(echo "${cfg.loaderPackage}/share/java"/*-universal.jar)
+              mkdir -p "$out/libraries/net/neoforged/neoforge/${cfg.loaderVersion}"
+              cp "$universal" "$out/libraries/net/neoforged/neoforge/${cfg.loaderVersion}/"
+              ${libInstalls}
+              unzip -p "$installer" data/client.lzma > client.lzma
+              unzip -p "$installer" data/unix_args.txt > unix_args.txt
+              java -cp "${installertoolsJar}" net.neoforged.installertools.ConsoleTool \
+                --task PROCESS_MINECRAFT_JAR \
+                --no-mod-manifest \
+                --input "${mcServerJar}" \
+                --output "$out/libraries/net/neoforged/minecraft-server-patched/${cfg.loaderVersion}/minecraft-server-patched-${cfg.loaderVersion}.jar" \
+                --extract-libraries-to "$out/libraries/" \
+                --apply-patches "$PWD/client.lzma"
+              sed -e "s|-DlibraryDirectory=libraries|-DlibraryDirectory=$out/libraries|g" \
+                  -e "s|libraries/|$out/libraries/|g" \
+                  unix_args.txt > "$out/args.txt"
+            ''
+        );
+
+      launchCmd =
+        if canRunFabricServer then
+          ''
+            # shellcheck disable=SC2086
+            exec ${jdk25}/bin/java ''${JAVA_OPTS:-} \
+              -Dfabric.gameJarPath="${mcServerUnpacked}/server.jar" \
+              -cp "${cfg.loaderPackage}/share/java/*:${cfg.loaderPackage.runtimeLibs}/*:${mcServerUnpacked}/libs/*:${mcServerUnpacked}/server.jar" \
+              net.fabricmc.loader.impl.launch.knot.KnotServer --nogui "$@"
+          ''
+        else if canRunNeoforgeServer then
+          ''
+            # shellcheck disable=SC2086
+            exec ${jdk25}/bin/java ''${JAVA_OPTS:-} @${neoforgeServerRuntime}/args.txt --nogui "$@"
+          ''
+        else
+          throw "modpack '${cfg.name}': server.run is supported for fabric and neoforge";
 
       serverRun = pkgs.writeShellApplication {
         name = "run-${cfg.pname}-server";
@@ -844,11 +910,7 @@ let
               ln -sfn "${serverDir}/$rel" "$rel"
             done
           fi
-          # shellcheck disable=SC2086
-          exec ${jdk25}/bin/java ''${JAVA_OPTS:-} \
-            -Dfabric.gameJarPath="${mcServerUnpacked}/server.jar" \
-            -cp "${cfg.loaderPackage}/share/java/*:${cfg.loaderPackage.runtimeLibs}/*:${mcServerUnpacked}/libs/*:${mcServerUnpacked}/server.jar" \
-            net.fabricmc.loader.impl.launch.knot.KnotServer --nogui "$@"
+          ${launchCmd}
         '';
       };
 
@@ -879,7 +941,7 @@ let
               manifest = serverManifest;
               symlinks = serverSymlinks;
             }
-            // lib.optionalAttrs canRunFabricServer {
+            // lib.optionalAttrs (canRunFabricServer || canRunNeoforgeServer) {
               run = serverRun;
               smokeTest = serverSmokeTest;
             };
@@ -916,7 +978,8 @@ let
     in
     {
       inherit (eval) config options;
-      client = clientMrpack;
+      mrpack = clientMrpack;
+      zip = clientZip;
       server = serverDir;
       extendModules = args: mkPack (eval.extendModules args);
     };

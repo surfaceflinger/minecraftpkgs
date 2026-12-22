@@ -1,6 +1,8 @@
 {
   lib,
   fetchFromGitHub,
+  fetchurl,
+  unzip,
   gradle_9,
   gradleJdk25,
   buildGradlePackage,
@@ -27,6 +29,18 @@ buildGradlePackage {
 
   gradle = gradle_9;
   buildJdk = gradleJdk25;
+
+  passthru.installertoolsJar =
+    let
+      lock = lib.importJSON ./gradle.lock;
+      key = builtins.head (
+        lib.filter (k: lib.hasPrefix "net.neoforged.installertools:installertools:" k) (
+          builtins.attrNames lock
+        )
+      );
+      jarName = builtins.head (lib.filter (n: lib.hasSuffix ".jar" n) (builtins.attrNames lock.${key}));
+    in
+    fetchurl lock.${key}.${jarName};
 
   gradleFlags = [
     "-Pversion=${version}"
@@ -62,9 +76,12 @@ buildGradlePackage {
     ":neoforge:installerJar"
   ];
 
+  nativeBuildInputs = [ unzip ];
+
   postInstall = ''
     mkdir -p $out/share/java
     find projects/neoforge/build/libs \( -name "*-universal.jar" -o -name "*-installer.jar" \) -exec cp {} $out/share/java/ \;
+    unzip -p $out/share/java/neoforge-${version}-installer.jar version.json > $out/share/java/version.json
   '';
 
   meta = {

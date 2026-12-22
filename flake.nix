@@ -104,7 +104,8 @@
             name: _: mkModpack { modules = [ (./packages/packs + "/${name}") ]; }
           ) packDirs;
           packPackages = lib.concatMapAttrs (name: pack: {
-            "${name}-client" = pack.client;
+            "${name}-mrpack" = pack.mrpack;
+            "${name}-zip" = pack.zip;
             "${name}-server" = pack.server;
           }) modpackConfigurations;
         in
