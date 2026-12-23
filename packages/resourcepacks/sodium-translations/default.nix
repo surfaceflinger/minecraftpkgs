@@ -14,5 +14,6 @@
       hash = "sha256-L5G3rI1WtkLVeGtbkGmTVOzhqfyucEyqtdRbYnBIhEQ=";
     };
     subdir = "Sodium Translations";
+    licenseFile = "LICENSE.md";
   };
 }

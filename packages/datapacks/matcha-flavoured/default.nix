@@ -15,5 +15,6 @@
       hash = "sha256-rV3mUVmLlryxhZQST8SIK0MnyVS8NLCu98H56ANJSbg=";
     };
     subdir = "MF_datapack";
+    licenseFile = "LICENSE";
   };
 }

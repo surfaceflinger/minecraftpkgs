@@ -1,6 +1,9 @@
 {
   lib,
   callPackage,
+  jq,
+  mojang,
+  mkReproZip,
   runCommand,
   unzip,
   zip,
@@ -28,12 +31,16 @@ let
           inherit (merged) version;
           inherit (merged) src;
           subdir = merged.subdir or ".";
+          packFileName = "${pname}-${version}.zip";
+          allowIncompatible = merged.allowIncompatible or false;
           postPatch = merged.postPatch or "";
           drv =
             runCommand "${pname}-${kindSingular}-${version}"
               {
                 inherit pname version;
+                passthru = { inherit packFileName allowIncompatible; };
                 nativeBuildInputs = [
+                  jq
                   unzip
                   zip
                 ];
@@ -49,13 +56,18 @@ let
                 else
                   unzip -q "${src}" -d "$work"
                 fi
+                ${lib.optionalString (merged ? licenseFile) ''
+                  cp "${src}/${merged.licenseFile}" "$work/"
+                ''}
                 chmod -R u+w "$work"
                 cd "$work"
                 ${postPatch}
-                find . -exec touch -d '@315532800' {} +
-                outFile="$out/share/minecraft/${kind}/${pname}-${version}.zip"
-                mkdir -p "$(dirname "$outFile")"
-                TZ=UTC find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -@ "$outFile"
+                unzip -p ${(mojang.getVersion minecraftVersion).clientJar} version.json | jq -e \
+                  --slurpfile meta pack.mcmeta --arg kind ${
+                    if kind == "resourcepacks" then "resource" else "data"
+                  } \
+                  --argjson allow ${lib.boolToString allowIncompatible} -f ${./check-pack-format.jq} >/dev/null
+                ${mkReproZip "$out/share/minecraft/${kind}/${packFileName}"}
               '';
         in
         {

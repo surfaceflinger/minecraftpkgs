@@ -15,5 +15,9 @@
       hash = "sha256-rV3mUVmLlryxhZQST8SIK0MnyVS8NLCu98H56ANJSbg=";
     };
     subdir = "MF_resourcepack";
+    licenseFile = "LICENSE";
+    postPatch = ''
+      mv assets/minecraft/textures/colormap/{Dry_foliage,dry_foliage}.png
+    '';
   };
 }

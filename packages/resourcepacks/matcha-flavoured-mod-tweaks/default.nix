@@ -14,5 +14,6 @@
       hash = "sha256-QBY9SNN61FZw2MZFX7Ti8vAosMle43KMLlh/7+Zzi2c=";
     };
     subdir = "SCMRP";
+    licenseFile = "LICENSE";
   };
 }

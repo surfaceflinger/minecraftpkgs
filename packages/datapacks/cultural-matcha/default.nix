@@ -14,5 +14,12 @@
       hash = "sha256-Y3HXzCFDEq0AHpUbEaECk70mGGA2bBLoj/gn7rG75GA=";
     };
     subdir = "CulturalMatcha";
+    # All entries in these shared tags come from More Delight or Rustic Delight.
+    postPatch = ''
+      for tag in data/c/tags/item/foods/{potato,vegetable}.json; do
+        jq '.values |= map({id: ., required: false})' "$tag" > "$tag.tmp"
+        mv "$tag.tmp" "$tag"
+      done
+    '';
   };
 }
