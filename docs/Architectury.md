@@ -23,8 +23,7 @@ Better Advancements and Better Clouds use multi-loader Gradle layouts.
   projects must stay included. Do not strip one.
 - Build `:fabric:build` and `:neoforge:build`; jars land in each module's
   `build/libs`.
-- The Fabric build configures the NeoForge MDG project, so it sets
-  `withNeoFormCache = true`.
-- The NeoForge build configures the common/Fabric Loom project, so it sets
-  `withLoomCache = true`.
+- Both builds set `withLoomCache` and `withNeoFormCache` in `common` because
+  the root Gradle configuration evaluates both Fabric Loom and NeoForge MDG
+  projects regardless of which loader is being built.
 - Both use `gradle_9_7`.
