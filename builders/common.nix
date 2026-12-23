@@ -131,6 +131,10 @@ let
           + lib.optionalString withStonecutter stonecutterInit
           + postConfigureExtra;
       }
+      // lib.optionalAttrs withNeoFormCache {
+        # Tell ModDevGradle to skip decompiling/recompiling Minecraft (Vineflower OOMs in its 4 GiB heap on 32-core hosts).
+        CI = "true";
+      }
       // lib.optionalAttrs (loomDependencies != null) { inherit loomDependencies; }
       // lib.optionalAttrs (neoformArtifacts != null) { inherit neoformArtifacts; }
       // lib.optionalAttrs (gradleBuildFlags != [ ]) { inherit gradleBuildFlags; }
