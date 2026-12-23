@@ -28,14 +28,7 @@ public abstract class PackRepositoryMixin {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void minecraftpkgs$addGlobalDatapacks(RepositorySource[] initialSources, CallbackInfo ci) {
-        boolean isDataRepo = false;
-        for (RepositorySource src : this.sources) {
-            if (src instanceof ServerPacksSource) {
-                isDataRepo = true;
-                break;
-            }
-        }
-        if (!isDataRepo) {
+        if (this.sources.stream().noneMatch(ServerPacksSource.class::isInstance)) {
             return;
         }
 
@@ -44,8 +37,9 @@ public abstract class PackRepositoryMixin {
             return;
         }
 
-        Set<RepositorySource> updated = new LinkedHashSet<>(this.sources);
-        updated.add(new FolderRepositorySource(
+        // Minecraft keeps the last source for each ID, so world packs must come later.
+        var updated = new LinkedHashSet<>(this.sources);
+        updated.addFirst(new FolderRepositorySource(
             dir,
             PackType.SERVER_DATA,
             PackSource.WORLD,

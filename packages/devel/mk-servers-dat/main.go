@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"unicode/utf16"
 )
 
 const (
@@ -30,8 +31,23 @@ func writeString(buf *bytes.Buffer, s string) error {
 	if len(s) > 0xffff {
 		return fmt.Errorf("NBT string too long (%d bytes)", len(s))
 	}
-	_ = binary.Write(buf, binary.BigEndian, uint16(len(s)))
-	buf.WriteString(s)
+	// Java's modified UTF-8 encodes NUL and each UTF-16 surrogate separately.
+	encoded := make([]byte, 0, len(s))
+	for _, unit := range utf16.Encode([]rune(s)) {
+		switch {
+		case unit > 0 && unit <= 0x7f:
+			encoded = append(encoded, byte(unit))
+		case unit <= 0x7ff:
+			encoded = append(encoded, 0xc0|byte(unit>>6), 0x80|byte(unit&0x3f))
+		default:
+			encoded = append(encoded, 0xe0|byte(unit>>12), 0x80|byte(unit>>6&0x3f), 0x80|byte(unit&0x3f))
+		}
+	}
+	if len(encoded) > 0xffff {
+		return fmt.Errorf("NBT string too long (%d bytes)", len(encoded))
+	}
+	_ = binary.Write(buf, binary.BigEndian, uint16(len(encoded)))
+	buf.Write(encoded)
 	return nil
 }
 

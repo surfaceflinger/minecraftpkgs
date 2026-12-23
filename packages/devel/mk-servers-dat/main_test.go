@@ -5,8 +5,27 @@ import (
 	"encoding/base64"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
+
+func TestModifiedUTF(t *testing.T) {
+	var buf bytes.Buffer
+	if err := writeString(&buf, "a\x00é🎮"); err != nil {
+		t.Fatal(err)
+	}
+	want := []byte{0, 11, 'a', 0xc0, 0x80, 0xc3, 0xa9, 0xed, 0xa0, 0xbc, 0xed, 0xbe, 0xae}
+	if !bytes.Equal(buf.Bytes(), want) {
+		t.Fatalf("got %x, want %x", buf.Bytes(), want)
+	}
+	limit := strings.Repeat("🎮", 10922) + "abc"
+	if err := writeString(&buf, limit); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeString(&buf, limit+"a"); err == nil {
+		t.Fatal("expected error for 65536 encoded bytes")
+	}
+}
 
 func TestEncodeServersDat(t *testing.T) {
 	icon := filepath.Join(t.TempDir(), "icon.png")
