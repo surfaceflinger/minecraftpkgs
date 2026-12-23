@@ -8,7 +8,7 @@ Mod list from [Fabulously Optimized (26.3)](https://modrinth.com/modpack/fabulou
 - [x] [fabric-api](https://github.com/FabricMC/fabric-api)
 - [x] [fabric-language-kotlin](https://github.com/FabricMC/fabric-language-kotlin)
 - [x] [ferrite-core](https://github.com/malte0811/FerriteCore)
-- [x] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport)
+- [x] [forge-config-api-port](https://github.com/Fuzss/forgeconfigapiport) (assets ARR)
 - [x] [lithium](https://github.com/caffeinemc/lithium-fabric)
 - [x] [mixintrace-reborn](https://github.com/IAFEnvoy/MixinTrace-Reborn) (client + server; universal fabric/neoforge jar)
 - [x] [modernfix-mvus](https://github.com/coredex-source/ModernFix---mVUS)
@@ -68,7 +68,7 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 - [x] [Ube's Delight](https://modrinth.com/mod/ubes-delight) (fabric only for 26.3)
 - [x] [More Delight](https://modrinth.com/mod/more-delight) (fabric only for 26.3)
 - [x] [Cultural Delights](https://github.com/Baisylia/Cultural-Delights-1.19.2) (fabric only for 26.3; unfree license)
-- [x] [Naturalist](https://modrinth.com/mod/naturalist) (prebuilt; no public 26.3 source)
+- [x] [Naturalist](https://modrinth.com/mod/naturalist) (prebuilt; no public 26.3 source; resources ARR)
 - [x] [Ecologics](https://github.com/samedifferent/Ecologics) (fabric, neoforge; assets ARR)
 
 # Additional 26.3 client mods
@@ -80,7 +80,7 @@ The Delight add-ons target Farmer's Delight Refabricated, which is Fabric-only f
 - [x] [Better Clouds](https://modrinth.com/mod/better-clouds) (client; fabric, neoforge)
 - [x] [Visuality](https://modrinth.com/mod/visuality) (client; fabric only)
 - [x] [AmbientSounds](https://github.com/CreativeMD/AmbientSounds) (client; fabric, neoforge)
-- [x] [AppleSkin](https://modrinth.com/mod/appleskin) (client; fabric, neoforge)
+- [x] [AppleSkin](https://modrinth.com/mod/appleskin) (client + optional server sync; fabric, neoforge)
 
 ## Resourcepacks
 

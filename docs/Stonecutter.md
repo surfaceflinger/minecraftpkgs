@@ -52,8 +52,8 @@ version projects removed.
    git diff > patches/fabric.patch
    ```
 
-   Reset (`git checkout -- .`) and repeat for the next loader. Keep one patch
-   per loader; the source transformations differ.
+   Repeat from a clean checkout for the next loader. Put identical file
+   changes in `common.patch` and apply it before the loader-specific patch.
 
    Tip: to switch `src/` in seconds without configuring Loom or ModDevGradle
    (and without racing other Loom lock runs), temporarily replace the loader
@@ -62,17 +62,17 @@ version projects removed.
    if used), run `"Set active project to <target>"`, then diff the switched
    `src/` against the unmodified source tree.
 
-4. The package spec applies the patch, builds the target project, pins Gradle
-   9.7.0, and enables `withStonecutter = true` to move the tool init to
+4. The package spec applies the patches, builds the target project, pins Gradle
+   where needed, and enables `withStonecutter = true` to move the tool init to
    `projectsEvaluated`:
 
    ```nix
-   loaders.fabric = {
+   loaders.neoforge = {
      gradle = gradle_9_7;
      withStonecutter = true;
-     gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-     patches = [ ./patches/fabric.patch ];
-     jarDir = "versions/26.3-fabric/build/libs";
+     gradleInstallFlags = [ ":26.3-neoforge:assemble" ];
+     patches = [ ./patches/common.patch ./patches/neoforge.patch ];
+     jarDir = "versions/26.3-neoforge/build/libs";
    };
    ```
 
@@ -83,8 +83,8 @@ version projects removed.
 6. Lock with the pinned wrapper and build:
 
    ```sh
-   ./scripts/lock-mod.sh particle-rain 26.3 fabric --gradle-wrapper 9.7.0
-   nix build .#particle-rain-fabric-26_3
+   ./scripts/lock-mod.sh particle-rain 26.3 neoforge
+   nix build .#particle-rain-neoforge-26_3
    ```
 
 ## Switching inside the build
@@ -114,9 +114,10 @@ Cosy Critters), where the root tasks trip the gradle2nix init at
 Stonecutter 0.8.3 with only the `26.3` project registered, so the settings need
 no version rewrite. Its Fletching Table plugin resolves Modrinth projects at
 configuration time and exposes a `-api` jar that gradle2nix does not lock.
-Remove the plugin and replace its lookups with pinned Modrinth maven
-coordinates. The mod manifest already lists `bettergrass.mixins.json`, so the
-plugin's mixin block is not needed.
+The Fabric patch pins the Modrinth Maven coordinates and lists the vanilla
+and Sodium rendering hooks and video settings button in `bettergrass.mixins.json`.
+Without Fletching Table, the manifest points to an empty mixin list unless the
+patch supplies the client classes.
 
 ## Controlify
 
@@ -133,8 +134,8 @@ enough:
 - Build `:26.3:build`; the jar set lands in `versions/26.3/build/libs`.
 - The spec uses `versions."26.3".shared` with `loader = "neoforge"` and
   per-loader `jar` names so `lib/mkMod.nix` builds once, wraps only
-  `-fabric.jar` or `-neoforge.jar`, and sets `passthru.lockTarget`
-  automatically for `lock-mod.sh`.
+  `-fabric.jar` or `-neoforge.jar`, and points both `lockInfo` outputs at
+  `locks/neoforge-26_3.lock`.
 
 Leave `dep.fapi` at the upstream `0.161.0+26.3`: 0.166.2 changed
 `HudElementRegistry` and `ScreenEvents`, and this source targets the older API.
@@ -146,7 +147,7 @@ Cubes uses Stonecutter 0.10-beta.1 with a custom `omni-loom` plugin and builds
 one universal jar for all loaders:
 
 - Strip `stonecutter.properties.toml` to the `26.3` section and force
-  `isRelease = true` so the version stays `5.0.0+26.3` instead of the
+  `isRelease = true` so the version stays `5.0.1+26.3` instead of the
   snapshot bump.
 - Drop the Adoptium toolchain vendor pin; Nix's JDK reports a different
   vendor.
@@ -159,8 +160,8 @@ one universal jar for all loaders:
 
 ## Files
 
-- `packages/mods/particle-rain/patches/fabric.patch` and
-  `neoforge.patch`: switched source for each loader.
+- `packages/mods/particle-rain/patches/`: `common.patch` and the switched
+  source for each loader in `fabric.patch` and `neoforge.patch`.
 - `packages/devel/gradle_9_7`: Gradle 9.7.0 for Stonecutter 0.10 projects.
 - `builders/common.nix`: shared `stonecutterInit` helper wired via
   `withStonecutter = true` in `builders/{fabric,neoforge}/build.nix`.

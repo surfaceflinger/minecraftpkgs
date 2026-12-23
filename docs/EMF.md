@@ -14,11 +14,12 @@ not to the previous NeoForge node, so only `26.3-neoforge` stays enabled; the
 other NeoForge variants are removed. `versions/mainProject` remains
 `1.21.9-fabric`.
 
-The checked-in `patches/fabric.patch` and `patches/neoforge.patch` also pin
+The shared `patches/common.patch` pins
 26.1 and 26.3 Fabric to their final Mojang versions (the tag uses
-`26.1-rc-2` and `26.3-pre-3`) so the cache derivations match. Appending
-`org.gradle.parallel=false` avoids cross-project resolution races in the
-preprocessor.
+`26.1-rc-2` and `26.3-pre-3`) so the cache derivations match. The project
+property `org.gradle.parallel=false` and `enableParallelInstalling = false`
+keep the lock run and the sandbox build serial across projects to avoid
+resolution races in the preprocessor.
 
 ## Gradle and toolchains
 

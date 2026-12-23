@@ -17,7 +17,8 @@ Better Advancements and Better Clouds use multi-loader Gradle layouts.
 
 ## Better Clouds
 
-- Tag `v1.15.1`.
+- Tag `v1.15.2`. The NeoForge patch omits `betterclouds.optional.mixins.json`,
+  which is absent from this release.
 - The root publish graph references both `:fabric` and `:neoforge`, so both
   projects must stay included. Do not strip one.
 - Build `:fabric:build` and `:neoforge:build`; jars land in each module's
