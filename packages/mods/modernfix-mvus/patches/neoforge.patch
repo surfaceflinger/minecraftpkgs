@@ -1,0 +1,10 @@
+--- a/annotation-processor/src/main/java/org/fury_phoenix/mixinAp/annotation/MixinProcessor.java
++++ b/annotation-processor/src/main/java/org/fury_phoenix/mixinAp/annotation/MixinProcessor.java
+@@ -83,6 +83,7 @@
+             List<String> mixins =
+             annotatedMixins.stream()
+             .map(e -> processingEnv.getElementUtils().getBinaryName(e).toString())
++            .sorted()
+             .collect(Collectors.toList());
+ 
+             mixinConfigList.putIfAbsent(aliases.get(annotation.getSimpleName().toString()), mixins);

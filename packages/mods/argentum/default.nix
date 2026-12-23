@@ -22,7 +22,7 @@
     };
     postInstall = ''
       mkdir -p $out/share/java
-      find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -path './buildSrc/*' -exec cp {} $out/share/java/ \;
+      find . -path '*/build/libs/*.jar' -not -name '*-sources.jar' -not -name '*-javadoc.jar' -not -name '*-raw.jar' -not -path './buildSrc/*' -exec cp -t "$out/share/java" {} +
     '';
   };
 }

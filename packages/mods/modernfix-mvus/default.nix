@@ -22,6 +22,7 @@
 
     neoforge = {
       version = "5.27.23+mc26.3";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "coredex-source";
         repo = "ModernFix---mVUS";
@@ -29,6 +30,8 @@
         hash = "sha256-A50HBtKd6be1Nb6sb4Vfd7xC5FeaGG9mDmJjB3SBEZQ=";
       };
       gradleFlags = [ "--no-configuration-cache" ];
+      # Reproducibility: sort annotation-processor generated mixin names deterministically.
+      patches = [ ./patches/neoforge.patch ];
       postPatch = ''
         sed -i 's/version = gitVersion.get()/version = "5.27.23+mc26.3"/' build.gradle.kts
       '';

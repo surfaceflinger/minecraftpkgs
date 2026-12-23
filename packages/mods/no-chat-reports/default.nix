@@ -30,6 +30,8 @@
       neoforge = {
         withLoomCache = true;
         withNeoGradleCache = true;
+        # Reproducibility: NeoGradle rewrites the jar with current timestamps.
+        normalizeJars = true;
         gradleInstallFlags = [ ":neoforge:assemble" ];
         postPatch = ''
           sed -i "/include('forge')/d; /project(\":forge\")/d" settings.gradle

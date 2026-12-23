@@ -3,7 +3,10 @@
 {
   common = {
     license = lib.licenses.unlicense;
-    purpose = [ "client" ];
+    purpose = [
+      "client"
+      "server"
+    ];
   };
 
   versions."26.3" = {
@@ -34,11 +37,8 @@
           hash = "sha256-DAuJRjYFFiv4KNtFMPe0AKQ/85AJ/+fcqJi4FgAxsgQ=";
         };
         withNeoGradleCache = true;
-        postPatch = ''
-          # NeoGradle's decompiler OOMs on 26.3 with the default heap.
-          echo 'neogradle.subsystems.decompiler.maxMemory=4g' >> gradle.properties
-          echo 'neogradle.subsystems.decompiler.maxThreads=4' >> gradle.properties
-        '';
+        # Reproducibility: NeoGradle rewrites the jar with current timestamps.
+        normalizeJars = true;
       };
     };
   };

@@ -1,0 +1,13 @@
+diff --git a/neoforge/src/main/resources/META-INF/neoforge.mods.toml b/neoforge/src/main/resources/META-INF/neoforge.mods.toml
+--- a/neoforge/src/main/resources/META-INF/neoforge.mods.toml
++++ b/neoforge/src/main/resources/META-INF/neoforge.mods.toml
+@@ -38,9 +38,6 @@
+ 
+ [[mixins]]
+ config = "betterclouds.required.mixins.json"
+ 
+-[[mixins]]
+-config = "betterclouds.optional.mixins.json"
+-
+ [[mixins]]
+ config = "betterclouds.runtime.mixins.json"

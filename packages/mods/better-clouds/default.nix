@@ -20,23 +20,17 @@
         hash = "sha256-ZY7LYjgpWHDL659GoNb4Xm1cQyDcmiqK6sDgiDtbCB4=";
       };
       gradle = gradle_9_7;
+      withLoomCache = true;
+      withNeoFormCache = true;
       postPatch = ''
         sed -i 's/^deps\.fabric_api=.*/deps.fabric_api=0.166.2+26.3/' gradle.properties
       '';
     };
 
-    loaders = {
-      fabric = {
-        withNeoFormCache = true;
-        gradleInstallFlags = [ ":fabric:build" ];
-        jarDir = "fabric/build/libs";
-      };
-
-      neoforge = {
-        withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:build" ];
-        jarDir = "neoforge/build/libs";
-      };
-    };
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (loader: {
+      gradleInstallFlags = [ ":${loader}:build" ];
+      patches = lib.optional (loader == "neoforge") ./patches/neoforge.patch;
+      jarDir = "${loader}/build/libs";
+    });
   };
 }

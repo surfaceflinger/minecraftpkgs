@@ -12,6 +12,7 @@
   versions."26.3" = {
     common = {
       version = "1.0";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "IAFEnvoy";
         repo = "MixinTrace-Reborn";
@@ -28,7 +29,7 @@
       patches = [ ./patches/common.patch ];
       postInstall = ''
         mkdir -p $out/share/java
-        find versions/26.1-unobfuscate/build/libs -maxdepth 1 -name '*-universal.jar' -exec cp {} $out/share/java/ \;
+        cp versions/26.1-unobfuscate/build/libs/*-universal.jar "$out/share/java/"
       '';
     };
 

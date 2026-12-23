@@ -12,6 +12,7 @@
 
   versions."26.3".loaders.fabric = {
     version = "1.8.8+fabric.26.3";
+    licenseFiles = [ "LICENSE" ];
     src = fetchFromGitHub {
       owner = "UltimatChamp";
       repo = "BetterGrassify";

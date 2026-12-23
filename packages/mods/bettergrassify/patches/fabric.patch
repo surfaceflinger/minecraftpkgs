@@ -56,6 +56,33 @@ index 0868f78..ae54594 100644
  }
  
  loom {
+diff --git a/gradle.properties b/gradle.properties
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -7,7 +7,7 @@
+ mod_name=BetterGrassify
+ mod_license=Apache-2.0
+ mod_authors=UltimatChamp, JayemCeekay
+-mod_description=Gamers can finally touch grass!?\nOptiFine's Fancy and Fast better grass for Fabric!
++mod_description=Gamers can finally touch grass!?\\nOptiFine's Fancy and Fast better grass for Fabric!
+ mod_version=1.8.8
+ maven_group=dev.ultimatchamp
+ 
+diff --git a/src/main/resources/bettergrass.mixins.json b/src/main/resources/bettergrass.mixins.json
+--- a/src/main/resources/bettergrass.mixins.json
++++ b/src/main/resources/bettergrass.mixins.json
+@@ -3,6 +3,11 @@
+   "package": "dev.ultimatchamp.bettergrass.mixin",
+   "compatibilityLevel": "JAVA_21",
+   "minVersion": "0.8",
++  "client": [
++    "SectionCompilerMixin",
++    "VideoSettingsScreenMixin",
++    "sodium.ChunkBuilderMeshingTaskMixin"
++  ],
+   "injectors": {
+     "defaultRequire": 1
+   }
 diff --git a/versions/26.3/gradle.properties b/versions/26.3/gradle.properties
 index 988dd8b..190f2a4 100644
 --- a/versions/26.3/gradle.properties

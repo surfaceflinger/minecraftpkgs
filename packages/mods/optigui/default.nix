@@ -2,7 +2,7 @@
 
 {
   common = {
-    license = lib.licenses.lgpl3Plus;
+    license = lib.licenses.mit;
     purpose = [ "client" ];
   };
 

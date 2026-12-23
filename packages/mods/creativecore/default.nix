@@ -31,7 +31,7 @@ let
     runCommand name { } ''
       cp -r ${root} $out
       chmod -R u+w $out
-      rm -rf $out/CreativeCore
+      rm -rf $out/AmbientSounds $out/CreativeCore
       cp -r ${creativeCoreSrc} $out/CreativeCore
     '';
 in
@@ -48,13 +48,13 @@ in
     common = {
       version = "2.14.25";
       jarDir = "CreativeCore/build/libs";
+      gradleInstallFlags = [ ":CreativeCore:assemble" ];
       excludeJars = [ "*_SOURCE_*.jar" ];
     };
 
     loaders = {
       fabric = {
         src = mkCombinedSrc "creativecore-fabric-src" fabricRoot;
-        gradleInstallFlags = [ ":CreativeCore:assemble" ];
         postPatch = ''
           sed -i '/AmbientSounds\|EnhancedVisuals\|ItemPhysic\|OpticManager\|NoDurabilityLost\|SOLOnion/d' settings.gradle
           sed -i 's/^javaVersion=.*/javaVersion=25/' gradle.properties
@@ -63,8 +63,10 @@ in
 
       neoforge = {
         src = mkCombinedSrc "creativecore-neoforge-src" forgeRoot;
+        licenseFiles = [ "CreativeCore/LICENSE" ];
+        # Reproducibility: ForgeMods' NeoForge jar plugin embeds build timestamps.
+        normalizeJars = true;
         gradleFlags = [ "--no-configuration-cache" ];
-        gradleInstallFlags = [ ":CreativeCore:assemble" ];
         postPatch = ''
           sed -i '/AmbientSounds\|CMDCam\|EnhancedVisuals\|Friendermite\|ItemPhysic\|OpticManager\|PlayerRevive\|Spice-of-Life\|NoDurabilityLost/d' settings.gradle
           touch buildSrc/build.gradle

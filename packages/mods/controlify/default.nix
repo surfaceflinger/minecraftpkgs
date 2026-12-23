@@ -30,7 +30,7 @@
       patches = [ ./patches/common.patch ];
       postInstall = ''
         mkdir -p $out/share/java
-        find versions/26.3/build/libs -maxdepth 1 \( -name '*-fabric.jar' -o -name '*-neoforge.jar' \) -exec cp {} $out/share/java/ \;
+        cp versions/26.3/build/libs/*-{fabric,neoforge}.jar "$out/share/java/"
       '';
     };
 

@@ -28,6 +28,8 @@
 
       neoforge = {
         withNeoGradleCache = true;
+        # Reproducibility: NeoGradle rewrites the jar with current timestamps.
+        normalizeJars = true;
         postPatch = ''
           cp -r NeoForge/. .
           sed -i 's|rootProject.file("../CHANGELOG.md")|rootProject.file("CHANGELOG.md")|g' build.gradle

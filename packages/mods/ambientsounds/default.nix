@@ -15,7 +15,7 @@ let
   creativeCoreSrc = fetchFromGitHub {
     owner = "CreativeMD";
     repo = "CreativeCore";
-    rev = "380212c0ee7eb5138424b814094e1884e3baab5c"; # 2.14.14: pinned by FabricMods/ForgeMods 26.3
+    rev = "380212c0ee7eb5138424b814094e1884e3baab5c"; # 2.14.25: pinned by FabricMods/ForgeMods 26.3
     hash = "sha256-jNgGLuXA0+OQdR7Mb4ha5VO29Mhaxb5BDbZ3jNGkSis=";
   };
 
@@ -53,13 +53,13 @@ in
     common = {
       version = "6.3.11";
       jarDir = "AmbientSounds/build/libs";
+      gradleInstallFlags = [ ":AmbientSounds:assemble" ];
       excludeJars = [ "*_SOURCE_*.jar" ];
     };
 
     loaders = {
       fabric = {
         src = mkCombinedSrc "ambientsounds-fabric-src" fabricRoot;
-        gradleInstallFlags = [ ":AmbientSounds:assemble" ];
         postPatch = ''
           sed -i '/EnhancedVisuals\|ItemPhysic\|OpticManager\|NoDurabilityLost\|SOLOnion/d' settings.gradle
           sed -i 's/^javaVersion=.*/javaVersion=25/' gradle.properties
@@ -68,8 +68,10 @@ in
 
       neoforge = {
         src = mkCombinedSrc "ambientsounds-neoforge-src" forgeRoot;
+        licenseFiles = [ "AmbientSounds/LICENSE" ];
+        # Reproducibility: ForgeMods' NeoForge jar plugin embeds build timestamps.
+        normalizeJars = true;
         gradleFlags = [ "--no-configuration-cache" ];
-        gradleInstallFlags = [ ":AmbientSounds:assemble" ];
         postPatch = ''
           sed -i '/CMDCam\|EnhancedVisuals\|Friendermite\|ItemPhysic\|OpticManager\|PlayerRevive\|Spice-of-Life\|NoDurabilityLost/d' settings.gradle
           touch buildSrc/build.gradle

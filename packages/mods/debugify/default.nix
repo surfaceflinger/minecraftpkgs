@@ -2,7 +2,7 @@
 
 {
   common = {
-    license = lib.licenses.lgpl3Only;
+    license = lib.licenses.lgpl3Plus;
     purpose = [
       "client"
       "server"

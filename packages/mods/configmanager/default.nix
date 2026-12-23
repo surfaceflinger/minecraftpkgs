@@ -12,6 +12,7 @@
   versions."26.3" = {
     common = {
       version = "1.1.6";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "TheBossMagnus";
         repo = "Config-Manager";

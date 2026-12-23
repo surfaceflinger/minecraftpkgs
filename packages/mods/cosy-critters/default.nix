@@ -12,6 +12,7 @@
 
   versions."26.3".loaders.fabric = {
     version = "0.3.3";
+    licenseFiles = [ "LICENSE" ];
     src = fetchFromGitHub {
       owner = "PigCart";
       repo = "cosy-critters";

@@ -2,7 +2,10 @@
 
 {
   common = {
-    license = lib.licenses.mit;
+    license = [
+      lib.licenses.mit
+      lib.licenses.unfree # resources
+    ];
     purpose = [
       "client"
       "server"

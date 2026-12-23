@@ -9,6 +9,8 @@
   versions."26.3".loaders.fabric = {
     version = "3.1.5+mc26.2";
     buildMinecraftVersion = "26.2";
+    # Reproducibility: post-processing writes current timestamps into the jar.
+    normalizeJars = true;
     src = fetchFromGitHub {
       owner = "contariaa";
       repo = "FastQuit";
