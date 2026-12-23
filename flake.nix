@@ -16,17 +16,19 @@
 
   outputs =
     inputs@{ flake-parts, ... }:
+    let
+      inherit (inputs.nixpkgs) lib;
+      packDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./packages/packs);
+      packModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
+    in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = inputs.nixpkgs.lib.systems.flakeExposed;
+      systems = builtins.attrNames inputs.gradle2nix.builders;
 
       flake =
         let
-          inherit (inputs.nixpkgs) lib;
-          packDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./packages/packs);
           featureFiles = lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n) (
             builtins.readDir ./modules/features
           );
-          packModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
           featureModules = lib.mapAttrs' (
             name: _: lib.nameValuePair (lib.removeSuffix ".nix" name) (./modules/features + "/${name}")
           ) featureFiles;
@@ -46,7 +48,6 @@
         { system, ... }:
         let
           pkgs = import inputs.nixpkgs { inherit system; };
-          inherit (pkgs) lib;
           callDir =
             callPackage: dir:
             lib.concatMapAttrs (
@@ -71,11 +72,18 @@
               inherit (inputs.gradle2nix.builders.${system}) buildGradlePackage;
               inherit (inputs) minecraftManifests;
               inherit devel loaderPackages;
+              neoForgeLock = lib.importJSON ./packages/loaders/neoforge/gradle.lock;
               mojang = self.callPackage ./builders/mojang.nix { };
+              mkNeoForgeServerRuntime = self.callPackage ./packages/loaders/neoforge/server-runtime.nix { };
+              mkReproZip = import ./lib/mkReproZip.nix;
               caches = lib.genAttrs builderNames (
                 name: self.callPackage (./builders + "/${name}/caches.nix") { }
               );
               builderHelpers = self.callPackage ./builders/common.nix { };
+              fabricAndNeoForge = f: {
+                fabric = f "fabric" "neoforge";
+                neoforge = f "neoforge" "fabric";
+              };
               loaders = lib.genAttrs builderNames (
                 name: self.callPackage (./builders + "/${name}/build.nix") { }
               );
@@ -85,7 +93,9 @@
           );
           develPackages = lib.filterAttrs (_: lib.isDerivation) scope.devel;
           inherit (scope) loaderPackages;
-          mods = scope.callPackage ./lib/mkMod.nix { } ./packages/mods;
+          inherit (inputs.self) modpackModules;
+          inherit (inputs.gradle2nix.packages.${system}) gradle2nix;
+          mods = scope.callPackage ./lib/mkMod.nix { inherit gradle2nix; } ./packages/mods;
           resourcepacks =
             scope.callPackage ./lib/mkPackAsset.nix { } "resourcepacks"
               ./packages/resourcepacks;
@@ -96,13 +106,12 @@
             datapacks.legacyPackages
           ];
           mkModpack = scope.callPackage ./lib/mkModpack.nix {
-            inherit loaderPackages;
+            inherit modpackModules;
             legacyPackages = assetLegacyPackages;
           };
-          packDirs = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./packages/packs);
           modpackConfigurations = builtins.mapAttrs (
-            name: _: mkModpack { modules = [ (./packages/packs + "/${name}") ]; }
-          ) packDirs;
+            _: module: mkModpack { modules = [ module ]; }
+          ) packModules;
           packPackages = lib.concatMapAttrs (name: pack: {
             "${name}-mrpack" = pack.mrpack;
             "${name}-zip" = pack.zip;
@@ -110,8 +119,18 @@
           }) modpackConfigurations;
         in
         {
+          checks =
+            (import ./tests/modpack.nix {
+              inherit pkgs mkModpack modpackModules;
+              inherit (scope) check-mod-versions;
+            })
+            // {
+              pack-assets = scope.callPackage ./tests/pack-assets.nix { inherit datapacks resourcepacks; };
+              prism = scope.callPackage ./tests/prism.nix { inherit mkModpack; };
+            };
+
           packages = {
-            inherit (inputs.gradle2nix.packages.${system}) gradle2nix;
+            inherit gradle2nix;
           }
           // develPackages
           // loaderPackages

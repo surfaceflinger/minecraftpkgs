@@ -1,3 +1,13 @@
-{ mods, ... }:
+{
+  config,
+  lib,
+  mods,
+  ...
+}:
 
-{ mods = { inherit (mods) fabric-api no-chat-reports no-chat-restrictions; }; }
+{
+  mods = {
+    inherit (mods) no-chat-reports no-chat-restrictions;
+    fabric-api = lib.mkIf (config.loader == "fabric") mods.fabric-api;
+  };
+}

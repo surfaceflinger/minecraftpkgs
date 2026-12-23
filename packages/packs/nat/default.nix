@@ -1,14 +1,18 @@
 {
   config,
+  modpackModules,
   mods,
   lib,
   ...
 }:
 
+let
+  override = lib.mkOverride 90;
+in
 {
   imports = [
-    ../functionally-optimized
-    ../../../modules/features/max-graphics.nix
+    modpackModules.functionally-optimized
+    modpackModules.max-graphics
   ];
 
   name = "nat";
@@ -22,7 +26,7 @@
       sounds
       viafabricplus
       ;
-    controlify = lib.mkForce null;
+    controlify = override null;
   };
 
   # mru is only pulled in here as a dependency of client-only Sounds.
@@ -31,11 +35,7 @@
   prism = {
     minMemory = 8192;
     maxMemory = 8192;
-    jvmArgs = [
-      "-Dlog4j2.formatMsgNoLookups=true"
-      "-XX:+UseZGC"
-      "-DPREFER_WAYLAND=true"
-    ];
+    jvmArgs = [ "-XX:+UseZGC" ];
     wrapperCommand = "mangohud";
     enableGamemode = true;
     useDiscreteGpu = true;
@@ -48,9 +48,8 @@
       viaFabricPlus.forcedVersion = "1.8.x";
     }
     {
-      name = "Hypixel 26.2";
+      name = "Hypixel";
       ip = "play.hypixel.net";
-      viaFabricPlus.forcedVersion = "26.3";
     }
     {
       name = "meli craft";
@@ -71,7 +70,6 @@
       name = "Hielke maps";
       ip = "play.hielkemaps.com";
       resourcePack = "enabled";
-      viaFabricPlus.forcedVersion = "26.3";
     }
     {
       name = "hoplite";
@@ -90,10 +88,7 @@
   ];
 
   files = {
-    "config/cwb.json".settings = {
-      preferredFullscreenMode = lib.mkForce "EXCLUSIVE";
-      linux.preferredFullscreenMode = lib.mkForce "EXCLUSIVE";
-    };
+    "config/cwb.json".settings.preferredFullscreenMode = override "EXCLUSIVE";
 
     "config/sodium-extra-options.json".settings.extra_settings = {
       show_fps = true;
@@ -108,7 +103,7 @@
       # Frame cap & fullscreen
       enableVsync = false;
       exclusiveFullscreen = true;
-      guiScale = lib.mkForce 2;
+      guiScale = override 2;
       maxFps = 250;
 
       # Audio
@@ -118,12 +113,12 @@
 
       # Controls, accessibility & Iris keybinds
       mouseSensitivity = 0.2535211267605634;
-      onboardAccessibility = lib.mkForce false;
+      onboardAccessibility = override false;
       showSubtitles = true;
       toggleSprint = true;
-      "key_iris.keybind.reload" = lib.mkForce "key.keyboard.r";
-      "key_iris.keybind.shaderPackSelection" = lib.mkForce "key.keyboard.i";
-      "key_iris.keybind.toggleShaders" = lib.mkForce "key.keyboard.k";
+      "key_iris.keybind.reload" = override "key.keyboard.r";
+      "key_iris.keybind.shaderPackSelection" = override "key.keyboard.i";
+      "key_iris.keybind.toggleShaders" = override "key.keyboard.k";
     };
   };
 }

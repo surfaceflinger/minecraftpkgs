@@ -1,12 +1,17 @@
-{ config, mods, ... }:
+{
+  config,
+  mods,
+  modpackModules,
+  ...
+}:
 
 {
   imports = [
-    ../functionally-optimized
-    ../../../modules/features/matcha-flavoured.nix
-    ../../../modules/features/delight.nix
-    ../../../modules/features/visuals.nix
-    ../../../modules/features/no-chat-reports.nix
+    modpackModules.functionally-optimized
+    modpackModules.matcha-flavoured
+    modpackModules.delight
+    modpackModules.visuals
+    modpackModules.no-chat-reports
   ];
 
   name = "Matcha Delightful Optimized";

@@ -2,30 +2,11 @@
   files."config/reeses_sodium_options.json" = {
     mod = "reeses-sodium-options";
     settings = {
-      enabled = true;
-      tabHeaderIcons = true;
       tabHeaderVersionLabels = false;
-      tabHeaderCollapseMode = "all_expanded";
-      tabHeaders = true;
-      collapseSinglePageGroups = true;
       collapsibleGroups = false;
-      tooltipDelayMs = 500;
-      tooltipOptionIds = false;
-      colorThemes = true;
-      themedHeadersAndLabels = true;
-      themedTooltipBorders = true;
-      reducedMotion = false;
-      reverseCyclingControls = true;
-      shiftScrollSliderAdjustments = true;
-      searchResultLimit = 15;
-      hideNonMatchingOptions = true;
+      # Without this key, tab filtering follows hideNonMatchingOptions.
       hideNonMatchingTabs = true;
-      disabledOptionVisibility = "shown";
-      focusBorderMode = "keyboard";
-      controllerGuides = true;
       resetButtonOverlay = false;
-      undoButtonOverlay = true;
-      alwaysShowActionButtons = false;
     };
   };
 }

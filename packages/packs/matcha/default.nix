@@ -1,12 +1,13 @@
 {
   config,
   lib,
+  modpackModules,
   mods,
   ...
 }:
 
 {
-  imports = [ ../../../modules/features/matcha-flavoured.nix ];
+  imports = [ modpackModules.matcha-flavoured ];
 
   name = lib.mkDefault "Matcha";
   version = lib.mkDefault "1.0.0";

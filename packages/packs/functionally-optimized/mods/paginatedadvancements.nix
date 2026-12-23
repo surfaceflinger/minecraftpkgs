@@ -8,10 +8,6 @@
       MaxCriterionEntries = 6;
       FadeOutBackgroundOnAdvancementHover = false;
       SaveLastSelectedTab = false;
-      PinnedTabs = [ ];
-      LastSelectedTab = "";
-      SpacingBetweenHorizontalTabs = 4;
-      SpacingBetweenPinnedTabs = 2;
     };
   };
 }

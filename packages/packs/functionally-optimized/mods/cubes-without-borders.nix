@@ -2,9 +2,8 @@
   files."config/cwb.json" = {
     mod = "cubes-without-borders";
     settings = {
-      preferredFullscreenMode = "ON";
+      preferredFullscreenMode = "BORDERLESS";
       pauseOnLostFocusDuringMultiplayer = false;
-      linux.preferredFullscreenMode = "BORDERLESS";
       macos.useScaledFramebuffer = false;
     };
   };

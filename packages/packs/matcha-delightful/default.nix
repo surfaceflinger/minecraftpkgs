@@ -1,9 +1,14 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  modpackModules,
+  ...
+}:
 
 {
   imports = [
-    ../../../modules/features/matcha-flavoured.nix
-    ../../../modules/features/delight.nix
+    modpackModules.matcha-flavoured
+    modpackModules.delight
   ];
 
   name = lib.mkDefault "Matcha Delightful";

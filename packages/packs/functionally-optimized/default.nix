@@ -1,6 +1,7 @@
 {
   config,
   mods,
+  options,
   resourcepacks,
   lib,
   ...
@@ -12,6 +13,21 @@ let
       lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n) (builtins.readDir ./mods)
     )
   );
+  # Merging the full attrsOf option would force unrelated mod definitions.
+  continuity =
+    option:
+    option.type.merge option.loc (
+      map (
+        def: def // { value = lib.filterAttrs (name: _: name == "continuity") def.value; }
+      ) option.definitionsWithLocations
+    );
+  shared = (continuity options.mods).continuity or null;
+  client = continuity options.clientMods;
+  hasContinuity =
+    if client ? continuity then
+      client.continuity != null
+    else
+      shared != null && builtins.elem "client" (shared.meta.purpose or [ "client" ]);
 in
 {
   imports = map (n: ./mods + "/${n}.nix") modNames;
@@ -27,7 +43,6 @@ in
     inherit (mods)
       # Core / server + client
       cloth-config
-      configmanager
       fabric-api
       fabric-language-kotlin
       ferrite-core
@@ -64,15 +79,13 @@ in
     inherit (resourcepacks) chat-reporting-helper mod-menu-helper sodium-translations;
   };
 
-  extraResourcePacks = [
+  extraResourcePacks = lib.optionals hasContinuity [
     "continuity:glass_pane_culling_fix"
     "continuity:default"
   ];
 
   files = {
-    # Unmanaged: Fabric Loader reads this before Config Manager starts.
     "config/fabric_loader_dependencies.json" = {
-      managed = false;
       settings = {
         version = 1;
         overrides = {
@@ -109,7 +122,6 @@ in
     };
 
     "options.txt".settings = {
-      version = 5023;
       biomeBlendRadius = 1;
       cutoutLeaves = true;
       entityDistanceScaling = 0.75;
@@ -130,7 +142,6 @@ in
       joinedFirstServer = true;
       onboardAccessibility = true;
       operatorItemsTab = true;
-      incompatibleResourcePacks = [ ];
       skipMultiplayerWarning = true;
       telemetryOptInExtra = false;
       tutorialStep = "none";
