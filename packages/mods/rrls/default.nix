@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  caches,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -20,16 +24,18 @@
     shared = {
       loader = "fabric";
       jar = "rrls-5.3.0+mc.26.3.jar";
+      withLoomCache = false;
+      loomDependencies = caches.fabric { minecraftVersion = "26.3"; };
       gradleInstallFlags = [ "assemble" ];
       postConfigureExtra = ''
-        mkdir -p "$GRADLE_USER_HOME/caches/unimined/net/minecraft/minecraft/26.3"
-        mkdir -p "$GRADLE_USER_HOME/caches/unimined/net/fabricmc/fabric-api/fabric-api/0.166.2+26.3"
-        cp "$loomDependencies/mojang_versions_manifest.json" "$GRADLE_USER_HOME/caches/unimined/manifest.json"
-        cp "$loomDependencies/26.3/mojang_minecraft_info.json" "$GRADLE_USER_HOME/caches/unimined/net/minecraft/minecraft/26.3/version.json"
-        cp "$loomDependencies/26.3/minecraft-client.jar" "$GRADLE_USER_HOME/caches/unimined/net/minecraft/minecraft/26.3/minecraft-26.3-client.jar"
-        cp "$loomDependencies/26.3/minecraft-server.jar" "$GRADLE_USER_HOME/caches/unimined/net/minecraft/minecraft/26.3/minecraft-26.3-server.jar"
-        cp "$loomDependencies/fabric-api/fabric-api-0.166.2+26.3.pom" "$GRADLE_USER_HOME/caches/unimined/net/fabricmc/fabric-api/fabric-api/0.166.2+26.3/fabric-api-0.166.2+26.3.pom"
-        chmod -R u+w "$GRADLE_USER_HOME/caches/unimined"
+        cache="$GRADLE_USER_HOME/caches/unimined"
+        mc="$cache/net/minecraft/minecraft/26.3"
+        install -Dm644 "$loomDependencies/mojang_versions_manifest.json" "$cache/manifest.json"
+        install -Dm644 "$loomDependencies/26.3/mojang_minecraft_info.json" "$mc/version.json"
+        for side in client server; do
+          install -Dm644 "$loomDependencies/26.3/minecraft-$side.jar" "$mc/minecraft-26.3-$side.jar"
+        done
+        install -Dm644 -t "$cache/net/fabricmc/fabric-api/fabric-api/0.166.2+26.3" "$loomDependencies/fabric-api/fabric-api-0.166.2+26.3.pom"
       '';
       postInstall = ''
         mkdir -p $out/share/java

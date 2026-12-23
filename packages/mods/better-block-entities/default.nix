@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fabricAndNeoForge,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -19,23 +23,15 @@
       jarDir = "build/mod";
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":fabric:build" ];
-        postPatch = ''
-          sed -i '/include("neoforge")/d' settings.gradle.kts
-          sed -i 's/0.160.5+26.3/0.166.2+26.3/' buildSrc/src/main/kotlin/BuildConfig.kt
-        '';
-      };
-
-      neoforge = {
+    loaders = fabricAndNeoForge (
+      loader: other: {
         withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:build" ];
+        gradleInstallFlags = [ ":${loader}:build" ];
         postPatch = ''
-          sed -i '/include("fabric")/d' settings.gradle.kts
+          sed -i '/include("${other}")/d' settings.gradle.kts
           sed -i 's/0.160.5+26.3/0.166.2+26.3/' buildSrc/src/main/kotlin/BuildConfig.kt
         '';
-      };
-    };
+      }
+    );
   };
 }

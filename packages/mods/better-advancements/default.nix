@@ -1,4 +1,8 @@
-{ fetchFromGitHub, gradle_9_7 }:
+{
+  fetchFromGitHub,
+  gradle_9_7,
+  lib,
+}:
 
 {
   common = {
@@ -14,6 +18,7 @@
   versions."26.3" = {
     common = {
       version = "0.6.0.81";
+      licenseFiles = [ "LICENSE.md" ];
       src = fetchFromGitHub {
         owner = "way2muchnoise";
         repo = "BetterAdvancements";
@@ -21,27 +26,25 @@
         hash = "sha256-MbkyV6Z2NqyXGLdoZsem+zgGY3fEcgljax2ouR5xAkc=";
       };
       gradle = gradle_9_7;
+      withLoomCache = true;
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":Fabric:shadowJar" ];
-        patches = [ ./patches/fabric.patch ];
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (
+      loader:
+      let
+        platform = if loader == "fabric" then "Fabric" else "NeoForge";
+      in
+      {
+        gradleInstallFlags = [ ":${platform}:shadowJar" ];
+        patches = [
+          ./patches/common.patch
+          ./patches/${loader}.patch
+        ];
         postInstall = ''
           mkdir -p $out/share/java
-          find output -maxdepth 1 -name 'BetterAdvancements-Fabric-*.jar' -exec cp {} $out/share/java/ \;
+          cp output/BetterAdvancements-${platform}-*.jar "$out/share/java/"
         '';
-      };
-
-      neoforge = {
-        withLoomCache = true;
-        gradleInstallFlags = [ ":NeoForge:shadowJar" ];
-        patches = [ ./patches/neoforge.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          find output -maxdepth 1 -name 'BetterAdvancements-NeoForge-*.jar' -exec cp {} $out/share/java/ \;
-        '';
-      };
-    };
+      }
+    );
   };
 }

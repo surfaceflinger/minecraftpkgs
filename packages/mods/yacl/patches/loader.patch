@@ -1,0 +1,26 @@
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -24,12 +24,9 @@ stonecutter {
+             }
+         }
+ 
+-        mc("26.1", loaders = listOf("fabric", "neoforge"))
+-        mc("26.2", loaders = listOf("fabric", "neoforge"))
+-        mc("26.3", loaders = listOf("fabric", "neoforge"))
+-        mc("26.4", loaders = listOf("fabric", "neoforge"))
++        mc("26.3", loaders = listOf("@loader@"))
+ 
+-        vcsVersion = "26.4-fabric"
++        vcsVersion = "26.3-@loader@"
+     }
+ }
+ rootProject.name = "YetAnotherConfigLib"
+diff --git a/versions/current b/versions/current
+--- a/versions/current
++++ b/versions/current
+@@ -1 +1 @@
+-26.4-fabric
+\ No newline at end of file
++26.3-@loader@
+\ No newline at end of file

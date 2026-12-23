@@ -19,25 +19,6 @@ index 1ea18af..f9c112e 100644
  if (System.getenv().containsKey("GITHUB_ACTIONS")) {
      version = "$version+$snapshotVer"
  }
-diff --git a/settings.gradle.kts b/settings.gradle.kts
-index 40ae082..b4e13b9 100644
---- a/settings.gradle.kts
-+++ b/settings.gradle.kts
-@@ -24,12 +24,9 @@ stonecutter {
-             }
-         }
- 
--        mc("26.1", loaders = listOf("fabric", "neoforge"))
--        mc("26.2", loaders = listOf("fabric", "neoforge"))
--        mc("26.3", loaders = listOf("fabric", "neoforge"))
--        mc("26.4", loaders = listOf("fabric", "neoforge"))
-+        mc("26.3", loaders = listOf("fabric"))
- 
--        vcsVersion = "26.4-fabric"
-+        vcsVersion = "26.3-fabric"
-     }
- }
- rootProject.name = "YetAnotherConfigLib"
 diff --git a/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java b/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java
 index 6db9154..36aa299 100644
 --- a/src/main/java/dev/isxander/yacl3/gui/AbstractWidget.java
@@ -960,12 +941,3 @@ index ae6e0f9..33abd37 100644
 -    *///?}
 +    //?}
  }
-diff --git a/versions/current b/versions/current
-index a91b57c..9488c1f 100644
---- a/versions/current
-+++ b/versions/current
-@@ -1 +1 @@
--26.4-fabric
-\ No newline at end of file
-+26.3-fabric
-\ No newline at end of file

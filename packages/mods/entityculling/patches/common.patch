@@ -1,0 +1,74 @@
+diff --git a/src/main/java/dev/tr7zw/entityculling/mixin/DebugScreenEntriesAccessor.java b/src/main/java/dev/tr7zw/entityculling/mixin/DebugScreenEntriesAccessor.java
+index f721736..9f0fd2c 100644
+--- a/src/main/java/dev/tr7zw/entityculling/mixin/DebugScreenEntriesAccessor.java
++++ b/src/main/java/dev/tr7zw/entityculling/mixin/DebugScreenEntriesAccessor.java
+@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
+ 
+ //? if >= 26.4 {
+ 
+-@Mixin(DebugScreenEntries.class)
++/*@Mixin(DebugScreenEntries.class)
+ public class DebugScreenEntriesAccessor {
+ 
+     @Inject(method = "bootstrap", at = @At("TAIL"))
+@@ -29,8 +29,8 @@ public class DebugScreenEntriesAccessor {
+ 
+ }
+ 
+-//? } elif >= 1.21.9 {
+-/*
++*///? } elif >= 1.21.9 {
++
+ import net.minecraft.resources.*;
+ 
+ @Mixin(DebugScreenEntries.class)
+@@ -42,9 +42,9 @@ public interface DebugScreenEntriesAccessor {
+     }
+ 
+ }
+-*///? } else {
+-/*
+- @Mixin(targets = "net.minecraft.client.Minecraft") // dummy for older versions
++//? } else {
++
++ /*@Mixin(targets = "net.minecraft.client.Minecraft") // dummy for older versions
+  public class DebugScreenEntriesAccessor {}
+- */
+-//? }
++ 
++*///? }
+diff --git a/src/main/java/dev/tr7zw/entityculling/EntityCullingMod.java b/src/main/java/dev/tr7zw/entityculling/EntityCullingMod.java
+--- a/src/main/java/dev/tr7zw/entityculling/EntityCullingMod.java
++++ b/src/main/java/dev/tr7zw/entityculling/EntityCullingMod.java
+@@ -71,24 +71,24 @@ public class EntityCullingMod extends EntityCullingModBase
+     public static final net.minecraft.client.gui.components.debug.DebugEntryCategory DEBUG_CATEGORY = new net.minecraft.client.gui.components.debug.DebugEntryCategory(
+             ComponentProvider.translatable("text.entityculling.title"), 10F);
+     //? if >= 26.4 {
+-    public static final net.minecraft.client.gui.components.debug.DebugGroup DEBUG_CATEGORY_ID = net.minecraft.client.gui.components.debug.DebugGroup.Builder
++    /*public static final net.minecraft.client.gui.components.debug.DebugGroup DEBUG_CATEGORY_ID = net.minecraft.client.gui.components.debug.DebugGroup.Builder
+             .titled("EntityCulling").withAccentColor(0x0d6836)
+             .withPreferredColumn(net.minecraft.client.gui.components.debug.DebugColumn.Side.LEFT).build();
+-    //? } else {
+-    /*
++    *///? } else {
++    
+     public static final Identifier DEBUG_CATEGORY_ID = dev.tr7zw.transition.mc.GeneralUtil
+             .getResourceLocation("entityculling", "debug");
+-     */
++     
+     //? }
+ 
+     private static void registerDebugLine(String id, net.minecraft.client.gui.components.debug.DebugScreenEntry entry) {
+         //? if >= 26.4 {
+ 
+-        //? } else {
+-        /*
++        /**///? } else {
++        
+         dev.tr7zw.entityculling.mixin.DebugScreenEntriesAccessor
+                 .invokeRegister(dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation("entityculling", id), entry);
+-         */
++         
+         //? }
+     }
+     //? }

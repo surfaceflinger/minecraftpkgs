@@ -13,6 +13,7 @@
   versions."26.3" = {
     common = {
       version = "4.0.5";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "PigCart";
         repo = "particle-rain";
@@ -25,7 +26,10 @@
     loaders = {
       fabric = {
         gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-        patches = [ ./patches/fabric.patch ];
+        patches = [
+          ./patches/common.patch
+          ./patches/fabric.patch
+        ];
         postPatch = ''
           sed -i 's/0.161.0+26.3/0.166.2+26.3/' stonecutter.properties.toml
         '';
@@ -35,7 +39,10 @@
       neoforge = {
         gradle = gradle_9_7;
         gradleInstallFlags = [ ":26.3-neoforge:assemble" ];
-        patches = [ ./patches/neoforge.patch ];
+        patches = [
+          ./patches/common.patch
+          ./patches/neoforge.patch
+        ];
         jarDir = "versions/26.3-neoforge/build/libs";
       };
     };

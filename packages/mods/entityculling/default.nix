@@ -71,15 +71,20 @@ in
     loaders = {
       fabric = {
         gradleInstallFlags = [ ":26.3-fabric:jar" ];
-        patches = [ ./patches/fabric.patch ];
+        patches = [ ./patches/common.patch ];
         postPatch = mkPostPatch "26.3-fabric";
         jarDir = "versions/26.3-fabric/build/libs";
       };
 
       neoforge = {
         gradleInstallFlags = [ ":26.3-neoforge:jar" ];
-        patches = [ ./patches/neoforge.patch ];
-        postPatch = mkPostPatch "26.3-neoforge";
+        patches = [
+          ./patches/common.patch
+          ./patches/neoforge.patch
+        ];
+        postPatch = mkPostPatch "26.3-neoforge" + ''
+          sed -i 's/^minecraft_dependency=~26\.3$/minecraft_dependency=[26.3,26.4)/' versions/26.3-neoforge/gradle.properties
+        '';
         jarDir = "versions/26.3-neoforge/build/libs";
       };
     };

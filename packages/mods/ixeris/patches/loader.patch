@@ -1,0 +1,51 @@
+diff --git i/settings.gradle.kts w/settings.gradle.kts
+--- i/settings.gradle.kts
++++ w/settings.gradle.kts
+@@ -32,7 +32,7 @@ plugins {
+ 
+ val targetVersions = if (extra.has("target_versions")) extra["target_versions"].toString().split(",") else null
+ val targetLoaders = if (extra.has("target_loaders")) extra["target_loaders"].toString().split(",") else null
+-val defaultVersion = "1.21.11-fabric"
++val defaultVersion = "26.3-@loader@"
+ 
+ fun shouldBuildForVersion(version: String) : Boolean {
+     if (targetVersions == null) {
+@@ -81,10 +81,7 @@ stonecutter {
+             optionallyInclude("forge", "archloom", versions)
+         }
+ 
+-        fabricUnobfuscated (listOf("26.4", "26.3", "26.2", "26.1"))
+-        fabric (listOf("1.21.11", "1.21.8", "1.21.1", "1.20.4", "1.20.1", "1.19.2", "1.18.2", "1.16.5"))
+-        neoforge (listOf("26.4", "26.3", "26.2", "26.1", "1.21.11", "1.21.8", "1.21.1"))
+-        forge (listOf("1.21.11", "1.21.8", "1.21.1", "1.20.4", "1.20.1", "1.19.2", "1.18.2", "1.16.5"))
++        @platform@ (listOf("26.3"))
+ 
+         // This is the default target.
+         // https://stonecutter.kikugie.dev/stonecutter/guide/setup#settings-settings-gradle-kts
+@@ -93,13 +90,6 @@ stonecutter {
+ }
+ 
+ includeBuild("core")
+-if (shouldBuildForLoader("neoforge")) {
+-    //if (shouldBuildForVersion("<1.21.9")) {
+-        includeBuild("service-neoforge")
+-    //}
+-    //if (shouldBuildForVersion(">=1.21.9")) {
+-        includeBuild("service-neoforge-v2")
+-    //}
+-}
++@service@
+ 
+ rootProject.name = "ixeris"
+diff --git i/stonecutter.gradle.kts w/stonecutter.gradle.kts
+--- i/stonecutter.gradle.kts
++++ w/stonecutter.gradle.kts
+@@ -2,7 +2,7 @@ plugins {
+     id("dev.kikugie.stonecutter")
+ }
+ 
+-stonecutter active "1.21.11-fabric"
++stonecutter active "26.3-@loader@"
+ 
+ stonecutter parameters {
+     constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge", "forge")

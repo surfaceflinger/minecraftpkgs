@@ -69,6 +69,7 @@ in
 
       cp ${src} $out
       chmod u+w $out
-      (cd classes && find . -name '*.class' -printf '%P\n' | xargs jar uf $out)
+      # Reproducibility: sort class entries and pin the zip timestamp when updating the jar.
+      (cd classes && find . -name '*.class' -printf '%P\0' | LC_ALL=C sort -z | xargs -0 jar --update --date=1980-02-01T00:00:00Z --file "$out")
     '';
 }

@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fetchFromGitHub,
+  lib,
+  replaceVars,
+}:
 
 {
   common = {
@@ -19,24 +23,28 @@
       gradleFlags = [ "--no-configuration-cache" ];
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":26.3-fabric:shadowJar" ];
-        patches = [ ./patches/fabric.patch ];
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (
+      loader:
+      let
+        neo = loader == "neoforge";
+        task = if neo then "jijShadowJar" else "shadowJar";
+      in
+      {
+        gradleInstallFlags = [ ":26.3-${loader}:${task}" ];
+        patches = [
+          ./patches/common.patch
+          (replaceVars ./patches/loader.patch {
+            inherit loader;
+            platform = if neo then "neoforge" else "fabricUnobfuscated";
+            service = lib.optionalString neo ''includeBuild("service-neoforge-v2")'';
+          })
+        ]
+        ++ lib.optional neo ./patches/neoforge.patch;
         postInstall = ''
           mkdir -p $out/share/java
-          cp versions/26.3-fabric/build/libs/Ixeris-4.7.1+26.3-fabric.jar $out/share/java/
+          cp versions/26.3-${loader}/build/libs/Ixeris-4.7.1+26.3-${loader}.jar $out/share/java/
         '';
-      };
-
-      neoforge = {
-        gradleInstallFlags = [ ":26.3-neoforge:jijShadowJar" ];
-        patches = [ ./patches/neoforge.patch ];
-        postInstall = ''
-          mkdir -p $out/share/java
-          cp versions/26.3-neoforge/build/libs/Ixeris-4.7.1+26.3-neoforge.jar $out/share/java/
-        '';
-      };
-    };
+      }
+    );
   };
 }

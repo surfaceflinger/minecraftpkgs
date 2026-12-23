@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fabricAndNeoForge,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -19,23 +23,15 @@
       excludeJars = [ "*-dev.jar" ];
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":fabric:shadowJar" ];
-        postPatch = ''
-          sed -i '/^include("neoforge")$/d' settings.gradle.kts
-        '';
-        jarDir = "fabric/build/libs";
-      };
-
-      neoforge = {
+    loaders = fabricAndNeoForge (
+      loader: other: {
         withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:shadowJar" ];
+        gradleInstallFlags = [ ":${loader}:shadowJar" ];
         postPatch = ''
-          sed -i '/^include("fabric")$/d' settings.gradle.kts
+          sed -i '/^include("${other}")$/d' settings.gradle.kts
         '';
-        jarDir = "neoforge/build/libs";
-      };
-    };
+        jarDir = "${loader}/build/libs";
+      }
+    );
   };
 }

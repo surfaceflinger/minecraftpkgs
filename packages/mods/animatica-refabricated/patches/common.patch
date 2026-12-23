@@ -1,0 +1,10 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index ed17c34..a0859f4 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -107,3 +107,5 @@ tasks.register<Copy>("binJar") {
+     from(tasks.named<Jar>("sourcesJar").map { it.archiveFile })
+     into(rootProject.layout.projectDirectory.dir("bin"))
+ }
++tasks.named("build") { dependsOn("stonecutterMerge") }
++tasks.configureEach { if (!name.startsWith("stonecutter")) mustRunAfter("stonecutterMerge") }

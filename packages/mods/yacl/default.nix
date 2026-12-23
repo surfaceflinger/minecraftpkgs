@@ -1,8 +1,12 @@
-{ fetchFromGitHub, lib }:
+{
+  fetchFromGitHub,
+  lib,
+  replaceVars,
+}:
 
 {
   common = {
-    license = lib.licenses.lgpl3Only;
+    license = lib.licenses.lgpl3Plus;
     purpose = [
       "client"
       "server"
@@ -12,6 +16,7 @@
   versions."26.3" = {
     common = {
       version = "3.9.12+26.3";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "isXander";
         repo = "YetAnotherConfigLib";
@@ -20,18 +25,14 @@
       };
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":26.3-fabric:assemble" ];
-        patches = [ ./patches/fabric.patch ];
-        jarDir = "versions/26.3-fabric/build/libs";
-      };
-
-      neoforge = {
-        gradleInstallFlags = [ ":26.3-neoforge:assemble" ];
-        patches = [ ./patches/neoforge.patch ];
-        jarDir = "versions/26.3-neoforge/build/libs";
-      };
-    };
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (loader: {
+      gradleInstallFlags = [ ":26.3-${loader}:assemble" ];
+      patches = [
+        ./patches/common.patch
+        (replaceVars ./patches/loader.patch { inherit loader; })
+      ]
+      ++ lib.optional (loader == "neoforge") ./patches/neoforge.patch;
+      jarDir = "versions/26.3-${loader}/build/libs";
+    });
   };
 }

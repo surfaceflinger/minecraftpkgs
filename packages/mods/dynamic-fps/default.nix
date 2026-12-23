@@ -1,4 +1,8 @@
-{ fetchgit, lib }:
+{
+  fabricAndNeoForge,
+  fetchgit,
+  lib,
+}:
 
 {
   common = {
@@ -9,6 +13,7 @@
   versions."26.3" = {
     common = {
       version = "3.11.11";
+      licenseFiles = [ "LICENSE" ];
       src = fetchgit {
         url = "https://codeberg.org/LostLuma/Dynamic-FPS.git";
         rev = "f6412e2f652ed144899e8adbd2127ccf9f39a2e3"; # 3.11.11: stable/26.3.0 head
@@ -21,24 +26,18 @@
       ];
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":platforms:fabric:build" ];
+    loaders = fabricAndNeoForge (
+      loader: other: {
+        withLoomCache = true;
+        gradleInstallFlags = [ ":platforms:${loader}:build" ];
         postPatch = ''
-          sed -i '/include(":platforms:neoforge")/d' settings.gradle.kts
+          sed -i '/include(":platforms:${other}")/d' settings.gradle.kts
+        ''
+        + lib.optionalString (loader == "fabric") ''
           sed -i 's/^fabric_api = ".*"/fabric_api = "0.166.2+26.3"/' gradle/libs.versions.toml
         '';
-        jarDir = "platforms/fabric/build/libs";
-      };
-
-      neoforge = {
-        withLoomCache = true;
-        gradleInstallFlags = [ ":platforms:neoforge:build" ];
-        postPatch = ''
-          sed -i '/include(":platforms:fabric")/d' settings.gradle.kts
-        '';
-        jarDir = "platforms/neoforge/build/libs";
-      };
-    };
+        jarDir = "platforms/${loader}/build/libs";
+      }
+    );
   };
 }

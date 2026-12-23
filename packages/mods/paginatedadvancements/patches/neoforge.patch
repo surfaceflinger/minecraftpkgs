@@ -49,833 +49,211 @@ index ed30b59..1ad2732 100644
  		modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
  
  		modBus.addListener(PaginatedAdvancementsClient::registerResources);
-diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementFrame.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementFrame.java
-index 5b3ade0..1128aeb 100644
---- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementFrame.java
-+++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementFrame.java
-@@ -1,12 +1,11 @@
- package de.dafuqs.paginatedadvancements.client;
- 
--import com.mojang.serialization.Codec;
--import com.mojang.serialization.codecs.RecordCodecBuilder;
-+import com.mojang.serialization.*;
-+import com.mojang.serialization.codecs.*;
- import net.minecraft.ChatFormatting;
--import net.minecraft.network.chat.Component;
--import net.minecraft.network.chat.Style;
-+import net.minecraft.network.chat.*;
- import net.minecraft.resources.Identifier;
--import net.minecraft.util.ExtraCodecs;
-+import net.minecraft.util.*;
- 
- public class PaginatedAdvancementFrame {
- 	
 diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementScreen.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementScreen.java
-index d5140c6..f68f786 100644
+index fce1e56..f68f786 100644
 --- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementScreen.java
 +++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementScreen.java
-@@ -1,9 +1,10 @@
- package de.dafuqs.paginatedadvancements.client;
- 
+@@ -3,6 +3,7 @@ package de.dafuqs.paginatedadvancements.client;
  import com.google.common.collect.*;
--import com.mojang.blaze3d.platform.*;
-+import com.mojang.blaze3d.platform.InputConstants;
+ import com.mojang.blaze3d.platform.InputConstants;
  import de.dafuqs.paginatedadvancements.*;
- import de.dafuqs.paginatedadvancements.config.*;
-+import de.dafuqs.paginatedadvancements.frames.AdvancementFrameDataLoader;
++import de.dafuqs.paginatedadvancements.config.*;
+ import de.dafuqs.paginatedadvancements.frames.AdvancementFrameDataLoader;
  import net.minecraft.advancements.*;
  import net.minecraft.client.gui.*;
- import net.minecraft.client.gui.screens.advancements.*;
-@@ -12,6 +13,7 @@ import net.minecraft.client.multiplayer.*;
- import net.minecraft.client.renderer.*;
- import net.minecraft.network.chat.*;
- import net.minecraft.resources.*;
-+import net.minecraft.locale.Language;
- import org.jspecify.annotations.*;
- 
- import java.util.*;
-@@ -28,8 +30,10 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 	private final ClientAdvancements advancementHandler;
- 	private final Map<AdvancementHolder, PaginatedAdvancementTab> tabs = Maps.newLinkedHashMap();
- 	private final Map<AdvancementHolder, PaginatedAdvancementTab> pinnedTabs = Maps.newLinkedHashMap();
--	@Nullable
--	private PaginatedAdvancementTab selectedTab;
-+	private final Map<AdvancementHolder, AdvancementLayout> advancementLayouts = new HashMap<>();
-+	@Nullable private Language language;
-+	private int frameReloadVersion = -1;
-+	@Nullable private PaginatedAdvancementTab selectedTab;
- 	private boolean movingTab;
- 
- 	// pagination
-@@ -47,6 +51,16 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 	public static final int FAVOURITES_BUTTON_OFFSET_X = 32;
- 	public static final int FAVOURITES_BUTTON_OFFSET_Y = 8;
- 
-+	private record AdvancementLayout(AdvancementNode node, float x, float y) {
-+		private AdvancementLayout(AdvancementNode node) {
-+			this(node, node.x(), node.y());
-+		}
-+
-+		private boolean matches(AdvancementNode node) {
-+			return this.node == node && Float.compare(this.x, node.x()) == 0 && Float.compare(this.y, node.y()) == 0;
-+		}
-+	}
-+
- 	public PaginatedAdvancementScreen(ClientAdvancements advancementHandler) {
- 		super(advancementHandler);
- 		this.advancementHandler = advancementHandler;
-@@ -54,43 +68,8 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 
- 	@Override
- 	protected void init() {
-+		this.language = null;
- 		this.advancementHandler.setListener(this);
--
--		if (this.selectedTab == null && !this.tabs.isEmpty()) {
--			boolean tabSelected = false;
--			if (PaginatedAdvancementsConfig.CONFIG.SaveLastSelectedTab.get() && !PaginatedAdvancementsConfig.CONFIG.LastSelectedTab.get().isEmpty()) {
--				// search for the tab and if that is existent open that instead
--
--				Identifier savedTabIdentifier = Identifier.tryParse(PaginatedAdvancementsConfig.CONFIG.LastSelectedTab.get());
--				for(AdvancementTab advancementTab : this.tabs.values()) {
--					if (advancementTab.getRootNode().holder().id().equals(savedTabIdentifier)) {
--						this.advancementHandler.setSelectedTab(advancementTab.getRootNode().holder(), true);
--						tabSelected = true;
--						break;
--					}
--				}
--			}
--			if(!tabSelected) {
--				// vanilla default behavior: just open some random tab
--				this.advancementHandler.setSelectedTab((this.tabs.values().iterator().next()).getRootNode().holder(), true);
--			}
--		} else {
--			this.advancementHandler.setSelectedTab(this.selectedTab == null ? null : this.selectedTab.getRootNode().holder(), true);
--		}
--
--		// initialize pinned tabs
--		if (!this.tabs.isEmpty() && PaginatedAdvancementsConfig.hasPins()) {
--			for (String pinnedTabString : PaginatedAdvancementsConfig.getPinnedTabs()) {
--				Identifier pinnedTabIdentifier = Identifier.tryParse(pinnedTabString);
--				for(PaginatedAdvancementTab advancementTab : this.tabs.values()) {
--					if (advancementTab.getRootNode().holder().id().equals(pinnedTabIdentifier)) {
--						this.pinnedTabs.put(advancementTab.getRootNode().holder(), advancementTab);
--						break;
--					}
--				}
--			}
--		}
--		this.repositionElements();
+@@ -85,8 +86,8 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
  	}
  
- 	@Override
-@@ -231,6 +210,92 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 		}
+ 	public void drawPinButtonAndHeader(GuiGraphicsExtractor context, int mouseX, int mouseY, int startX, int startY, int endX, int endY, boolean hasPins) {
+-		if (this.selectedTab != null && PaginatedAdvancementsClient.CONFIG.PinningEnabled) {
+-			int textureX = PaginatedAdvancementsClient.isPinned(this.selectedTab.getRootNode().holder().id()) ? FAVOURITES_BUTTON_WIDTH : 0;
++		if (this.selectedTab != null && PaginatedAdvancementsConfig.CONFIG.PinningEnabled.get()) {
++			int textureX = PaginatedAdvancementsConfig.isPinned(this.selectedTab.getRootNode().holder().id()) ? FAVOURITES_BUTTON_WIDTH : 0;
+ 			int textureY = 46 + (isClickOnFavouritesButton(mouseX, mouseY, startY, endX) ? FAVOURITES_BUTTON_HEIGHT : 0);
+ 			context.blit(RenderPipelines.GUI_TEXTURED, PAGINATION_TEXTURE, endX - FAVOURITES_BUTTON_OFFSET_X, startY + FAVOURITES_BUTTON_OFFSET_Y, textureX, textureY, FAVOURITES_BUTTON_WIDTH, FAVOURITES_BUTTON_HEIGHT, 256, 256);
+ 
+@@ -98,7 +99,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
  	}
  
-+	@Override
-+	public void onAdvancementsUpdated() {
-+		AdvancementTree tree = this.advancementHandler.tree();
-+		if (hasSameLayout(tree)) {
-+			updateProgress(tree);
-+			return;
-+		}
-+
-+		Map<AdvancementHolder, PaginatedAdvancementTab> oldTabs = Map.copyOf(this.tabs);
-+		AdvancementHolder selectedRoot = this.selectedTab == null ? null : this.selectedTab.getRootAdvancement();
-+		this.tabs.clear();
-+		this.pinnedTabs.clear();
-+		this.advancementLayouts.clear();
-+
-+		for (AdvancementNode root : tree.roots()) {
-+			PaginatedAdvancementTab tab = PaginatedAdvancementTab.create(this.minecraft, this, this.tabs.size(), -1, root);
-+			if (tab != null) {
-+				PaginatedAdvancementTab oldTab = oldTabs.get(root.holder());
-+				if (oldTab != null) {
-+					tab.copyPosition(oldTab);
-+				}
-+				this.tabs.put(root.holder(), tab);
-+			}
-+		}
-+
-+		for (AdvancementNode task : tree.tasks()) {
-+			PaginatedAdvancementTab tab = this.getTab(task);
-+			if (tab != null) {
-+				tab.addAdvancement(task);
-+			}
-+		}
-+		for (PaginatedAdvancementTab tab : this.tabs.values()) {
-+			tab.finishLoading();
-+		}
-+		for (AdvancementNode node : tree.nodes()) {
-+			this.advancementLayouts.put(node.holder(), new AdvancementLayout(node));
-+		}
-+		this.language = Language.getInstance();
-+		this.frameReloadVersion = AdvancementFrameDataLoader.getReloadVersion();
-+		rebuildPinnedTabs();
-+		updateProgress(tree);
-+
-+		this.selectedTab = this.tabs.get(selectedRoot);
+ 	public boolean isClickOnFavouritesButton(double mouseX, double mouseY, int minHeight, int maxWidth) {
+-		return PaginatedAdvancementsClient.CONFIG.PinningEnabled
++		return PaginatedAdvancementsConfig.CONFIG.PinningEnabled.get()
+ 				&& mouseX > maxWidth - FAVOURITES_BUTTON_OFFSET_X
+ 				&& mouseX < maxWidth - FAVOURITES_BUTTON_OFFSET_X + FAVOURITES_BUTTON_WIDTH
+ 				&& mouseY > minHeight + FAVOURITES_BUTTON_OFFSET_Y
+@@ -252,8 +253,8 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
+ 		updateProgress(tree);
+ 
+ 		this.selectedTab = this.tabs.get(selectedRoot);
+-		if (this.selectedTab == null && PaginatedAdvancementsClient.CONFIG.SaveLastSelectedTab) {
+-			Identifier savedTab = Identifier.tryParse(PaginatedAdvancementsClient.CONFIG.LastSelectedTab);
 +		if (this.selectedTab == null && PaginatedAdvancementsConfig.CONFIG.SaveLastSelectedTab.get()) {
 +			Identifier savedTab = Identifier.tryParse(PaginatedAdvancementsConfig.CONFIG.LastSelectedTab.get());
-+			for (PaginatedAdvancementTab tab : this.tabs.values()) {
-+				if (tab.getRootAdvancement().id().equals(savedTab)) {
-+					this.selectedTab = tab;
-+					break;
-+				}
-+			}
-+		}
-+		if (this.selectedTab == null && !this.tabs.isEmpty()) {
-+			this.selectedTab = this.tabs.values().iterator().next();
-+		}
-+		AdvancementHolder newSelectedRoot = this.selectedTab == null ? null : this.selectedTab.getRootAdvancement();
-+		if (!Objects.equals(selectedRoot, newSelectedRoot)) {
-+			this.advancementHandler.setSelectedTab(newSelectedRoot, true);
-+		}
-+	}
-+
-+	private boolean hasSameLayout(AdvancementTree tree) {
-+		if (this.language != Language.getInstance() || this.frameReloadVersion != AdvancementFrameDataLoader.getReloadVersion() || this.advancementLayouts.size() != tree.nodes().size()) {
-+			return false;
-+		}
-+		for (AdvancementNode node : tree.nodes()) {
-+			AdvancementLayout layout = this.advancementLayouts.get(node.holder());
-+			if (layout == null || !layout.matches(node)) {
-+				return false;
-+			}
-+		}
-+		return true;
-+	}
-+
-+	private void updateProgress(AdvancementTree tree) {
-+		this.advancementHandler.progress().forEach((holder, progress) -> {
-+			AdvancementNode node = tree.get(holder);
-+			if (node != null) {
-+				AdvancementWidget widget = this.getAdvancementWidget(node);
-+				if (widget != null) {
-+					widget.setProgress(progress);
-+				}
-+			}
-+		});
-+	}
-+
- 	private void rebuildPinnedTabs() {
- 		this.pinnedTabs.clear();
+ 			for (PaginatedAdvancementTab tab : this.tabs.values()) {
+ 				if (tab.getRootAdvancement().id().equals(savedTab)) {
+ 					this.selectedTab = tab;
+@@ -300,10 +301,10 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
  		for (PaginatedAdvancementTab tab : this.tabs.values()) {
-@@ -250,50 +315,16 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
+ 			tab.setPinIndex(-1);
+ 		}
+-		if (!PaginatedAdvancementsClient.CONFIG.PinningEnabled) {
++		if (!PaginatedAdvancementsConfig.CONFIG.PinningEnabled.get()) {
+ 			return;
+ 		}
+-		for (String savedPin : PaginatedAdvancementsClient.getPinnedTabs()) {
++		for (String savedPin : PaginatedAdvancementsConfig.getPinnedTabs()) {
+ 			Identifier id = Identifier.tryParse(savedPin);
+ 			AdvancementHolder holder = id == null ? null : this.advancementHandler.get(id);
+ 			PaginatedAdvancementTab tab = this.tabs.get(holder);
+@@ -332,7 +333,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
+ 	public void onSelectedTabChanged(@Nullable AdvancementHolder advancement) {
+ 		this.selectedTab = this.tabs.get(advancement);
+ 		if(this.selectedTab != null) {
+-			PaginatedAdvancementsClient.saveSelectedTab(this.selectedTab.getRootNode().holder().id());
++			PaginatedAdvancementsConfig.saveSelectedTab(this.selectedTab.getRootNode().holder().id());
  		}
  	}
  
--	@Override
--	public void onAddAdvancementRoot(AdvancementNode root) {
--		int pinnedIndex = PaginatedAdvancementsConfig.getPinIndex(root.holder().id());
--		PaginatedAdvancementTab advancementTab = PaginatedAdvancementTab.create(this.minecraft, this, this.tabs.size(), pinnedIndex, root);
--		if (advancementTab != null) {
--			this.tabs.put(root.holder(), advancementTab);
--			if (PaginatedAdvancementsConfig.isPinned(root.holder().id())) {
--				this.pinnedTabs.put(root.holder(), advancementTab);
--			}
--		}
--	}
--
--	@Override
--	public void onAddAdvancementTask(AdvancementNode task) {
--		AdvancementTab tab = this.getTab(task);
--		if (tab != null) {
--			tab.addAdvancement(task);
--		}
--	}
--
--	@Override
--	public void onUpdateAdvancementProgress(AdvancementNode advancement, AdvancementProgress progress) {
--		AdvancementWidget widget = this.getAdvancementWidget(advancement);
--		if (widget != null) {
--			widget.setProgress(progress);
--		}
--	}
--
--	@Override
--	public void onRemoveAdvancementRoot(AdvancementNode root) {
--	}
--
--	@Override
--	public void onRemoveAdvancementTask(AdvancementNode task) {
--	}
--
--	private @Nullable AdvancementTab getTab(AdvancementNode node) {
--		return this.tabs.get(node.root().holder());
-+	@Nullable
-+	private PaginatedAdvancementTab getTab(AdvancementNode advancement) {
-+		return this.tabs.get(advancement.root().holder());
- 	}
+@@ -349,7 +350,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
  
- 	@Override
- 	public void onAdvancementsCleared() {
- 		this.tabs.clear();
- 		this.pinnedTabs.clear();
-+		this.advancementLayouts.clear();
- 		this.selectedTab = null;
- 		this.currentPage = 0;
- 	}
-@@ -306,7 +337,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 		}
- 	}
- 
--	@Override
-+    @Override
- 	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
- 		if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
- 			int startX = BORDER_PADDING;
-@@ -317,9 +348,9 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 
- 			boolean isPaginated = isPaginated(startX, endXWindow);
- 
--			if (this.selectedTab != null && isClickOnFavouritesButton(click.x(), click.y(), startY, endXWindow)) {
-+			if(this.selectedTab != null && isClickOnFavouritesButton(click.x(), click.y(), startY, endXWindow)) {
+ 			if(this.selectedTab != null && isClickOnFavouritesButton(click.x(), click.y(), startY, endXWindow)) {
  				Identifier pageIdentifier = this.selectedTab.getRootNode().holder().id();
--				if (PaginatedAdvancementsConfig.isPinned(pageIdentifier)) {
+-				if(PaginatedAdvancementsClient.isPinned(pageIdentifier)) {
 +				if(PaginatedAdvancementsConfig.isPinned(pageIdentifier)) {
  					unpinTab(pageIdentifier);
  				} else {
  					pinTab(pageIdentifier);
-@@ -387,17 +418,17 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 		}
+@@ -385,12 +386,12 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
  	}
  
--	@Override
--	public boolean keyPressed(KeyEvent event) {
--		if (this.minecraft.options.keyAdvancements.matches(event)) {
-+    @Override
-+	public boolean keyPressed(@NonNull KeyEvent input) {
-+		if (this.minecraft.options.keyAdvancements.matches(input)) {
- 			this.minecraft.gui.setScreen(null);
- 			this.minecraft.mouseHandler.grabMouse();
- 			return true;
--		} else if (this.selectedTab != null && event.isCopy()) { // ctrl + c
-+		} else if (this.selectedTab != null && input.isCopy()) { // ctrl + c
- 			this.selectedTab.copyHoveredAdvancementID();
- 			return true;
- 		} else {
--			return super.keyPressed(event);
-+			return super.keyPressed(input);
- 		}
+ 	private void pinTab(Identifier pageIdentifier) {
+-		PaginatedAdvancementsClient.pinTab(pageIdentifier);
++		PaginatedAdvancementsConfig.pinTab(pageIdentifier);
+ 		rebuildPinnedTabs();
  	}
  
-@@ -409,9 +440,9 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 			return false;
+ 	private void unpinTab(Identifier pageIdentifier) {
+-		PaginatedAdvancementsClient.unpinTab(pageIdentifier);
++		PaginatedAdvancementsConfig.unpinTab(pageIdentifier);
+ 		rebuildPinnedTabs();
  	}
  
--	@Override
--	public boolean mouseDragged(MouseButtonEvent event, double mouseX, double mouseY) {
--		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
-+    @Override
-+	public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
-+		if (click.button() != InputConstants.MOUSE_BUTTON_LEFT) {
- 			this.movingTab = false;
- 			return false;
- 		} else {
-@@ -421,7 +452,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 				int endX = !this.pinnedTabs.isEmpty() ? this.width - BORDER_PADDING - PinnedAdvancementTabType.WIDTH - 4 : this.width - BORDER_PADDING;
- 				int endY = this.height - BORDER_PADDING;
+@@ -464,7 +465,7 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
+ 			context.pose().translate((startX + 9), (startY + 18));//, 400.0D);
+ 			this.selectedTab.drawWidgetTooltip(context, mouseX - startX - 9, mouseY - startY - 18, startX, startY, endXWindow, endY);
  
--				this.selectedTab.move(mouseX, mouseY, endX - 60 + 5, endY - 84);
-+				this.selectedTab.move(offsetX, offsetY, endX - 60 + 5, endY - 84);
+-			if (PaginatedAdvancementsClient.CONFIG.shouldShowAdvancementDebug(this.minecraft)) {
++			if (PaginatedAdvancementsConfig.CONFIG.shouldShowAdvancementDebug(this.minecraft)) {
+ 				this.selectedTab.drawDebugInfo(context, startX, startY, endXWindow, endY);
  			}
  
- 			return true;
-@@ -464,6 +495,9 @@ public class PaginatedAdvancementScreen extends AdvancementsScreen implements Cl
- 
- 	@Override
- 	public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-+		if (this.language != Language.getInstance() || this.frameReloadVersion != AdvancementFrameDataLoader.getReloadVersion()) {
-+			onAdvancementsUpdated();
-+		}
- 		boolean hasPins = !this.pinnedTabs.isEmpty();
- 		int startX = BORDER_PADDING;
- 		int startY = BORDER_PADDING + ADDITIONAL_PADDING_TOP;
 diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTab.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTab.java
-index 9774171..509981e 100644
+index 21eae39..509981e 100644
 --- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTab.java
 +++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTab.java
+@@ -2,6 +2,7 @@ package de.dafuqs.paginatedadvancements.client;
+ 
+ import com.google.common.collect.*;
+ import de.dafuqs.paginatedadvancements.*;
++import de.dafuqs.paginatedadvancements.config.*;
+ import de.dafuqs.paginatedadvancements.mixin.*;
+ import net.minecraft.*;
+ import net.minecraft.advancements.*;
+@@ -155,7 +156,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
+ 		context.pose().pushMatrix();
+ 		// tinting the background slightly darker
+ 		// (this is the vanilla default, but able to be disabled via config)
+-		if (PaginatedAdvancementsClient.CONFIG.FadeOutBackgroundOnAdvancementHover) {
++		if (PaginatedAdvancementsConfig.CONFIG.FadeOutBackgroundOnAdvancementHover.get()) {
+ 			context.fill(0, 0, endXWindow - startX - 18, endY - startY - 26, Mth.floor(this.alpha * 255.0F) << 24);
+ 		}
+ 		
+@@ -199,19 +200,19 @@ public class PaginatedAdvancementTab extends AdvancementTab {
+ 			boolean overflow = false;
+ 			int displayedRequirementLines;
+ 			if (!client.hasShiftDown()) {
+-				overflow = requirements.size() > PaginatedAdvancementsClient.CONFIG.MaxCriterionEntries;
+-				displayedRequirementLines = Math.min(requirements.size(), PaginatedAdvancementsClient.CONFIG.MaxCriterionEntries);
++				overflow = requirements.size() > PaginatedAdvancementsConfig.CONFIG.MaxCriterionEntries.get();
++				displayedRequirementLines = Math.min(requirements.size(), PaginatedAdvancementsConfig.CONFIG.MaxCriterionEntries.get());
+ 			} else {
+ 				displayedRequirementLines = requirements.size();
+ 			}
+ 			
+-			startY = Math.max(startY, endY - Math.max(18, 8 + 10 * displayedRequirementLines) - (PaginatedAdvancementsClient.CONFIG.ShowAdvancementIDInDebugTooltip ? 10 : 0));
++			startY = Math.max(startY, endY - Math.max(18, 8 + 10 * displayedRequirementLines) - (PaginatedAdvancementsConfig.CONFIG.ShowAdvancementIDInDebugTooltip.get() ? 10 : 0));
+ 			
+ 			drawDebugFrame(context, startX, startY, endX, endY);
+ 			
+ 			// the title
+ 			int requirementY = startY + 15;
+-			if (PaginatedAdvancementsClient.CONFIG.ShowAdvancementIDInDebugTooltip) {
++			if (PaginatedAdvancementsConfig.CONFIG.ShowAdvancementIDInDebugTooltip.get()) {
+ 				Component idText = Component.literal("ID: " + accessor.getAdvancementNode().holder().id().toString() + " ").append(Component.translatable("text.paginated_advancements.copy_to_clipboard"));
+ 				context.text(this.client.font, idText, startX + 5, startY + 5, 0xFF_FFFFFF, true);
+ 			} else {
+diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
+index 2e5575d..885c8bd 100644
+--- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
++++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
 @@ -1,6 +1,7 @@
  package de.dafuqs.paginatedadvancements.client;
  
- import com.google.common.collect.*;
-+import de.dafuqs.paginatedadvancements.*;
- import de.dafuqs.paginatedadvancements.config.*;
- import de.dafuqs.paginatedadvancements.mixin.*;
- import net.minecraft.*;
-@@ -31,7 +32,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 	private final DisplayInfo display;
- 	private final ItemStack icon;
- 	private final Component title;
--	private final PaginatedAdvancementWidget rootWidget;
-+	private final AdvancementWidget rootWidget;
- 	private final Map<AdvancementHolder, AdvancementWidget> widgets = Maps.newLinkedHashMap();
- 	
- 	private double originX;
-@@ -44,21 +45,25 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 	private boolean initialized;
- 	
- 	private @Nullable AdvancementWidget hoveredWidget;
-+	
-+	public PaginatedAdvancementTab(Minecraft client, PaginatedAdvancementScreen screen, int index, int pinnedIndex, AdvancementNode root, DisplayInfo display) {
-+		this(client, screen, index, pinnedIndex, root, display, new PaginatedAdvancementWidget(client, root, display));
-+	}
- 
--	private PaginatedAdvancementTab(Minecraft client, PaginatedAdvancementScreen screen, int index, int pinnedIndex, AdvancementNode root, DisplayInfo display) {
--		super(client, screen, AdvancementTabType.ABOVE, index, root, display);
-+	private PaginatedAdvancementTab(Minecraft client, PaginatedAdvancementScreen screen, int index, int pinnedIndex, AdvancementNode root, DisplayInfo display, PaginatedAdvancementWidget rootWidget) {
-+		super(client, screen, AdvancementTabType.ABOVE, index, rootWidget, display.icon(), display.title(), display.background().map(ClientAsset.ResourceTexture::texturePath).orElse(MissingTextureAtlasSprite.getLocation()));
- 		this.client = client;
- 		this.screen = screen;
- 		this.index = index;
- 		this.pinnedIndex = pinnedIndex;
- 		this.root = root;
- 		this.display = display;
--		this.icon = display.getIcon().create();
--		this.title = display.getTitle();
--		this.rootWidget = new PaginatedAdvancementWidget(this, client, root, display);
-+		this.icon = display.icon().create();
-+		this.title = display.title();
-+		this.rootWidget = rootWidget;
- 		this.addWidget(this.rootWidget, root.holder());
- 	}
--
-+	
- 	public @NonNull AdvancementTabType getType() {
- 		return AdvancementTabType.ABOVE;
- 	}
-@@ -66,39 +71,48 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 	public int getIndex() {
- 		return this.index;
- 	}
--
-+	
- 	public @NonNull AdvancementNode getRootNode() {
- 		return this.root;
- 	}
-+	
-+	@Override
-+	public void copyPosition(AdvancementTab source) {
-+		if (source instanceof PaginatedAdvancementTab tab) {
-+			this.originX = tab.originX;
-+			this.originY = tab.originY;
-+			this.initialized = tab.initialized;
-+		}
-+	}
- 
- 	public @NonNull Component getTitle() {
- 		return this.title;
- 	}
--
-+	
- 	public @NonNull DisplayInfo getDisplay() {
- 		return this.display;
- 	}
--
-+	
- 	public void drawBackground(GuiGraphicsExtractor context, int x, int y, boolean selected, int atIndex) {
- 		PaginatedAdvancementTabType.drawBackground(context, x, y, selected, atIndex);
- 	}
--
-+	
- 	public void drawIcon(GuiGraphicsExtractor context, int x, int y, int index) {
- 		PaginatedAdvancementTabType.drawIcon(context, x, y, index, this.icon);
- 	}
--
-+	
- 	public void drawPinnedBackground(GuiGraphicsExtractor context, int x, int y, boolean selected, int maxPinnedIndex) {
- 		if (this.pinnedIndex <= maxPinnedIndex) {
- 			PinnedAdvancementTabType.drawBackground(context, x, y, selected, this.pinnedIndex);
- 		}
- 	}
--
-+	
- 	public void drawPinnedIcon(GuiGraphicsExtractor context, int x, int y, int maxPinnedIndex) {
- 		if (this.pinnedIndex <= maxPinnedIndex) {
- 			PinnedAdvancementTabType.drawIcon(context, x, y, this.pinnedIndex, this.icon);
- 		}
- 	}
--
-+	
- 	public void render(GuiGraphicsExtractor context, int startX, int startY, int endX, int endY) {
- 		startX = startX + 9;
- 		startY = startY + 18;
-@@ -115,7 +129,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		context.enableScissor(startX, startY, advancementTreeWindowWidth, advancementTreeWindowHeight);
- 		context.pose().pushMatrix();
- 		context.pose().translate(startX, startY);
--		Identifier backgroundTexture = this.display.getBackground().map(ClientAsset.ResourceTexture::texturePath).orElse(MissingTextureAtlasSprite.getLocation());
-+		Identifier backgroundTexture = this.display.background().map(ClientAsset.ResourceTexture::texturePath).orElse(MissingTextureAtlasSprite.getLocation());
- 
- 		int treeX = Mth.floor(this.originX);
- 		int treeY = Mth.floor(this.originY);
-@@ -129,7 +143,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 				context.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, textureOffsetX + 16 * tileX, textureOffsetY + 16 * tileY, 0.0F, 0.0F, 16, 16, 16, 16);
- 			}
- 		}
--
-+		
- 		this.rootWidget.extractConnectivity(context, treeX, treeY, true);
- 		this.rootWidget.extractConnectivity(context, treeX, treeY, false);
- 		this.rootWidget.extractRenderState(context, treeX, treeY);
-@@ -137,7 +151,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		context.pose().popMatrix();
- 		context.disableScissor();
- 	}
--
-+	
- 	public void drawWidgetTooltip(GuiGraphicsExtractor context, int mouseX, int mouseY, int startX, int startY, int endXWindow, int endY) {
- 		context.pose().pushMatrix();
- 		// tinting the background slightly darker
-@@ -153,7 +167,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			for (AdvancementWidget advancementWidget : this.widgets.values()) {
- 				if (advancementWidget.isMouseOver(treeX, treeY, mouseX, mouseY)) {
- 					hoversWidget = true;
--					advancementWidget.extractHover(context, treeX, treeY, this.alpha, startX, startY);
-+					advancementWidget.extractHover(context, treeX, treeY, this.alpha, startX, startY, this.screen.width);
- 					
- 					this.hoveredWidget = advancementWidget;
- 					
-@@ -170,7 +184,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			this.alpha = Mth.clamp(this.alpha - 0.04F, 0.0F, 1.0F);
- 		}
- 	}
--
-+	
- 	public void drawDebugInfo(GuiGraphicsExtractor context, int startX, int startY, int endX, int endY) {
- 		if (this.hoveredWidget != null) {
- 			AdvancementWidgetAccessor accessor = (AdvancementWidgetAccessor) this.hoveredWidget;
-@@ -180,7 +194,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			endX = endX - 46;
- 			endY = endY - 60;
- 			startY = startY - 72;
--
-+			
- 			List<MutableComponent> requirements = getRequirements(startX, endX - 10, accessor.getAdvancementNode().advancement(), progress);
- 			
- 			boolean overflow = false;
-@@ -219,7 +233,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		Component groupTitle = Component.translatable("text.paginated_advancements.group");
- 		int spaceWidth = Math.max(1, client.font.width(" "));
- 		String indent = " ".repeat((client.font.width(groupTitle) + spaceWidth - 1) / spaceWidth);
--
-+		
- 		List<MutableComponent> requirementsDone = new ArrayList<>();
- 		List<MutableComponent> requirementsLeft = new ArrayList<>();
- 		
-@@ -238,7 +252,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 				}
- 				lines.getLast().append(Component.literal(requirementString + " ").withStyle(formatting));
- 			}
--
-+			
- 			if (groupCompleted) {
- 				for (MutableComponent line : lines) {
- 					line.withStyle(ChatFormatting.DARK_GREEN);
-@@ -255,10 +269,10 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		
- 		return combined;
- 	}
--
-+	
- 	protected void drawDebugFrame(GuiGraphicsExtractor context, int startX, int startY, int endX, int endY) {
- 		context.pose().pushMatrix();
--
-+		
- 		int headerHeight = 15;
- 		
- 		// corners
-@@ -273,7 +287,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		int currentY = startY + headerHeight;
- 		while (middleHeight > 0) {
- 			int currentDrawHeight = Math.min(middleHeight, maxTopHeightInOneDrawCall);
--
-+			
- 			context.blit(RenderPipelines.GUI_TEXTURED, PaginatedAdvancementScreen.WINDOW_TEXTURE, startX, currentY, 0, headerHeight, ELEMENT_WIDTH, currentDrawHeight, 256, 256);
- 			context.blit(RenderPipelines.GUI_TEXTURED, PaginatedAdvancementScreen.WINDOW_TEXTURE, endX - ELEMENT_WIDTH, currentY, 237, headerHeight, ELEMENT_WIDTH, currentDrawHeight, 256, 256);
- 			
-@@ -287,7 +301,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		int currentX = startX + ELEMENT_WIDTH;
- 		while (middleWidth > 0) {
- 			int currentDrawWidth = Math.min(middleWidth, maxTopWidthInOneDrawCall);
--
-+			
- 			context.blit(RenderPipelines.GUI_TEXTURED, PaginatedAdvancementScreen.WINDOW_TEXTURE, currentX, startY, ELEMENT_WIDTH, 0, currentDrawWidth, headerHeight, 256, 256);
- 			context.blit(RenderPipelines.GUI_TEXTURED, PaginatedAdvancementScreen.WINDOW_TEXTURE, currentX, endY - BOTTOM_ELEMENT_HEIGHT, ELEMENT_WIDTH, 125, currentDrawWidth, BOTTOM_ELEMENT_HEIGHT, 256, 256);
- 			
-@@ -319,7 +333,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		
- 		context.pose().popMatrix();
- 	}
--
-+	
- 	protected void drawRequirementsWithOverflow(GuiGraphicsExtractor context, int startX, int startY, int endX, int endY, List<MutableComponent> requirements, int lines) {
- 		for (int lineIndex = 0; lineIndex < lines; lineIndex++) {
- 			if (lineIndex == lines - 1) {
-@@ -330,7 +344,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			startY += 10;
- 		}
- 	}
--
-+	
- 	protected void drawRequirements(GuiGraphicsExtractor context, int startX, int startY, int endX, int endY, List<MutableComponent> requirements) {
- 		int scrollAmount = 0;
- 		assert this.hoveredWidget != null;
-@@ -357,7 +371,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			startY += 10;
- 		}
- 	}
--
-+	
- 	public boolean scrollDebug(int scrollDelta) {
- 		if (this.hoveredWidget instanceof PaginatedAdvancementWidget paginatedAdvancementWidget) {
- 			paginatedAdvancementWidget.setDebugScrollAmount(paginatedAdvancementWidget.getDebugScrollAmount() + scrollDelta);
-@@ -397,16 +411,15 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 		}
- 		return false;
- 	}
--
-+	
- 	@Nullable
- 	public static PaginatedAdvancementTab create(Minecraft client, PaginatedAdvancementScreen screen, int index, int pinnedIndex, AdvancementNode root) {
--		Optional<DisplayInfo> display = root.advancement().display();
--		if (display.isEmpty()) {
--			return null;
-+		if (root.advancement().display().isPresent()) {
-+			return new PaginatedAdvancementTab(client, screen, index, pinnedIndex, root, root.advancement().display().get());
- 		}
--		return new PaginatedAdvancementTab(client, screen, index, pinnedIndex, root, root.advancement().display().get());
-+		return null;
- 	}
--
-+	
- 	public void move(double offsetX, double offsetY, int endX, int endY) {
- 		if (this.maxPanX - this.minPanX > endX) {
- 			this.originX = Mth.clamp(this.originX + offsetX, -(this.maxPanX - endX), 0.0D);
-@@ -415,20 +428,19 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 			this.originY = Mth.clamp(this.originY + offsetY, -(this.maxPanY - endY), 0.0D);
- 		}
- 	}
--
--	@Override
--	public void addAdvancement(AdvancementNode node) {
--		Optional<DisplayInfo> display = node.advancement().display();
--		if (display.isPresent()) {
--			AdvancementWidget widget = new PaginatedAdvancementWidget(this, this.client, node, display.get());
--			this.addWidget(widget, node.holder());
--		}
-+	
-+	public void addAdvancement(AdvancementNode advancement) {
-+		advancement.advancement().display().ifPresent(display -> this.addWidget(new PaginatedAdvancementWidget(this.client, advancement, display), advancement.holder()));
- 	}
--
-+	
- 	private void addWidget(AdvancementWidget widget, AdvancementHolder advancement) {
- 		this.widgets.put(advancement, widget);
--		for (AdvancementWidget other : this.widgets.values()) {
--			other.attachToParent();
-+	}
-+
-+	public void finishLoading() {
-+		// Link only after every widget exists, including parents received after their children.
-+		for (AdvancementWidget advancementWidget : this.widgets.values()) {
-+			advancementWidget.attachToParent(this);
- 		}
- 		calculatePan();
- 	}
-@@ -455,7 +467,7 @@ public class PaginatedAdvancementTab extends AdvancementTab {
- 	public AdvancementWidget getWidget(@NonNull AdvancementHolder advancement) {
- 		return this.widgets.get(advancement);
- 	}
--
-+	
- 	public @NonNull PaginatedAdvancementScreen getScreen() {
- 		return this.screen;
- 	}
-diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
-index 8d0dd72..885c8bd 100644
---- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
-+++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTabType.java
-@@ -1,10 +1,11 @@
- package de.dafuqs.paginatedadvancements.client;
- 
-+import de.dafuqs.paginatedadvancements.*;
- import de.dafuqs.paginatedadvancements.config.*;
-+import net.minecraft.client.renderer.RenderPipelines;
+ import de.dafuqs.paginatedadvancements.*;
++import de.dafuqs.paginatedadvancements.config.*;
+ import net.minecraft.client.renderer.RenderPipelines;
  import net.minecraft.client.gui.*;
--import net.minecraft.client.renderer.*;
--import net.minecraft.resources.*;
--import net.minecraft.world.item.*;
-+import net.minecraft.resources.Identifier;
-+import net.minecraft.world.item.ItemStack;
- 
- public class PaginatedAdvancementTabType {
+ import net.minecraft.resources.Identifier;
+@@ -17,7 +18,7 @@ public class PaginatedAdvancementTabType {
+ 	protected static final Identifier TOP_MIDDLE_TEXTURE = Identifier.withDefaultNamespace("advancements/tab_above_middle");
  	
-@@ -19,14 +20,14 @@ public class PaginatedAdvancementTabType {
  	public static int getWidthWithSpacing() {
- 		return WIDTH + Math.clamp(PaginatedAdvancementsConfig.CONFIG.SpacingBetweenHorizontalTabs.get(), 0, Integer.MAX_VALUE - WIDTH); // includes the empty space between tabs
+-		return WIDTH + Math.clamp(PaginatedAdvancementsClient.CONFIG.SpacingBetweenHorizontalTabs, 0, Integer.MAX_VALUE - WIDTH); // includes the empty space between tabs
++		return WIDTH + Math.clamp(PaginatedAdvancementsConfig.CONFIG.SpacingBetweenHorizontalTabs.get(), 0, Integer.MAX_VALUE - WIDTH); // includes the empty space between tabs
  	}
--
-+	
+ 	
  	public static void drawBackground(GuiGraphicsExtractor context, int x, int y, boolean selected, int index) {
- 		Identifier texture = index == 0
- 				? (selected ? TOP_LEFT_TEXTURE_SELECTED : TOP_LEFT_TEXTURE)
- 				: (selected ? TOP_MIDDLE_TEXTURE_SELECTED : TOP_MIDDLE_TEXTURE);
- 		context.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x + getTabX(index), y + getTabY(), WIDTH, HEIGHT);
- 	}
--
-+	
- 	public static void drawIcon(GuiGraphicsExtractor context, int x, int y, int index, ItemStack stack) {
- 		context.fakeItem(stack, x + getTabX(index) + 6, y + getTabY() + 9);
- 	}
 diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementWidget.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementWidget.java
-index 1b24aef..a5195b1 100644
+index b937c31..a5195b1 100644
 --- a/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementWidget.java
 +++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PaginatedAdvancementWidget.java
-@@ -6,10 +6,10 @@ import net.minecraft.advancements.*;
+@@ -2,7 +2,6 @@ package de.dafuqs.paginatedadvancements.client;
+ 
+ import de.dafuqs.paginatedadvancements.frames.*;
+ import de.dafuqs.paginatedadvancements.mixin.*;
+-import net.fabricmc.api.*;
+ import net.minecraft.advancements.*;
  import net.minecraft.client.*;
  import net.minecraft.client.gui.*;
- import net.minecraft.client.gui.screens.advancements.*;
--import net.minecraft.client.renderer.*;
--import net.minecraft.locale.*;
-+import net.minecraft.client.renderer.RenderPipelines;
-+import net.minecraft.locale.Language;
- import net.minecraft.network.chat.*;
--import net.minecraft.resources.*;
-+import net.minecraft.resources.Identifier;
- import net.minecraft.util.*;
- import org.jspecify.annotations.*;
+@@ -16,7 +15,6 @@ import org.jspecify.annotations.*;
  
-@@ -23,18 +23,18 @@ public class PaginatedAdvancementWidget extends AdvancementWidget {
- 	protected @Nullable FrameWrapper frameWrapper;
- 	private final Minecraft client;
- 	private int debugScrollAmount;
--
--	public PaginatedAdvancementWidget(AdvancementTab tab, Minecraft client, AdvancementNode advancementNode, DisplayInfo display) {
--		super(tab, client, advancementNode, display);
-+	
-+	public PaginatedAdvancementWidget(Minecraft client, AdvancementNode placedAdvancement, DisplayInfo display) {
-+		super(client, placedAdvancement, display);
- 		this.client = client;
--
-+		
- 		AdvancementWidgetAccessor accessor = (AdvancementWidgetAccessor) this;
- 		this.frameWrapper = AdvancementFrameDataLoader.get(accessor.getAdvancementNode().holder().id());
--
-+		
- 		if (this.frameWrapper != null) {
- 			int titleWidth = Math.max(accessor.getTitleLines().stream().mapToInt(client.font::width).max().orElse(0), 80);
- 			int descriptionWidth = 29 + titleWidth + this.getMaxProgressWidth();
--			this.description = Language.getInstance().getVisualOrder(accessor.invokeFindOptimalLines(ComponentUtils.mergeStyles(display.getDescription().copy(), frameWrapper.getTitleStyle()), descriptionWidth));
-+			this.description = Language.getInstance().getVisualOrder(accessor.invokeFindOptimalLines(ComponentUtils.mergeStyles(display.description().copy(), frameWrapper.getTitleStyle()), descriptionWidth));
- 		} else {
- 			this.description = accessor.getDescription();
- 		}
-@@ -45,11 +45,11 @@ public class PaginatedAdvancementWidget extends AdvancementWidget {
- 		AdvancementWidgetAccessor accessor = (AdvancementWidgetAccessor) this;
- 		DisplayInfo display = accessor.getDisplay();
- 		AdvancementProgress progress = accessor.getProgress();
--
--		if (!display.isHidden() || progress != null && progress.isDone()) {
-+		
-+		if (!display.hidden() || progress != null && progress.isDone()) {
- 			AdvancementWidgetType frameStatus = progress != null && progress.getPercent() >= 1.0F ? AdvancementWidgetType.OBTAINED : AdvancementWidgetType.UNOBTAINED;
- 			FrameWrapper customFrame = this.frameWrapper;
--			Identifier frameTexture = customFrame == null ? frameStatus.frameSprite(display.getType()) : customFrame.getTexture(frameStatus, display.getType());
-+			Identifier frameTexture = customFrame == null ? frameStatus.frameSprite(display.type()) : customFrame.getTexture(frameStatus, display.type());
- 			context.blitSprite(RenderPipelines.GUI_TEXTURED, frameTexture, x + accessor.getX() + 3, y + accessor.getY(), 26, 26);
- 			context.fakeItem(accessor.getIcon(), x + accessor.getX() + 8 + (customFrame == null ? 0 : customFrame.getItemOffsetX()), y + accessor.getY() + 5 + (customFrame == null ? 0 : customFrame.getItemOffsetY()));
- 		}
-@@ -60,13 +60,13 @@ public class PaginatedAdvancementWidget extends AdvancementWidget {
- 	}
+ import java.util.*;
+ 
+-@Environment(EnvType.CLIENT)
+ public class PaginatedAdvancementWidget extends AdvancementWidget {
  	
- 	@Override
--	public void extractHover(@NonNull GuiGraphicsExtractor context, int originX, int originY, float alpha, int screenX, int screenY) {
-+	public void extractHover(@NonNull GuiGraphicsExtractor context, int originX, int originY, float alpha, int screenX, int screenY, int screenWidth) {
- 		AdvancementWidgetAccessor accessor = (AdvancementWidgetAccessor) this;
- 		DisplayInfo display = accessor.getDisplay();
- 		int widgetX = originX + accessor.getX();
- 		int widgetY = originY + accessor.getY();
- 		int tooltipWidth = accessor.getWidth();
--		boolean renderToLeft = screenX + widgetX + tooltipWidth + 26 >= this.tab.getScreen().width;
-+		boolean renderToLeft = screenX + widgetX + tooltipWidth + 26 >= screenWidth;
- 		AdvancementProgress progress = accessor.getProgress();
- 		Component progressText = progress == null ? null : progress.getProgressText();
- 		String progressLabel = progressText == null ? null : progressText.getString();
-@@ -92,30 +92,30 @@ public class PaginatedAdvancementWidget extends AdvancementWidget {
- 			leftBoxWidth = tooltipWidth / 2;
- 			rightBoxStatus = AdvancementWidgetType.OBTAINED;
- 		}
--
-+		
- 		int rightBoxWidth = tooltipWidth - leftBoxWidth;
- 		int tooltipX = renderToLeft ? widgetX - tooltipWidth + 32 : widgetX;
- 		if (!this.description.isEmpty()) {
- 			int tooltipTop = renderDescriptionAbove ? titleTop - descriptionHeight : titleTop;
- 			context.blitSprite(RenderPipelines.GUI_TEXTURED, TITLE_BOX_TEXTURE, tooltipX, tooltipTop, tooltipWidth, titleBarHeight + descriptionHeight);
- 		}
--
-+		
- 		if (leftBoxStatus == rightBoxStatus) {
- 			context.blitSprite(RenderPipelines.GUI_TEXTURED, leftBoxStatus.boxSprite(), tooltipX, titleTop, tooltipWidth, titleBarHeight);
- 		} else {
- 			context.blitSprite(RenderPipelines.GUI_TEXTURED, leftBoxStatus.boxSprite(), 200, titleBarHeight, 0, 0, tooltipX, titleTop, leftBoxWidth, titleBarHeight);
- 			context.blitSprite(RenderPipelines.GUI_TEXTURED, rightBoxStatus.boxSprite(), 200, titleBarHeight, 200 - rightBoxWidth, 0, tooltipX + leftBoxWidth, titleTop, rightBoxWidth, titleBarHeight);
- 		}
--
--		Identifier frameTexture = frameWrapper == null ? frameStatus.frameSprite(display.getType()) : frameWrapper.getTexture(frameStatus, display.getType());
-+		
-+		Identifier frameTexture = frameWrapper == null ? frameStatus.frameSprite(display.type()) : frameWrapper.getTexture(frameStatus, display.type());
- 		context.blitSprite(RenderPipelines.GUI_TEXTURED, frameTexture, widgetX + 3, widgetY, 26, 26);
--
-+		
- 		this.extractMultilineText(context, accessor.getTitleLines(), tooltipX + (renderToLeft ? 5 : 32), titleTop + 9, -1);
- 		if (progressLabel != null) {
- 			int progressTextX = renderToLeft ? widgetX - progressTextWidth : widgetX + tooltipWidth - progressTextWidth - 5;
- 			context.text(client.font, progressLabel, progressTextX, titleTop + 9, -1);
- 		}
--
-+		
- 		int descriptionY = renderDescriptionAbove ? titleTop - description.size() * 9 + 1 : titleBottom;
- 		for (int lineIndex = 0; lineIndex < description.size(); lineIndex++) {
- 			context.text(client.font, description.get(lineIndex), tooltipX + 5, descriptionY + lineIndex * 9, 0xFFAAAAAA, false);
+ 	private static final Identifier TITLE_BOX_TEXTURE = Identifier.withDefaultNamespace("advancements/title_box");
 diff --git a/src/main/java/de/dafuqs/paginatedadvancements/client/PinnedAdvancementTabType.java b/src/main/java/de/dafuqs/paginatedadvancements/client/PinnedAdvancementTabType.java
-index bf5adbc..0a2269d 100644
+index af26be9..0a2269d 100644
 --- a/src/main/java/de/dafuqs/paginatedadvancements/client/PinnedAdvancementTabType.java
 +++ b/src/main/java/de/dafuqs/paginatedadvancements/client/PinnedAdvancementTabType.java
-@@ -1,24 +1,25 @@
+@@ -1,6 +1,7 @@
  package de.dafuqs.paginatedadvancements.client;
  
-+import de.dafuqs.paginatedadvancements.*;
- import de.dafuqs.paginatedadvancements.config.*;
-+import net.minecraft.client.gui.screens.advancements.AdvancementTabType;
+ import de.dafuqs.paginatedadvancements.*;
++import de.dafuqs.paginatedadvancements.config.*;
+ import net.minecraft.client.gui.screens.advancements.AdvancementTabType;
  import net.minecraft.client.gui.*;
--import net.minecraft.client.gui.screens.advancements.*;
--import net.minecraft.world.item.*;
-+import net.minecraft.world.item.ItemStack;
- 
- public class PinnedAdvancementTabType {
- 	
- 	public static final int TOP_SPACING = 24; // accounting for the "pin" ribbon
- 	public static final int WIDTH = 32;
+ import net.minecraft.world.item.ItemStack;
+@@ -12,7 +13,7 @@ public class PinnedAdvancementTabType {
  	public static final int HEIGHT = 28;
--
-+	
+ 	
  	public static int getHeightWithSpacing() {
- 		return HEIGHT + Math.clamp(PaginatedAdvancementsConfig.CONFIG.SpacingBetweenPinnedTabs.get(), 0, Integer.MAX_VALUE - HEIGHT); // includes the empty space between tabs
+-		return HEIGHT + Math.clamp(PaginatedAdvancementsClient.CONFIG.SpacingBetweenPinnedTabs, 0, Integer.MAX_VALUE - HEIGHT); // includes the empty space between tabs
++		return HEIGHT + Math.clamp(PaginatedAdvancementsConfig.CONFIG.SpacingBetweenPinnedTabs.get(), 0, Integer.MAX_VALUE - HEIGHT); // includes the empty space between tabs
  	}
--
-+	
+ 	
  	public static void drawBackground(GuiGraphicsExtractor context, int x, int y, boolean selected, int index) {
- 		AdvancementTabType.RIGHT.extractRenderState(context, x + getTabX(), y + getTabY(index), selected, index);
- 	}
--
-+	
- 	public static void drawIcon(GuiGraphicsExtractor context, int x, int y, int index, ItemStack stack) {
- 		context.fakeItem(stack, x + getTabX() + 6, y + getTabY(index) + 5);
- 	}
 diff --git a/src/main/java/de/dafuqs/paginatedadvancements/frames/AdvancementFrameDataLoader.java b/src/main/java/de/dafuqs/paginatedadvancements/frames/AdvancementFrameDataLoader.java
 index 29be3b5..f51fd37 100644
 --- a/src/main/java/de/dafuqs/paginatedadvancements/frames/AdvancementFrameDataLoader.java

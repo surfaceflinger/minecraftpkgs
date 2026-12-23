@@ -14,10 +14,13 @@
   };
 
   versions."26.3" = {
-    common.postInstall = ''
-      mkdir -p $out/share/java
-      cp build/libs/*-all.jar $out/share/java/
-    '';
+    common = {
+      licenseFiles = [ "LICENSE" ];
+      postInstall = ''
+        mkdir -p $out/share/java
+        cp build/libs/*-all.jar $out/share/java/
+      '';
+    };
 
     loaders = {
       fabric = {
@@ -48,7 +51,7 @@
         postPatch = ''
           patch -p1 -d ScalableLux < patches/main/0001-Buildscript-setup.patch
           patch -p1 -d ScalableLux < patches/main/0002-Port-to-NeoForge.patch
-          find ScalableLux -mindepth 1 -maxdepth 1 ! -name FlowSched -exec cp -r {} . \;
+          find ScalableLux -mindepth 1 -maxdepth 1 ! -name FlowSched -exec cp -r -t . {} +
           sed -i "s|includeBuild('../FlowSched')|includeBuild('FlowSched')|" settings.gradle
           sed -i 's/^forge_version=.*/forge_version=26.3.0.119/' gradle.properties
           sed -i 's/version = project\.mod_version + "\." + getVersionSuffix()/version = project.mod_version + ".17"/' build.gradle

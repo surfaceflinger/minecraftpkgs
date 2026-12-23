@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fabricAndNeoForge,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -9,6 +13,7 @@
   versions."26.3" = {
     common = {
       version = "1.9.2";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "fxmorin";
         repo = "moreculling";
@@ -17,25 +22,16 @@
       };
     };
 
-    loaders = {
-      fabric = {
+    loaders = fabricAndNeoForge (
+      loader: other: {
         withNeoFormCache = true;
-        gradleInstallFlags = [ ":fabric:assemble" ];
+        gradleInstallFlags = [ ":${loader}:assemble" ];
         postPatch = ''
-          sed -i "/^include('neoforge')$/d" settings.gradle
+          sed -i "/^include('${other}')$/d" settings.gradle
           sed -i 's/^cloth_config_version=.*/cloth_config_version=26.3.172/' gradle.properties
         '';
-        jarDir = "fabric/build/libs";
-      };
-
-      neoforge = {
-        gradleInstallFlags = [ ":neoforge:assemble" ];
-        postPatch = ''
-          sed -i "/^include('fabric')$/d" settings.gradle
-          sed -i 's/^cloth_config_version=.*/cloth_config_version=26.3.172/' gradle.properties
-        '';
-        jarDir = "neoforge/build/libs";
-      };
-    };
+        jarDir = "${loader}/build/libs";
+      }
+    );
   };
 }

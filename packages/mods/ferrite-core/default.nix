@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fetchFromGitHub,
+  lib,
+  replaceVars,
+}:
 
 {
   common = {
@@ -12,6 +16,9 @@
   versions."26.3" = {
     common = {
       version = "9.0.0";
+      licenseFiles = [ "LICENSE" ];
+      # Reproducibility: strip build timestamps written into MANIFEST.MF and jar entries.
+      normalizeJars = true;
       src = fetchFromGitHub {
         owner = "malte0811";
         repo = "FerriteCore";
@@ -20,19 +27,22 @@
       };
     };
 
-    loaders = {
-      fabric = {
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (
+      loader:
+      let
+        platform = if loader == "fabric" then "Fabric" else "NeoForge";
+      in
+      {
         withNeoFormCache = true;
-        gradleInstallFlags = [ ":Fabric:assemble" ];
-        patches = [ ./patches/fabric.patch ];
-        jarDir = "Fabric/build/libs";
-      };
-
-      neoforge = {
-        gradleInstallFlags = [ ":NeoForge:assemble" ];
-        patches = [ ./patches/neoforge.patch ];
-        jarDir = "NeoForge/build/libs";
-      };
-    };
+        gradleInstallFlags = [ ":${platform}:assemble" ];
+        patches = [
+          (replaceVars ./patches/common.patch {
+            inherit platform;
+            mdgVersion = if loader == "fabric" then "2.0.141" else "2.0.147";
+          })
+        ];
+        jarDir = "${platform}/build/libs";
+      }
+    );
   };
 }

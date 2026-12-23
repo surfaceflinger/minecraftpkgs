@@ -1,5 +1,4 @@
 diff --git a/gradle.properties b/gradle.properties
-index f01d7b2..46709e3 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -3,15 +3,15 @@ org.gradle.daemon=false
@@ -18,12 +17,11 @@ index f01d7b2..46709e3 100644
 +neo_version=26.3.0.23-beta
  # Updates: https://projects.neoforged.net/neoforged/ModDevGradle
 -mdg_version=2.0.141
-+mdg_version=2.0.147
++mdg_version=@mdgVersion@
  
  # Fabric
  # Updates: https://fabricmc.net/versions.html
 diff --git a/settings.gradle b/settings.gradle
-index 6b390db..929cf42 100644
 --- a/settings.gradle
 +++ b/settings.gradle
 @@ -18,4 +18,4 @@ pluginManagement {
@@ -31,4 +29,4 @@ index 6b390db..929cf42 100644
  
  rootProject.name = "FerriteCore-${minecraft_version}"
 -include("Common", "Fabric", "NeoForge")
-+include("Common", "NeoForge")
++include("Common", "@platform@")

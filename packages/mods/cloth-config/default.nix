@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  builderHelpers,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -10,7 +14,7 @@
   };
 
   versions."26.3" = {
-    common = {
+    common = rec {
       version = "26.3.172";
       src = fetchFromGitHub {
         owner = "shedaniel";
@@ -18,21 +22,18 @@
         rev = "bbefbaa842e24272777c798158084585f58ec857"; # 26.3.172: v26.3 head
         hash = "sha256-GGXS+p68FRPpaLsrnDBsFkEIoX39A1rjsYlIyAZpoHQ=";
       };
+      # Reproducibility: pin Architectury's generated project ID from src.rev.
+      postConfigureExtra = builderHelpers.seedArchitecturyProject src.rev;
+      withLoomCache = true;
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":fabric:assemble" ];
-        patches = [ ./patches/fabric.patch ];
-        jarDir = "fabric/build/libs";
-      };
-
-      neoforge = {
-        withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:assemble" ];
-        patches = [ ./patches/neoforge.patch ];
-        jarDir = "neoforge/build/libs";
-      };
-    };
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (loader: {
+      gradleInstallFlags = [ ":${loader}:assemble" ];
+      patches = [
+        ./patches/common.patch
+        ./patches/${loader}.patch
+      ];
+      jarDir = "${loader}/build/libs";
+    });
   };
 }

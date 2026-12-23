@@ -9,6 +9,7 @@
   versions."26.3" = {
     common = {
       version = "2.3.1+26.3";
+      licenseFiles = [ "LICENSE" ];
       src = fetchFromGitHub {
         owner = "PuzzleMC";
         repo = "Puzzle";
@@ -19,18 +20,10 @@
       gradleFlags = [ "--no-configuration-cache" ];
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":26.3-fabric:build" ];
-        patches = [ ./patches/fabric.patch ];
-        jarDir = "versions/26.3-fabric/build/libs";
-      };
-
-      neoforge = {
-        gradleInstallFlags = [ ":26.3-neoforge:build" ];
-        patches = [ ./patches/neoforge.patch ];
-        jarDir = "versions/26.3-neoforge/build/libs";
-      };
-    };
+    loaders = lib.genAttrs [ "fabric" "neoforge" ] (loader: {
+      gradleInstallFlags = [ ":26.3-${loader}:build" ];
+      patches = [ ./patches/${loader}.patch ];
+      jarDir = "versions/26.3-${loader}/build/libs";
+    });
   };
 }

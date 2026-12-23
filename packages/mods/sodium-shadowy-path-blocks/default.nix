@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fabricAndNeoForge,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -9,6 +13,7 @@
   versions."26.3" = {
     common = {
       version = "8.1.0";
+      licenseFiles = [ "LICENSE.txt" ];
       src = fetchFromGitHub {
         owner = "Rynnavinx";
         repo = "sodium-shadowy-path-blocks";
@@ -17,23 +22,15 @@
       };
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":fabric:assemble" ];
-        postPatch = ''
-          sed -i "/^include('neoforge')$/d" settings.gradle
-        '';
-        jarDir = "fabric/build/libs";
-      };
-
-      neoforge = {
+    loaders = fabricAndNeoForge (
+      loader: other: {
         withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:assemble" ];
+        gradleInstallFlags = [ ":${loader}:assemble" ];
         postPatch = ''
-          sed -i "/^include('fabric')$/d" settings.gradle
+          sed -i "/^include('${other}')$/d" settings.gradle
         '';
-        jarDir = "neoforge/build/libs";
-      };
-    };
+        jarDir = "${loader}/build/libs";
+      }
+    );
   };
 }

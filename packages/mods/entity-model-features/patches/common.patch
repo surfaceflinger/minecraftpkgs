@@ -1,0 +1,28 @@
+diff --git a/gradle.properties b/gradle.properties
+index 6d2dad5..030353f 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -15,3 +15,5 @@ maven_group=traben.entity_model_features
+ etf_version=7.2.9
+ use_local_etf=false
+ 
++
++org.gradle.parallel=false
+diff --git a/versions/26.1-fabric/gradle.properties b/versions/26.1-fabric/gradle.properties
+index 0d23305..ac28b21 100644
+--- a/versions/26.1-fabric/gradle.properties
++++ b/versions/26.1-fabric/gradle.properties
+@@ -1,2 +1,2 @@
+-essential.defaults.loom.minecraft=com.mojang:minecraft:26.1-rc-2
++essential.defaults.loom.minecraft=com.mojang:minecraft:26.1
+ essential.defaults.loom.mappings=
+\ No newline at end of file
+diff --git a/versions/26.3-fabric/gradle.properties b/versions/26.3-fabric/gradle.properties
+index 17519c0..f28c41e 100644
+--- a/versions/26.3-fabric/gradle.properties
++++ b/versions/26.3-fabric/gradle.properties
+@@ -1,2 +1,2 @@
+-essential.defaults.loom.minecraft=com.mojang:minecraft:26.3-pre-3
++essential.defaults.loom.minecraft=com.mojang:minecraft:26.3
+ essential.defaults.loom.mappings=
+\ No newline at end of file

@@ -1,4 +1,8 @@
-{ fetchFromGitHub, lib }:
+{
+  fabricAndNeoForge,
+  fetchFromGitHub,
+  lib,
+}:
 
 {
   common = {
@@ -20,25 +24,17 @@
       };
     };
 
-    loaders = {
-      fabric = {
-        gradleInstallFlags = [ ":fabric:assemble" ];
-        postPatch = ''
-          sed -i '/^include("neoforge")$/d' settings.gradle.kts
-          sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
-          sed -i 's/providers\.environmentVariable("RELEASE_WORKFLOW")\.isPresent/true/' build.gradle.kts
-        '';
-      };
-
-      neoforge = {
+    loaders = fabricAndNeoForge (
+      loader: other: {
         withLoomCache = true;
-        gradleInstallFlags = [ ":neoforge:assemble" ];
+        licenseFiles = lib.optional (loader == "fabric") "LICENSE.md";
+        gradleInstallFlags = [ ":${loader}:assemble" ];
         postPatch = ''
-          sed -i '/^include("fabric")$/d' settings.gradle.kts
+          sed -i '/^include("${other}")$/d' settings.gradle.kts
           sed -i 's/"0.160.5+26.3"/"0.166.2+26.3"/' build.gradle.kts
           sed -i 's/providers\.environmentVariable("RELEASE_WORKFLOW")\.isPresent/true/' build.gradle.kts
         '';
-      };
-    };
+      }
+    );
   };
 }
