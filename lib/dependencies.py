@@ -239,7 +239,7 @@ def verify(spec, paths):
             owners = {}
             for label, configs in selected.items():
                 for config in configs:
-                    if config in owners and (fabric or owners[config] != label):
+                    if config in owners and owners[config] != label:
                         raise ValueError(
                             f"duplicate mixin config '{config}' in {owners[config]} and {label}"
                         )
