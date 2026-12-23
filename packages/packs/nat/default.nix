@@ -52,32 +52,28 @@ in
       ip = "play.hypixel.net";
     }
     {
-      name = "meli craft";
-      ip = "158.220.120.183:8080";
-    }
-    {
       name = "Cytooxien";
       ip = "cytooxien.net";
       resourcePack = "enabled";
     }
     {
-      name = "cylonemc.net";
+      name = "CyloneMC";
       ip = "cylonemc.net";
       resourcePack = "enabled";
       viaFabricPlus.forcedVersion = "26.2";
     }
     {
-      name = "Hielke maps";
+      name = "Hielke Maps";
       ip = "play.hielkemaps.com";
       resourcePack = "enabled";
     }
     {
-      name = "hoplite";
+      name = "Hoplite";
       ip = "hoplite.gg";
       resourcePack = "enabled";
     }
     {
-      name = "Hollowcube";
+      name = "Hollow Cube";
       ip = "play.hollowcube.net";
       resourcePack = "enabled";
     }
@@ -100,11 +96,12 @@ in
     };
 
     "options.txt".settings = {
-      # Frame cap & fullscreen
+      # Frame cap, renderer & fullscreen
       enableVsync = false;
       exclusiveFullscreen = true;
       guiScale = override 2;
       maxFps = 250;
+      preferredGraphicsBackend = "\"vulkan\"";
 
       # Audio
       directionalAudio = true;
@@ -116,6 +113,7 @@ in
       onboardAccessibility = override false;
       showSubtitles = true;
       toggleSprint = true;
+      "key_key.togglePerspective" = "key.keyboard.z";
       "key_iris.keybind.reload" = override "key.keyboard.r";
       "key_iris.keybind.shaderPackSelection" = override "key.keyboard.i";
       "key_iris.keybind.toggleShaders" = override "key.keyboard.k";
