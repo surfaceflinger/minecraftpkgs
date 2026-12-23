@@ -1,384 +1,196 @@
-#!/usr/bin/env python3
-"""Verify modpack jar dependencies, conflicts, sides, and versions, and emit manifest.json."""
+#!/usr/bin/env nix-shell
+#!nix-shell -i python3 -p python3
+"""Build the modpack manifest and stage exactly the files it describes."""
 
 import argparse
 import hashlib
-import io
 import json
-import pathlib
-import re
 import sys
-import tomllib
 import zipfile
+from pathlib import Path
 
-BAD_VERSION_MARKERS = ("${", "-local", ".local", "-snapshot")
-SEMVER_RE = re.compile(
-    r"^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.-]*))?(?:\+[0-9A-Za-z.-]+)?$"
-)
+from dependencies import Mod, scan_jar, verify
 
-
-def parse_semver(ver: str):
-    m = SEMVER_RE.match(ver.strip())
-    if not m:
-        return None
-    parts = tuple(int(g or 0) for g in m.group(1, 2, 3))
-    n_spec = 1 + (m.group(2) is not None) + (m.group(3) is not None)
-    return (parts, m.group(4), n_spec)
+BAD_VERSION_MARKERS = ("${", "-local", ".local", "+local", "-snapshot")
 
 
-def cmp_pre(a, b):
-    if a == b:
-        return 0
-    if a is None:
-        return 1
-    if b is None:
-        return -1
-    if a == "":
-        return -1
-    if b == "":
-        return 1
-    pa, pb = a.split("."), b.split(".")
-    for x, y in zip(pa, pb):
-        if x != y:
-            if x.isdigit() and y.isdigit():
-                return -1 if int(x) < int(y) else 1
-            if x.isdigit() != y.isdigit():
-                return -1 if x.isdigit() else 1
-            return -1 if x < y else 1
-    return -1 if len(pa) < len(pb) else 1
+def package_files(entry, subdir, extension):
+    package = Path(entry["dir"])
+    directory = package / subdir
+    if directory.is_dir():
+        files = sorted(directory.glob(f"[!.]*.{extension}"))
+        if not files:
+            raise ValueError(f"{directory}: no {extension} files found")
+    else:
+        files = [package]
+    for path in files:
+        if not path.is_file() or path.suffix != f".{extension}":
+            raise ValueError(f"expected a .{extension} file: {path}")
+    return files
 
 
-def cmp_semver(v1, v2):
-    if v1[0] != v2[0]:
-        return -1 if v1[0] < v2[0] else 1
-    return cmp_pre(v1[1], v2[1])
-
-
-def match_fabric_atom(ver_str: str, atom: str) -> bool:
-    atom = atom.strip()
-    if not atom or atom == "*":
-        return True
-    v = parse_semver(ver_str)
-    if v is None:
-        return ver_str == atom.lstrip("=")
-    if re.search(r"\.[xX*]$", atom):
-        nums = [
-            int(s) for s in re.sub(r"^[=~^<>]*", "", atom).split(".") if s.isdigit()
-        ]
-        return v[0][: len(nums)] == tuple(nums)
-
-    m = re.match(r"^(>=|<=|>|<|~|\^|=)\s*(.+)$", atom)
-    op, rhs_str = (m.group(1), m.group(2)) if m else ("=", atom)
-    rhs = parse_semver(rhs_str)
-    if rhs is None:
-        return ver_str == rhs_str if op == "=" else True
-    c = cmp_semver(v, rhs)
-    if op == "=":
-        return c == 0
-    if op == ">=":
-        return c >= 0
-    if op == "<=":
-        return c <= 0
-    if op == ">":
-        return c > 0
-    if op == "<":
-        return c < 0
-    maj, min_ = rhs[0][0], rhs[0][1]
-    upper = (maj + 1, 0, 0) if op == "^" or rhs[2] == 1 else (maj, min_ + 1, 0)
-    return c >= 0 and v[0] < upper
-
-
-def match_fabric_predicate(ver_str: str, pred) -> bool:
-    if isinstance(pred, list):
-        return any(match_fabric_predicate(ver_str, p) for p in pred)
-    if not isinstance(pred, str):
-        return True
-    return any(
-        all(match_fabric_atom(ver_str, a) for a in branch.split())
-        for branch in pred.split("||")
-    )
-
-
-def match_maven_range(ver_str: str, spec: str) -> bool:
-    spec = spec.strip()
-    if not spec or spec == "*":
-        return True
-    v = parse_semver(ver_str)
-    if v is None:
-        return True
-    intervals = re.findall(r"[\[(][^\]\)]*[\]\)]", spec)
-    if not intervals:
-        rhs = parse_semver(spec)
-        return True if rhs is None else cmp_semver(v, rhs) >= 0
-    for iv in intervals:
-        inc_lo, inc_hi, inner = iv[0] == "[", iv[-1] == "]", iv[1:-1]
-        if "," not in inner:
-            rhs = parse_semver(inner)
-            if rhs is not None and cmp_semver(v, rhs) == 0:
-                return True
-            continue
-        lo_s, hi_s = inner.split(",", 1)
-        lo = parse_semver(lo_s) if lo_s.strip() else None
-        hi = parse_semver(hi_s) if hi_s.strip() else None
-        ok_lo = lo is None or (
-            cmp_semver(v, lo) >= 0 if inc_lo else cmp_semver(v, lo) > 0
-        )
-        ok_hi = hi is None or (
-            cmp_semver(v, hi) <= 0 if inc_hi else cmp_semver(v, hi) < 0
-        )
-        if ok_lo and ok_hi:
-            return True
-    return False
-
-
-def sha256_file(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
+def digest(path):
     with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def scan_fabric_jar(zf, label, top_level, mods_out, provided):
-    names = zf.namelist()
-    if "fabric.mod.json" in names:
-        try:
-            fm = json.loads(zf.read("fabric.mod.json"), strict=False)
-        except Exception as e:
-            raise RuntimeError(f"{label}: invalid fabric.mod.json: {e}") from e
-        mod_id, ver = fm.get("id"), str(fm.get("version", ""))
-        if mod_id:
-            provided.setdefault(mod_id, []).append(ver)
-            for alias in fm.get("provides", []):
-                provided.setdefault(alias, []).append(ver)
-            conflicts = dict(fm.get("breaks") or {})
-            conflicts.update(fm.get("conflicts") or {})
-            env = fm.get("environment", "*")
-            mods_out.append(
-                {
-                    "id": mod_id,
-                    "name": fm.get("name", mod_id),
-                    "version": ver,
-                    "side": env if env in ("client", "server") else "both",
-                    "requires": fm.get("depends") or {},
-                    "conflicts": conflicts,
-                    "conflict_kind": "fabric",
-                    "file": label,
-                    "top_level": top_level,
+def file_info(path, entry):
+    return {"sha256": digest(path), "license": entry["license"], "free": entry["free"]}
+
+
+def render_options(source, pack_ids):
+    settings = dict(source["settings"])
+    if "version" not in settings:
+        with zipfile.ZipFile(source["clientJar"]) as client:
+            settings["version"] = json.loads(client.read("version.json"))[
+                "world_version"
+            ]
+    for key in ("resourcePacks", "incompatibleResourcePacks"):
+        if isinstance(settings.get(key), list):
+            settings[key] = [
+                name for item in settings[key] for name in pack_ids.get(item, [item])
+            ]
+    return "".join(
+        f"{key}:{value if isinstance(value, str) else json.dumps(value, separators=(',', ':'))}\n"
+        for key, value in sorted(settings.items())
+    ).encode()
+
+
+def build_manifest(spec: dict, payload: Path | None = None) -> dict:
+    side = spec["side"]
+    check = not spec.get("noVerify", False)
+    sources = {}
+    manifest = {}
+    for entry in spec["packages"]:
+        for jar in package_files(entry, "share/java", "jar"):
+            key = f"mods/{jar.name}"
+            if key in sources:
+                raise ValueError(f"duplicate mod filename: {jar.name}")
+            sources[key] = jar
+            top = [m for m in scan_jar(jar, spec["loader"]) if m.id]
+            if not top:
+                if check:
+                    raise ValueError(
+                        f"{jar.name}: no {spec['loader']} mod metadata or ID; check the loader"
+                    )
+                top = [Mod(jar.name, jar.name, "unknown", "*")]
+            info = file_info(jar, entry)
+            for mod in top:
+                if mod.id in manifest:
+                    other = manifest[mod.id]["file"]
+                    raise ValueError(
+                        f"duplicate mod ID '{mod.id}' in {other} and {jar.name}"
+                    )
+                if check and mod.side not in ("*", side):
+                    raise ValueError(
+                        f"{jar.name}: {mod.side}-only mod '{mod.id}' included in {side} pack"
+                    )
+                if check and not mod.version.strip():
+                    raise ValueError(f"{jar.name}: mod '{mod.id}' is missing a version")
+                if check and any(b in mod.version.lower() for b in BAD_VERSION_MARKERS):
+                    raise ValueError(
+                        f"{jar.name}: mod '{mod.id}' has non-release version '{mod.version}'"
+                    )
+                manifest[mod.id] = {
+                    "name": mod.name,
+                    "version": mod.version,
+                    "file": jar.name,
+                    **info,
                 }
-            )
-        for nested in fm.get("jars", []):
-            p = nested.get("file") if isinstance(nested, dict) else None
-            if p in names:
-                try:
-                    with zipfile.ZipFile(io.BytesIO(zf.read(p))) as nzf:
-                        scan_fabric_jar(nzf, f"{label}!/{p}", False, mods_out, provided)
-                except zipfile.BadZipFile:
-                    pass
 
+    if check and (sources or spec.get("overrides")):
+        verify(spec, sources.values())
+    assets = {}
+    pack_ids = {}
+    for kind, entries in spec.get("assets", {}).items():
+        for entry in entries:
+            names = []
+            for path in package_files(entry, f"share/minecraft/{kind}", "zip"):
+                name = (
+                    entry.get("file", path.name)
+                    if path == Path(entry["dir"])
+                    else path.name
+                )
+                key = f"{kind}/{name}"
+                if key in sources:
+                    raise ValueError(f"duplicate asset: {key}")
+                sources[key] = path
+                assets[key] = {"version": entry["version"], **file_info(path, entry)}
+                names.append(f"file/{name}")
+            if kind == "resourcepacks" and "file" in entry:
+                pack_id = f"file/{entry['file']}"
+                if pack_id in pack_ids:
+                    raise ValueError(f"ambiguous resource pack ID: {pack_id}")
+                pack_ids[pack_id] = names
 
-def scan_neoforge_jar(zf, label, top_level, mods_out, provided):
-    names = zf.namelist()
-    toml_path = next(
-        (
-            p
-            for p in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml")
-            if p in names
-        ),
-        None,
+    files = {}
+    for entry in spec.get("files", {}).values():
+        key = entry["destination"]
+        if key in sources:
+            raise ValueError(f"duplicate file: {key}")
+        source = entry["source"]
+        if isinstance(source, dict):
+            content = render_options(source, pack_ids)
+            sources[key] = content
+            checksum = hashlib.sha256(content).hexdigest()
+        else:
+            sources[key] = Path(source)
+            checksum = digest(sources[key])
+        files[key] = {"sha256": checksum}
+
+    if payload is not None:
+        (payload / "mods").mkdir(parents=True)
+        for key, src in sources.items():
+            rel = Path(key)
+            if rel.is_absolute() or ".." in rel.parts:
+                raise ValueError(f"invalid destination: {key}")
+            dest = payload / rel
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            if isinstance(src, bytes):
+                with dest.open("xb") as output:
+                    output.write(src)
+            else:
+                dest.symlink_to(src)
+
+    unfree = sorted(k for k, v in manifest.items() if v["free"] is False)
+    unfree_assets = sorted(k for k, v in assets.items() if v["free"] is False)
+    unknown = sorted(
+        k for items in (manifest, assets) for k, v in items.items() if v["free"] is None
     )
-    if toml_path:
-        data = tomllib.loads(zf.read(toml_path).decode("utf-8", "replace"))
-        manifest_ver = (
-            next(
-                (
-                    line.split(":", 1)[1].strip()
-                    for line in zf.read("META-INF/MANIFEST.MF")
-                    .decode("utf-8", "replace")
-                    .splitlines()
-                    if line.startswith("Implementation-Version:")
-                ),
-                "",
-            )
-            if "META-INF/MANIFEST.MF" in names
-            else ""
-        )
-        deps_map = data.get("dependencies", {})
-        for mod in data.get("mods", []):
-            mod_id, ver = mod.get("modId"), str(mod.get("version", ""))
-            if ver == "${file.jarVersion}" and manifest_ver:
-                ver = manifest_ver
-            if not mod_id:
-                continue
-            provided.setdefault(mod_id, []).append(ver)
-            mods_out.append(
-                {
-                    "id": mod_id,
-                    "name": mod.get("displayName", mod_id),
-                    "version": ver,
-                    "side": "both",
-                    "deps": deps_map.get(mod_id, []),
-                    "file": label,
-                    "top_level": top_level,
-                }
-            )
-    if "META-INF/jarjar/metadata.json" in names:
-        try:
-            jj = json.loads(zf.read("META-INF/jarjar/metadata.json"), strict=False)
-            for entry in jj.get("jars", []):
-                p = entry.get("path")
-                if p in names:
-                    with zipfile.ZipFile(io.BytesIO(zf.read(p))) as nzf:
-                        scan_neoforge_jar(
-                            nzf, f"{label}!/{p}", False, mods_out, provided
-                        )
-        except Exception:
-            pass
+    return {
+        "name": spec["name"],
+        "version": spec["version"],
+        "minecraftVersion": spec["minecraftVersion"],
+        "loader": spec["loader"],
+        "loaderVersion": spec["loaderVersion"],
+        "side": side,
+        "free": False if unfree or unfree_assets else None if unknown else True,
+        "unfreeMods": unfree,
+        "unfreeAssets": unfree_assets,
+        "unknownLicenses": unknown,
+        "mods": dict(sorted(manifest.items())),
+        "assets": dict(sorted(assets.items())),
+        "files": dict(sorted(files.items())),
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--spec", required=True)
-    ap.add_argument("--manifest-out", default="")
+    ap.add_argument("--spec", required=True, type=Path)
+    ap.add_argument("--manifest-out", type=Path)
+    ap.add_argument("--payload", type=Path)
     args = ap.parse_args()
-    spec = json.loads(pathlib.Path(args.spec).read_text())
-
-    loader = spec["loader"]
-    is_fabric = loader in ("fabric", "ornithe", "ploceus")
-    match_fn = match_fabric_predicate if is_fabric else match_maven_range
-    side = spec["side"]
-    ignore_missing = set(spec.get("ignoreMissing", []))
-    mods_found = []
-    provided = {
-        "minecraft": [spec["minecraftVersion"]],
-        "java": ["25"],
-        ("fabricloader" if is_fabric else "neoforge"): [spec["loaderVersion"]],
-    }
-
-    if is_fabric and spec.get("loaderDir"):
-        for lj in sorted(pathlib.Path(spec["loaderDir"]).glob("fabric-loader-*.jar"))[
-            :1
-        ]:
-            with zipfile.ZipFile(lj) as lzf:
-                scan_fabric_jar(lzf, lj.name, False, [], provided)
-
-    manifest_mods = {}
-    for entry in spec["packages"]:
-        p = pathlib.Path(entry["dir"])
-        sub = p / "share" / "java"
-        jars = sorted(sub.glob("*.jar")) if sub.is_dir() else [p]
-        for jar in jars:
-            h = sha256_file(jar)
-            before = len(mods_found)
-            with zipfile.ZipFile(jar) as zf:
-                if is_fabric:
-                    scan_fabric_jar(zf, jar.name, True, mods_found, provided)
-                else:
-                    scan_neoforge_jar(zf, jar.name, True, mods_found, provided)
-            for m in mods_found[before:]:
-                if m["top_level"]:
-                    manifest_mods[m["id"]] = {
-                        "name": m["name"],
-                        "version": m["version"],
-                        "file": jar.name,
-                        "sha256": h,
-                        "license": entry["license"],
-                        "free": entry["free"],
-                    }
-
-    manifest_out = args.manifest_out
-    if manifest_out:
-        sorted_mods = dict(sorted(manifest_mods.items()))
-        unfree_mods = [k for k, v in sorted_mods.items() if not v["free"]]
-        pathlib.Path(manifest_out).write_text(
-            json.dumps(
-                {
-                    "name": spec["name"],
-                    "version": spec["version"],
-                    "minecraftVersion": spec["minecraftVersion"],
-                    "loader": loader,
-                    "loaderVersion": spec["loaderVersion"],
-                    "side": side,
-                    "free": len(unfree_mods) == 0,
-                    "unfreeMods": unfree_mods,
-                    "mods": sorted_mods,
-                },
-                indent=2,
-            )
-            + "\n"
-        )
-
-    if spec.get("noVerify", False):
-        return 0
-
-    errors = []
-    for m in mods_found:
-        if m["top_level"]:
-            if any(b in m["version"].lower() for b in BAD_VERSION_MARKERS):
-                errors.append(
-                    f"{m['file']}: mod '{m['id']}' has non-release/unexpanded version '{m['version']}'"
-                )
-            if is_fabric and side == "server" and m["side"] == "client":
-                errors.append(
-                    f"{m['file']}: client-only mod '{m['id']}' included in server pack"
-                )
-        if is_fabric:
-            if side == "server" and m["side"] == "client":
-                continue
-            for dep_id, pred in m["requires"].items():
-                if dep_id in ignore_missing:
-                    continue
-                vs = provided.get(dep_id, [])
-                if not vs:
-                    errors.append(
-                        f"{m['file']} ({m['id']}): missing required dependency '{dep_id}' ({pred})"
-                    )
-                elif not any(match_fn(v, pred) for v in vs):
-                    errors.append(
-                        f"{m['file']} ({m['id']}): requires '{dep_id}' {pred}, found {vs}"
-                    )
-            for bad_id, pred in m["conflicts"].items():
-                vs = provided.get(bad_id, [])
-                if any(match_fn(v, pred) for v in vs):
-                    errors.append(
-                        f"{m['file']} ({m['id']}): breaks/conflicts '{bad_id}' {pred}, found {vs}"
-                    )
-        else:
-            for dep in m["deps"]:
-                dep_id = dep.get("modId")
-                dep_side = dep.get("side", "BOTH").upper()
-                if (
-                    not dep_id
-                    or dep_id in ignore_missing
-                    or (dep_side != "BOTH" and dep_side != side.upper())
-                ):
-                    continue
-                dep_type = dep.get(
-                    "type", "required" if dep.get("mandatory") else "optional"
-                ).lower()
-                rng = dep.get("versionRange", "")
-                vs = provided.get(dep_id, [])
-                if dep_type == "required":
-                    if not vs:
-                        errors.append(
-                            f"{m['file']} ({m['id']}): missing required dependency '{dep_id}' ({rng})"
-                        )
-                    elif not any(match_fn(v, rng) for v in vs):
-                        errors.append(
-                            f"{m['file']} ({m['id']}): requires '{dep_id}' {rng}, found {vs}"
-                        )
-                elif dep_type == "incompatible" and any(match_fn(v, rng) for v in vs):
-                    errors.append(
-                        f"{m['file']} ({m['id']}): incompatible with '{dep_id}' {rng}, found {vs}"
-                    )
-
-    if errors:
+    spec = json.loads(args.spec.read_text())
+    try:
+        manifest = build_manifest(spec, args.payload)
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
         print(
-            f"modpack '{spec['name']}' ({side}) verification failed:", file=sys.stderr
+            f"modpack '{spec['name']}' ({spec['side']}) verification failed:\n{e}",
+            file=sys.stderr,
         )
-        for e in errors:
-            print(f"  - {e}", file=sys.stderr)
         return 1
+    if args.manifest_out:
+        args.manifest_out.write_text(json.dumps(manifest, indent=2) + "\n")
     return 0
 
 

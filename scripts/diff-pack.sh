@@ -27,32 +27,39 @@ def main() -> int:
     old = load_manifest(sys.argv[1])
     new = load_manifest(sys.argv[2])
 
-    om, nm = old["mods"], new["mods"]
-    added = sorted(set(nm) - set(om))
-    removed = sorted(set(om) - set(nm))
-    updated = sorted(k for k in (set(om) & set(nm)) if om[k]["version"] != nm[k]["version"] or om[k]["sha256"] != nm[k]["sha256"])
-
-    def fmt_lic(info: dict) -> str:
-        return "" if info.get("free", True) else f" [unfree: {info.get('license', 'unfree')}]"
-
-    print(f"{old['name']} ({old['version']}, {old['side']}) -> {new['name']} ({new['version']}, {new['side']})")
-    if added:
-        print(f"\nAdded ({len(added)}):")
-        for k in added:
-            print(f"  + {k} {nm[k]['version']}{fmt_lic(nm[k])}")
-    if removed:
-        print(f"\nRemoved ({len(removed)}):")
-        for k in removed:
-            print(f"  - {k} {om[k]['version']}{fmt_lic(om[k])}")
-    if updated:
-        print(f"\nUpdated ({len(updated)}):")
-        for k in updated:
-            print(f"  ~ {k}: {om[k]['version']} -> {nm[k]['version']}{fmt_lic(nm[k])}")
-    if not (added or removed or updated):
-        print("\nNo mod changes.")
-    unfree = new.get("unfreeMods", [])
-    if unfree:
-        print(f"\nUnfree mods in target ({len(unfree)}): {', '.join(unfree)}")
+    print(f"{old['name']} ({old['version']}, {old['side']}) -> "
+          f"{new['name']} ({new['version']}, {new['side']})")
+    for key in ("minecraftVersion", "loader", "loaderVersion"):
+        if old.get(key) != new.get(key):
+            print(f"{key}: {old.get(key)} -> {new.get(key)}")
+    for kind in ("mods", "assets", "files", "prism"):
+        before, after = old.get(kind, {}), new.get(kind, {})
+        for name in sorted(before.keys() | after.keys()):
+            if name not in before or name not in after:
+                item = after.get(name) or before[name]
+                action = "+" if name in after else "-"
+                version = item.get("version")
+                label = f"{name} {version}" if version else name
+                license_label = f" [{item.get('license', 'unknown')}]" if kind in ("mods", "assets") else ""
+                print(f"  {action} {label}{license_label}")
+                continue
+            changes = []
+            for key in ("version", "file", "sha256", "license", "free"):
+                a, b = before[name].get(key), after[name].get(key)
+                if a == b:
+                    continue
+                if key == "sha256":
+                    a, b = str(a)[:12], str(b)[:12]
+                changes.append(f"{key}: {a} -> {b}")
+            if changes:
+                print(f"  ~ {name}: {'; '.join(changes)}")
+    for key, label in (
+        ("unfreeMods", "Unfree mods"),
+        ("unfreeAssets", "Unfree assets"),
+        ("unknownLicenses", "Unknown licenses"),
+    ):
+        if new.get(key):
+            print(f"\n{label} in target ({len(new[key])}): {', '.join(new[key])}")
     return 0
 
 
