@@ -1,5 +1,6 @@
 {
   lib,
+  mojang,
   builderHelpers,
   gradleJdk25,
   gradle_9,
@@ -12,19 +13,24 @@
   ...
 }@args:
 
+let
+  mc = mojang.getVersion buildMinecraftVersion;
+in
 builderHelpers.mkModBuild (
   {
     buildJdk = gradleJdk25;
     gradle = gradle_9;
     withToolchains = true;
-    withNeoFormCache = true;
+    withNeoFormCache = !withNeoGradleCache;
     # NeoGradle's userdev cache always downloads; seed it and skip those tasks offline.
     postConfigure = lib.optionalString withNeoGradleCache ''
       seed_minecraft_cache() {
-        install -Dm644 "$neoformArtifacts/minecraft_launcher_manifest.json" "$1/caches/minecraft/launcher_metadata.json"
-        install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_version_manifest.json" "$1/caches/minecraft/versions/${buildMinecraftVersion}/metadata.json"
-        install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_client.jar" "$1/caches/minecraft/versions/${buildMinecraftVersion}/client.jar"
-        install -Dm644 "$neoformArtifacts/minecraft_${buildMinecraftVersion}_server.jar" "$1/caches/minecraft/versions/${buildMinecraftVersion}/server.jar"
+        local cache="$1/caches/minecraft"
+        local version="$cache/versions/${buildMinecraftVersion}"
+        install -Dm644 ${mojang.launcherManifest} "$cache/launcher_metadata.json"
+        install -Dm644 ${mc.manifestFile} "$version/metadata.json"
+        install -Dm644 ${mc.clientJar} "$version/client.jar"
+        install -Dm644 ${mc.serverJar} "$version/server.jar"
       }
       seed_minecraft_cache "$GRADLE_USER_HOME"
       for d in "$PWD" "$PWD"/*/ "$PWD"/versions/*/; do
@@ -40,4 +46,8 @@ builderHelpers.mkModBuild (
     '';
   }
   // builtins.removeAttrs args [ "withNeoGradleCache" ]
+  // lib.optionalAttrs withNeoGradleCache {
+    # Vineflower can emit incomplete sources if too many workers share its 4 GiB heap.
+    gradleFlags = (args.gradleFlags or [ ]) ++ [ "-Pneogradle.subsystems.decompiler.maxThreads=4" ];
+  }
 )

@@ -13,7 +13,7 @@ builderHelpers.mkModBuild (
     gradle = gradle_7;
     gradleInstallFlags = [ "build" ];
     loomDependencies = caches.ornithe { inherit minecraftVersion; };
-    postConfigure = builderHelpers.copyLoom "ornithe-loom" true;
+    postConfigure = builderHelpers.copyLoom "ornithe-loom";
   }
   // args
 )

@@ -12,7 +12,7 @@ builderHelpers.mkModBuild (
     buildJdk = jdk25;
     gradle = gradle_9;
     loomDependencies = caches.ploceus { inherit minecraftVersion oslVersion; };
-    postConfigure = builderHelpers.copyLoom "fabric-loom" true;
+    postConfigure = builderHelpers.copyLoomCache;
   }
   // builtins.removeAttrs args [ "oslVersion" ]
 )

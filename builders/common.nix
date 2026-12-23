@@ -24,20 +24,20 @@ let
         "*-raw.jar"
       ]
       ++ excludeJars;
-      excludeArgs = lib.concatMapStringsSep " " (p: "-not -name '${p}'") excludes;
+      excludeArgs = lib.concatMapStringsSep " " (p: "-not -name ${lib.escapeShellArg p}") excludes;
     in
     ''
       mkdir -p $out/share/java
-      find ${jarDir} -maxdepth 1 -name '*.jar' ${excludeArgs} -exec cp {} $out/share/java/ \;
+      find ${lib.escapeShellArg jarDir} -maxdepth 1 -name '*.jar' ${excludeArgs} -exec cp -t "$out/share/java" {} +
     '';
 
-  copyLoom = dir: deref: ''
+  copyLoom = dir: ''
     mkdir -p "$GRADLE_USER_HOME/caches"
-    cp ${if deref then "-rL" else "-r"} "$loomDependencies" "$GRADLE_USER_HOME/caches/${dir}"
+    cp -rL "$loomDependencies" "$GRADLE_USER_HOME/caches/${dir}"
     chmod -R u+w "$GRADLE_USER_HOME/caches/${dir}"
   '';
 
-  copyLoomCache = copyLoom "fabric-loom" false;
+  copyLoomCache = copyLoom "fabric-loom";
 
   copyNeoFormCache = ''
     mkdir -p "$GRADLE_USER_HOME/caches/neoformruntime"
@@ -50,32 +50,6 @@ let
       sed -i 's/gradle.projectsLoaded {/gradle.projectsEvaluated {/' "$f"
     done
   '';
-
-  mkEssentialLoomCache =
-    {
-      versions,
-      mappedVersions ? [ ],
-    }:
-    let
-      cacheDirs = map (v: caches.fabric { minecraftVersion = v; }) versions;
-    in
-    ''
-      mkdir -p "$GRADLE_USER_HOME/caches/essential-loom"
-      for cache in ${lib.concatStringsSep " " cacheDirs}; do
-        cp -r "$cache"/. "$GRADLE_USER_HOME/caches/essential-loom/"
-      done
-      chmod -R u+w "$GRADLE_USER_HOME/caches/essential-loom"
-    ''
-    + lib.optionalString (mappedVersions != [ ]) ''
-      for entry in ${lib.concatStringsSep " " mappedVersions}; do
-        v="''${entry%%:*}"
-        hash="''${entry##*:}"
-        target="$GRADLE_USER_HOME/caches/essential-loom/$v/layered/working_dir/layered_hash_$hash/mojang"
-        mkdir -p "$target"
-        cp "$GRADLE_USER_HOME/caches/essential-loom/$v/client.txt" "$GRADLE_USER_HOME/caches/essential-loom/$v/server.txt" "$target/"
-        chmod -R u+w "$target"
-      done
-    '';
 
   mkModBuild =
     {
@@ -98,6 +72,7 @@ let
       gradle,
       gradleBuildFlags ? [ ],
       gradleInstallFlags ? [ "assemble" ],
+      enableParallelInstalling ? true,
       gradleFlags ? [ ],
       overrides ? { },
       patches ? [ ],
@@ -106,6 +81,8 @@ let
       postConfigureExtra ? "",
       jarDir ? "build/libs",
       excludeJars ? [ ],
+      licenseFiles ? [ ],
+      normalizeJars ? false,
       postInstall ? mkPostInstall { inherit jarDir excludeJars; },
     }:
     let
@@ -123,8 +100,23 @@ let
           buildJdk
           gradle
           postPatch
-          postInstall
           ;
+        postInstall = postInstall + ''
+          (
+            shopt -s failglob
+            for jar in "$out"/share/java/*.jar; do
+              [ -s "$jar" ] && [ -f "$jar" ] || { echo "missing or empty mod jar: $jar" >&2; exit 1; }
+              ${lib.optionalString (licenseFiles != [ ]) ''
+                # Reproducibility: pin the zip timestamp when injecting source license files.
+                ${buildJdk}/bin/jar --update --date=1980-02-01T00:00:00Z --file "$jar" ${lib.escapeShellArgs licenseFiles}
+              ''}
+            done
+            ${lib.optionalString normalizeJars ''
+              # Reproducibility: normalize jar entry order, timestamps, and manifest build timestamps.
+              ${buildJdk}/bin/java ${../lib/NormalizeJar.java} "$out"/share/java/*.jar
+            ''}
+          )
+        '';
         meta = { inherit license purpose; };
         gradleFlags = [
           "--offline"
@@ -142,19 +134,23 @@ let
       // lib.optionalAttrs (loomDependencies != null) { inherit loomDependencies; }
       // lib.optionalAttrs (neoformArtifacts != null) { inherit neoformArtifacts; }
       // lib.optionalAttrs (gradleBuildFlags != [ ]) { inherit gradleBuildFlags; }
+      // lib.optionalAttrs (!enableParallelInstalling) { inherit enableParallelInstalling; }
       // lib.optionalAttrs (overrides != { }) { inherit overrides; }
       // lib.optionalAttrs (patches != [ ]) { inherit patches; }
     );
 in
 {
+  seedArchitecturyProject = rev: ''
+    # Reproducibility: Architectury embeds a random project ID in generated PlatformMethods class names.
+    mkdir -p common/.gradle/architectury-cache
+    printf %s ${rev} > common/.gradle/architectury-cache/projectID
+  '';
+
   inherit
     toolchainFlags
-    mkPostInstall
     copyLoom
     copyLoomCache
     copyNeoFormCache
-    stonecutterInit
-    mkEssentialLoomCache
     mkModBuild
     ;
 }
