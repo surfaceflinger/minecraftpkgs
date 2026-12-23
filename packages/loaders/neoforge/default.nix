@@ -1,8 +1,6 @@
 {
   lib,
   fetchFromGitHub,
-  fetchurl,
-  unzip,
   gradle_9,
   gradleJdk25,
   buildGradlePackage,
@@ -12,11 +10,13 @@
 
 let
   version = "26.3.0.119";
-  neoformArtifacts = caches.neoforge { };
+  minecraftVersion = "26.3";
+  neoformArtifacts = caches.neoforge { inherit minecraftVersion; };
 in
 buildGradlePackage {
   pname = "neoforge";
   inherit version;
+  passthru = { inherit minecraftVersion; };
 
   src = fetchFromGitHub {
     owner = "neoforged";
@@ -30,18 +30,6 @@ buildGradlePackage {
   gradle = gradle_9;
   buildJdk = gradleJdk25;
 
-  passthru.installertoolsJar =
-    let
-      lock = lib.importJSON ./gradle.lock;
-      key = builtins.head (
-        lib.filter (k: lib.hasPrefix "net.neoforged.installertools:installertools:" k) (
-          builtins.attrNames lock
-        )
-      );
-      jarName = builtins.head (lib.filter (n: lib.hasSuffix ".jar" n) (builtins.attrNames lock.${key}));
-    in
-    fetchurl lock.${key}.${jarName};
-
   gradleFlags = [
     "-Pversion=${version}"
   ]
@@ -54,14 +42,19 @@ buildGradlePackage {
     "--no-configuration-cache"
   ];
 
-  patches = [ ./patches/offline-library-collector.patch ];
+  patches = [
+    ./patches/offline-library-collector.patch
+    ./patches/license.patch
+    # Reproducibility: pin launcher profile time to SOURCE_DATE_EPOCH and avoid unstable javac temp names.
+    ./patches/reproducible-jars.patch
+  ];
 
   # buildSrc is also resolved standalone when locking, where gradle.parent is
   # null; pin the versions it would otherwise read from the parent settings.
   postPatch = ''
     sed -i \
       -e "s/gradle\.parent\.ext\.moddevgradle_plugin_version/'2.0.148'/" \
-      -e "s/gradle\.parent\.ext\.minecraft_version/'26.3'/" \
+      -e "s/gradle\.parent\.ext\.minecraft_version/'${minecraftVersion}'/" \
       -e "s/gradle\.parent\.ext\.diffpatch_version/'2.1.0.43'/" \
       -e "s/gradle\.parent\.ext\.asm_version/'9.11'/" \
       buildSrc/build.gradle
@@ -76,18 +69,18 @@ buildGradlePackage {
     ":neoforge:installerJar"
   ];
 
-  nativeBuildInputs = [ unzip ];
-
   postInstall = ''
     mkdir -p $out/share/java
-    find projects/neoforge/build/libs \( -name "*-universal.jar" -o -name "*-installer.jar" \) -exec cp {} $out/share/java/ \;
-    unzip -p $out/share/java/neoforge-${version}-installer.jar version.json > $out/share/java/version.json
+    cp projects/neoforge/build/libs/neoforge-${version}-{universal,installer}.jar "$out/share/java/"
   '';
 
   meta = {
     description = "NeoForge mod loader, built from source";
     homepage = "https://neoforged.net";
-    license = lib.licenses.lgpl21Only;
+    license = [
+      lib.licenses.lgpl21Only
+      lib.licenses.mit # MixinExtras
+    ];
     platforms = lib.platforms.all;
   };
 }

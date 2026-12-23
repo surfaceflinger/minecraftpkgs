@@ -1,0 +1,33 @@
+--- a/buildSrc/src/main/java/net/neoforged/neodev/installer/CreateLauncherProfile.java
++++ b/buildSrc/src/main/java/net/neoforged/neodev/installer/CreateLauncherProfile.java
+@@ -4,8 +4,7 @@
+ import java.io.IOException;
+ import java.net.URI;
+ import java.nio.charset.StandardCharsets;
+-import java.time.LocalDateTime;
+-import java.time.format.DateTimeFormatter;
++import java.time.Instant;
+ import java.util.ArrayList;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+@@ -71,7 +70,7 @@
+ 
+     @TaskAction
+     public void createLauncherProfile() throws IOException {
+-        var time = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME);
++        var time = Instant.ofEpochSecond(Long.parseLong(System.getenv("SOURCE_DATE_EPOCH"))).toString();
+ 
+         getLogger().info("Collecting libraries for Launcher Profile");
+ 
+--- a/src/main/java/net/neoforged/neoforge/server/command/EntityCommand.java
++++ b/src/main/java/net/neoforged/neoforge/server/command/EntityCommand.java
+@@ -69,7 +69,8 @@
+             level.getEntities().getAll().forEach(e -> {
+                 MutablePair<Integer, Map<ChunkPos, Integer>> info = list.computeIfAbsent(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()), k -> MutablePair.of(0, Maps.newHashMap()));
+                 ChunkPos chunk = ChunkPos.containing(e.blockPosition());
+-                info.left++;
++                // javac names the boxed postfix increment's temporary variables using object hashes.
++                info.left = info.left + 1;
+                 info.right.put(chunk, info.right.getOrDefault(chunk, 0) + 1);
+             });
+ 

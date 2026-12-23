@@ -61,7 +61,11 @@ buildGradlePackage {
   meta = {
     description = "Mod loader for Fabric mods";
     homepage = "https://fabricmc.net";
-    license = lib.licenses.asl20;
+    license = [
+      lib.licenses.asl20
+      lib.licenses.mit # MixinExtras
+      lib.licenses.epl10 # SAT4J also permits LGPL-2.1-or-later.
+    ];
     platforms = lib.platforms.all;
   };
 }

@@ -1,0 +1,18 @@
+--- a/buildSrc/src/main/java/net/neoforged/neodev/NeoDevPlugin.java
++++ b/buildSrc/src/main/java/net/neoforged/neodev/NeoDevPlugin.java
+@@ -298,6 +298,7 @@
+                 manifest.attributes(Map.of("FML-System-Mods", "neoforge"));
+             });
+ 
++            task.from(project.getRootProject().file("LICENSE.txt"));
+             task.from(project.zipTree(joinedJar.flatMap(AbstractArchiveTask::getArchiveFile)));
+             task.exclude("net/minecraft/**");
+             task.exclude("com/**");
+@@ -389,6 +390,7 @@
+             task.from(project.zipTree(project.provider(installerConfig::getSingleFile)), spec -> {
+                 spec.exclude("big_logo.png");
+             });
++            task.from(project.getRootProject().file("LICENSE.txt"));
+             task.from(createLauncherProfile.flatMap(CreateLauncherProfile::getLauncherProfile), spec -> {
+                 spec.rename(s -> "version.json");
+             });
