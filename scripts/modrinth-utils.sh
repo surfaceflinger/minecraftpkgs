@@ -82,16 +82,6 @@ show_search() {
   '
 }
 
-resolve_url() {
-  local url=$1
-  if [[ $url =~ modrinth\.com/(mod|datapack|resourcepack|modpack|shader|plugin)/([^/?#]+) ]]; then
-    echo "${BASH_REMATCH[2]}"
-  else
-    echo "Not a Modrinth project URL: $url" >&2
-    exit 2
-  fi
-}
-
 [ "$#" -ge 1 ] || {
   usage
   exit 2
@@ -108,7 +98,19 @@ case "$command" in
   versions) show_versions "$@" ;;
   collection) show_collection "${1:?missing collection id}" ;;
   search) show_search "$@" ;;
-  url) show_mod "$(resolve_url "${1:?missing URL}")" ;;
+  url)
+    url=${1:?missing URL}
+    IFS=/ read -r scheme empty host kind slug _ <<< "${url%%[?#]*}"
+    case "$kind" in
+      mod|datapack|resourcepack|modpack|shader|plugin) ;;
+      *) slug= ;;
+    esac
+    if [[ $scheme != https: && $scheme != http: || -n $empty || ${host#www.} != modrinth.com || -z $slug || $slug == *[!a-zA-Z0-9_-]* ]]; then
+      echo "Not a Modrinth project URL: $url" >&2
+      exit 2
+    fi
+    show_mod "$slug"
+    ;;
   help | -h | --help) usage ;;
   *)
     usage

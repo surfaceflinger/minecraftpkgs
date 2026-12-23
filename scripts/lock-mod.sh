@@ -1,107 +1,114 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i bash -p nix coreutils gnused jq git patch
-set -euo pipefail
+#!nix-shell -i python3 -p python3 bash nix coreutils findutils gnused git patch
+import argparse
+import base64
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from urllib.parse import urlsplit
 
-usage() {
-  echo "Usage: $0 <mod> <mc-version> <loader> [--gradle-wrapper <ver>] [--clean-home]" >&2
-  exit 2
-}
 
-[ "$#" -lt 3 ] && usage
-mod="$1"; mc="$2"; loader="$3"; shift 3
-wrapper="9.9.1"
-clean_home=0
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --gradle-wrapper) wrapper="${2:?missing wrapper version}"; shift 2 ;;
-    --clean-home) clean_home=1; shift ;;
-    *) usage ;;
-  esac
-done
+def prepare_source(spec, work):
+    shutil.copytree(spec["src"], work, symlinks=True)
+    subprocess.run(["chmod", "-R", "u+w", work], check=True)
+    for patch in spec["patches"]:
+        subprocess.run(["patch", "--forward", "-p1", "-i", patch], cwd=work, check=True)
+    subprocess.run(["bash", "-euo", "pipefail", "-c", spec["postPatch"]], cwd=work, check=True)
 
-repo=$(git rev-parse --show-toplevel)
-system=$(nix eval --raw --impure --expr builtins.currentSystem)
-mc_slug=${mc//./_}
-attr="${repo}#legacyPackages.${system}.\"${mc}\".${loader}.${mod}"
-lock_attr="$attr"
-if nix eval --json "${attr}" --apply 'd: d.passthru ? lockTarget' 2>/dev/null | grep -q true; then
-  lock_attr="${attr}.passthru.lockTarget"
-fi
 
-g2n=$(nix build --no-link --print-out-paths "${repo}#gradle2nix")
-src=$(nix build --no-link --print-out-paths "${lock_attr}.src")
+def install_lock(source, destination):
+    data = source.read_bytes()
+    lock = json.loads(data.decode("utf-8"))
+    if not isinstance(lock, dict) or not lock:
+        raise ValueError("empty or invalid Gradle lock")
+    for coord, files in lock.items():
+        parts = coord.split(":")
+        if len(parts) != 3 or not all(parts):
+            raise ValueError(f"invalid artifact coordinate: {coord}")
+        if not isinstance(files, dict) or not files:
+            raise ValueError(f"no artifacts for {coord}")
+        for name, artifact in files.items():
+            if (
+                Path(name).name != name
+                or name in ("", "..")
+                or not isinstance(artifact, dict)
+                or artifact.keys() != {"url", "hash"}
+                or not all(isinstance(value, str) for value in artifact.values())
+            ):
+                raise ValueError(f"invalid artifact {coord}/{name}")
+            url = artifact["url"]
+            if not url.startswith(("https://", "http://")) or not urlsplit(url).hostname:
+                raise ValueError(f"invalid URL for {coord}/{name}")
+            algorithm, _, digest = artifact["hash"].partition("-")
+            if algorithm != "sha256" or len(base64.b64decode(digest, validate=True)) != 32:
+                raise ValueError(f"invalid SHA-256 for {coord}/{name}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        pending = Path(tmp) / destination.name
+        pending.write_bytes(data)
+        git = ["git", "-C", destination.parent]
+        tracked = subprocess.check_output([*git, "ls-files", "--", destination.name])
+        add = [*git, "add", "-N", "--", destination.name]
+        # Git needs a file for intent-to-add; keep an existing lock in place until Git succeeds.
+        if not tracked and not os.path.lexists(destination):
+            destination.hardlink_to(pending)
+            try:
+                subprocess.run(add, check=True)
+            except (OSError, subprocess.CalledProcessError):
+                destination.unlink()
+                raise
+            return
+        if not tracked:
+            subprocess.run(add, check=True)
+        pending.replace(destination)
 
-jdk=""
-if nix eval --raw "${lock_attr}.jdk.outPath" >/dev/null 2>&1; then
-  jdk=$(nix build --no-link --print-out-paths "${lock_attr}.jdk")
-elif nix eval --raw "${lock_attr}.buildJdk.outPath" >/dev/null 2>&1; then
-  jdk=$(nix build --no-link --print-out-paths "${lock_attr}.buildJdk")
-fi
 
-work="${XDG_CACHE_HOME:-$HOME/.cache}/minecraftpkgs-lock/${mod}-${loader}-${mc_slug}"
-rm -rf "$work"
-mkdir -p "$work"
-cp -r "$src/." "$work/"
-chmod -R u+w "$work"
+def main():
+    parser = argparse.ArgumentParser(description="Generate a mod's Gradle lock")
+    parser.add_argument("mod")
+    parser.add_argument("mc")
+    parser.add_argument("loader")
+    parser.add_argument("--gradle-wrapper", help="override the recipe's Gradle version")
+    parser.add_argument("--clean-home", action="store_true")
+    args = parser.parse_args()
+    repo = Path(__file__).resolve().parent.parent
+    build = ["nix", "build", "--impure", "--no-link", "--print-out-paths"]
+    attr = f'{repo}#"{args.mc}".{args.loader}.{args.mod}.lockInfo'
+    info = Path(subprocess.check_output([*build, attr], text=True).strip())
+    spec = json.loads(info.read_text())
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "minecraftpkgs-lock"
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        work = Path(tmp) / "src"
+        prepare_source(spec, work)
+        env = dict(os.environ, JAVA_HOME=spec["toolJdk"])
+        if args.clean_home:
+            home = Path(tmp) / "gradle"
+            (home / "wrapper").mkdir(parents=True)
+            dists = Path.home() / ".gradle/wrapper/dists"
+            if dists.is_dir():
+                (home / "wrapper/dists").symlink_to(dists)
+            env["GRADLE_USER_HOME"] = str(home)
+        wrapper = args.gradle_wrapper or spec["wrapper"]
+        cmd = [
+            spec["tool"], "--gradle-wrapper", wrapper,
+            "--gradle-jdk", spec["buildJdk"], "--out-dir", tmp,
+        ]
+        for task in spec["tasks"]:
+            cmd.extend(["-t", task])
+        cmd.extend(["--", "-Djava.net.preferIPv4Stack=true", *spec["flags"]])
+        destination = repo / spec["destination"]
+        print(f"Locking {destination.relative_to(repo)} with Gradle {wrapper}", flush=True)
+        subprocess.run(cmd, cwd=work, env=env, check=True)
+        install_lock(Path(tmp) / "gradle.lock", destination)
+    print(f"Updated {destination}")
 
-mapfile -t patches < <(nix eval --json "${lock_attr}.patches" 2>/dev/null | jq -r '.[]?' || true)
-for p in "${patches[@]}"; do
-  if [ ! -e "$p" ] && [[ "$p" == /nix/store/*-source/* ]]; then
-    p="${repo}/${p#/nix/store/*-source/}"
-  fi
-  (cd "$work" && patch -p1 < "$p")
-done
 
-post_patch=$(nix eval --raw "${lock_attr}.postPatch" 2>/dev/null || true)
-if [ -n "$post_patch" ]; then
-  (cd "$work" && eval "$post_patch")
-fi
-
-mapfile -t tasks < <(nix eval --json "${lock_attr}" --apply 'd: (d.gradleBuildFlags or []) ++ (d.gradleInstallFlags or [])' | jq -r '.[]')
-mapfile -t raw_flags < <(nix eval --json "${lock_attr}.gradleFlags" 2>/dev/null | jq -r '.[]' || true)
-
-gradle_args=("-Djava.net.preferIPv4Stack=true")
-for flag in "${raw_flags[@]}"; do
-  case "$flag" in
-    --offline|-PneoForge.neoFormRuntime.launcherManifestUrl=*) continue ;;
-    -Porg.gradle.java.installations.paths=*)
-      IFS=',' read -ra jdk_paths <<< "${flag#*=}"
-      for jp in "${jdk_paths[@]}"; do
-        [ -e "$jp" ] || nix-store --realize "$jp" >/dev/null
-      done
-      gradle_args+=("$flag")
-      ;;
-    *) gradle_args+=("$flag") ;;
-  esac
-done
-
-cmd=("$g2n/bin/gradle2nix" --gradle-wrapper "$wrapper")
-for t in "${tasks[@]}"; do
-  cmd+=(-t "$t")
-done
-if [ "${#gradle_args[@]}" -gt 0 ]; then
-  cmd+=(-- "${gradle_args[@]}")
-fi
-
-echo "Locking ${mod} (${loader} ${mc}) in ${work}..."
-clean_gradle_home=""
-if [ "$clean_home" -eq 1 ]; then
-  clean_gradle_home="${XDG_CACHE_HOME:-$HOME/.cache}/minecraftpkgs-lock/${mod}-${loader}-${mc_slug}-gradle"
-  rm -rf "$clean_gradle_home"
-  mkdir -p "$clean_gradle_home/wrapper"
-  [ -d "$HOME/.gradle/wrapper/dists" ] && ln -s "$HOME/.gradle/wrapper/dists" "$clean_gradle_home/wrapper/dists"
-fi
-(
-  cd "$work"
-  [ -n "$jdk" ] && export JAVA_HOME="$jdk"
-  [ -n "$clean_gradle_home" ] && export GRADLE_USER_HOME="$clean_gradle_home"
-  "${cmd[@]}"
-)
-[ -n "$clean_gradle_home" ] && rm -rf "$clean_gradle_home"
-
-lock_dest="${repo}/packages/mods/${mod}/locks/${loader}-${mc_slug}.lock"
-mkdir -p "$(dirname "$lock_dest")"
-cp "$work/gradle.lock" "$lock_dest"
-git -C "$repo" add -N "packages/mods/${mod}/locks/${loader}-${mc_slug}.lock"
-rm -rf "$work"
-echo "Updated ${lock_dest}"
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(str(error)) from error
