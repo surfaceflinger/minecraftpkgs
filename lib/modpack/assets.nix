@@ -8,7 +8,7 @@
 }:
 
 let
-  render = callPackage ./files.nix { };
+  renderFile = callPackage ./files.nix { };
   json = formats.json { };
   verifier = lib.fileset.toSource {
     root = ../.;
@@ -17,6 +17,7 @@ let
       ../dependencies.py
     ];
   };
+
   packFileName =
     pkg:
     let
@@ -43,41 +44,47 @@ let
           true;
     };
 
+  presentPackages = set: builtins.filter (v: v != null) (builtins.attrValues set);
+
   mkManifest =
     cfg: loader: side: selection:
     let
-      client = side == "client";
-      fabric = builtins.elem cfg.loader [
+      isClient = side == "client";
+      usesFabricVerifier = builtins.elem cfg.loader [
         "fabric"
         "ornithe"
         "ploceus"
       ];
-      verify =
-        cfg.verify.enable && (selection.mods != { } || files ? "config/fabric_loader_dependencies.json");
-      selected = set: builtins.filter (v: v != null) (builtins.attrValues set);
-      assets = {
-        inherit (selection) datapacks;
-      }
-      // lib.optionalAttrs client {
-        resourcepacks = selected cfg.resourcepacks;
-        shaderpacks = selected cfg.shaderpacks;
-      };
-      files = lib.mapAttrs (
+
+      renderedFiles = lib.mapAttrs (
         path: file:
         let
-          managed =
-            client
+          isManaged =
+            isClient
             && cfg.configManager.enable
             && selection.mods ? configmanager
             && file.managed
             && path != "config/fabric_loader_dependencies.json";
-          destination = lib.optionalString managed "config/modpack_defaults/" + path;
+          destination = lib.optionalString isManaged "config/modpack_defaults/" + path;
         in
         {
           inherit destination;
-          source = render cfg side destination file;
+          source = renderFile cfg side destination file;
         }
       ) selection.files;
+
+      shouldVerify =
+        cfg.verify.enable
+        && (selection.mods != { } || renderedFiles ? "config/fabric_loader_dependencies.json");
+
+      assets = {
+        inherit (selection) datapacks;
+      }
+      // lib.optionalAttrs isClient {
+        resourcepacks = presentPackages cfg.resourcepacks;
+        shaderpacks = presentPackages cfg.shaderpacks;
+      };
+
       spec = json.generate "${cfg.pname}-${side}-verify.json" {
         inherit (cfg)
           name
@@ -86,18 +93,19 @@ let
           loader
           loaderVersion
           ;
-        inherit side files;
+        inherit side;
+        files = renderedFiles;
         inherit (cfg.verify) ignoreMissing;
         noVerify = !cfg.verify.enable;
         loaderDir = lib.optionalString (
-          verify
+          shouldVerify
           && loader != null
           && builtins.elem cfg.loader [
             "fabric"
             "neoforge"
           ]
         ) "${loader}/share/java";
-        overrides = files."config/fabric_loader_dependencies.json".source or "";
+        overrides = renderedFiles."config/fabric_loader_dependencies.json".source or "";
         packages = map packageInfo (builtins.attrValues selection.mods);
         assets = lib.mapAttrs (
           _:
@@ -122,7 +130,9 @@ let
         nativeBuildInputs = [
           python3
         ]
-        ++ lib.optional verify (if fabric then check-mod-versions.fabric else check-mod-versions.neoforge);
+        ++ lib.optional shouldVerify (
+          if usesFabricVerifier then check-mod-versions.fabric else check-mod-versions.neoforge
+        );
       }
       ''
         python3 ${verifier}/verify-modpack.py --spec ${spec} --manifest-out "$out" --payload "$payload"

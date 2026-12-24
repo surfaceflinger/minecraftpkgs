@@ -62,6 +62,7 @@
           builderNames = builtins.attrNames (
             lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./builders)
           );
+          # 1. Shared build scope: builders, caches, devel helpers, and loaders.
           scope = lib.makeScope pkgs.newScope (
             self:
             let
@@ -91,6 +92,7 @@
             }
             // devel
           );
+          # 2. Auto-discovered mod, resourcepack, and datapack matrices.
           develPackages = lib.filterAttrs (_: lib.isDerivation) scope.devel;
           inherit (scope) loaderPackages;
           inherit (inputs.self) modpackModules;
@@ -105,6 +107,7 @@
             resourcepacks.legacyPackages
             datapacks.legacyPackages
           ];
+          # 3. Modpack composition and flake exports.
           mkModpack = scope.callPackage ./lib/mkModpack.nix {
             inherit modpackModules;
             legacyPackages = assetLegacyPackages;
