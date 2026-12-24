@@ -9,6 +9,7 @@
 }:
 
 let
+  # Reuse pinned jars from packages/loaders/neoforge/gradle.lock; update coords below when bumping NeoForge.
   jar =
     coord:
     fetchurl (

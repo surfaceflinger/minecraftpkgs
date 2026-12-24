@@ -14,7 +14,7 @@ from dependencies import Mod, scan_jar, verify
 BAD_VERSION_MARKERS = ("${", "-local", ".local", "+local", "-snapshot")
 
 
-def package_files(entry, subdir, extension):
+def package_files(entry: dict, subdir: str, extension: str) -> list[Path]:
     package = Path(entry["dir"])
     directory = package / subdir
     if directory.is_dir():
@@ -29,16 +29,17 @@ def package_files(entry, subdir, extension):
     return files
 
 
-def digest(path):
+def digest(path: Path) -> str:
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def file_info(path, entry):
+def file_info(path: Path, entry: dict) -> dict:
     return {"sha256": digest(path), "license": entry["license"], "free": entry["free"]}
 
 
-def render_options(source, pack_ids):
+def render_options(source: dict, pack_ids: dict[str, list[str]]) -> bytes:
+    """Render client options.txt at build time using Minecraft's data version and resolved pack filenames."""
     settings = dict(source["settings"])
     if "version" not in settings:
         with zipfile.ZipFile(source["clientJar"]) as client:
@@ -56,28 +57,30 @@ def render_options(source, pack_ids):
     ).encode()
 
 
-def build_manifest(spec: dict, payload: Path | None = None) -> dict:
+def collect_mods(spec: dict, sources: dict, *, check: bool) -> dict:
+    """Scan mod jars, enforce filename/ID/side/version rules, and record mod sources."""
     side = spec["side"]
-    check = not spec.get("noVerify", False)
-    sources = {}
-    manifest = {}
+    loader = spec["loader"]
+    mods = {}
     for entry in spec["packages"]:
         for jar in package_files(entry, "share/java", "jar"):
             key = f"mods/{jar.name}"
             if key in sources:
                 raise ValueError(f"duplicate mod filename: {jar.name}")
             sources[key] = jar
-            top = [m for m in scan_jar(jar, spec["loader"]) if m.id]
+
+            top = [m for m in scan_jar(jar, loader) if m.id]
             if not top:
                 if check:
                     raise ValueError(
-                        f"{jar.name}: no {spec['loader']} mod metadata or ID; check the loader"
+                        f"{jar.name}: no {loader} mod metadata or ID; check the loader"
                     )
                 top = [Mod(jar.name, jar.name, "unknown", "*")]
+
             info = file_info(jar, entry)
             for mod in top:
-                if mod.id in manifest:
-                    other = manifest[mod.id]["file"]
+                if mod.id in mods:
+                    other = mods[mod.id]["file"]
                     raise ValueError(
                         f"duplicate mod ID '{mod.id}' in {other} and {jar.name}"
                     )
@@ -91,15 +94,17 @@ def build_manifest(spec: dict, payload: Path | None = None) -> dict:
                     raise ValueError(
                         f"{jar.name}: mod '{mod.id}' has non-release version '{mod.version}'"
                     )
-                manifest[mod.id] = {
+                mods[mod.id] = {
                     "name": mod.name,
                     "version": mod.version,
                     "file": jar.name,
                     **info,
                 }
+    return mods
 
-    if check and (sources or spec.get("overrides")):
-        verify(spec, sources.values())
+
+def collect_assets(spec: dict, sources: dict) -> tuple[dict, dict[str, list[str]]]:
+    """Scan resourcepack/datapack/shaderpack zips and build pack-ID expansions for options.txt."""
     assets = {}
     pack_ids = {}
     for kind, entries in spec.get("assets", {}).items():
@@ -122,13 +127,18 @@ def build_manifest(spec: dict, payload: Path | None = None) -> dict:
                 if pack_id in pack_ids:
                     raise ValueError(f"ambiguous resource pack ID: {pack_id}")
                 pack_ids[pack_id] = names
+    return assets, pack_ids
 
+
+def collect_files(spec: dict, sources: dict, pack_ids: dict[str, list[str]]) -> dict:
+    """Hash static config files and render deferred client options.txt specs."""
     files = {}
     for entry in spec.get("files", {}).values():
         key = entry["destination"]
         if key in sources:
             raise ValueError(f"duplicate file: {key}")
         source = entry["source"]
+        # Deferred options.txt specs arrive as a dict from lib/modpack/files.nix; all other files are store paths.
         if isinstance(source, dict):
             content = render_options(source, pack_ids)
             sources[key] = content
@@ -137,38 +147,67 @@ def build_manifest(spec: dict, payload: Path | None = None) -> dict:
             sources[key] = Path(source)
             checksum = digest(sources[key])
         files[key] = {"sha256": checksum}
+    return files
 
-    if payload is not None:
-        (payload / "mods").mkdir(parents=True)
-        for key, src in sources.items():
-            rel = Path(key)
-            if rel.is_absolute() or ".." in rel.parts:
-                raise ValueError(f"invalid destination: {key}")
-            dest = payload / rel
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            if isinstance(src, bytes):
-                with dest.open("xb") as output:
-                    output.write(src)
-            else:
-                dest.symlink_to(src)
 
-    unfree = sorted(k for k, v in manifest.items() if v["free"] is False)
+def stage_payload(payload: Path, sources: dict) -> None:
+    """Write generated bytes and symlink static files into the verified payload directory."""
+    (payload / "mods").mkdir(parents=True)
+    for key, src in sources.items():
+        rel = Path(key)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ValueError(f"invalid destination: {key}")
+        dest = payload / rel
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        if isinstance(src, bytes):
+            with dest.open("xb") as output:
+                output.write(src)
+        else:
+            dest.symlink_to(src)
+
+
+def summarize_licenses(mods: dict, assets: dict) -> dict:
+    """Compute overall redistributability and lists of unfree or unknown-license entries."""
+    unfree_mods = sorted(k for k, v in mods.items() if v["free"] is False)
     unfree_assets = sorted(k for k, v in assets.items() if v["free"] is False)
     unknown = sorted(
-        k for items in (manifest, assets) for k, v in items.items() if v["free"] is None
+        k for items in (mods, assets) for k, v in items.items() if v["free"] is None
     )
+    if unfree_mods or unfree_assets:
+        free = False
+    elif unknown:
+        free = None
+    else:
+        free = True
+    return {
+        "free": free,
+        "unfreeMods": unfree_mods,
+        "unfreeAssets": unfree_assets,
+        "unknownLicenses": unknown,
+    }
+
+
+def build_manifest(spec: dict, payload: Path | None = None) -> dict:
+    check = not spec.get("noVerify", False)
+    sources = {}
+
+    mods = collect_mods(spec, sources, check=check)
+    if check and (sources or spec.get("overrides")):
+        verify(spec, sources.values())
+    assets, pack_ids = collect_assets(spec, sources)
+    files = collect_files(spec, sources, pack_ids)
+    if payload is not None:
+        stage_payload(payload, sources)
+
     return {
         "name": spec["name"],
         "version": spec["version"],
         "minecraftVersion": spec["minecraftVersion"],
         "loader": spec["loader"],
         "loaderVersion": spec["loaderVersion"],
-        "side": side,
-        "free": False if unfree or unfree_assets else None if unknown else True,
-        "unfreeMods": unfree,
-        "unfreeAssets": unfree_assets,
-        "unknownLicenses": unknown,
-        "mods": dict(sorted(manifest.items())),
+        "side": spec["side"],
+        **summarize_licenses(mods, assets),
+        "mods": dict(sorted(mods.items())),
         "assets": dict(sorted(assets.items())),
         "files": dict(sorted(files.items())),
     }

@@ -40,6 +40,7 @@ class NeoForgeCheck {
                 }
                 return;
             }
+            // NeoForge uses "0.0NONE" for unspecified versions, which satisfies any version range.
             boolean matches = range == null || version.equals("0.0NONE")
                     || range.containsVersion(new DefaultArtifactVersion(version));
             String target = "'" + modId + "' " + (range == null ? "*" : versionRange) + ", found " + version;
@@ -78,6 +79,7 @@ class NeoForgeCheck {
         System.setProperty("slf4j.internal.verbosity", "ERROR");
         var json = new Gson();
         var pack = json.fromJson(new InputStreamReader(System.in), Pack.class);
+        // Resolve JarJar selections before checking mod IDs, language loaders, mixins, and dependencies.
         var jars = new ArrayList<>(pack.jars);
         if (jars.stream().anyMatch(jar -> jar.metadata != null)) {
             jars.addAll(JarSelector.detectAndSelect(pack.jars, Jar::resource,
@@ -89,6 +91,7 @@ class NeoForgeCheck {
         if (pack.loaderVersion != null) versions.put(pack.loader, pack.loaderVersion);
         for (var jar : jars) {
             for (var mod : jar.mods) {
+                // FML requires lowercase mod IDs (2-64 chars, dot-separated segments) and numeric-leading versions.
                 if (!mod.id.matches("(?=.{2,64}$)[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*")
                         || !mod.version.matches("\\d+.*")) {
                     throw new IllegalArgumentException(jar.file + ": invalid mod ID or version: "

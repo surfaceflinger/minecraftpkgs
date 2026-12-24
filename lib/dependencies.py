@@ -1,4 +1,9 @@
-"""Read manifest entries and verify each loader's selected mods."""
+"""Loader-verification facade: scan mod jars and delegate resolution to check-mod-versions.
+
+Public boundary for callers (`lib/verify-modpack.py`): `Mod`, `scan_jar`, `verify`.
+Fabric/NeoForge metadata quirks, JarJar recursion, custom dependency locators, and mixin
+validation stay encapsulated behind this module.
+"""
 
 import io
 import json
@@ -18,7 +23,7 @@ MOD_METADATA = {
 }
 JARJAR = "META-INF/jarjar/metadata.json"
 NEOFORGE_SERVICE = "META-INF/services/net.neoforged.neoforgespi."
-# These locators load a fixed embedded mod without a JarJar metadata file.
+# Custom NeoForge IDependencyLocator mods bypass META-INF/jarjar/metadata.json and extract a fixed embedded jar.
 EMBEDDED_MODS = {
     "dev.kostromdan.mods.crash_assistant.core_mod.services.CrashAssistantDependencyLocator": "META-INF/jarjar/crash_assistant-neoforge.jar",
     "io.github.thebossmagnus.mods.config_manager.core_mod.services.ConfigManagerDependencyLocator": "META-INF/jarjar/config_manager-neoforge.jar",
@@ -33,7 +38,7 @@ class Mod:
     side: str
 
 
-def providers(jar, service):
+def service_providers(jar: zipfile.ZipFile, service: str):
     path = NEOFORGE_SERVICE + service
     if path in jar.namelist():
         for line in jar.read(path).decode().splitlines():
@@ -41,11 +46,12 @@ def providers(jar, service):
 
 
 @contextmanager
-def open_jar(source, label, loader=None):
+def open_jar(source, label: str, loader: str | None = None):
+    """Open a jar (path or BytesIO), unwrapping known NeoForge custom-locator wrapper jars."""
     try:
         with zipfile.ZipFile(source) as jar:
             if loader == "neoforge" and isinstance(source, Path):
-                for locator in providers(jar, "locating.IDependencyLocator"):
+                for locator in service_providers(jar, "locating.IDependencyLocator"):
                     if path := EMBEDDED_MODS.get(locator):
                         with open_jar(io.BytesIO(jar.read(path)), path) as inner:
                             yield inner
@@ -61,7 +67,7 @@ def open_jar(source, label, loader=None):
         raise ValueError(f"{label}: {error}") from error
 
 
-def forge_metadata(jar, loader):
+def read_forge_metadata(jar: zipfile.ZipFile, loader: str) -> dict:
     path = MOD_METADATA.get(loader)
     if path not in jar.namelist():
         return {}
@@ -78,7 +84,8 @@ def forge_metadata(jar, loader):
     return data
 
 
-def scan_jar(source, loader):
+def scan_jar(source: Path, loader: str):
+    """Yield top-level Mod metadata entries from a Fabric or Forge/NeoForge jar."""
     with open_jar(source, source.name) as jar:
         if loader in FABRIC_LOADERS:
             if "fabric.mod.json" not in jar.namelist():
@@ -96,7 +103,7 @@ def scan_jar(source, loader):
                 env if env in ("client", "server") else "*",
             )
         else:
-            for mod in forge_metadata(jar, loader).get("mods", []):
+            for mod in read_forge_metadata(jar, loader).get("mods", []):
                 yield Mod(
                     mod["modId"],
                     mod.get("displayName", mod["modId"]),
@@ -105,17 +112,18 @@ def scan_jar(source, loader):
                 )
 
 
-def forge_jar(source, label, loader):
+def extract_forge_jar_spec(source, label: str, loader: str) -> dict:
+    """Recursively extract NeoForge/Forge metadata and JarJar trees for NeoForgeCheck."""
     with open_jar(source, label, loader) as jar:
         metadata = jar.read(JARJAR).decode() if JARJAR in jar.namelist() else None
-        # FML reads the bootstrap jar's manifest and discovers its mods through JarJar.
-        bootstrap = (
+        # Early-window bootstrap wrappers carry placeholder metadata; FML loads their real mods via JarJar.
+        is_bootstrap_wrapper = (
             loader == "neoforge"
             and isinstance(source, Path)
             and metadata is not None
             and NEOFORGE_SERVICE + "earlywindow.GraphicsBootstrapper" in jar.namelist()
         )
-        data = {} if bootstrap else forge_metadata(jar, loader)
+        data = {} if is_bootstrap_wrapper else read_forge_metadata(jar, loader)
         if loader == "forge":
             for rules in data.get("dependencies", {}).values():
                 for dep in rules:
@@ -133,7 +141,7 @@ def forge_jar(source, label, loader):
         if metadata is not None:
             for entry in json.loads(metadata)["jars"]:
                 path = entry["path"]
-                nested[path] = forge_jar(
+                nested[path] = extract_forge_jar_spec(
                     io.BytesIO(jar.read(path)), f"{label}!/{path}", loader
                 )
         return {
@@ -141,18 +149,19 @@ def forge_jar(source, label, loader):
             "mods": mods,
             "requiresKlf": loader == "neoforge" and data.get("modLoader") == "klf",
             "providesKlf": "dev.nyon.klf.KotlinLanguageLoader"
-            in providers(jar, "language.IModLanguageLoader"),
+            in service_providers(jar, "language.IModLanguageLoader"),
             "mixins": data.get("mixins", []),
             "metadata": metadata,
             "nested": nested,
         }
 
 
-def check_mixins(source, label, loader, selected):
+def validate_jar_mixins(source, label: str, loader: str, selected: dict) -> None:
+    """Verify declared mixin configs exist, are non-empty when classes exist, and nested jars open cleanly."""
     with open_jar(source, label, loader) as jar:
         names = set(jar.namelist())
-        empty = {}
-        populated = set()
+        empty_packages = {}
+        populated_packages = set()
         for path in selected.get(label, ()):
             if path not in names:
                 raise ValueError(f"missing mixin config '{path}'")
@@ -164,11 +173,12 @@ def check_mixins(source, label, loader, selected):
                 config.get(key)
                 for key in ("plugin", "parent", "mixins", "client", "server")
             ):
-                populated.add(package)
+                populated_packages.add(package)
             else:
-                empty[package] = path
+                empty_packages[package] = path
+
         # Common and platform configs can share a package with only one populated list.
-        for package in sorted(empty.keys() - populated):
+        for package in sorted(empty_packages.keys() - populated_packages):
             prefix = package.replace(".", "/") + "/"
             if any(
                 name.startswith(prefix)
@@ -177,7 +187,7 @@ def check_mixins(source, label, loader, selected):
                 for name in names
             ):
                 raise ValueError(
-                    f"empty mixin config '{empty[package]}' has classes in '{package}'"
+                    f"empty mixin config '{empty_packages[package]}' has classes in '{package}'"
                 )
 
         if loader in FABRIC_LOADERS:
@@ -191,60 +201,90 @@ def check_mixins(source, label, loader, selected):
         elif JARJAR in names:
             for entry in json.loads(jar.read(JARJAR))["jars"]:
                 path = entry["path"]
-                check_mixins(
+                validate_jar_mixins(
                     io.BytesIO(jar.read(path)), f"{label}!/{path}", loader, selected
                 )
 
 
-def verify(spec, paths):
-    fabric = spec["loader"] in FABRIC_LOADERS
-    files = {path.name: path for path in paths}
-    pack = {
-        key: spec[key]
-        for key in ("minecraftVersion", "loader", "loaderVersion", "side")
-    }
-    pack["ignoreMissing"] = spec.get("ignoreMissing", [])
+def collect_jars_with_loader(
+    spec: dict, paths, *, is_fabric: bool
+) -> tuple[dict[str, Path], str | None]:
+    """Combine mod jars with any bundled loader jar so resolver sees loader-embedded libraries."""
+    jar_paths = {path.name: path for path in paths}
+    loader_version = spec["loaderVersion"]
     if spec.get("loaderDir"):
-        pattern = "fabric-loader-*.jar" if fabric else "neoforge-*-universal.jar"
+        pattern = "fabric-loader-*.jar" if is_fabric else "neoforge-*-universal.jar"
         for jar in Path(spec["loaderDir"]).glob(pattern):
-            if jar.name in files:
+            if jar.name in jar_paths:
                 raise ValueError(f"duplicate loader filename: {jar.name}")
-            files[jar.name] = jar
-            pack["loaderVersion"] = None
+            jar_paths[jar.name] = jar
+            # Bundled loader jar supplies its own version metadata instead of a synthetic builtin.
+            loader_version = None
+    return jar_paths, loader_version
+
+
+def check_duplicate_mixin_configs(selected: dict[str, list[str]]) -> None:
+    owners = {}
+    for label, configs in selected.items():
+        for config in configs:
+            if config in owners and owners[config] != label:
+                raise ValueError(
+                    f"duplicate mixin config '{config}' in {owners[config]} and {label}"
+                )
+            owners[config] = label
+
+
+def run_loader_resolver(pack: dict, *, is_fabric: bool) -> dict[str, list[str]]:
+    result = subprocess.run(
+        ["check-mod-versions", "fabric" if is_fabric else "neoforge"],
+        input=json.dumps(pack),
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.strip())
+    if result.stderr:
+        sys.stderr.write(result.stderr)
+    return json.loads(result.stdout)
+
+
+def verify(spec: dict, paths) -> None:
+    """Resolve mod dependencies via the real loader checker and validate active mixin configs."""
+    loader = spec["loader"]
+    is_fabric = loader in FABRIC_LOADERS
+    jar_paths, loader_version = collect_jars_with_loader(
+        spec, paths, is_fabric=is_fabric
+    )
+    pack = {
+        "minecraftVersion": spec["minecraftVersion"],
+        "loader": loader,
+        "loaderVersion": loader_version,
+        "side": spec["side"],
+        "ignoreMissing": spec.get("ignoreMissing", []),
+    }
+
+    # Keep the temp directory alive through mixin checks because FabricCheck extracts nested jars into it.
     with tempfile.TemporaryDirectory() as folder:
-        if fabric:
+        if is_fabric:
             pack["configDir"] = folder
             if spec.get("overrides"):
                 Path(folder, "fabric_loader_dependencies.json").symlink_to(
                     spec["overrides"]
                 )
-            pack["jars"] = list(map(str, files.values()))
+            pack["jars"] = list(map(str, jar_paths.values()))
         else:
             pack["jars"] = [
-                forge_jar(path, name, spec["loader"]) for name, path in files.items()
+                extract_forge_jar_spec(path, name, loader)
+                for name, path in jar_paths.items()
             ]
-        result = subprocess.run(
-            ["check-mod-versions", "fabric" if fabric else "neoforge"],
-            input=json.dumps(pack),
-            text=True,
-            capture_output=True,
-            check=False,
+
+        selected = run_loader_resolver(pack, is_fabric=is_fabric)
+        if is_fabric or loader == "neoforge":
+            check_duplicate_mixin_configs(selected)
+
+        jars_to_check = (
+            {path: Path(path) for path in selected} if is_fabric else jar_paths
         )
-        if result.returncode:
-            raise ValueError(result.stderr.strip())
-        if result.stderr:
-            sys.stderr.write(result.stderr)
-        selected = json.loads(result.stdout)
-        if fabric or spec["loader"] == "neoforge":
-            owners = {}
-            for label, configs in selected.items():
-                for config in configs:
-                    if config in owners and owners[config] != label:
-                        raise ValueError(
-                            f"duplicate mixin config '{config}' in {owners[config]} and {label}"
-                        )
-                    owners[config] = label
-        if fabric:
-            files = {path: Path(path) for path in selected}
-        for label, path in files.items():
-            check_mixins(path, label, spec["loader"], selected)
+        for label, path in jars_to_check.items():
+            validate_jar_mixins(path, label, loader, selected)

@@ -1,3 +1,4 @@
+// Placed in Fabric Loader's discovery package to access package-private ModDiscoverer and ModResolver.
 package net.fabricmc.loader.impl.discovery;
 
 import com.google.gson.Gson;
@@ -26,12 +27,13 @@ class FabricCheck {
     public static void main(String[] args) throws Exception {
         var json = new Gson();
         var pack = json.fromJson(new InputStreamReader(System.in), Pack.class);
+        // Keep Fabric Loader log lines off stdout, which carries the JSON mixin map back to Python.
         var output = System.out;
         System.setOut(System.err);
         System.setProperty("fabric.log.level", "warn");
         Log.configureBuiltin(false, true);
         var side = EnvType.valueOf(pack.side.toUpperCase(Locale.ROOT));
-        // Knot registers the target side without starting Minecraft.
+        // Constructed solely to initialize Fabric Loader's static side/environment state without starting Minecraft.
         new Knot(side);
         var loader = FabricLoaderImpl.INSTANCE;
         loader.setGameProvider(new MinecraftGameProvider() {
@@ -52,6 +54,7 @@ class FabricCheck {
         discovery.addCandidateFinder(out -> pack.jars.forEach(jar -> out.accept(Path.of(jar), false)));
         var disabled = new HashMap<String, Set<ModCandidateImpl>>();
         var candidates = discovery.discoverMods(loader, disabled);
+        // ignoreMissing only excuses absent mods; installed mods still have their versions checked.
         for (var mod : candidates) {
             pack.ignoreMissing.remove(mod.getId());
             pack.ignoreMissing.removeAll(mod.getProvides());
