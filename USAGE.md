@@ -20,12 +20,12 @@ NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#modpackConfigurations.matcha-delightfu
 NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#modpackConfigurations.matcha-delightful-optimized.server.smokeTest
 
 # Diff two packs (including license audit)
-NIXPKGS_ALLOW_UNFREE=1 ./scripts/diff-pack.sh .#functionally-optimized-mrpack .#nat-mrpack
+NIXPKGS_ALLOW_UNFREE=1 ./scripts/diff-pack.py .#functionally-optimized-mrpack .#nat-mrpack
 ```
 
 Client packs use [Config Manager](https://modrinth.com/mod/configmanager) by default, placing managed configs (including `options.txt` and `servers.dat`) in `config/modpack_defaults/` so user edits survive updates. With `autoVersion = true`, `.mrpack` builds append an 8-character hash of the index, icon and overrides to `versionId`. This includes Minecraft and loader versions.
 
-Each `.mrpack`, `.zip` and `.server` exposes a `.manifest` JSON file with versions, SHA-256 checksums and licenses for mods and pack assets. `files` records checksums of generated and supplied configuration files by installed path. Prism exports also include the `instance.cfg` checksum under `prism`. `diff-pack.sh` compares both sections.
+Each `.mrpack`, `.zip` and `.server` exposes a `.manifest` JSON file with versions, SHA-256 checksums and licenses for mods and pack assets. `files` records checksums of generated and supplied configuration files by installed path. Prism exports also include the `instance.cfg` checksum under `prism`. `diff-pack.py` compares both sections.
 
 `free` is `false` if any item is unfree, `null` if licenses are missing and none are known to be unfree, and `true` otherwise. See `unfreeMods`, `unfreeAssets` and `unknownLicenses` for the affected entries.
 
@@ -132,7 +132,7 @@ Run the modpack regression tests with `NIXPKGS_ALLOW_UNFREE=1 nix flake check --
 3. Generate its Gradle lockfile:
 
    ```sh
-   ./scripts/lock-mod.sh <name> 26.3 fabric
+   ./scripts/lock-mod.py <name> 26.3 fabric
    ```
 
    The script builds the package's `lockInfo` to prepare its source, patches and toolchains. It uses the recipe's Gradle version unless you pass `--gradle-wrapper <version>`. Either loader of a shared build updates the same lock. Independent builds keep separate locks. Only a successful run with a nonempty, valid artifact map replaces the destination.
@@ -149,7 +149,7 @@ Run the modpack regression tests with `NIXPKGS_ALLOW_UNFREE=1 nix flake check --
 To check packaged 26.3 mods and assets against Modrinth releases:
 
 ```sh
-./scripts/check-updates.sh 26.3
+./scripts/check-updates.py 26.3
 ```
 
 `UPDATE` and `AHEAD` compare the packaged version against the latest matching release. `DIFF` means the versions differ and the script cannot order them reliably. `UNAVAILABLE` means the project or matching release was not found.

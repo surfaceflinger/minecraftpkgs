@@ -83,7 +83,7 @@ version projects removed.
 6. Lock with the pinned wrapper and build:
 
    ```sh
-   ./scripts/lock-mod.sh particle-rain 26.3 neoforge
+   ./scripts/lock-mod.py particle-rain 26.3 neoforge
    nix build .#particle-rain-neoforge-26_3
    ```
 
@@ -101,7 +101,7 @@ inside the normal build instead of checking in a switched-source patch:
    ```
 
 `stonecutterMerge` rewrites `src/`, so every other task must run after it. The
-`build` dependency keeps the merge in the graph, and `lock-mod.sh` needs no
+`build` dependency keeps the merge in the graph, and `lock-mod.py` needs no
 change: its `:target:build` invocation pulls the merge task in before
 compilation.
 

@@ -15,9 +15,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 install_links = runpy.run_path("lib/modpack/link-server.py")["install"]
-lock_script = runpy.run_path("scripts/lock-mod.sh")
+lock_script = runpy.run_path("scripts/lock-mod.py")
 install_lock = lock_script["install_lock"]
-update_checker = runpy.run_path("scripts/check-updates.sh")
+update_checker = runpy.run_path("scripts/check-updates.py")
 
 SHA256_B = "sha256-sZTAuIAhzBFsIcHcdvScLB/hda9by3TIume527+aSMw="
 
@@ -245,7 +245,7 @@ class UpdateCheckerTests(unittest.TestCase):
         valid_release = io.BytesIO(b'[{"version_number":"2","game_versions":["26.3"]}]')
 
         with (
-            patch("sys.argv", ["check-updates.sh"]),
+            patch("sys.argv", ["check-updates.py"]),
             patch(
                 "subprocess.check_output",
                 side_effect=["linux", '{"fabric":{"one":"1","two":"1"}}'],

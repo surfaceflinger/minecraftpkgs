@@ -547,7 +547,7 @@ in
     # What this checks: `lib/mkMod.nix` exposes matching flat/nested derivations and correct `lockTarget` / `lockInfo`
     # wiring for independent multi-loader builds (`lithium`), universal shared builds (`zoomify`),
     # multi-jar shared builds (`controlify`), and prebuilt wrappers (`naturalist`).
-    # Why it is important: `scripts/lock-mod.sh` and flat/nested flake consumers rely on these exact attributes.
+    # Why it is important: `scripts/lock-mod.py` and flat/nested flake consumers rely on these exact attributes.
     # What it prevents: Regressions in mod matrix assembly, shared build deduplication, or prebuilt handling.
     assert producesSameBuild mods.packages.lithium-fabric-26_3 lithiumFabric;
     assert producesSameBuild mods.packages.lithium-neoforge-26_3 lithiumNeoForge;
@@ -680,12 +680,12 @@ in
         expect_zip_line ${packWithManualOptionsAndIrisOverrides.zip} minecraft/config/iris.properties 'shaderPack=manual'
         expect_zip_line ${packWithManualOptionsAndIrisOverrides.zip} minecraft/options.txt 'renderDistance:16'
 
-        # What this checks: `diff-pack.sh` reports configuration and Prism `instance.cfg` changes between two packs.
+        # What this checks: `diff-pack.py` reports configuration and Prism `instance.cfg` changes between two packs.
         # Why it is important: Reviewers compare pack manifests to see what changed between versions, not just mod versions.
         # What it prevents: Silent config regressions during pack updates.
-        python3 ${../scripts/diff-pack.sh} ${packWithSingleResourcePackAndHelper.zip.manifest} ${packWithExtraResourcesShaderAndIcon.zip.manifest} > changes
-        grep -F 'options.txt: sha256:' changes >/dev/null || fail "diff-pack.sh missed options.txt change"
-        grep -F 'instance.cfg: sha256:' changes >/dev/null || fail "diff-pack.sh missed instance.cfg change"
+        python3 ${../scripts/diff-pack.py} ${packWithSingleResourcePackAndHelper.zip.manifest} ${packWithExtraResourcesShaderAndIcon.zip.manifest} > changes
+        grep -F 'options.txt: sha256:' changes >/dev/null || fail "diff-pack.py missed options.txt change"
+        grep -F 'instance.cfg: sha256:' changes >/dev/null || fail "diff-pack.py missed instance.cfg change"
 
         # What this checks: `config/fabric_loader_dependencies.json` always goes directly in `config/` (with `"version": 1` first,
         # because Fabric Loader reads it before Config Manager starts), while normal configs go under `config/modpack_defaults/`.
@@ -707,7 +707,7 @@ in
 
         # What this checks: `lib/mkMod.nix` generates valid `lockInfo` JSON pointing at the right lockfile and stripping
         # offline-only flags (`--offline`, `-PneoForge.neoFormRuntime.launcherManifestUrl=...`) for online lock runs.
-        # Why it is important: `scripts/lock-mod.sh` feeds `lockInfo` directly to `gradle2nix`.
+        # Why it is important: `scripts/lock-mod.py` feeds `lockInfo` directly to `gradle2nix`.
         # What it prevents: Broken lock runs caused by offline flags leaking into `lockInfo` or wrong lock destinations.
         jq -e '
           .destination == "packages/mods/lithium/locks/fabric-26_3.lock"
