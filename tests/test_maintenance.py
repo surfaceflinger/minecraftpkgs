@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i python3 -p python3 bash coreutils patch
+#!nix-shell -i python3 -p python3 bash coreutils jdk25 patch
 """Plain-English tests for maintenance tools: server link runner, lock script, and update checker."""
 
 import http.client
@@ -9,6 +9,7 @@ import runpy
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from contextlib import chdir, contextmanager
 from pathlib import Path
 from unittest.mock import patch
@@ -262,6 +263,131 @@ class UpdateCheckerTests(unittest.TestCase):
         # Why it is important: Checking dozens of Modrinth projects over flaky connections shouldn't abort the whole report.
         # What it prevents: One network hiccup hiding every subsequent update check.
         self.assertEqual([row.split()[-1] for row in lines], ["ERROR", "UPDATE"])
+
+
+class NormalizeJarTests(unittest.TestCase):
+    def _write_jar(self, path: Path, entries: list[tuple[str, bytes, tuple]]) -> None:
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, content, date_time in entries:
+                info = zipfile.ZipInfo(name, date_time=date_time)
+                archive.writestr(info, content)
+
+    def test_normalizes_manifest_order_timestamps_and_nested_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            jar_path = Path(tmp) / "mod.jar"
+            nested_buf = io.BytesIO()
+            with zipfile.ZipFile(nested_buf, "w") as nested:
+                meta_info = zipfile.ZipInfo(
+                    "META-INF/architectury-loom-nesting-metadata.json",
+                    date_time=(2026, 6, 15, 12, 30, 0),
+                )
+                nested.writestr(meta_info, b'{"nested":true}')
+            manifest = (
+                b"Manifest-Version: 1.0\r\n"
+                b"Implementation-Title: Example\r\n"
+                b"Implementation-Timestamp: 2026-06-15T12:30:00Z\r\n"
+                b"Timestampe: 2026-06-15\r\n\r\n"
+            )
+            self._write_jar(
+                jar_path,
+                [
+                    ("z.txt", b"last", (2026, 6, 15, 12, 30, 0)),
+                    ("a.txt", b"first", (2025, 1, 2, 3, 4, 0)),
+                    ("META-INF/MANIFEST.MF", manifest, (2026, 6, 15, 12, 30, 0)),
+                    ("META-INF/jars/inner.jar", nested_buf.getvalue(), (2026, 6, 15, 12, 30, 0)),
+                ],
+            )
+
+            subprocess.run(
+                ["java", "-Duser.timezone=UTC", "lib/NormalizeJar.java", str(jar_path)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+            with zipfile.ZipFile(jar_path) as archive:
+                # What this checks: MANIFEST.MF is placed first, remaining entries are sorted lexicographically,
+                # and every entry timestamp is pinned to 1980-02-01 00:00:00.
+                # Why it is important: Reproducible Nix builds require byte-identical jars regardless of build time.
+                # What it prevents: Timestamp or entry-order nondeterminism breaking jar reproducibility.
+                self.assertEqual(
+                    archive.namelist(),
+                    ["META-INF/MANIFEST.MF", "META-INF/jars/inner.jar", "a.txt", "z.txt"],
+                )
+                for info in archive.infolist():
+                    self.assertEqual(info.date_time, (1980, 2, 1, 0, 0, 0))
+
+                manifest_text = archive.read("META-INF/MANIFEST.MF").decode()
+                self.assertIn("Implementation-Title: Example", manifest_text)
+                self.assertNotIn("Implementation-Timestamp", manifest_text)
+                self.assertNotIn("Timestampe", manifest_text)
+
+                with zipfile.ZipFile(io.BytesIO(archive.read("META-INF/jars/inner.jar"))) as inner:
+                    meta_info = inner.getinfo("META-INF/architectury-loom-nesting-metadata.json")
+                    self.assertEqual(meta_info.date_time, (1980, 2, 1, 0, 0, 0))
+
+    def test_refuses_to_rewrite_signed_jar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            jar_path = Path(tmp) / "signed.jar"
+            self._write_jar(
+                jar_path,
+                [
+                    ("META-INF/MANIFEST.MF", b"Manifest-Version: 1.0\r\n\r\n", (2026, 1, 1, 0, 0, 0)),
+                    ("META-INF/SIGNER.SF", b"Signature-Version: 1.0\r\n", (2026, 1, 1, 0, 0, 0)),
+                ],
+            )
+            before = jar_path.read_bytes()
+
+            result = subprocess.run(
+                ["java", "-Duser.timezone=UTC", "lib/NormalizeJar.java", str(jar_path)],
+                capture_output=True,
+                text=True,
+            )
+
+            # What this checks: Signed jars (containing META-INF/*.SF) are rejected and left untouched on disk.
+            # Why it is important: Rewriting a signed jar invalidates its cryptographic signature.
+            # What it prevents: Silently corrupting signed upstream jars during normalization.
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Refusing to rewrite signed jar", result.stderr)
+            self.assertEqual(jar_path.read_bytes(), before)
+
+
+class ModrinthUtilsTests(unittest.TestCase):
+    def test_help_and_unknown_commands(self):
+        help_result = subprocess.run(
+            ["bash", "scripts/modrinth-utils.sh", "--help"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(help_result.returncode, 0)
+        self.assertIn("Usage: modrinth-utils.sh", help_result.stdout)
+
+        for args in ([], ["unknown-command"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    ["bash", "scripts/modrinth-utils.sh", *args],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+
+    def test_rejects_invalid_modrinth_urls(self):
+        bad_urls = [
+            "https://example.com/mod/sodium",
+            "https://modrinth.com/user/jellysquid3",
+            "https://modrinth.com/mod/bad$slug",
+            "modrinth.com/mod/sodium",
+            "https://modrinth.com/mod/",
+        ]
+        for url in bad_urls:
+            with self.subTest(url=url):
+                result = subprocess.run(
+                    ["bash", "scripts/modrinth-utils.sh", "url", url],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("Not a Modrinth project URL", result.stderr)
 
 
 if __name__ == "__main__":

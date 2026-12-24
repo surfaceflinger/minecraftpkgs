@@ -1,5 +1,6 @@
 {
   pkgs,
+  mods,
   mkModpack,
   modpackModules,
   check-mod-versions,
@@ -242,6 +243,69 @@ let
     ];
   };
 
+  packWithAllConfigFormats = emptyPack.extendModules {
+    modules = [
+      {
+        files = {
+          "config/sample.toml".settings = {
+            enabled = true;
+            limit = 4;
+          };
+          "config/sample.properties".settings = {
+            enableFeature = true;
+            maxCount = 8;
+          };
+          "config/custom.cfg" = {
+            format = "colon";
+            settings = {
+              flag = true;
+              items = [
+                "a"
+                "b"
+              ];
+            };
+          };
+        };
+      }
+    ];
+  };
+
+  lithiumFabric = mods.legacyPackages."26.3".fabric.lithium;
+  lithiumNeoForge = mods.legacyPackages."26.3".neoforge.lithium;
+  zoomifyFabric = mods.legacyPackages."26.3".fabric.zoomify;
+  zoomifyNeoForge = mods.legacyPackages."26.3".neoforge.zoomify;
+  controlifyFabric = mods.legacyPackages."26.3".fabric.controlify;
+  controlifyNeoForge = mods.legacyPackages."26.3".neoforge.controlify;
+  naturalistFabric = mods.legacyPackages."26.3".fabric.naturalist;
+
+  # Synthetic stub evaluation of lib/mkMod.nix to verify globalCommon // mcCommon // loaderCfg precedence.
+  stubLoader =
+    args:
+    let
+      stub = args // {
+        src = "stub-src";
+        postPatch = "";
+        buildJdk = "stub-jdk";
+        gradle.version = "9.0";
+        gradleInstallFlags = [ "assemble" ];
+        overrideAttrs = f: stub // (f stub);
+      };
+    in
+    stub;
+  mkModPrecedence = import ../lib/mkMod.nix {
+    inherit lib;
+    inherit (pkgs) callPackage writeText;
+    gradle2nix = pkgs.coreutils;
+    gradleJdk25 = "stub-jdk25";
+    loaders = {
+      fabric = stubLoader;
+      neoforge = stubLoader;
+    };
+    prebuiltBuilder = stubLoader;
+  } ./fixtures/mkmod;
+  precedenceFabric = mkModPrecedence.legacyPackages."26.3".fabric.sample;
+  precedenceNeoForge = mkModPrecedence.legacyPackages."26.3".neoforge.sample;
+
   # Local file used to simulate a player's own symlinked config surviving a pack upgrade.
   userOwnedConfigFile = pkgs.writeTextFile {
     name = "custom-server-config";
@@ -281,6 +345,7 @@ in
     runCommand "modpack-verifier"
       {
         nativeBuildInputs = [
+          pkgs.jdk25
           pkgs.python3
           pkgs.patch
           check-mod-versions
@@ -427,6 +492,85 @@ in
       packWritingIntoModsFolder.mrpack
     ];
 
+    # What this checks: `files.nix` rejects invalid path segments, nested Config Manager paths,
+    # misplaced `fabric_loader_dependencies.json`, server-reserved paths, missing/multiple file sources,
+    # and unknown extensions without an explicit `format`.
+    # Why it is important: `files.nix` is the single boundary preventing path traversal, ambiguous sources,
+    # and broken generated configs across all modpack formats.
+    # What it prevents: Silent config corruption or path-validation regressions when refactoring `files.nix`.
+    assert lib.all
+      (
+        badFiles:
+        let
+          badPack = emptyPack.extendModules { modules = [ { files = badFiles; } ]; };
+        in
+        cannotBuild badPack.zip
+      )
+      [
+        { "../escape.txt".text = "bad"; }
+        { "config//empty-segment.txt".text = "bad"; }
+        { "config/./dot.txt".text = "bad"; }
+        { "config/modpack_defaults/modpack_defaults/nested.txt".text = "bad"; }
+        { "config/modpack_defaults/config/modpack_defaults/nested.txt".text = "bad"; }
+        { "config/modpack_defaults/config/fabric_loader_dependencies.json".text = "{}"; }
+        { "config/missing-source.txt" = { }; }
+        {
+          "config/both-sources.json" = {
+            text = "{}";
+            settings.enabled = true;
+          };
+        }
+        { "config/unknown.cfg".settings.enabled = true; }
+      ];
+    assert lib.all
+      (
+        path:
+        let
+          badPack = emptyPack.extendModules {
+            modules = [
+              {
+                files.${path} = {
+                  side = "server";
+                  text = "bad";
+                };
+              }
+            ];
+          };
+        in
+        cannotBuild badPack.server
+      )
+      [
+        "loader/extra.jar"
+        ".minecraftpkgs-links.json"
+      ];
+
+    # What this checks: `lib/mkMod.nix` exposes matching flat/nested derivations and correct `lockTarget` / `lockInfo`
+    # wiring for independent multi-loader builds (`lithium`), universal shared builds (`zoomify`),
+    # multi-jar shared builds (`controlify`), and prebuilt wrappers (`naturalist`).
+    # Why it is important: `scripts/lock-mod.sh` and flat/nested flake consumers rely on these exact attributes.
+    # What it prevents: Regressions in mod matrix assembly, shared build deduplication, or prebuilt handling.
+    assert producesSameBuild mods.packages.lithium-fabric-26_3 lithiumFabric;
+    assert producesSameBuild mods.packages.lithium-neoforge-26_3 lithiumNeoForge;
+    assert !(lithiumFabric ? lockTarget) && (lithiumFabric ? lockInfo);
+    assert producesSameBuild zoomifyFabric.lockTarget zoomifyNeoForge.lockTarget;
+    assert producesSameBuild zoomifyFabric.lockInfo zoomifyNeoForge.lockInfo;
+    assert producesSameBuild zoomifyFabric zoomifyNeoForge;
+    assert producesSameBuild controlifyFabric.lockTarget controlifyNeoForge.lockTarget;
+    assert producesSameBuild controlifyFabric.lockInfo controlifyNeoForge.lockInfo;
+    assert !(producesSameBuild controlifyFabric controlifyNeoForge);
+    assert !(naturalistFabric ? lockInfo) && !(naturalistFabric ? lockTarget);
+    assert
+      naturalistFabric.meta.purpose == [
+        "client"
+        "server"
+      ];
+    # Precedence check: mcCommon overrides globalCommon, and loaderCfg overrides mcCommon.
+    assert precedenceFabric.version == "from-mc";
+    assert precedenceFabric.purpose == [ "client" ];
+    assert precedenceFabric.gradleFlags == [ "-Ploader" ];
+    assert precedenceNeoForge.version == "from-mc";
+    assert precedenceNeoForge.gradleFlags == [ "-Pmc" ];
+
     # What this checks: When fabric-api is removed from serverMods, only server-relevant symlinks (`config/server defaults.txt`,
     # `mods`, `motd.txt`) exist in `.server.symlinks` (and client-only `client file.txt` is absent).
     # Why it is important: `pack.server.symlinks` can be dropped straight into `nix-minecraft` server definitions.
@@ -550,6 +694,34 @@ in
         unzip -p ${packWithConfigManagerAndFabricLoaderJson.zip}/*.zip minecraft/config/fabric_loader_dependencies.json |
           jq -e '.version == 1 and (keys_unsorted[0] == "version")' >/dev/null
         unzip -p ${packWithConfigManagerAndFabricLoaderJson.zip}/*.zip minecraft/config/modpack_defaults/config/default.json | jq -e '.enabled' >/dev/null
+
+        # What this checks: `files.nix` renders TOML, Java `.properties`, and explicit `format = "colon"` settings cleanly.
+        # Why it is important: Pack authors rely on structured `settings` across all supported config formats.
+        # What it prevents: Silent formatting regressions in `files.nix` when rendering non-JSON formats.
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/sample.toml 'enabled = true'
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/sample.toml 'limit = 4'
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/sample.properties 'enableFeature = true'
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/sample.properties 'maxCount = 8'
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/custom.cfg 'flag:true'
+        expect_zip_line ${packWithAllConfigFormats.zip} minecraft/config/custom.cfg 'items:["a","b"]'
+
+        # What this checks: `lib/mkMod.nix` generates valid `lockInfo` JSON pointing at the right lockfile and stripping
+        # offline-only flags (`--offline`, `-PneoForge.neoFormRuntime.launcherManifestUrl=...`) for online lock runs.
+        # Why it is important: `scripts/lock-mod.sh` feeds `lockInfo` directly to `gradle2nix`.
+        # What it prevents: Broken lock runs caused by offline flags leaking into `lockInfo` or wrong lock destinations.
+        jq -e '
+          .destination == "packages/mods/lithium/locks/fabric-26_3.lock"
+          and (.tasks == [":fabric:assemble"])
+          and ((.flags | index("--offline")) == null)
+          and (all(.flags[]; startswith("-PneoForge.neoFormRuntime.launcherManifestUrl=") | not))
+        ' ${lithiumFabric.lockInfo} >/dev/null
+        jq -e '
+          .destination == "packages/mods/lithium/locks/neoforge-26_3.lock"
+          and (.tasks == [":neoforge:assemble"])
+          and ((.flags | index("--offline")) == null)
+          and (all(.flags[]; startswith("-PneoForge.neoFormRuntime.launcherManifestUrl=") | not))
+        ' ${lithiumNeoForge.lockInfo} >/dev/null
+        jq -e '.destination == "packages/mods/zoomify/locks/neoforge-26_3.lock"' ${zoomifyFabric.lockInfo} >/dev/null
 
         # What this checks: Extending `modpackModules.nat` by name and overriding settings produces real built options.txt
         # with `renderDistance:12` and `graphicsPreset:"custom"`, and removing `clientMods.continuity` drops Continuity packs

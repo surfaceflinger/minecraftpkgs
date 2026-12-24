@@ -121,7 +121,12 @@
         {
           checks =
             (import ./tests/modpack.nix {
-              inherit pkgs mkModpack modpackModules;
+              inherit
+                pkgs
+                mods
+                mkModpack
+                modpackModules
+                ;
               inherit (scope) check-mod-versions;
             })
             // {
