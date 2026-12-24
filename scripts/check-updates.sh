@@ -1,5 +1,7 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i python3 -p python3 nix
+"""Compare packaged mods and pack assets against latest Modrinth versions."""
+
 import argparse
 import http.client
 import json
@@ -28,6 +30,21 @@ GITHUB_ONLY = {
 
 LOADERS = {"ploceus": "ornithe", "resourcepacks": "minecraft", "datapacks": "datapack"}
 
+LOADER_PREFIXES = ("fabric-", "neoforge-", "ornithe-", "ploceus-")
+STATIC_VERSION_LABELS = frozenset({
+    "fabric",
+    "neoforge",
+    "ornithe",
+    "ploceus",
+    "universal",
+    "neofab",
+    "refabricated",
+    "modern",
+    "dp",
+    "rp",
+    "mod",
+})
+
 
 def get_json(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": "minecraftpkgs/1.0"})
@@ -42,41 +59,60 @@ def get_json(url: str):
                 raise
 
 
+def is_mc_tag_suffix(suffix: str) -> bool:
+    """Match trailing Minecraft version tags like 'mc26.3' or 'mc.26.2'."""
+    if not suffix.startswith("mc"):
+        return False
+    version_part = suffix[2:].removeprefix(".")
+    return all(part.isdecimal() for part in version_part.split("."))
+
+
 def normalize(ver: str, mc: str, supported=()) -> str:
+    """Strip loader/Minecraft prefixes and trailing build labels to isolate the core version."""
     v = ver.strip().lower()
-    labels = {
-        "fabric", "neoforge", "ornithe", "ploceus", "universal", "neofab",
-        "refabricated", "modern", "dp", "rp", "mod", mc, *supported,
-    }
-    for prefix in ("fabric-", "neoforge-", "ornithe-", "ploceus-"):
+    labels = STATIC_VERSION_LABELS | {mc, *supported}
+
+    for prefix in LOADER_PREFIXES:
         v = v.removeprefix(prefix)
-    for prefix in (mc, "mc" + mc):
-        if v.startswith((prefix + "-", prefix + "+")):
-            v = v[len(prefix) + 1:]
+
+    for mc_prefix in (mc, "mc" + mc):
+        if v.startswith((mc_prefix + "-", mc_prefix + "+")):
+            v = v[len(mc_prefix) + 1 :]
+
     if v.startswith("v") and v[1:2].isdigit():
         v = v[1:]
-    while (i := max(v.rfind("-"), v.rfind("+"))) > 0:
-        suffix = v[i + 1:]
-        if suffix not in labels and not (
-            suffix.startswith("mc") and all(n.isdecimal() for n in suffix[2:].removeprefix(".").split("."))
-        ):
+
+    while True:
+        sep_index = max(v.rfind("-"), v.rfind("+"))
+        if sep_index <= 0:
             break
-        v = v[:i]
+        suffix = v[sep_index + 1 :]
+        if suffix not in labels and not is_mc_tag_suffix(suffix):
+            break
+        v = v[:sep_index]
     return v
 
 
+def parse_comparable_version(ver: str) -> tuple[tuple[int, ...], bool] | None:
+    """Parse dotted numeric version plus optional hotfix flag (hotfix sorts after its base release)."""
+    is_hotfix = ver.endswith(("+hotfix", "-hotfix"))
+    core = ver[:-7] if is_hotfix else ver
+    parts = core.split(".")
+    if not all(part.isdecimal() for part in parts):
+        return None
+    return tuple(map(int, parts)), is_hotfix
+
+
 def compare(current: str, latest: str, mc: str, supported=()) -> str:
-    old, new = normalize(current, mc, supported), normalize(latest, mc, supported)
+    old = normalize(current, mc, supported)
+    new = normalize(latest, mc, supported)
     if new == old:
         return "OK"
-    versions = []
-    for v in (old, new):
-        hotfix = v.endswith(("+hotfix", "-hotfix"))
-        parts = (v[:-7] if hotfix else v).split(".")
-        if not all(n.isdecimal() for n in parts):
-            return "DIFF"
-        versions.append((tuple(map(int, parts)), hotfix))
-    previous, release = versions
+
+    previous = parse_comparable_version(old)
+    release = parse_comparable_version(new)
+    if previous is None or release is None:
+        return "DIFF"
     if release == previous:
         return "OK"
     return "UPDATE" if release > previous else "AHEAD"
@@ -88,7 +124,9 @@ def main() -> None:
     args = parser.parse_args()
 
     repo = pathlib.Path(__file__).resolve().parent.parent
-    system = subprocess.check_output(["nix", "eval", "--raw", "--impure", "--expr", "builtins.currentSystem"], text=True).strip()
+    system = subprocess.check_output(
+        ["nix", "eval", "--raw", "--impure", "--expr", "builtins.currentSystem"], text=True
+    ).strip()
 
     expr = (
         "lp: builtins.mapAttrs (cat: group: "
