@@ -10,23 +10,23 @@
   };
 
   versions."26.3" = {
-    common.version = "2.17.5";
+    common.version = "3.0.0-pre218";
 
     loaders = {
       fabric.prebuilt = {
         src = fetchurl {
-          url = "https://cdn.modrinth.com/data/oLS8HdJ1/versions/NGBAwGh3/StreamsReflowing-26.3-fabric-2.17.5.jar";
-          hash = "sha256-/RxzgTN3vnmIyk856LQ0+A282J/c/tqASmTZRjy9iuk=";
+          url = "https://cdn.modrinth.com/data/oLS8HdJ1/versions/C2EcY1bO/StreamsReflowing-26.3-fabric-3.0.0-pre218.jar";
+          hash = "sha256-baw+5a5CGji7Ouh9nuQISGj8mK6e4HqIiRLGipMT6p0=";
         };
-        name = "StreamsReflowing-26.3-fabric-2.17.5.jar";
+        name = "StreamsReflowing-26.3-fabric-3.0.0-pre218.jar";
       };
 
       neoforge.prebuilt = {
         src = fetchurl {
-          url = "https://cdn.modrinth.com/data/oLS8HdJ1/versions/cthBa6p6/StreamsReflowing-26.3-neoforge-2.17.5.jar";
-          hash = "sha256-lnMV5jbmXcjuOjrgLxcZFHUSwuuzs2SCxytD90+KTgY=";
+          url = "https://cdn.modrinth.com/data/oLS8HdJ1/versions/FQN1rwnC/StreamsReflowing-26.3-neoforge-3.0.0-pre218.jar";
+          hash = "sha256-yYL6QE/mosNm87TG6H8dhyN3KcwutpAPmKbYsdJm+BQ=";
         };
-        name = "StreamsReflowing-26.3-neoforge-2.17.5.jar";
+        name = "StreamsReflowing-26.3-neoforge-3.0.0-pre218.jar";
       };
     };
   };
