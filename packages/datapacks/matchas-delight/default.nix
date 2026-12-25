@@ -6,12 +6,12 @@
   };
 
   versions."26.3" = {
-    version = "1.8.2+HOTFIX";
+    version = "1.8.3";
     src = fetchFromGitHub {
       owner = "bungasynek";
       repo = "Synek-s-Datapacks";
-      rev = "c67b504468cb1714493a9cdfa601ef34dfefaccb"; # 1.8.2+HOTFIX: main
-      hash = "sha256-WV+ngkRtGqSPrw15HaV7g3SdaIG+/ZO+foeqR/NuBpE=";
+      rev = "3e86425f9da48a1bf6842d6e0697abbf57b94780"; # 1.8.3: main
+      hash = "sha256-whrW0M7ym0Jug0lyg29eVVcGDKLXVhDL8q6kC4Rh5cE=";
     };
     subdir = "MatchaDelight";
   };
