@@ -12,12 +12,12 @@
 
   versions."26.3" = {
     common = {
-      version = "1.5.0+mc26.3";
+      version = "1.5.1+mc26.3";
       src = fetchFromGitHub {
         owner = "ceeden";
         repo = "betterblockentities";
-        tag = "mc26.3-1.5.0";
-        hash = "sha256-M+X45rqK8voSpnyWvaISyt4nR9qOTqC3su6zD2QmD7s=";
+        tag = "mc26.3-1.5.1";
+        hash = "sha256-JUlungy98kJA+gnOoubBZQjyFpKN1p0BA2eo+hIUzKA=";
       };
       gradleFlags = [ "-Pbuild.release" ];
       jarDir = "build/mod";
