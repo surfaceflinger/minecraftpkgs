@@ -15,11 +15,17 @@ from contextlib import chdir, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-install_links = runpy.run_path("lib/modpack/helpers/link-server.py")["install"]
-lock_script = runpy.run_path("scripts/lock-mod.py")
+# Support both direct runs from any CWD and Nix sandbox runs where lib/ and scripts/ are symlinked into $PWD.
+_candidate_root = Path(__file__).resolve().parent.parent
+REPO_ROOT = _candidate_root if (_candidate_root / "lib").is_dir() else Path.cwd()
+NORMALIZE_JAR = REPO_ROOT / "lib/helpers/NormalizeJar.java"
+MODRINTH_UTILS = REPO_ROOT / "scripts/modrinth-utils.py"
+
+install_links = runpy.run_path(str(REPO_ROOT / "lib/modpack/helpers/link-server.py"))["install"]
+lock_script = runpy.run_path(str(REPO_ROOT / "scripts/lock-mod.py"))
 install_lock = lock_script["install_lock"]
-update_checker = runpy.run_path("scripts/check-updates.py")
-modrinth_utils = runpy.run_path("scripts/modrinth-utils.py")
+update_checker = runpy.run_path(str(REPO_ROOT / "scripts/check-updates.py"))
+modrinth_utils = runpy.run_path(str(MODRINTH_UTILS))
 
 SHA256_B = "sha256-sZTAuIAhzBFsIcHcdvScLB/hda9by3TIume527+aSMw="
 
@@ -301,7 +307,7 @@ class NormalizeJarTests(unittest.TestCase):
             )
 
             subprocess.run(
-                ["java", "-Duser.timezone=UTC", "lib/helpers/NormalizeJar.java", str(jar_path)],
+                ["java", "-Duser.timezone=UTC", str(NORMALIZE_JAR), str(jar_path)],
                 check=True,
                 capture_output=True,
                 text=True,
@@ -341,7 +347,7 @@ class NormalizeJarTests(unittest.TestCase):
             before = jar_path.read_bytes()
 
             result = subprocess.run(
-                ["java", "-Duser.timezone=UTC", "lib/helpers/NormalizeJar.java", str(jar_path)],
+                ["java", "-Duser.timezone=UTC", str(NORMALIZE_JAR), str(jar_path)],
                 capture_output=True,
                 text=True,
             )
@@ -359,7 +365,7 @@ class ModrinthUtilsTests(unittest.TestCase):
         for args in (["--help"], ["help"]):
             with self.subTest(args=args):
                 help_result = subprocess.run(
-                    [sys.executable, "scripts/modrinth-utils.py", *args],
+                    [sys.executable, str(MODRINTH_UTILS), *args],
                     capture_output=True,
                     text=True,
                 )
@@ -369,7 +375,7 @@ class ModrinthUtilsTests(unittest.TestCase):
         for args in ([], ["unknown-command"]):
             with self.subTest(args=args):
                 result = subprocess.run(
-                    [sys.executable, "scripts/modrinth-utils.py", *args],
+                    [sys.executable, str(MODRINTH_UTILS), *args],
                     capture_output=True,
                     text=True,
                 )
@@ -396,7 +402,7 @@ class ModrinthUtilsTests(unittest.TestCase):
         for url in bad_urls:
             with self.subTest(url=url):
                 result = subprocess.run(
-                    [sys.executable, "scripts/modrinth-utils.py", "url", url],
+                    [sys.executable, str(MODRINTH_UTILS), "url", url],
                     capture_output=True,
                     text=True,
                 )
