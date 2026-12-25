@@ -3,12 +3,12 @@
 """Boot a dedicated server offline until Done, send stop, and assert clean startup."""
 
 import argparse
-import pathlib
 import re
 import select
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 DONE_RE = re.compile(rb'Done \([0-9.,]+s\)! For help, type "help"')
 FATAL_MARKERS = (
@@ -36,7 +36,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
 
-    work = pathlib.Path(args.workdir)
+    work = Path(args.workdir)
     work.mkdir(mode=0o700, parents=True)
     (work / "eula.txt").write_text("eula=true\n")
     (work / "server.properties").write_text(
@@ -96,7 +96,7 @@ def main() -> int:
         rc = proc.wait()
 
     sys.stdout.buffer.flush()
-    with open(args.log_out, "xb") as output:
+    with Path(args.log_out).open("xb") as output:
         output.write(log)
     full_log = log.decode(errors="replace")
 

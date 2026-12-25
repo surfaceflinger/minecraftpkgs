@@ -1,5 +1,5 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i python3 -p python3 bash coreutils jdk25 patch
+#!nix-shell -i python3 -p python3 coreutils jdk25 patch
 """Plain-English tests for maintenance tools: server link runner, lock script, and update checker."""
 
 import http.client
@@ -7,6 +7,7 @@ import io
 import json
 import runpy
 import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -18,6 +19,7 @@ install_links = runpy.run_path("lib/modpack/link-server.py")["install"]
 lock_script = runpy.run_path("scripts/lock-mod.py")
 install_lock = lock_script["install_lock"]
 update_checker = runpy.run_path("scripts/check-updates.py")
+modrinth_utils = runpy.run_path("scripts/modrinth-utils.py")
 
 SHA256_B = "sha256-sZTAuIAhzBFsIcHcdvScLB/hda9by3TIume527+aSMw="
 
@@ -354,22 +356,34 @@ class NormalizeJarTests(unittest.TestCase):
 
 class ModrinthUtilsTests(unittest.TestCase):
     def test_help_and_unknown_commands(self):
-        help_result = subprocess.run(
-            ["bash", "scripts/modrinth-utils.sh", "--help"],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(help_result.returncode, 0)
-        self.assertIn("Usage: modrinth-utils.sh", help_result.stdout)
+        for args in (["--help"], ["help"]):
+            with self.subTest(args=args):
+                help_result = subprocess.run(
+                    [sys.executable, "scripts/modrinth-utils.py", *args],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(help_result.returncode, 0)
+                self.assertIn("modrinth-utils.py", help_result.stdout)
 
         for args in ([], ["unknown-command"]):
             with self.subTest(args=args):
                 result = subprocess.run(
-                    ["bash", "scripts/modrinth-utils.sh", *args],
+                    [sys.executable, "scripts/modrinth-utils.py", *args],
                     capture_output=True,
                     text=True,
                 )
                 self.assertEqual(result.returncode, 2)
+
+    def test_parses_valid_modrinth_urls(self):
+        valid_urls = [
+            ("https://modrinth.com/mod/sodium", "sodium"),
+            ("https://www.modrinth.com/datapack/continents/versions?l=fabric#top", "continents"),
+            ("http://modrinth.com/resourcepack/mod-menu_helper", "mod-menu_helper"),
+        ]
+        for url, expected_slug in valid_urls:
+            with self.subTest(url=url):
+                self.assertEqual(modrinth_utils["parse_modrinth_url"](url), expected_slug)
 
     def test_rejects_invalid_modrinth_urls(self):
         bad_urls = [
@@ -382,7 +396,7 @@ class ModrinthUtilsTests(unittest.TestCase):
         for url in bad_urls:
             with self.subTest(url=url):
                 result = subprocess.run(
-                    ["bash", "scripts/modrinth-utils.sh", "url", url],
+                    [sys.executable, "scripts/modrinth-utils.py", "url", url],
                     capture_output=True,
                     text=True,
                 )

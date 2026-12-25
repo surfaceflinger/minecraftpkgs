@@ -5,11 +5,11 @@
 import argparse
 import http.client
 import json
-import pathlib
 import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 SLUGS = {
     "animatica-refabricated": "animaticarefabricated",
@@ -123,7 +123,7 @@ def main() -> None:
     parser.add_argument("mc_version", nargs="?", default="26.3", help="Minecraft version (default: 26.3)")
     args = parser.parse_args()
 
-    repo = pathlib.Path(__file__).resolve().parent.parent
+    repo = Path(__file__).resolve().parent.parent
     system = subprocess.check_output(
         ["nix", "eval", "--raw", "--impure", "--expr", "builtins.currentSystem"], text=True
     ).strip()
@@ -152,7 +152,7 @@ def main() -> None:
                 "game_versions": json.dumps([args.mc_version]),
                 "loaders": json.dumps([loader]),
             })
-            url = f"https://api.modrinth.com/v2/project/{slug}/version?{query}"
+            url = f"https://api.modrinth.com/v2/project/{urllib.parse.quote(slug, safe='')}/version?{query}"
             try:
                 vers = get_json(url)
                 latest = vers[0]["version_number"] if vers else "-"

@@ -80,9 +80,9 @@ def install_lock(source: Path, destination: Path) -> None:
         pending.replace(destination)
 
 
-def prepare_clean_gradle_home(tmp: str) -> Path:
+def prepare_clean_gradle_home(tmp: Path) -> Path:
     """Create an isolated Gradle home that still reuses downloaded wrapper distributions."""
-    home = Path(tmp) / "gradle"
+    home = tmp / "gradle"
     (home / "wrapper").mkdir(parents=True)
     dists = Path.home() / ".gradle/wrapper/dists"
     if dists.is_dir():
@@ -109,11 +109,12 @@ def main() -> None:
     cache.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
-        work = Path(tmp) / "src"
+        tmp_dir = Path(tmp)
+        work = tmp_dir / "src"
         prepare_source(spec, work)
         env = dict(os.environ, JAVA_HOME=spec["toolJdk"])
         if args.clean_home:
-            env["GRADLE_USER_HOME"] = str(prepare_clean_gradle_home(tmp))
+            env["GRADLE_USER_HOME"] = str(prepare_clean_gradle_home(tmp_dir))
 
         wrapper = args.gradle_wrapper or spec["wrapper"]
         cmd = [
@@ -132,7 +133,7 @@ def main() -> None:
         destination = repo / spec["destination"]
         print(f"Locking {destination.relative_to(repo)} with Gradle {wrapper}", flush=True)
         subprocess.run(cmd, cwd=work, env=env, check=True)
-        install_lock(Path(tmp) / "gradle.lock", destination)
+        install_lock(tmp_dir / "gradle.lock", destination)
     print(f"Updated {destination}")
 
 

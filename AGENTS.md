@@ -17,7 +17,7 @@ packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); l
 packages/loaders/<name>/      # plain versioned loader packages (fabric-loader, neoforge)
 packages/{resourcepacks,datapacks}/<name>/  # MC-version table via lib/mkPackAsset.nix
 packages/packs/<pack>/       # full composable modpacks (auto-discovered into modpackModules + modpackConfigurations)
-scripts/                     # nix-shell maintenance scripts (lock-mod.py, check-updates.py, diff-pack.py, modrinth-utils.sh)
+scripts/                     # nix-shell maintenance scripts (lock-mod.py, check-updates.py, diff-pack.py, modrinth-utils.py)
 docs/DEBT.md               # remaining open debt (Cleanroom 1.12.2, optional loaders, Prism offline launch)
 tests/                     # flake checks and regression tests (see tests/*.py and tests/*.nix)
 ```
@@ -142,7 +142,7 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 
 - `./scripts/lock-mod.py <mod> <mc> <loader> [--gradle-wrapper <ver>] [--clean-home]`: builds `lockInfo` to realize the source, patches, toolchains and `gradle2nix`. The CLI runs on JDK 25 and passes the target JDK and Gradle version to the project. It works under `~/.cache/minecraftpkgs-lock/`, validates the artifact map, replaces the build's lock atomically and runs `git add -N`. Pass `--clean-home` when an offline build misses transitive artifacts already cached in `~/.gradle` (e.g. Architectury Loom's `forge/transformed-dependencies-v1`).
 - `./scripts/check-updates.py [mc-version]`: compares evaluated flake packages (default `26.3`) against latest Modrinth versions.
-- `./scripts/modrinth-utils.sh <mod|sides|source|body|versions|collection|search|url> ...`: queries the Modrinth API (v2 projects/versions, v3 collections) for metadata, supported sides, source URLs, descriptions, versions, collections, and URL resolution.
+- `./scripts/modrinth-utils.py <mod|sides|source|body|versions|collection|search|url> ...`: queries the Modrinth API (v2 projects/versions, v3 collections) for metadata, supported sides, source URLs, descriptions, versions, collections, and URL resolution.
 
 ## Workflow
 

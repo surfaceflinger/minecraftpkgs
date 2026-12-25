@@ -44,6 +44,6 @@ packages/
   resourcepacks/             # resourcepack specs
   datapacks/                 # datapack specs
   packs/                     # full composable modpacks (functionally-optimized, nat, matcha*)
-scripts/                     # lock-mod.py, check-updates.py, diff-pack.py, modrinth-utils.sh
+scripts/                     # lock-mod.py, check-updates.py, diff-pack.py, modrinth-utils.py
 docs/                        # loader/build notes and packaging checklists
 ```
