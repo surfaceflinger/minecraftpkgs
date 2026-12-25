@@ -241,46 +241,46 @@
       "hash": "sha256-RbeGmbrZIy2Jnw7oVRPB+u0vlUWuJeZaterkyCyy11M="
     }
   },
-  "com.ventooth:swansong-gl:1.3.6-175-gec54224": {
-    "swansong-gl-1.3.6-175-gec54224.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.jar",
-      "hash": "sha256-wHgSSL70eAj6tPZ1lwmulFALdKziBOCccwiomx/Fcnc="
+  "com.ventooth:swansong-gl:1.3.6-196-g336fe73": {
+    "swansong-gl-1.3.6-196-g336fe73.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-196-g336fe73/swansong-gl-1.3.6-196-g336fe73.jar",
+      "hash": "sha256-CeU6ty3ROPoX2sIYwUm7YE8xxsio085fNGbODpBro5Q="
     },
-    "swansong-gl-1.3.6-175-gec54224.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.module",
-      "hash": "sha256-b1+uQIKiV/QRdXnY+yt5sFjNb4RfZ97C7KUTpM3MjxU="
+    "swansong-gl-1.3.6-196-g336fe73.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-196-g336fe73/swansong-gl-1.3.6-196-g336fe73.module",
+      "hash": "sha256-NDJugmyhiSS9sV3tS+OtvKLPwPtC5/nyHeOo6kNrWjE="
     },
-    "swansong-gl-1.3.6-175-gec54224.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-175-gec54224/swansong-gl-1.3.6-175-gec54224.pom",
-      "hash": "sha256-O14O1jokpwlvvhhU+AzoqvYi8Vn8OyKsOiQa6J64ofs="
+    "swansong-gl-1.3.6-196-g336fe73.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-gl/1.3.6-196-g336fe73/swansong-gl-1.3.6-196-g336fe73.pom",
+      "hash": "sha256-dCG65QQ9UFj8xz/0DGcZSigRrLesh8L2XQ92wAMq9gU="
     }
   },
-  "com.ventooth:swansong-shaderpack:1.3.6-175-gec54224": {
-    "swansong-shaderpack-1.3.6-175-gec54224.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.jar",
-      "hash": "sha256-onvNzwW6jys5PRfIvmkQvrTbP6QUd9o6ZP7oVr00xXk="
+  "com.ventooth:swansong-shaderpack:1.3.6-196-g336fe73": {
+    "swansong-shaderpack-1.3.6-196-g336fe73.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-196-g336fe73/swansong-shaderpack-1.3.6-196-g336fe73.jar",
+      "hash": "sha256-bcTRPbmT5ZJzjkJawr9y7Md9XaI4SM8wWBiuqY5OCLI="
     },
-    "swansong-shaderpack-1.3.6-175-gec54224.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.module",
-      "hash": "sha256-JL0plWyzE/hNv+onPAgvv1hkTos7E7l69DpzH+EYO9Q="
+    "swansong-shaderpack-1.3.6-196-g336fe73.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-196-g336fe73/swansong-shaderpack-1.3.6-196-g336fe73.module",
+      "hash": "sha256-RBPbnFJDk6K4QYUQpmlwAlkccoTz++mnVZ0JXSd3MOg="
     },
-    "swansong-shaderpack-1.3.6-175-gec54224.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-175-gec54224/swansong-shaderpack-1.3.6-175-gec54224.pom",
-      "hash": "sha256-HmDsx2cvTOKqi0PvvL9taKu9CgAYtTagRt4wJkPXdsk="
+    "swansong-shaderpack-1.3.6-196-g336fe73.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-shaderpack/1.3.6-196-g336fe73/swansong-shaderpack-1.3.6-196-g336fe73.pom",
+      "hash": "sha256-CLqxwpUE/mNWPfrB1TmxttFUBKfsDKSeBBgQu+8mung="
     }
   },
-  "com.ventooth:swansong-uniforms:1.3.6-175-gec54224": {
-    "swansong-uniforms-1.3.6-175-gec54224.jar": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.jar",
+  "com.ventooth:swansong-uniforms:1.3.6-196-g336fe73": {
+    "swansong-uniforms-1.3.6-196-g336fe73.jar": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-196-g336fe73/swansong-uniforms-1.3.6-196-g336fe73.jar",
       "hash": "sha256-sKQMtCGRYz8qMTHwbeeGcUMvOBBQBcNVPVhxZH7B0dM="
     },
-    "swansong-uniforms-1.3.6-175-gec54224.module": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.module",
-      "hash": "sha256-8T/CPWbyPJ0dkeojIVuy0WZ/oa3bF/8mkrPsZ7qZyB4="
+    "swansong-uniforms-1.3.6-196-g336fe73.module": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-196-g336fe73/swansong-uniforms-1.3.6-196-g336fe73.module",
+      "hash": "sha256-H4pxbrvaWBSddn0rotz+/dpHYXIT7ecSyeVABBIu6jU="
     },
-    "swansong-uniforms-1.3.6-175-gec54224.pom": {
-      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-175-gec54224/swansong-uniforms-1.3.6-175-gec54224.pom",
-      "hash": "sha256-mbd5VZ4QuO+knKkX25yQa2mIo5C7AvRZza16vNWvr0U="
+    "swansong-uniforms-1.3.6-196-g336fe73.pom": {
+      "url": "https://mvn.ventooth.com/releases/com/ventooth/swansong-uniforms/1.3.6-196-g336fe73/swansong-uniforms-1.3.6-196-g336fe73.pom",
+      "hash": "sha256-5/4Wqkx2M3AuonNLphInnAC5BpYJGsj1wk+Q2lEFxWw="
     }
   },
   "commons-codec:commons-codec:1.9": {

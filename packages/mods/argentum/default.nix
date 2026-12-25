@@ -12,13 +12,13 @@
   };
 
   versions."1.8.9".loaders.ploceus = {
-    version = "1.3.1";
+    version = "1.3.2";
     oslVersion = "0.22.0";
     src = fetchFromGitHub {
       owner = "QuicksilverMC";
       repo = "Argentum";
-      tag = "v1.3.1";
-      hash = "sha256-doQXd3jSsjH8DLyHp94l5ggfG2eIEeZJQf23vrg3Fh8=";
+      tag = "v1.3.2";
+      hash = "sha256-X88xymduHIsv7bbpUWaMHYydduPfJ8kfpMJczOD5Jas=";
     };
     postInstall = ''
       mkdir -p $out/share/java
