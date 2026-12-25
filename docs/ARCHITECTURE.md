@@ -106,4 +106,4 @@ These subsystems encapsulate loader internals or tricky invariants behind narrow
 | Change server symlink upgrade behavior                                 | `lib/modpack/helpers/link-server.py`                                          |
 | Add a reusable modpack feature mixin or pack                           | `modules/features/<name>.nix` or `packages/packs/<name>/default.nix`          |
 | Change formatting or linting rules                                     | `flake.nix` (`treefmt` block)                                                 |
-| Loader-specific build workarounds (Stonecutter, EMF, Fuzs, NFRT, etc.) | `docs/*.md`                                                                   |
+| Loader-specific build workarounds (Stonecutter, EMF, Fuzs, NFRT, etc.) | `docs/devel/*.md`                                                             |

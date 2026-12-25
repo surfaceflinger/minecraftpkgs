@@ -11,7 +11,7 @@
     purpose = [ "client" ];
   };
 
-  # Source depends on unpublished private/local artifacts (hollowpoint:nexp:1.2.1, nautilus_studio 26.3); see docs/PrebuiltSources.md.
+  # Source depends on unpublished private/local artifacts (hollowpoint:nexp:1.2.1, nautilus_studio 26.3); see docs/devel/PrebuiltSources.md.
   versions."26.3" = {
     common.version = "26.3-6.9.1";
 

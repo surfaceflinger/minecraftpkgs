@@ -39,7 +39,7 @@ See [docs/USAGE.md](docs/USAGE.md#adding-or-updating-a-mod) for the full step-by
    - Pass `--clean-home` if an offline build misses transitive artifacts that were already cached in your local `~/.gradle`.
 4. Put multi-line upstream edits in checked-in patches under `packages/mods/<name>/patches/` rather than long `postPatch` scripts.
 5. Verify offline with `nix build .#<name>-<loader>-<mc_slug>` and `NIXPKGS_ALLOW_UNFREE=1 nix flake check --no-build --impure`.
-6. Check loader-specific build notes under `docs/` (`Stonecutter.md`, `NFRT.md`, `NeoGradle.md`, `Architectury.md`, `Fuzs.md`, `EMF.md`, `CreativeCore.md`, `CrashAssistant.md`, `e4mc.md`, `PrebuiltSources.md`).
+6. Check loader-specific build notes under `docs/devel/` (`Stonecutter.md`, `NFRT.md`, `NeoGradle.md`, `Architectury.md`, `Fuzs.md`, `EMF.md`, `CreativeCore.md`, `CrashAssistant.md`, `e4mc.md`, `PrebuiltSources.md`).
 
 ## Adding Resourcepacks, Datapacks, or Modpacks
 
