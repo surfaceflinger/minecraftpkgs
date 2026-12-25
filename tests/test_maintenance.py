@@ -21,7 +21,9 @@ REPO_ROOT = _candidate_root if (_candidate_root / "lib").is_dir() else Path.cwd(
 NORMALIZE_JAR = REPO_ROOT / "lib/helpers/NormalizeJar.java"
 MODRINTH_UTILS = REPO_ROOT / "scripts/modrinth-utils.py"
 
-install_links = runpy.run_path(str(REPO_ROOT / "lib/modpack/helpers/link-server.py"))["install"]
+install_links = runpy.run_path(str(REPO_ROOT / "lib/modpack/helpers/link-server.py"))[
+    "install"
+]
 lock_script = runpy.run_path(str(REPO_ROOT / "scripts/lock-mod.py"))
 install_lock = lock_script["install_lock"]
 update_checker = runpy.run_path(str(REPO_ROOT / "scripts/check-updates.py"))
@@ -116,9 +118,11 @@ class ServerLinkRunnerTests(unittest.TestCase):
             # Why it is important: `server.run` is meant to be rerunnable; interrupted upgrades must be recoverable
             # without manual deletion of `.minecraftpkgs-links.json`.
             # What it prevents: A half-upgraded server getting stuck pointing half to the old version and half to the new one.
-            with patch.object(Path, "replace", fail_on_settings):
-                with self.assertRaises(PermissionError):
-                    install_links(second, pack_files)
+            with (
+                patch.object(Path, "replace", fail_on_settings),
+                self.assertRaises(PermissionError),
+            ):
+                install_links(second, pack_files)
 
             # What this checks: Immediately after interruption, `mods` already points to `second` while `settings/example` is still from `first`.
             # Why it is important: A partial upgrade can leave mixed generations on disk, which is why the runner must remember pending state.
@@ -302,7 +306,11 @@ class NormalizeJarTests(unittest.TestCase):
                     ("z.txt", b"last", (2026, 6, 15, 12, 30, 0)),
                     ("a.txt", b"first", (2025, 1, 2, 3, 4, 0)),
                     ("META-INF/MANIFEST.MF", manifest, (2026, 6, 15, 12, 30, 0)),
-                    ("META-INF/jars/inner.jar", nested_buf.getvalue(), (2026, 6, 15, 12, 30, 0)),
+                    (
+                        "META-INF/jars/inner.jar",
+                        nested_buf.getvalue(),
+                        (2026, 6, 15, 12, 30, 0),
+                    ),
                 ],
             )
 
@@ -320,7 +328,12 @@ class NormalizeJarTests(unittest.TestCase):
                 # What it prevents: Timestamp or entry-order nondeterminism breaking jar reproducibility.
                 self.assertEqual(
                     archive.namelist(),
-                    ["META-INF/MANIFEST.MF", "META-INF/jars/inner.jar", "a.txt", "z.txt"],
+                    [
+                        "META-INF/MANIFEST.MF",
+                        "META-INF/jars/inner.jar",
+                        "a.txt",
+                        "z.txt",
+                    ],
                 )
                 for info in archive.infolist():
                     self.assertEqual(info.date_time, (1980, 2, 1, 0, 0, 0))
@@ -330,8 +343,12 @@ class NormalizeJarTests(unittest.TestCase):
                 self.assertNotIn("Implementation-Timestamp", manifest_text)
                 self.assertNotIn("Timestampe", manifest_text)
 
-                with zipfile.ZipFile(io.BytesIO(archive.read("META-INF/jars/inner.jar"))) as inner:
-                    meta_info = inner.getinfo("META-INF/architectury-loom-nesting-metadata.json")
+                with zipfile.ZipFile(
+                    io.BytesIO(archive.read("META-INF/jars/inner.jar"))
+                ) as inner:
+                    meta_info = inner.getinfo(
+                        "META-INF/architectury-loom-nesting-metadata.json"
+                    )
                     self.assertEqual(meta_info.date_time, (1980, 2, 1, 0, 0, 0))
 
     def test_refuses_to_rewrite_signed_jar(self):
@@ -340,14 +357,23 @@ class NormalizeJarTests(unittest.TestCase):
             self._write_jar(
                 jar_path,
                 [
-                    ("META-INF/MANIFEST.MF", b"Manifest-Version: 1.0\r\n\r\n", (2026, 1, 1, 0, 0, 0)),
-                    ("META-INF/SIGNER.SF", b"Signature-Version: 1.0\r\n", (2026, 1, 1, 0, 0, 0)),
+                    (
+                        "META-INF/MANIFEST.MF",
+                        b"Manifest-Version: 1.0\r\n\r\n",
+                        (2026, 1, 1, 0, 0, 0),
+                    ),
+                    (
+                        "META-INF/SIGNER.SF",
+                        b"Signature-Version: 1.0\r\n",
+                        (2026, 1, 1, 0, 0, 0),
+                    ),
                 ],
             )
             before = jar_path.read_bytes()
 
             result = subprocess.run(
                 ["java", "-Duser.timezone=UTC", str(NORMALIZE_JAR), str(jar_path)],
+                check=False,
                 capture_output=True,
                 text=True,
             )
@@ -366,6 +392,7 @@ class ModrinthUtilsTests(unittest.TestCase):
             with self.subTest(args=args):
                 help_result = subprocess.run(
                     [sys.executable, str(MODRINTH_UTILS), *args],
+                    check=False,
                     capture_output=True,
                     text=True,
                 )
@@ -376,6 +403,7 @@ class ModrinthUtilsTests(unittest.TestCase):
             with self.subTest(args=args):
                 result = subprocess.run(
                     [sys.executable, str(MODRINTH_UTILS), *args],
+                    check=False,
                     capture_output=True,
                     text=True,
                 )
@@ -384,12 +412,17 @@ class ModrinthUtilsTests(unittest.TestCase):
     def test_parses_valid_modrinth_urls(self):
         valid_urls = [
             ("https://modrinth.com/mod/sodium", "sodium"),
-            ("https://www.modrinth.com/datapack/continents/versions?l=fabric#top", "continents"),
+            (
+                "https://www.modrinth.com/datapack/continents/versions?l=fabric#top",
+                "continents",
+            ),
             ("http://modrinth.com/resourcepack/mod-menu_helper", "mod-menu_helper"),
         ]
         for url, expected_slug in valid_urls:
             with self.subTest(url=url):
-                self.assertEqual(modrinth_utils["parse_modrinth_url"](url), expected_slug)
+                self.assertEqual(
+                    modrinth_utils["parse_modrinth_url"](url), expected_slug
+                )
 
     def test_rejects_invalid_modrinth_urls(self):
         bad_urls = [
@@ -403,6 +436,7 @@ class ModrinthUtilsTests(unittest.TestCase):
             with self.subTest(url=url):
                 result = subprocess.run(
                     [sys.executable, str(MODRINTH_UTILS), "url", url],
+                    check=False,
                     capture_output=True,
                     text=True,
                 )

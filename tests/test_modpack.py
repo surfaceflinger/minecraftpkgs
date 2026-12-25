@@ -525,7 +525,9 @@ class NeoForgeResolutionTests(PackTestCase):
         # What it prevents: False errors on optional integrations that aren't installed.
         self.assert_accepts_and_includes("consumer")
 
-    def test_enforces_version_range_when_optional_neoforge_dependency_is_installed(self):
+    def test_enforces_version_range_when_optional_neoforge_dependency_is_installed(
+        self,
+    ):
         self.pack.add_neoforge_mod(
             "consumer",
             dependencies_toml='[[dependencies.consumer]]\nmodId="other"\ntype="optional"\nversionRange="[2,)"',

@@ -9,9 +9,10 @@ result-*
 .gradle/
 build/
 
-# python bytecode (running tests locally outside Nix)
+# python bytecode and linter cache (running tools locally outside Nix)
 __pycache__/
 *.pyc
+.ruff_cache/
 
 # editors and OS noise
 .idea/

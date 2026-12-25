@@ -28,7 +28,8 @@ class NormalizeJar {
                 if (Files.exists(metadata)) {
                     // Loom records all three times in the ZIP extra fields.
                     var time = FileTime.from(TIMESTAMP.toInstant(ZoneOffset.UTC));
-                    Files.getFileAttributeView(metadata, BasicFileAttributeView.class).setTimes(time, time, time);
+                    Files.getFileAttributeView(metadata, BasicFileAttributeView.class)
+                            .setTimes(time, time, time);
                 }
             }
             Files.copy(nested, out);
@@ -42,19 +43,25 @@ class NormalizeJar {
             Path file = Path.of(arg);
             Path tmp = Files.createTempFile(file.getParent(), "normalized", ".jar");
             try (var jar = new JarFile(file.toFile());
-                 var out = new JarOutputStream(Files.newOutputStream(tmp))) {
+                    var out = new JarOutputStream(Files.newOutputStream(tmp))) {
                 var manifest = jar.getManifest();
                 if (manifest != null) {
                     var attributes = manifest.getMainAttributes();
                     attributes.remove(new Attributes.Name("Implementation-Timestamp"));
                     attributes.remove(new Attributes.Name("Timestampe"));
                 }
-                var entries = jar.stream().map(JarEntry::getName).sorted(
-                    Comparator.comparing((String name) -> !name.equals(JarFile.MANIFEST_NAME))
-                              .thenComparing(Comparator.naturalOrder())).toList();
+                var entries =
+                        jar.stream()
+                                .map(JarEntry::getName)
+                                .sorted(
+                                        Comparator.comparing((String name) ->
+                                                        !name.equals(JarFile.MANIFEST_NAME))
+                                                .thenComparing(Comparator.naturalOrder()))
+                                .toList();
                 for (String name : entries) {
                     if (name.startsWith("META-INF/") && name.endsWith(".SF")) {
-                        throw new IllegalArgumentException("Refusing to rewrite signed jar: " + file);
+                        throw new IllegalArgumentException(
+                                "Refusing to rewrite signed jar: " + file);
                     }
                     var entry = new JarEntry(name);
                     entry.setTimeLocal(TIMESTAMP);

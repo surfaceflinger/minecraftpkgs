@@ -1,6 +1,16 @@
 # AGENTS.md — minecraftpkgs
 
-Nix-built Minecraft mods, loaders, pack assets, and composable modpacks. Source builds via our `gradle2nix` fork, not prebuilt jars.
+Nix-built Minecraft mods, loaders, pack assets, and composable modpacks. Source builds via our `gradle2nix` fork, not prebuilt jars. See `ARCHITECTURE.md` for module boundaries, data flows, and known dragons.
+
+## Readability & Anti-Re-Compression
+
+Optimize for human ownership ("human owns, agent assists"): a stranger should be able to build, run tests, grasp the architecture, and safely edit one component.
+
+- Preserve public flake outputs, modpack module options, manifest/lock JSON schemas, CLI flags, exit codes, and error contracts unless explicitly asked to change them.
+- Prefer linear clarity over compressed low-LOC code: unpack dense ternaries, chains, and multi-phase monoliths into named steps with a ~1-2 hop happy path.
+- Rule of 3: avoid 1-2 use generic wrappers or flag-driven helpers unless they represent a real domain step, I/O boundary, or encapsulated loader boundary (`lib/modpack/helpers/dependencies.py`, `packages/devel/check-mod-versions/`, `lib/helpers/check-pack-format.jq`, `lib/modpack/helpers/link-server.py`).
+- Write self-explanatory code with domain names; add comments only for non-obvious WHY, invariants, or failure modes (never narrate "what" or diff history).
+- Keep tests capability-named and focused on one behavior per test without dropping oracle coverage.
 
 ## Layout
 
@@ -148,7 +158,7 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 
 ## Workflow
 
-- Before committing, run `nixfmt -s .`, `deadnix -e .`, then `statix fix .`; review the diff and rebuild affected packages.
+- Before committing, run `nix fmt` (runs `deadnix`, `statix`, `nixfmt`, `ruff`, `gofmt`, `google-java-format`, `taplo`, and `prettier` via `treefmt-nix`) and `NIXPKGS_ALLOW_UNFREE=1 nix flake check --impure`; review the diff and rebuild affected packages.
 - Long builds/downloads: run in background, never poll.
 - Never run two Loom lock runs for the same MC version in parallel (`~/.gradle/caches/fabric-loom/<ver>/` races and corrupts split jars); parallelize across different MC versions instead.
 - Keep temp lock workspaces under `~/.cache/` (not `/tmp`, which is a small 2G tmpfs that fills up on `fabric-api`), and preserve `~/.gradle` and `/nix/store` caches.

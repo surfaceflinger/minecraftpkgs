@@ -104,7 +104,8 @@ def show_collection(collection_id: str) -> None:
     collection = api_get(f"/v3/collection/{urllib.parse.quote(collection_id, safe='')}")
     print(f"{collection['name']}\n{collection['description']}\n")
     projects = api_get(
-        "/v2/projects", {"ids": json.dumps(collection["projects"], separators=(",", ":"))}
+        "/v2/projects",
+        {"ids": json.dumps(collection["projects"], separators=(",", ":"))},
     )
     rows = sorted(projects, key=lambda proj: proj["title"].casefold())
     for proj in rows:
@@ -164,7 +165,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_versions.add_argument("game", nargs="?")
     p_versions.add_argument("loader", nargs="?")
 
-    p_collection = sub.add_parser("collection", help="Collection with resolved projects")
+    p_collection = sub.add_parser(
+        "collection", help="Collection with resolved projects"
+    )
     p_collection.add_argument("id", metavar="<id>")
 
     p_search = sub.add_parser("search", help="Search projects")

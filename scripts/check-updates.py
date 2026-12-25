@@ -31,19 +31,21 @@ GITHUB_ONLY = {
 LOADERS = {"ploceus": "ornithe", "resourcepacks": "minecraft", "datapacks": "datapack"}
 
 LOADER_PREFIXES = ("fabric-", "neoforge-", "ornithe-", "ploceus-")
-STATIC_VERSION_LABELS = frozenset({
-    "fabric",
-    "neoforge",
-    "ornithe",
-    "ploceus",
-    "universal",
-    "neofab",
-    "refabricated",
-    "modern",
-    "dp",
-    "rp",
-    "mod",
-})
+STATIC_VERSION_LABELS = frozenset(
+    {
+        "fabric",
+        "neoforge",
+        "ornithe",
+        "ploceus",
+        "universal",
+        "neofab",
+        "refabricated",
+        "modern",
+        "dp",
+        "rp",
+        "mod",
+    }
+)
 
 
 def get_json(url: str):
@@ -119,13 +121,21 @@ def compare(current: str, latest: str, mc: str, supported=()) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check packaged mods/packs against latest Modrinth versions")
-    parser.add_argument("mc_version", nargs="?", default="26.3", help="Minecraft version (default: 26.3)")
+    parser = argparse.ArgumentParser(
+        description="Check packaged mods/packs against latest Modrinth versions"
+    )
+    parser.add_argument(
+        "mc_version",
+        nargs="?",
+        default="26.3",
+        help="Minecraft version (default: 26.3)",
+    )
     args = parser.parse_args()
 
     repo = Path(__file__).resolve().parent.parent
     system = subprocess.check_output(
-        ["nix", "eval", "--raw", "--impure", "--expr", "builtins.currentSystem"], text=True
+        ["nix", "eval", "--raw", "--impure", "--expr", "builtins.currentSystem"],
+        text=True,
     ).strip()
 
     expr = (
@@ -133,12 +143,21 @@ def main() -> None:
         "builtins.mapAttrs (name: drv: drv.version or drv.name) group) lp"
     )
     out = subprocess.check_output(
-        ["nix", "eval", "--json", f'{repo}#legacyPackages.{system}."{args.mc_version}"', "--apply", expr],
+        [
+            "nix",
+            "eval",
+            "--json",
+            f'{repo}#legacyPackages.{system}."{args.mc_version}"',
+            "--apply",
+            expr,
+        ],
         text=True,
     )
     categories = json.loads(out)
 
-    print(f"{'CATEGORY':<14} {'PACKAGE':<30} {'CURRENT':<26} {'MODRINTH LATEST':<26} STATUS")
+    print(
+        f"{'CATEGORY':<14} {'PACKAGE':<30} {'CURRENT':<26} {'MODRINTH LATEST':<26} STATUS"
+    )
     for cat, items in sorted(categories.items()):
         for name, current in sorted(items.items()):
             if name in GITHUB_ONLY:
@@ -148,15 +167,21 @@ def main() -> None:
             if cat == "resourcepacks" and name == "matcha-flavoured":
                 slug = "matcha-vanilla-flavoured"
             loader = LOADERS.get(cat, cat)
-            query = urllib.parse.urlencode({
-                "game_versions": json.dumps([args.mc_version]),
-                "loaders": json.dumps([loader]),
-            })
+            query = urllib.parse.urlencode(
+                {
+                    "game_versions": json.dumps([args.mc_version]),
+                    "loaders": json.dumps([loader]),
+                }
+            )
             url = f"https://api.modrinth.com/v2/project/{urllib.parse.quote(slug, safe='')}/version?{query}"
             try:
                 vers = get_json(url)
                 latest = vers[0]["version_number"] if vers else "-"
-                status = compare(current, latest, args.mc_version, vers[0]["game_versions"]) if vers else "UNAVAILABLE"
+                status = (
+                    compare(current, latest, args.mc_version, vers[0]["game_versions"])
+                    if vers
+                    else "UNAVAILABLE"
+                )
             except urllib.error.HTTPError as e:
                 latest = f"HTTP {e.code}"
                 status = "UNAVAILABLE" if e.code == 404 else "ERROR"

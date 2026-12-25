@@ -27,6 +27,7 @@ def run_smoke_test(smoke_script, cwd, workdir, log_out):
             log_out,
         ],
         cwd=cwd,
+        check=False,
     )
 
 

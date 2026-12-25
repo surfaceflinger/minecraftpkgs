@@ -28,7 +28,9 @@ def print_section_diff(kind: str, before: dict, after: dict) -> None:
             version = item.get("version")
             label = f"{name} {version}" if version else name
             license_label = (
-                f" [{item.get('license', 'unknown')}]" if kind in ("mods", "assets") else ""
+                f" [{item.get('license', 'unknown')}]"
+                if kind in ("mods", "assets")
+                else ""
             )
             print(f"  {action} {label}{license_label}")
             continue

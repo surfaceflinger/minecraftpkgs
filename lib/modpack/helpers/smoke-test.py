@@ -40,22 +40,17 @@ def main() -> int:
     work.mkdir(mode=0o700, parents=True)
     (work / "eula.txt").write_text("eula=true\n")
     (work / "server.properties").write_text(
-        "\n".join(
-            [
-                "online-mode=false",
-                "server-ip=127.0.0.1",
-                "server-port=0",
-                "level-type=minecraft\\:flat",
-                'generator-settings={"biome":"minecraft:plains","layers":[{"block":"minecraft:grass_block","height":1}]}',
-                "spawn-protection=0",
-                "max-tick-time=-1",
-                "enable-status=false",
-                "pause-when-empty-seconds=0",
-                "view-distance=3",
-                "simulation-distance=3",
-            ]
-        )
-        + "\n"
+        "online-mode=false\n"
+        "server-ip=127.0.0.1\n"
+        "server-port=0\n"
+        "level-type=minecraft\\:flat\n"
+        'generator-settings={"biome":"minecraft:plains","layers":[{"block":"minecraft:grass_block","height":1}]}\n'
+        "spawn-protection=0\n"
+        "max-tick-time=-1\n"
+        "enable-status=false\n"
+        "pause-when-empty-seconds=0\n"
+        "view-distance=3\n"
+        "simulation-distance=3\n"
     )
 
     proc = subprocess.Popen(

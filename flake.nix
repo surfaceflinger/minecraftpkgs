@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     gradle2nix = {
       url = "github:surfaceflinger/gradle2nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +26,7 @@
       packModules = builtins.mapAttrs (name: _: ./packages/packs + "/${name}") packDirs;
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [ inputs.treefmt-nix.flakeModule ];
       systems = builtins.attrNames inputs.gradle2nix.builders;
 
       flake =
@@ -122,6 +127,63 @@
           }) modpackConfigurations;
         in
         {
+          treefmt = {
+            projectRootFile = "flake.nix";
+            settings.global.excludes = [
+              "*.lock"
+              "*.patch"
+              "builders/ploceus/osl-versions/*.json"
+            ];
+            programs = {
+              deadnix.enable = true;
+              statix.enable = true;
+              nixfmt = {
+                enable = true;
+                strict = true;
+              };
+              ruff-check = {
+                enable = true;
+                extendSelect = [
+                  "I"
+                  "UP"
+                  "B"
+                  "SIM"
+                  "PLW"
+                ];
+                # Multi-line #!nix-shell shebangs trigger EXE005; non-CLI helpers/tests are not always +x.
+                extendIgnore = [
+                  "EXE001"
+                  "EXE005"
+                ];
+              };
+              ruff-format.enable = true;
+              gofmt.enable = true;
+              google-java-format = {
+                enable = true;
+                aospStyle = true;
+              };
+              taplo.enable = true;
+              prettier = {
+                enable = true;
+                settings.proseWrap = "preserve";
+              };
+            };
+            settings.formatter = {
+              deadnix.priority = 1;
+              statix.priority = 2;
+              nixfmt.priority = 3;
+              ruff-check = {
+                priority = 1;
+                # Ignore host ~/.config/ruff so local runs and nix flake check enforce identical rules.
+                options = [ "--isolated" ];
+              };
+              ruff-format = {
+                priority = 2;
+                options = [ "--isolated" ];
+              };
+            };
+          };
+
           checks =
             (import ./tests/modpack.nix {
               inherit

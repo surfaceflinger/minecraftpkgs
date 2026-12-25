@@ -18,7 +18,9 @@ def prepare_source(spec: dict, work: Path) -> None:
     subprocess.run(["chmod", "-R", "u+w", work], check=True)
     for patch in spec["patches"]:
         subprocess.run(["patch", "--forward", "-p1", "-i", patch], cwd=work, check=True)
-    subprocess.run(["bash", "-euo", "pipefail", "-c", spec["postPatch"]], cwd=work, check=True)
+    subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", spec["postPatch"]], cwd=work, check=True
+    )
 
 
 def validate_lock_data(data: bytes) -> None:
@@ -45,11 +47,17 @@ def validate_lock_data(data: bytes) -> None:
                 raise ValueError(f"invalid artifact {coord}/{name}")
 
             url = artifact["url"]
-            if not url.startswith(("https://", "http://")) or not urlsplit(url).hostname:
+            if (
+                not url.startswith(("https://", "http://"))
+                or not urlsplit(url).hostname
+            ):
                 raise ValueError(f"invalid URL for {coord}/{name}")
 
             algorithm, _, digest = artifact["hash"].partition("-")
-            if algorithm != "sha256" or len(base64.b64decode(digest, validate=True)) != 32:
+            if (
+                algorithm != "sha256"
+                or len(base64.b64decode(digest, validate=True)) != 32
+            ):
                 raise ValueError(f"invalid SHA-256 for {coord}/{name}")
 
 
@@ -105,7 +113,10 @@ def main() -> None:
     info = Path(subprocess.check_output([*build, attr], text=True).strip())
     spec = json.loads(info.read_text())
 
-    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "minecraftpkgs-lock"
+    cache = (
+        Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+        / "minecraftpkgs-lock"
+    )
     cache.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
@@ -131,7 +142,9 @@ def main() -> None:
         cmd.extend(["--", "-Djava.net.preferIPv4Stack=true", *spec["flags"]])
 
         destination = repo / spec["destination"]
-        print(f"Locking {destination.relative_to(repo)} with Gradle {wrapper}", flush=True)
+        print(
+            f"Locking {destination.relative_to(repo)} with Gradle {wrapper}", flush=True
+        )
         subprocess.run(cmd, cwd=work, env=env, check=True)
         install_lock(tmp_dir / "gradle.lock", destination)
     print(f"Updated {destination}")
