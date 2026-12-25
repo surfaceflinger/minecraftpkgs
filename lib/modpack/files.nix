@@ -88,7 +88,7 @@ let
     else if fmt == "properties" then
       (formats.javaProperties { }).generate fileName (lib.mapAttrs (_: formatScalar) fileSpec.settings)
     else if side == "client" && logicalPath == "options.txt" then
-      # Deferred build-time contract: lib/verify-modpack.py detects a JSON object (vs store path string)
+      # Deferred build-time contract: lib/modpack/helpers/verify-modpack.py detects a JSON object (vs store path string)
       # for client options.txt so it can read world_version from clientJar and expand multi-zip pack IDs.
       {
         inherit (fileSpec) settings;

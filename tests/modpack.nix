@@ -362,7 +362,7 @@ in
         # for a non-mod zip) and reaching Done with valid.zip enabled is accepted by smoke-test.py.
         # Why it is important: Minecraft logs "Missing metadata" for vanilla/format-less zips even when they load fine.
         # What it prevents: False smoke-test failures on valid datapacks that log benign warnings.
-        python3 lib/smoke-test.py --runner ${fakeServer} --workdir fake --log-out fake.log --timeout 5 --expect-datapack valid.zip
+        python3 lib/modpack/helpers/smoke-test.py --runner ${fakeServer} --workdir fake --log-out fake.log --timeout 5 --expect-datapack valid.zip
 
         # What this checks: smoke-test.py returns exit code 1 for every fatal scenario even when the process itself exits 0
         # (missing datapack, exception on tick, shutdown exception, world-close exception, level-unlock failure, startup hang).
@@ -374,7 +374,7 @@ in
             *)                expected_pack="valid.zip";  workdir="$scenario" ;;
           esac
           status=0
-          python3 lib/smoke-test.py --runner ${fakeServer} --workdir "$workdir" --log-out "$workdir.log" --timeout 5 --expect-datapack "$expected_pack" || status=$?
+          python3 lib/modpack/helpers/smoke-test.py --runner ${fakeServer} --workdir "$workdir" --log-out "$workdir.log" --timeout 5 --expect-datapack "$expected_pack" || status=$?
           if [ "$status" -ne 1 ]; then
             echo "smoke-test expected exit 1 for scenario '$scenario', got $status" >&2
             exit 1
@@ -382,7 +382,7 @@ in
         done
 
         status=0
-        timeout 5 python3 lib/smoke-test.py --runner ${stalledServer} --workdir stalled --log-out stalled.log --timeout 1 >stalled.out 2>&1 || status=$?
+        timeout 5 python3 lib/modpack/helpers/smoke-test.py --runner ${stalledServer} --workdir stalled --log-out stalled.log --timeout 1 >stalled.out 2>&1 || status=$?
         if [ "$status" -ne 1 ]; then
           echo "smoke-test expected timeout exit 1 for stalled server, got $status" >&2
           exit 1
@@ -740,7 +740,7 @@ in
         # What this checks: Path resolution and smoke-test safety guards (`tests/test_server.py`).
         # Why it is important: Prevents server.run or smoke-test.py from touching unintended folders.
         # What it prevents: Filesystem overwrites from path traversal or symlink tricks.
-        python3 ${./test_server.py} ${lib.getExe emptyPack.server.run} ${../lib/smoke-test.py}
+        python3 ${./test_server.py} ${lib.getExe emptyPack.server.run} ${../lib/modpack/helpers/smoke-test.py}
 
         # What this checks: `server.run` upgrades and downgrades a server directory:
         # - keeps user-modified `motd.txt` (already present locally) when the pack supplies its own motd

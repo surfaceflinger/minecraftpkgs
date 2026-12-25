@@ -1,6 +1,6 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i python3 -p python3
-"""Plain-English tests for lib/verify-modpack.py.
+"""Plain-English tests for lib/modpack/helpers/verify-modpack.py.
 
 Each test builds a tiny fake modpack out of fake mod jars in a temp folder, runs the
 real verifier on it, and checks either that the expected mods were accepted or that
@@ -16,8 +16,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, "lib")
-verify_pack = runpy.run_path("lib/verify-modpack.py")["build_manifest"]
+sys.path.insert(0, "lib/modpack/helpers")
+verify_pack = runpy.run_path("lib/modpack/helpers/verify-modpack.py")["build_manifest"]
 
 BOOTSTRAP_SERVICE = (
     "META-INF/services/net.neoforged.neoforgespi.earlywindow.GraphicsBootstrapper"

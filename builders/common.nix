@@ -113,7 +113,7 @@ let
             done
             ${lib.optionalString normalizeJars ''
               # Reproducibility: normalize jar entry order, timestamps, and manifest build timestamps.
-              ${buildJdk}/bin/java ${../lib/NormalizeJar.java} "$out"/share/java/*.jar
+              ${buildJdk}/bin/java ${../lib/helpers/NormalizeJar.java} "$out"/share/java/*.jar
             ''}
           )
         '';

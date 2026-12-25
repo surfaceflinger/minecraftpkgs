@@ -1,6 +1,6 @@
 """Loader-verification facade: scan mod jars and delegate resolution to check-mod-versions.
 
-Public boundary for callers (`lib/verify-modpack.py`): `Mod`, `scan_jar`, `verify`.
+Public boundary for callers (`lib/modpack/helpers/verify-modpack.py`): `Mod`, `scan_jar`, `verify`.
 Fabric/NeoForge metadata quirks, JarJar recursion, custom dependency locators, and mixin
 validation stay encapsulated behind this module.
 """

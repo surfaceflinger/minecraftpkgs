@@ -47,7 +47,7 @@ let
       mkdir -p -- "$dir"
       cd -P -- "$dir"
 
-      ${python3}/bin/python3 -I ${./link-server.py} ${server} ${lib.escapeShellArgs (builtins.attrNames symlinks)}
+      ${python3}/bin/python3 -I ${./helpers/link-server.py} ${server} ${lib.escapeShellArgs (builtins.attrNames symlinks)}
 
       # shellcheck disable=SC2086
       exec ${jdk25}/bin/java ''${JAVA_OPTS:-} ${
@@ -69,7 +69,7 @@ let
         set -- "$@" --expect-datapack "''${pack##*/}"
       done
     ''}
-    ${python3}/bin/python3 -I ${../smoke-test.py} \
+    ${python3}/bin/python3 -I ${./helpers/smoke-test.py} \
       --runner ${lib.getExe run} \
       --workdir "$PWD/server" \
       --log-out "$out/smoke.log" "$@"

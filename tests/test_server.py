@@ -1,8 +1,8 @@
 #!/usr/bin/env nix-shell
 #!nix-shell -i python3 -p python3
-"""Behavioral tests for server.run (link runner) and lib/smoke-test.py.
+"""Behavioral tests for server.run (link runner) and lib/modpack/helpers/smoke-test.py.
 
-Usage: python3 tests/test_server.py <path-to-server.run> <path-to-lib/smoke-test.py>
+Usage: python3 tests/test_server.py <path-to-server.run> <path-to-lib/modpack/helpers/smoke-test.py>
 """
 
 import os

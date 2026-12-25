@@ -33,8 +33,8 @@ Included modpacks: `functionally-optimized`, `nat`, `matcha`, `matcha-delightful
 ```text
 flake.nix                    # flake wiring and auto-discovery
 builders/                    # offline loader builders and Mojang/Loom/NFRT caches
-lib/                         # package builders, verification and smoke testing
-lib/modpack/                 # options, files, asset inventory, Prism export and server assembly
+lib/                         # Nix package builders (mkMod, mkPackAsset, mkModpack, mkReproZip) + lib/helpers/
+lib/modpack/                 # Nix modpack assembly (options, files, assets, mrpack, Prism, server) + lib/modpack/helpers/
 tests/                       # modpack flake checks
 modules/features/            # reusable modpack feature mixins (matcha-flavoured, delight, visuals, ...)
 packages/

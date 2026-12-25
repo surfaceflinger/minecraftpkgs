@@ -15,7 +15,7 @@ from contextlib import chdir, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-install_links = runpy.run_path("lib/modpack/link-server.py")["install"]
+install_links = runpy.run_path("lib/modpack/helpers/link-server.py")["install"]
 lock_script = runpy.run_path("scripts/lock-mod.py")
 install_lock = lock_script["install_lock"]
 update_checker = runpy.run_path("scripts/check-updates.py")
@@ -301,7 +301,7 @@ class NormalizeJarTests(unittest.TestCase):
             )
 
             subprocess.run(
-                ["java", "-Duser.timezone=UTC", "lib/NormalizeJar.java", str(jar_path)],
+                ["java", "-Duser.timezone=UTC", "lib/helpers/NormalizeJar.java", str(jar_path)],
                 check=True,
                 capture_output=True,
                 text=True,
@@ -341,7 +341,7 @@ class NormalizeJarTests(unittest.TestCase):
             before = jar_path.read_bytes()
 
             result = subprocess.run(
-                ["java", "-Duser.timezone=UTC", "lib/NormalizeJar.java", str(jar_path)],
+                ["java", "-Duser.timezone=UTC", "lib/helpers/NormalizeJar.java", str(jar_path)],
                 capture_output=True,
                 text=True,
             )

@@ -11,7 +11,9 @@ builders/<loader>/caches.nix # offline Loom/NFRT cache derivations via linkFarm 
 builders/<loader>/build.nix  # loader env builders: buildGradlePackage + cache wiring + --offline + defaults
 lib/mkMod.nix                # matrix: auto-discovers packages/mods/* into flat packages + nested legacyPackages
 lib/mkPackAsset.nix          # packs: auto-discovers packages/{resourcepacks,datapacks}/* into reproducible zips
-lib/mkModpack.nix            # NixOS-style evalModules modpack builder (.mrpack, .zip, .server dir + .zip/.symlinks/run/smokeTest, verify-modpack.py)
+lib/mkModpack.nix            # NixOS-style evalModules modpack builder (.mrpack, .zip, .server dir + .zip/.symlinks/run/smokeTest)
+lib/helpers/                 # non-Nix package/build helpers (NormalizeJar.java, check-pack-format.jq)
+lib/modpack/helpers/         # non-Nix modpack helpers (verify-modpack.py, dependencies.py, link-server.py, smoke-test.py, *.jq)
 modules/features/            # reusable modpack feature mixins auto-discovered into modpackModules
 packages/mods/<mod>/default.nix  # spec only (versions.<mc>.loaders.<loader>); locks in locks/<loader>-<mc>.lock
 packages/loaders/<name>/      # plain versioned loader packages (fabric-loader, neoforge)

@@ -93,7 +93,7 @@ let
         cp ${loaderPackage}/share/java/fabric-loader-*.jar "$work/libraries/$loaderFile"
         unzip -p "$work/libraries/$loaderFile" fabric-installer.json | jq -e \
           --arg uid '${uid}' --arg ver "${loaderVersion}" --arg file "$loaderFile" \
-          --argjson conflicts '${conflicts}' -f ${./fabric.jq} > "$work/patches/${uid}.json"
+          --argjson conflicts '${conflicts}' -f ${./helpers/fabric.jq} > "$work/patches/${uid}.json"
       ''
     else if cfg.loader == "neoforge" then
       ''
@@ -113,7 +113,7 @@ let
           --argjson wrapper '${builtins.toJSON forgeWrapperLib}' \
           --argjson conflicts '${conflicts}' \
           --argjson version "$(unzip -p "$installerJar" version.json)" \
-          -f ${./neoforge.jq} profile.json > "$work/patches/${uid}.json"
+          -f ${./helpers/neoforge.jq} profile.json > "$work/patches/${uid}.json"
       ''
     else
       throw "No bundled Prism component for ${cfg.loader}";

@@ -91,7 +91,7 @@ runCommand "pack-assets"
     check_format() {
       local kind="$1" allow_incompatible="$2" metadata_json="$3"
       jq -e --arg kind "$kind" --argjson allow "$allow_incompatible" --slurpfile meta <(echo "$metadata_json") \
-        -f ${../lib/check-pack-format.jq} version.json >/dev/null
+        -f ${../lib/helpers/check-pack-format.jq} version.json >/dev/null
     }
 
     expect_format_accepted() {

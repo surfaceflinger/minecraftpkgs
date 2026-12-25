@@ -11,10 +11,10 @@ let
   renderFile = callPackage ./files.nix { };
   json = formats.json { };
   verifier = lib.fileset.toSource {
-    root = ../.;
+    root = ./helpers;
     fileset = lib.fileset.unions [
-      ../verify-modpack.py
-      ../dependencies.py
+      ./helpers/verify-modpack.py
+      ./helpers/dependencies.py
     ];
   };
 

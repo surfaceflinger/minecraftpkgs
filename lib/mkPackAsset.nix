@@ -66,7 +66,7 @@ let
                   --slurpfile meta pack.mcmeta --arg kind ${
                     if kind == "resourcepacks" then "resource" else "data"
                   } \
-                  --argjson allow ${lib.boolToString allowIncompatible} -f ${./check-pack-format.jq} >/dev/null
+                  --argjson allow ${lib.boolToString allowIncompatible} -f ${./helpers/check-pack-format.jq} >/dev/null
                 ${mkReproZip "$out/share/minecraft/${kind}/${packFileName}"}
               '';
         in
