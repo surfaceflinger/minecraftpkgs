@@ -10,15 +10,13 @@
   };
 
   versions."26.3".loaders.fabric = {
-    version = "26.09.16-26.3-fabric";
+    version = "26.12.22-26.2-fabric";
+    buildMinecraftVersion = "26.2";
     src = fetchFromGitHub {
       owner = "axperty";
       repo = "delightlib";
-      rev = "afbda8b3c650ecb4c894e77edec98827422ba095"; # 26.09.16-26.3-fabric: 3.6.24/26.3-fabric head
-      hash = "sha256-5AHJjPq69TRZ8nphgZNLGsKIybTszPWGiQx83atF4W8=";
+      rev = "640ce7e203130be3467d5ce7378ffce924d0545b"; # 26.12.22-26.2-fabric: 26.2-fabric head
+      hash = "sha256-av9sNtalLsermJ6pSsi+5L74S50iXxQxFJ3Y8MnNXaw=";
     };
-    postPatch = ''
-      sed -i 's/^fabric_api_version *=.*/fabric_api_version=0.166.2+26.3/' gradle.properties
-    '';
   };
 }
