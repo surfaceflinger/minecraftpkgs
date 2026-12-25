@@ -1,9 +1,9 @@
 # Offline NeoFormRuntime launcher manifest
 
 NeoFormRuntime (NFRT) needs Mojang's version manifest. For ModDevGradle
-builds, [the shared builder](../builders/common.nix) passes
+builds, [the shared builder](../../builders/common.nix) passes
 `-PneoForge.neoFormRuntime.launcherManifestUrl` pointing to
-`minecraft_launcher_manifest.json` in the [NeoForge cache](../builders/neoforge/caches.nix).
+`minecraft_launcher_manifest.json` in the [NeoForge cache](../../builders/neoforge/caches.nix).
 
 ScalableLux uses `org.relativitymc.neo-loom`, which invokes NFRT without
 `--launcher-meta-uri`. NFRT requests the default URL even with a populated
@@ -17,10 +17,10 @@ Caused by: java.nio.channels.UnresolvedAddressException
 
 ## ScalableLux override
 
-[The recipe](../packages/mods/scalablelux/default.nix) passes an
-[artifact override](../packages/mods/scalablelux/nfrt-overrides.nix) to
+[The recipe](../../packages/mods/scalablelux/default.nix) passes an
+[artifact override](../../packages/mods/scalablelux/nfrt-overrides.nix) to
 `buildGradlePackage`. The Maven coordinate and filename select the locked
-NFRT `-all.jar`. [The offline helper](../packages/mods/scalablelux/nfrt-offline.nix)
+NFRT `-all.jar`. [The offline helper](../../packages/mods/scalablelux/nfrt-offline.nix)
 recompiles `Main.java` from matching sources with the local `file://` default.
 An explicit `--launcher-meta-uri` still takes precedence.
 
