@@ -98,7 +98,7 @@ These subsystems encapsulate loader internals or tricky invariants behind narrow
 | Update Mojang version manifests or MC jars                             | `builders/mojang.nix` (`nix flake update minecraftManifests`)                 |
 | Add a Loom / NeoForm / Ploceus offline cache entry                     | `builders/*/caches.nix` (+ `builders/{fabric,ornithe,ploceus}/versions.json`) |
 | Change shared Gradle build hooks or offline flags                      | `builders/common.nix` and `builders/<loader>/build.nix`                       |
-| Add a modpack module option                                            | `lib/modpack/module.nix` (and `USAGE.md`)                                     |
+| Add a modpack module option                                            | `lib/modpack/module.nix` (and `docs/USAGE.md`)                                |
 | Change config file format rendering or path validation                 | `lib/modpack/files.nix`                                                       |
 | Change modpack manifest, license audit, or payload staging             | `lib/modpack/helpers/verify-modpack.py`                                       |
 | Change Fabric/NeoForge dependency or mixin verification                | `lib/modpack/helpers/dependencies.py` + `packages/devel/check-mod-versions/`  |

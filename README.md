@@ -2,10 +2,10 @@
 
 Nix-built Minecraft mods, loaders, resourcepacks, datapacks, and composable modpacks. Mods are built from source offline using our [`gradle2nix`](https://github.com/surfaceflinger/gradle2nix) fork rather than fetching prebuilt jars whenever source is available.
 
-- [USAGE.md](USAGE.md) for modpack composition, module options, server runners, and adding/updating mods
-- [ARCHITECTURE.md](ARCHITECTURE.md) for module boundaries, data flows, invariants, and where to change things
+- [docs/USAGE.md](docs/USAGE.md) for modpack composition, module options, server runners, and adding/updating mods
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module boundaries, data flows, invariants, and where to change things
 - [CONTRIBUTING.md](CONTRIBUTING.md) for formatting, testing, and contributor workflow
-- [CREDITS.md](CREDITS.md) for prior art and upstream tools
+- [docs/CREDITS.md](docs/CREDITS.md) for prior art and upstream tools
 
 ## Quick start
 
@@ -35,6 +35,45 @@ NIXPKGS_ALLOW_UNFREE=1 nix flake check --impure
 
 Some packaged mods and assets carry unfree upstream licenses (for example Sodium's PolyForm Shield or All Rights Reserved mods and packs). Pass `NIXPKGS_ALLOW_UNFREE=1` with `--impure` (or allow them in your nixpkgs config) when building them.
 
+### Customizing a modpack in your own flake
+
+Extend a built-in pack module (like `functionally-optimized`) with extra mods or config overrides:
+
+```nix
+{
+  inputs.minecraftpkgs.url = "github:surfaceflinger/minecraftpkgs";
+
+  outputs =
+    { minecraftpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pack = minecraftpkgs.lib.mkModpack {
+        inherit system;
+        modules = [
+          minecraftpkgs.modpackModules.functionally-optimized
+          (
+            { mods, ... }:
+            {
+              name = "My Pack";
+              mods = {
+                inherit (mods) viafabricplus;
+              };
+            }
+          )
+        ];
+      };
+    in
+    {
+      packages.${system} = {
+        default = pack.zip;
+        server = pack.server;
+      };
+    };
+}
+```
+
+Then build the Prism client `.zip` with `NIXPKGS_ALLOW_UNFREE=1 nix build --impure` (or `.#server` for the dedicated server).
+
 Included modpacks: `functionally-optimized`, `nat`, `matcha`, `matcha-delightful`, and `matcha-delightful-optimized`.
 
 ## Layout
@@ -56,7 +95,3 @@ packages/
 scripts/                     # lock-mod.py, check-updates.py, diff-pack.py, modrinth-utils.py
 docs/                        # loader/build notes and packaging checklists
 ```
-
-## License
-
-The Nix expressions, tooling, and scripts in this repository are licensed under the [MIT License](LICENSE). Packaged upstream mods, loaders, resourcepacks, and datapacks remain under their own upstream licenses, declared in each recipe's `meta.license` and recorded in built modpack manifests.

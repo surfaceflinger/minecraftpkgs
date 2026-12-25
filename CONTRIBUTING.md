@@ -30,7 +30,7 @@ PATH="$CHECK_BIN:$JDK_BIN:$PATH" python3 -m unittest discover -s tests -v
 
 ## Adding or Updating a Mod
 
-See [USAGE.md](USAGE.md#adding-or-updating-a-mod) for the full step-by-step workflow and [ARCHITECTURE.md](ARCHITECTURE.md) for how builders and caches fit together. Key points:
+See [docs/USAGE.md](docs/USAGE.md#adding-or-updating-a-mod) for the full step-by-step workflow and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how builders and caches fit together. Key points:
 
 1. Create or update `packages/mods/<name>/default.nix` with `common.license`, `common.purpose`, and `versions."<mc>"`.
 2. Track new files with `git add -N <path>` so Nix flakes can see them.

@@ -39,7 +39,12 @@ The runner records its links in `.minecraftpkgs-links.json`. On upgrade it refre
 
 ## Composing your own modpack
 
-Modpacks use the NixOS module system (`lib.evalModules`), following the `modpackModules` / `modpackConfigurations` convention. `modpackModules` exposes both full packs (`functionally-optimized`, `nat`, `matcha`, `matcha-delightful`, `matcha-delightful-optimized`) and reusable feature mixins (`matcha-flavoured`, `delight`, `visuals`, `no-chat-reports`, `max-graphics`):
+Modpacks use the NixOS module system (`lib.evalModules`), following the same split as `nixosModules` vs `nixosConfigurations`:
+
+- `modpackModules.<name>` holds unevaluated module blueprints you import into `mkModpack` (both full packs like `functionally-optimized` and partial feature mixins like `delight` or `no-chat-reports`, which cannot build on their own).
+- `modpackConfigurations.<name>` holds ready-to-build evaluated packs (`.mrpack`, `.zip`, `.server`) built from `packages/packs/*`.
+
+Passing base packs into `mkModpack { modules = [ ... ]; }` is the standard way to compose your own pack:
 
 ```nix
 {

@@ -1,6 +1,6 @@
 # AGENTS.md — minecraftpkgs
 
-Nix-built Minecraft mods, loaders, pack assets, and composable modpacks. Source builds via our `gradle2nix` fork, not prebuilt jars. See `ARCHITECTURE.md` for module boundaries, data flows, and known dragons.
+Nix-built Minecraft mods, loaders, pack assets, and composable modpacks. Source builds via our `gradle2nix` fork, not prebuilt jars. See `docs/ARCHITECTURE.md` for module boundaries, data flows, and known dragons.
 
 ## Readability & Anti-Re-Compression
 
@@ -76,7 +76,7 @@ Justified differences: `withLoomCache`/`withNeoFormCache` follow the build plugi
 - `packages/devel/gradle_9_4` pins Gradle 9.4.0 for EMF's preprocessor; `gradle_9` (9.9.x) rejects cross-project configuration resolution from tasks.
 - Loaders (`packages/loaders/*`) are plain versioned packages, no env matrix. Fabric API is a mod (goes through `mkMod`), not loader infra.
 - Resourcepacks/datapacks get an MC-version-only table (`mkPackAsset`), no loader axis, no lock, no build. They do cut per-MC releases (pack_format bumps), and output `$out/share/minecraft/{resourcepacks,datapacks}/<pname>-<version>.zip` (source zips are unpacked and repacked for reproducibility).
-- Packs (`packages/packs/<name>/default.nix`) and feature mixins (`modules/features/<name>.nix`) are composable NixOS-style modules (`lib.evalModules` via `lib/mkModpack.nix`). Exposed as `modpackModules.<name>` (also passed via `specialArgs` for named imports), `lib.mkModpack`, `legacyPackages.<system>.modpackConfigurations.<name>` (`.mrpack`, `.zip`, `.server` + `.extendModules`, no bare `.client`), and flat `packages.<system>.<name>-{mrpack,zip,server}`. `.mrpack` fetches the loader outside Nix (`lib.warn`); `.zip` and `.server` require `loaderPackage` to bundle source-built loader jars. See `USAGE.md` for user-facing options and `lib/modpack/` for assembly.
+- Packs (`packages/packs/<name>/default.nix`) and feature mixins (`modules/features/<name>.nix`) are composable NixOS-style modules (`lib.evalModules` via `lib/mkModpack.nix`). Exposed as `modpackModules.<name>` (also passed via `specialArgs` for named imports), `lib.mkModpack`, `legacyPackages.<system>.modpackConfigurations.<name>` (`.mrpack`, `.zip`, `.server` + `.extendModules`, no bare `.client`), and flat `packages.<system>.<name>-{mrpack,zip,server}`. `.mrpack` fetches the loader outside Nix (`lib.warn`); `.zip` and `.server` require `loaderPackage` to bundle source-built loader jars. See `docs/USAGE.md` for user-facing options and `lib/modpack/` for assembly.
 - `nix-fabric` is dead (last push Oct 2024, static 1.21-era snapshot). Its URL/hashes live in our own `builders/fabric/versions.json`. No extra flake input for MC jars.
 - Mojang version metadata comes from the non-flake `minecraftManifests` input (`surfaceflinger/minecraft-manifests`), pinned by `flake.lock`; update with `nix flake update minecraftManifests`. Piston CDN manifest URLs are not immutable.
 
