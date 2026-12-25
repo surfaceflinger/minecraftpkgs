@@ -279,6 +279,16 @@
       "hash": "sha256-sW4CbmNCfBlyrQ/GhwPsN5sVduQRuknDL6mjGrC7z/s="
     }
   },
+  "com.google.errorprone:error_prone_annotations:2.52.0": {
+    "error_prone_annotations-2.52.0.jar": {
+      "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar",
+      "hash": "sha256-JIIrJGotoyQAb8WhyUCx0s+c1xblMBVcOf6mldWrAcQ="
+    },
+    "error_prone_annotations-2.52.0.pom": {
+      "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom",
+      "hash": "sha256-o8YaLdW8YFI0LOOmHlpvxUU5zBXmXbOs3J3jFx3R5YA="
+    }
+  },
   "com.google.errorprone:error_prone_annotations:2.48.0": {
     "error_prone_annotations-2.48.0.jar": {
       "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
@@ -323,6 +333,12 @@
     "error_prone_annotations-2.7.1.pom": {
       "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_annotations/2.7.1/error_prone_annotations-2.7.1.pom",
       "hash": "sha256-Mahy4RScXzqLwF+03kVeXqYI7PrRryIst2N8psdi7iU="
+    }
+  },
+  "com.google.errorprone:error_prone_parent:2.52.0": {
+    "error_prone_parent-2.52.0.pom": {
+      "url": "https://maven.neoforged.net/releases/com/google/errorprone/error_prone_parent/2.52.0/error_prone_parent-2.52.0.pom",
+      "hash": "sha256-Z/C40bLQb/npq+S3R9W0n+REVV0kyXVcfS8Ml0B7JeM="
     }
   },
   "com.google.errorprone:error_prone_parent:2.48.0": {
@@ -375,6 +391,16 @@
       "hash": "sha256-6WBCznj+y6DaK+lkUilHyHtAopG1/TzWcqQ0kkEDxLk="
     }
   },
+  "com.google.guava:guava:33.8.0-jre": {
+    "guava-33.8.0-jre.jar": {
+      "url": "https://libraries.minecraft.net/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+      "hash": "sha256-l7eew/LApjE6DC31HOGr34kH5lMYA0Z7ge/Kr5mzUWE="
+    },
+    "guava-33.8.0-jre.pom": {
+      "url": "https://libraries.minecraft.net/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom",
+      "hash": "sha256-kqKWco3I08Mhk/3rfwoedEOE8SNKtx0wZSP5ep0M1Rs="
+    }
+  },
   "com.google.guava:guava:33.6.0-jre": {
     "guava-33.6.0-jre.jar": {
       "url": "https://libraries.minecraft.net/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar",
@@ -415,6 +441,12 @@
     "guava-21.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/21.0/guava-21.0.pom",
       "hash": "sha256-wLAWqFx4TgHKUenWS/j+gM5AKyBv6ol7AyWNXm0P+A0="
+    }
+  },
+  "com.google.guava:guava-parent:33.8.0-jre": {
+    "guava-parent-33.8.0-jre.pom": {
+      "url": "https://maven.neoforged.net/releases/com/google/guava/guava-parent/33.8.0-jre/guava-parent-33.8.0-jre.pom",
+      "hash": "sha256-MbYUEg/yhY3YT97RGpa4wAy3WryL/N0UtlUQUOJ7zcE="
     }
   },
   "com.google.guava:guava-parent:33.6.0-jre": {
@@ -663,6 +695,26 @@
       "hash": "sha256-k7vourxw4XXUBqxom5DmifSRXG455zjrZAb6W1Kc42w="
     }
   },
+  "com.puppycrawl.tools:checkstyle:14.5.0": {
+    "checkstyle-14.5.0.jar": {
+      "url": "https://maven.neoforged.net/releases/com/puppycrawl/tools/checkstyle/14.5.0/checkstyle-14.5.0.jar",
+      "hash": "sha256-lEZIO2DPznWoTFPvrRPJIf+/kJ/CGfVgxMb9CwAfxBc="
+    },
+    "checkstyle-14.5.0.pom": {
+      "url": "https://maven.neoforged.net/releases/com/puppycrawl/tools/checkstyle/14.5.0/checkstyle-14.5.0.pom",
+      "hash": "sha256-K3Yi2CtdsyKXUN6d6YtvGdhQSSjjCV7oXbAEqVO/dcY="
+    }
+  },
+  "commons-beanutils:commons-beanutils:1.11.0": {
+    "commons-beanutils-1.11.0.jar": {
+      "url": "https://maven.neoforged.net/releases/commons-beanutils/commons-beanutils/1.11.0/commons-beanutils-1.11.0.jar",
+      "hash": "sha256-nkS6aOyaPyEob6Kou7ADtzXA9pEBu0MUS3n0+KqnRwk="
+    },
+    "commons-beanutils-1.11.0.pom": {
+      "url": "https://maven.neoforged.net/releases/commons-beanutils/commons-beanutils/1.11.0/commons-beanutils-1.11.0.pom",
+      "hash": "sha256-z/nqsddRJkvXdbbj6+0WUHlMrJzYvhxBa0jjpcYTnZM="
+    }
+  },
   "commons-codec:commons-codec:1.22.0": {
     "commons-codec-1.22.0.jar": {
       "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.22.0/commons-codec-1.22.0.jar",
@@ -671,6 +723,16 @@
     "commons-codec-1.22.0.pom": {
       "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.22.0/commons-codec-1.22.0.pom",
       "hash": "sha256-2aVl2Xj6pp0rEZX7HsJ+YPKef+sJr7ha2sePKABo+P4="
+    }
+  },
+  "commons-collections:commons-collections:3.2.2": {
+    "commons-collections-3.2.2.jar": {
+      "url": "https://maven.neoforged.net/releases/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar",
+      "hash": "sha256-7urpF5FxRKaKdB1MDf9mqlxcX9hVk/8he87T/Iyng7g="
+    },
+    "commons-collections-3.2.2.pom": {
+      "url": "https://maven.neoforged.net/releases/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.pom",
+      "hash": "sha256-1dgfzCiMDYxxHDAgB8raSqmiJu0aES1LqmTLHWMiFws="
     }
   },
   "commons-io:commons-io:2.20.0": {
@@ -769,6 +831,16 @@
       "hash": "sha256-UcLP8Cvq+OXDk0V+aZX4xd4RnuDqvmAlOoCftfBxZ6I="
     }
   },
+  "curse.maven:terrablender-neoforge-940057:8046313": {
+    "terrablender-neoforge-940057-8046313.jar": {
+      "url": "https://cursemaven.com/curse/maven/terrablender-neoforge-940057/8046313/terrablender-neoforge-940057-8046313.jar",
+      "hash": "sha256-X5KW58KP7t9/H+/LuTb5y9OVT+cyAlMAx2EWXJY3PH4="
+    },
+    "terrablender-neoforge-940057-8046313.pom": {
+      "url": "https://cursemaven.com/curse/maven/terrablender-neoforge-940057/8046313/terrablender-neoforge-940057-8046313.pom",
+      "hash": "sha256-KQbl4C5dMMhIBd9SR8klQahtfO99w2tmOd40DfZwjSc="
+    }
+  },
   "de.siegmar:fastcsv:2.0.0": {
     "fastcsv-2.0.0.jar": {
       "url": "https://maven.neoforged.net/releases/de/siegmar/fastcsv/2.0.0/fastcsv-2.0.0.jar",
@@ -783,6 +855,26 @@
       "hash": "sha256-eoqXr1YT7mwwR8RCscRiyZWAilVvccaXgTaSdSbWS5s="
     }
   },
+  "dev.kikugie:stonecutter:0.10.1": {
+    "stonecutter-0.10.1.jar": {
+      "url": "https://plugins.gradle.org/m2/dev/kikugie/stonecutter/0.10.1/stonecutter-0.10.1.jar",
+      "hash": "sha256-ldI0HujkUHde7EgXgYgKla+aZMeS0rRkDbtkDkcZDtY="
+    },
+    "stonecutter-0.10.1.module": {
+      "url": "https://plugins.gradle.org/m2/dev/kikugie/stonecutter/0.10.1/stonecutter-0.10.1.module",
+      "hash": "sha256-bosAjTQ8nlZUgRIDHk2MdDU/FSEiIkDb7E5P+brfG6g="
+    },
+    "stonecutter-0.10.1.pom": {
+      "url": "https://plugins.gradle.org/m2/dev/kikugie/stonecutter/0.10.1/stonecutter-0.10.1.pom",
+      "hash": "sha256-5Fh4Ctj/OlPEz+9cuq2s6UgwtWgQ6GtJmH7gbMKAawM="
+    }
+  },
+  "dev.kikugie.stonecutter:dev.kikugie.stonecutter.gradle.plugin:0.10.1": {
+    "dev.kikugie.stonecutter.gradle.plugin-0.10.1.pom": {
+      "url": "https://plugins.gradle.org/m2/dev/kikugie/stonecutter/dev.kikugie.stonecutter.gradle.plugin/0.10.1/dev.kikugie.stonecutter.gradle.plugin-0.10.1.pom",
+      "hash": "sha256-7oNyHIr6S6Xhb8tWz7hgJAcX3YPDAjKp8yCoHQ9zBLg="
+    }
+  },
   "gradle.plugin.org.jetbrains.gradle.plugin.idea-ext:gradle-idea-ext:1.2": {
     "gradle-idea-ext-1.2.jar": {
       "url": "https://plugins.gradle.org/m2/gradle/plugin/org/jetbrains/gradle/plugin/idea-ext/gradle-idea-ext/1.2/gradle-idea-ext-1.2.jar",
@@ -791,6 +883,16 @@
     "gradle-idea-ext-1.2.pom": {
       "url": "https://plugins.gradle.org/m2/gradle/plugin/org/jetbrains/gradle/plugin/idea-ext/gradle-idea-ext/1.2/gradle-idea-ext-1.2.pom",
       "hash": "sha256-Y3nZLiA8tmrxRil0lIOu8/ZTC47INeEl0E+1mIXAstU="
+    }
+  },
+  "info.picocli:picocli:4.7.7": {
+    "picocli-4.7.7.jar": {
+      "url": "https://maven.neoforged.net/releases/info/picocli/picocli/4.7.7/picocli-4.7.7.jar",
+      "hash": "sha256-+G4w//0Q0rE7jKqNSyN6fuYfL/zPWxlB3nGLdl0jW/g="
+    },
+    "picocli-4.7.7.pom": {
+      "url": "https://maven.neoforged.net/releases/info/picocli/picocli/4.7.7/picocli-4.7.7.pom",
+      "hash": "sha256-GxjTYxNN9mYx0rn3R1Bo1zQiW6OJzfkIKhvYvakNV9M="
     }
   },
   "io.codechicken:DiffPatch:2.0.0.36": {
@@ -1041,14 +1143,14 @@
       "hash": "sha256-DSuh/vVvRzzsg63Aeufl8nTCKPEklUKdBzWG5D0N/p8="
     }
   },
-  "net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7": {
-    "sponge-mixin-0.17.4+mixin.0.8.7.jar": {
-      "url": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar",
-      "hash": "sha256-HwrkTbcpX4Ym8zsdwK1/BD2JVKjWhHJHh1/MXfzsyTQ="
+  "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7": {
+    "sponge-mixin-0.17.5+mixin.0.8.7.jar": {
+      "url": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+      "hash": "sha256-A/AGUCO/wwRdcb+5mHJFHZrVoIAKWg2sNKuMfVwTT10="
     },
-    "sponge-mixin-0.17.4+mixin.0.8.7.pom": {
-      "url": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.pom",
-      "hash": "sha256-ws1HWO+UiITHtOVMWdsy25Y3b1BErEQ8jghX+Gu4mXk="
+    "sponge-mixin-0.17.5+mixin.0.8.7.pom": {
+      "url": "https://maven.neoforged.net/releases/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.pom",
+      "hash": "sha256-KVy+8tQCoBiGELifxQ6UW2l5/lSGDJJv7XMZkwfwxuI="
     }
   },
   "net.fabricmc:sponge-mixin:0.12.5+mixin.0.8.5": {
@@ -1273,40 +1375,40 @@
       "hash": "sha256-/Oow0s8ApP3Y+PYV7O/5Sa2FHwMJnC0qqQEr0ra2eVE="
     }
   },
-  "net.neoforged:moddev-gradle:2.0.141": {
-    "moddev-gradle-2.0.141.jar": {
-      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.141/moddev-gradle-2.0.141.jar",
-      "hash": "sha256-qs62i8dYHW3qaIJmkrnq57JMXjnvvtwbJd7KPciy5YQ="
+  "net.neoforged:moddev-gradle:2.0.148": {
+    "moddev-gradle-2.0.148.jar": {
+      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.148/moddev-gradle-2.0.148.jar",
+      "hash": "sha256-5Mqx4o/O3lIQH/xbtQUv6KTdQbaZmSxSyOwcJn4wYBc="
     },
-    "moddev-gradle-2.0.141.module": {
-      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.141/moddev-gradle-2.0.141.module",
-      "hash": "sha256-ra04Z45BcD5blck8sdZr12UGQR3F1tHfI8LbGIRqVcE="
+    "moddev-gradle-2.0.148.module": {
+      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.148/moddev-gradle-2.0.148.module",
+      "hash": "sha256-PaWAtn1k9oWznuxls/MPxdPMivqhs6T9WoUgLrRp2JI="
     },
-    "moddev-gradle-2.0.141.pom": {
-      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.141/moddev-gradle-2.0.141.pom",
-      "hash": "sha256-MAqiWQHYntYCVFlK8TWXxbRTxrdxv1gw9J7e7Y7HnXI="
+    "moddev-gradle-2.0.148.pom": {
+      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev-gradle/2.0.148/moddev-gradle-2.0.148.pom",
+      "hash": "sha256-siKKvZkSdL4zr5YkJJ4qHVPWDp7YnUi2ilBUBMn1t44="
     }
   },
-  "net.neoforged:neoforge:26.3.0.76": {
-    "neoforge-26.3.0.76-sources.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.76/neoforge-26.3.0.76-sources.jar",
-      "hash": "sha256-FFakqqUuEOqz0yRBGtg7DGNDPEb1Z0ds6D8ghYJx3iw="
+  "net.neoforged:neoforge:26.3.0.119": {
+    "neoforge-26.3.0.119-sources.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-sources.jar",
+      "hash": "sha256-eDguEy/6P6p/EavrRltCXSp+bz7g8tDStdJNujorY+w="
     },
-    "neoforge-26.3.0.76-universal.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.76/neoforge-26.3.0.76-universal.jar",
-      "hash": "sha256-AmIAInEN+PYgOIObF0PvMgM1eXYoMbiwu4TK7ls7md4="
+    "neoforge-26.3.0.119-universal.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-universal.jar",
+      "hash": "sha256-hVz0fjnQlBXXIS9AQ8Kt4vLXEEYVZD8Ji0y7KNIKf+E="
     },
-    "neoforge-26.3.0.76-userdev.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.76/neoforge-26.3.0.76-userdev.jar",
-      "hash": "sha256-E+Zhc5EoNpk1TfotI/TqSpF5xsrG9NfTRb3rgfSGepk="
+    "neoforge-26.3.0.119-userdev.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-userdev.jar",
+      "hash": "sha256-Jn3PvzCjLZ6bNTE7510ifnFASewmokADF3vBcDtUqIw="
     },
-    "neoforge-26.3.0.76.module": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.76/neoforge-26.3.0.76.module",
-      "hash": "sha256-9bNnRGzperDJHDhAuHu3Ksio97JGvE7ccUzsttKF+f8="
+    "neoforge-26.3.0.119.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119.module",
+      "hash": "sha256-axxn+SV5re6FyHXTQNAol1rch3yG0L28xVn3eTQunmQ="
     },
-    "neoforge-26.3.0.76.pom": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.76/neoforge-26.3.0.76.pom",
-      "hash": "sha256-2vkqdy0zsR9aA1u3ZdONdM1muYFzY8CHJC7ARWY+seE="
+    "neoforge-26.3.0.119.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119.pom",
+      "hash": "sha256-3P3TFQpXB5NTuK9BE3K6LiFaTBMJy3yWm7bjRBea0xk="
     }
   },
   "net.neoforged:neoform:26.3-1": {
@@ -1323,18 +1425,18 @@
       "hash": "sha256-31/2c68tkrd5bzEBTT08br3b9SBsqNvNrAVTdc++lFA="
     }
   },
-  "net.neoforged:neoform-runtime:2.0.18": {
-    "neoform-runtime-2.0.18-all.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.18/neoform-runtime-2.0.18-all.jar",
-      "hash": "sha256-H+KYZN+60exB1Us10wjweDArL4eF7r+4uQ2c3NlDPLk="
+  "net.neoforged:neoform-runtime:2.0.31": {
+    "neoform-runtime-2.0.31-all.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.31/neoform-runtime-2.0.31-all.jar",
+      "hash": "sha256-b1sKrn5CPv7qIcuEjFCW52/E7sQCVsvv3PqhWDsZfAc="
     },
-    "neoform-runtime-2.0.18.module": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.18/neoform-runtime-2.0.18.module",
-      "hash": "sha256-5RuAwnIxoHVfnCPIL2naYNW/hzSdNIcu+X6gt3M/INo="
+    "neoform-runtime-2.0.31.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.31/neoform-runtime-2.0.31.module",
+      "hash": "sha256-nrqVUgPYdiJDFQv5XP1cwMSRl7M3/mbUqePYI9+gB9M="
     },
-    "neoform-runtime-2.0.18.pom": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.18/neoform-runtime-2.0.18.pom",
-      "hash": "sha256-LZ6JkTKN6JwVyQzFJwqOkWanSuK34OcEjy4jdwXTwdc="
+    "neoform-runtime-2.0.31.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.31/neoform-runtime-2.0.31.pom",
+      "hash": "sha256-3Rc96qAQUXrboF6PWxJMOAomdn4F32+GuI1OSU03cEE="
     }
   },
   "net.neoforged:srgutils:1.0.10": {
@@ -1407,32 +1509,32 @@
       "hash": "sha256-xam+tfuuIkPBkDXZ0CsCe7YPVK2fRnlxOz7sX/gVVUg="
     }
   },
-  "net.neoforged.fancymodloader:earlydisplay:12.0.12": {
-    "earlydisplay-12.0.12.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.12/earlydisplay-12.0.12.jar",
-      "hash": "sha256-KQvv41F40XyqVT+y9CUBs+GVqh0V6O1qCJNduCki5vY="
+  "net.neoforged.fancymodloader:earlydisplay:12.0.17": {
+    "earlydisplay-12.0.17.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.17/earlydisplay-12.0.17.jar",
+      "hash": "sha256-IcQP8kjbte+ncGIbjNr3yVPtJWBBk1hTIj2iXov3hE4="
     },
-    "earlydisplay-12.0.12.module": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.12/earlydisplay-12.0.12.module",
-      "hash": "sha256-9kkEC1zf4B1ZgMACbyFrJLJ05QJYqSk/mhlYGvZCCgQ="
+    "earlydisplay-12.0.17.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.17/earlydisplay-12.0.17.module",
+      "hash": "sha256-eC5ouk4V6gfi6QQT5BeWjP3fe2vovdidP2mKTPeQIlc="
     },
-    "earlydisplay-12.0.12.pom": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.12/earlydisplay-12.0.12.pom",
-      "hash": "sha256-o446Npe6Szw47P7MbhBFYfgzLx/QDMEvJI8PFGG4Nvg="
+    "earlydisplay-12.0.17.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/earlydisplay/12.0.17/earlydisplay-12.0.17.pom",
+      "hash": "sha256-TOw/Hk1L5j2iMUKen7ObwsvLwF+Ra9Dc277YpsltHhI="
     }
   },
-  "net.neoforged.fancymodloader:loader:12.0.12": {
-    "loader-12.0.12.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.12/loader-12.0.12.jar",
-      "hash": "sha256-JOZPkV2iBmlDFEX/q19WdVLD4B/TxcLPAA5c63VCSic="
+  "net.neoforged.fancymodloader:loader:12.0.17": {
+    "loader-12.0.17.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.17/loader-12.0.17.jar",
+      "hash": "sha256-qxTpCIvzNx8tHgnWkVBbwgSXZfV4tRg+tcScMNMBV/M="
     },
-    "loader-12.0.12.module": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.12/loader-12.0.12.module",
-      "hash": "sha256-AIxD0m8akU2pa3QktTASojt1Y7+SmOxlSBFH3EyvlMU="
+    "loader-12.0.17.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.17/loader-12.0.17.module",
+      "hash": "sha256-Rwy8mFxEntiGdEmlozoML5/7Gmq6cFMIBmqPNNaXKCM="
     },
-    "loader-12.0.12.pom": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.12/loader-12.0.12.pom",
-      "hash": "sha256-m/O5RzYcfcRXgUAX7q02I4DkPoxaZwcBpnSCIam1nAg="
+    "loader-12.0.17.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.17/loader-12.0.17.pom",
+      "hash": "sha256-tnu/OiF9Mn7D8n5YS79zQsn7ldd4G5VZ8Kpu65LLEGI="
     }
   },
   "net.neoforged.installertools:binarypatcher:4.0.17": {
@@ -1557,24 +1659,30 @@
       "hash": "sha256-zuw2pBXP1xsxklMfxvXolOOgGrRPfGiDYJlJduxxNqY="
     }
   },
-  "net.neoforged.jst:jst-cli-bundle:2.0.6": {
-    "jst-cli-bundle-2.0.6.jar": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.6/jst-cli-bundle-2.0.6.jar",
-      "hash": "sha256-FOHyDTPR5t3p03FPfp1fBjHZBjnblusaViiePg3d15A="
+  "net.neoforged.jst:jst-cli-bundle:2.0.11": {
+    "jst-cli-bundle-2.0.11.jar": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.11/jst-cli-bundle-2.0.11.jar",
+      "hash": "sha256-HgWPh/bD3g0T121tFKdpinSecmhSGpUpj3ZCKOvuiNs="
     },
-    "jst-cli-bundle-2.0.6.module": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.6/jst-cli-bundle-2.0.6.module",
-      "hash": "sha256-OikCScGhs0rcXe1K9vCbGuQEvgOz56ArSx2LfOGcd7c="
+    "jst-cli-bundle-2.0.11.module": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.11/jst-cli-bundle-2.0.11.module",
+      "hash": "sha256-PERQki9B+cnOFrYJCtEty8dmidnWrL/XG5+Rh2MPai8="
     },
-    "jst-cli-bundle-2.0.6.pom": {
-      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.6/jst-cli-bundle-2.0.6.pom",
-      "hash": "sha256-8Ba+Oqg0+Iglq0Lo9uYkFbVgaWZzxK2Yit1/EgOF1nE="
+    "jst-cli-bundle-2.0.11.pom": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/jst/jst-cli-bundle/2.0.11/jst-cli-bundle-2.0.11.pom",
+      "hash": "sha256-4iwPTk/YbIcSgELNSjrGf5d5Q95kqsTC9eB7SPcZuoI="
     }
   },
-  "net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.141": {
-    "net.neoforged.moddev.gradle.plugin-2.0.141.pom": {
-      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/2.0.141/net.neoforged.moddev.gradle.plugin-2.0.141.pom",
-      "hash": "sha256-VpCOzU9whl3vgP3l9dN+ZI/eX6FbL6GY6PWCS1XJjaE="
+  "net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.148": {
+    "net.neoforged.moddev.gradle.plugin-2.0.148.pom": {
+      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/2.0.148/net.neoforged.moddev.gradle.plugin-2.0.148.pom",
+      "hash": "sha256-OWAMGK/iZrn8dP/SqpDDbRrfmh+4Uma1b8T/XBTF5v8="
+    }
+  },
+  "net.neoforged.moddev.legacyforge:net.neoforged.moddev.legacyforge.gradle.plugin:2.0.148": {
+    "net.neoforged.moddev.legacyforge.gradle.plugin-2.0.148.pom": {
+      "url": "https://plugins.gradle.org/m2/net/neoforged/moddev/legacyforge/net.neoforged.moddev.legacyforge.gradle.plugin/2.0.148/net.neoforged.moddev.legacyforge.gradle.plugin-2.0.148.pom",
+      "hash": "sha256-YajbyIK/359KMinY2fuXtCCorUQ0x4pIFxoTiXMh+Bw="
     }
   },
   "net.sf.jopt-simple:jopt-simple:6.0-alpha-3": {
@@ -1597,6 +1705,32 @@
       "hash": "sha256-amd2O3avzZyAuV5cXiR4LRjMGw49m0VK0/h1THa3aBU="
     }
   },
+  "net.sf.saxon:Saxon-HE:13.1": {
+    "Saxon-HE-13.1.jar": {
+      "url": "https://maven.neoforged.net/releases/net/sf/saxon/Saxon-HE/13.1/Saxon-HE-13.1.jar",
+      "hash": "sha256-kZhu6NgMS6/OEN7P/wHmGMAL1jaPAQPaWbK4ixnPddM="
+    },
+    "Saxon-HE-13.1.pom": {
+      "url": "https://maven.neoforged.net/releases/net/sf/saxon/Saxon-HE/13.1/Saxon-HE-13.1.pom",
+      "hash": "sha256-GNXlrhSJtGJbq/CtJFeEkfDsZy5TwQI/UOhyQGV0X8E="
+    }
+  },
+  "org.antlr:antlr4-master:4.13.2": {
+    "antlr4-master-4.13.2.pom": {
+      "url": "https://maven.neoforged.net/releases/org/antlr/antlr4-master/4.13.2/antlr4-master-4.13.2.pom",
+      "hash": "sha256-Ct2gJmhYc/ZRNgF4v/xEbO7kgzCBc5466dbo8H6NkCo="
+    }
+  },
+  "org.antlr:antlr4-runtime:4.13.2": {
+    "antlr4-runtime-4.13.2.jar": {
+      "url": "https://maven.neoforged.net/releases/org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar",
+      "hash": "sha256-3T6KE6LWab+E+42DTeNc5IdfJxV2mNIGJB7ISIqtyvc="
+    },
+    "antlr4-runtime-4.13.2.pom": {
+      "url": "https://maven.neoforged.net/releases/org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.pom",
+      "hash": "sha256-A84HonlsURsMlNwU/YbM3W44KMV5Z60jg94wTg0Runk="
+    }
+  },
   "org.apache:apache:40": {
     "apache-40.pom": {
       "url": "https://maven.neoforged.net/releases/org/apache/apache/40/apache-40.pom",
@@ -1613,6 +1747,12 @@
     "apache-35.pom": {
       "url": "https://maven.neoforged.net/releases/org/apache/apache/35/apache-35.pom",
       "hash": "sha256-6il9zRFBNui46LYwIw1Sp2wvxp9sXbJdZysYVwAHKLg="
+    }
+  },
+  "org.apache:apache:34": {
+    "apache-34.pom": {
+      "url": "https://maven.neoforged.net/releases/org/apache/apache/34/apache-34.pom",
+      "hash": "sha256-NnGunU0GKuO7mFcxx2CIuy9vfXJU4tME7p9pC5dlEyg="
     }
   },
   "org.apache:apache:33": {
@@ -1655,6 +1795,12 @@
     "apache-18.pom": {
       "url": "https://maven.neoforged.net/releases/org/apache/apache/18/apache-18.pom",
       "hash": "sha256-eDEwcoX9R1u8NrIK4454gvEcMVOx1ZMPhS1E7ajzPBc="
+    }
+  },
+  "org.apache:apache:16": {
+    "apache-16.pom": {
+      "url": "https://maven.neoforged.net/releases/org/apache/apache/16/apache-16.pom",
+      "hash": "sha256-n4X/L9fWyzCXqkf7QZ7n8OvoaRCfmKup9Oyj9J50pA4="
     }
   },
   "org.apache.ant:ant:1.10.15": {
@@ -1747,6 +1893,12 @@
       "hash": "sha256-0Yn/LAAn6Wu2XTHm8iftKvlmFps2rx6XPdW6CJJtx7U="
     }
   },
+  "org.apache.commons:commons-parent:84": {
+    "commons-parent-84.pom": {
+      "url": "https://maven.neoforged.net/releases/org/apache/commons/commons-parent/84/commons-parent-84.pom",
+      "hash": "sha256-kjn7lxAdsnBw5Jg9ENM6DpHPZ2ytkb9TgVQiw1Ye+bE="
+    }
+  },
   "org.apache.commons:commons-parent:81": {
     "commons-parent-81.pom": {
       "url": "https://plugins.gradle.org/m2/org/apache/commons/commons-parent/81/commons-parent-81.pom",
@@ -1769,6 +1921,12 @@
     "commons-parent-47.pom": {
       "url": "https://maven.neoforged.net/releases/org/apache/commons/commons-parent/47/commons-parent-47.pom",
       "hash": "sha256-io7LVwVTv58f+uIRqNTKnuYwwXr+WSkzaPunvZtC/Lc="
+    }
+  },
+  "org.apache.commons:commons-parent:39": {
+    "commons-parent-39.pom": {
+      "url": "https://maven.neoforged.net/releases/org/apache/commons/commons-parent/39/commons-parent-39.pom",
+      "hash": "sha256-h80n4aAqXD622FBZzphpa7G0TCuLZQ8FZ8ht9g+mHac="
     }
   },
   "org.apache.groovy:groovy-bom:4.0.27": {
@@ -2141,6 +2299,16 @@
     "org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom": {
       "url": "https://plugins.gradle.org/m2/org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom",
       "hash": "sha256-8TMkmhh1Suah0nAdANhJsa+6ewaD3bX8GxinAHHOwvo="
+    }
+  },
+  "org.javassist:javassist:3.28.0-GA": {
+    "javassist-3.28.0-GA.jar": {
+      "url": "https://maven.neoforged.net/releases/org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.jar",
+      "hash": "sha256-V9Cp6ShvgvTqqFESUYaZf4Eb784OIGD/ChWnf1qd2ac="
+    },
+    "javassist-3.28.0-GA.pom": {
+      "url": "https://maven.neoforged.net/releases/org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.pom",
+      "hash": "sha256-w2p8E9o6SFKqiBvfnbYLnk0a8UbsKvtTmPltWYP21d0="
     }
   },
   "org.jcraft:jorbis:0.0.17": {
@@ -2779,6 +2947,16 @@
       "hash": "sha256-VbOL8aex2OpRjPL0866aqiNuYbvwtr0x/7SXU6BZ3V4="
     }
   },
+  "org.junit:junit-bom:6.1.3": {
+    "junit-bom-6.1.3.module": {
+      "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/6.1.3/junit-bom-6.1.3.module",
+      "hash": "sha256-n11X2tz6B/ezjvz7IrBS7OGIkiod92tamORKHfencBs="
+    },
+    "junit-bom-6.1.3.pom": {
+      "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/6.1.3/junit-bom-6.1.3.pom",
+      "hash": "sha256-qQAAQ2EKPpDIUud5prGo63JKnzEs9ffd1XhisBDGXcg="
+    }
+  },
   "org.junit:junit-bom:5.14.4": {
     "junit-bom-5.14.4.module": {
       "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.module",
@@ -2817,6 +2995,16 @@
     "junit-bom-5.13.1.pom": {
       "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/5.13.1/junit-bom-5.13.1.pom",
       "hash": "sha256-+mhFHqgwVy7UP/5R11tqBfel5mWmAqUfSda+AgY6ZfM="
+    }
+  },
+  "org.junit:junit-bom:5.12.2": {
+    "junit-bom-5.12.2.module": {
+      "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.module",
+      "hash": "sha256-3nCsXZGlJlbYiQptI7ngTZm5mxoEAlMN7K1xvzGyc14="
+    },
+    "junit-bom-5.12.2.pom": {
+      "url": "https://maven.neoforged.net/releases/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom",
+      "hash": "sha256-zvgP7IZFT2gGv7DfJGabXG8y4styhTnqhZ9H39ybvBc="
     }
   },
   "org.junit:junit-bom:5.11.4": {
@@ -2961,43 +3149,43 @@
   },
   "org.lwjgl:lwjgl-sdl:3.4.3": {
     "lwjgl-sdl-3.4.3-natives-linux.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3-natives-linux.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3-natives-linux.jar",
       "hash": "sha256-4YgGg6SvMymemhuNfsF5m+2PtwkGTqCNzCoVzREBwLM="
     },
     "lwjgl-sdl-3.4.3.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar",
       "hash": "sha256-3LM6vL2UZVMXa7ZovoDXrcYMudkZq1xx+wH8UcrMTI8="
     },
     "lwjgl-sdl-3.4.3.pom": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.pom",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.pom",
       "hash": "sha256-9bx8et8FyCpn+urkaT1wy+dH+MGch8IVc49P76BbE+M="
     }
   },
   "org.lwjgl:lwjgl-shaderc:3.4.3": {
     "lwjgl-shaderc-3.4.3-natives-linux.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3-natives-linux.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3-natives-linux.jar",
       "hash": "sha256-Dc7W0zYsvNaNismgfyzgRcYEqavONx4fZsd8+4N/f9c="
     },
     "lwjgl-shaderc-3.4.3.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.jar",
       "hash": "sha256-gse1Jw0seEWPVyDGOUWXEMjwhsoFDuqasMRCVv7npiY="
     },
     "lwjgl-shaderc-3.4.3.pom": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.pom",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.pom",
       "hash": "sha256-pWM29Vwik2BcwMoyEgNxrmf568I9D2h/l6B6JFKqWW4="
     }
   },
   "org.lwjgl:lwjgl-spvc:3.4.3": {
     "lwjgl-spvc-3.4.3-natives-linux.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3-natives-linux.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3-natives-linux.jar",
       "hash": "sha256-iJgWWpCRG/1r4KoRaESdkJLxdH9rehbCJw2CZZgXJbM="
     },
     "lwjgl-spvc-3.4.3.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.jar",
       "hash": "sha256-1zfrqFEsqi9T23qNvqTAjZw9lEk7sKJE5tZK+VVB90I="
     },
     "lwjgl-spvc-3.4.3.pom": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.pom",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.pom",
       "hash": "sha256-yFuRKkNl7h+0qph618Q3DHup9qM0p8D8cOG2inuj0LQ="
     }
   },
@@ -3017,25 +3205,25 @@
   },
   "org.lwjgl:lwjgl-vma:3.4.3": {
     "lwjgl-vma-3.4.3-natives-linux.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3-natives-linux.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3-natives-linux.jar",
       "hash": "sha256-+GkHEchC3lqhV1lFm4KU/WguRSRBsGO9f5AnENuAGAQ="
     },
     "lwjgl-vma-3.4.3.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.jar",
       "hash": "sha256-JUFi75S9ITZjpBc2iQLqkW1R4OD6MFTQfqDOmot6yeY="
     },
     "lwjgl-vma-3.4.3.pom": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.pom",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.pom",
       "hash": "sha256-CwAyNaM40s4seUxyc7LkTrfTdSgJ2bRg/tDiVu6EDoQ="
     }
   },
   "org.lwjgl:lwjgl-vulkan:3.4.3": {
     "lwjgl-vulkan-3.4.3.jar": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.jar",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.jar",
       "hash": "sha256-rNtAdnd17RIj3DsqjJ0850DJ48SvB0REzi3+Lqm6YuA="
     },
     "lwjgl-vulkan-3.4.3.pom": {
-      "url": "https://maven.neoforged.net/releases/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.pom",
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.pom",
       "hash": "sha256-IvCwWAAqEwZu6W9sUYTohXCVEwrRjSCBNyTeoIMh+r0="
     }
   },
@@ -3273,6 +3461,16 @@
       "hash": "sha256-/U+YXVm7sBBAgKJ+z91/MGf736hIj8FkE8SgYPGWSvY="
     }
   },
+  "org.reflections:reflections:0.10.2": {
+    "reflections-0.10.2.jar": {
+      "url": "https://maven.neoforged.net/releases/org/reflections/reflections/0.10.2/reflections-0.10.2.jar",
+      "hash": "sha256-k4otCP5UBQ12ELlE2N3DoJNVcQ2ea+CqyDjbwE6aKCU="
+    },
+    "reflections-0.10.2.pom": {
+      "url": "https://maven.neoforged.net/releases/org/reflections/reflections/0.10.2/reflections-0.10.2.pom",
+      "hash": "sha256-tsqj6301vXVu1usKKoGGi408D29CJE/q5BdgrGYwbYc="
+    }
+  },
   "org.slf4j:slf4j-api:2.0.17": {
     "slf4j-api-2.0.17.jar": {
       "url": "https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
@@ -3289,6 +3487,12 @@
       "hash": "sha256-nDplT50KoaNLMXjr5TqJx2eS4dgfwelznL6bFhBSM4U="
     }
   },
+  "org.slf4j:slf4j-bom:2.0.20": {
+    "slf4j-bom-2.0.20.pom": {
+      "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-bom/2.0.20/slf4j-bom-2.0.20.pom",
+      "hash": "sha256-NRo9NPCIaUImjvzykXCMSN+tzn8mQ4N+/bSmlU1ObGI="
+    }
+  },
   "org.slf4j:slf4j-bom:2.0.17": {
     "slf4j-bom-2.0.17.pom": {
       "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom",
@@ -3301,6 +3505,12 @@
       "hash": "sha256-6u9FhIB9gSxqC2z4OdXkf1DHVDJ3GbnOCB4nHRXaYkM="
     }
   },
+  "org.slf4j:slf4j-parent:2.0.20": {
+    "slf4j-parent-2.0.20.pom": {
+      "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-parent/2.0.20/slf4j-parent-2.0.20.pom",
+      "hash": "sha256-2THPmc/TVU0yKAnfA8Q++JcILNSA1v+RtE2PBnyjJMg="
+    }
+  },
   "org.slf4j:slf4j-parent:2.0.17": {
     "slf4j-parent-2.0.17.pom": {
       "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom",
@@ -3311,6 +3521,16 @@
     "slf4j-parent-2.0.9.pom": {
       "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-parent/2.0.9/slf4j-parent-2.0.9.pom",
       "hash": "sha256-wwfwQkFB8cUArlzw04aOSGbLIZ7V45m2bFoHxh6iH9U="
+    }
+  },
+  "org.slf4j:slf4j-simple:2.0.20": {
+    "slf4j-simple-2.0.20.jar": {
+      "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-simple/2.0.20/slf4j-simple-2.0.20.jar",
+      "hash": "sha256-jnAUBHhqT4chnTnUhTyG3+ToaumTdqOXSd9sCOdQIuA="
+    },
+    "slf4j-simple-2.0.20.pom": {
+      "url": "https://maven.neoforged.net/releases/org/slf4j/slf4j-simple/2.0.20/slf4j-simple-2.0.20.pom",
+      "hash": "sha256-rh7kQFmIPJIXDCjkVImY+QXCoWmYKAk2ZCzjwpsZYFY="
     }
   },
   "org.sonatype.oss:oss-parent:9": {
@@ -3369,6 +3589,20 @@
     "vineflower-1.12.0.pom": {
       "url": "https://maven.neoforged.net/releases/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.pom",
       "hash": "sha256-uE+s5oNduUwT3hFygXy5/8MgA846qgcwTxXens04Sqc="
+    }
+  },
+  "org.xmlresolver:xmlresolver:6.1.0": {
+    "xmlresolver-6.1.0-data.jar": {
+      "url": "https://maven.neoforged.net/releases/org/xmlresolver/xmlresolver/6.1.0/xmlresolver-6.1.0-data.jar",
+      "hash": "sha256-HW5NuZQBroujw5CrfLTXlKRghOGja9yvrpHiM458Ww0="
+    },
+    "xmlresolver-6.1.0.jar": {
+      "url": "https://maven.neoforged.net/releases/org/xmlresolver/xmlresolver/6.1.0/xmlresolver-6.1.0.jar",
+      "hash": "sha256-v3h6Rpz8WR46iW3I7ziMLIvOEVAMx9N67RYRNyg4IDM="
+    },
+    "xmlresolver-6.1.0.pom": {
+      "url": "https://maven.neoforged.net/releases/org/xmlresolver/xmlresolver/6.1.0/xmlresolver-6.1.0.pom",
+      "hash": "sha256-LG6iTZqqV1XZKXEz6+iFfGq7Bu9FmOGwi+3QVKhTw7E="
     }
   },
   "trove:trove:1.0.2": {
