@@ -46,6 +46,34 @@ See [docs/USAGE.md](docs/USAGE.md#adding-or-updating-a-mod) for the full step-by
 - **Resourcepacks / datapacks**: add `packages/{resourcepacks,datapacks}/<name>/default.nix` with `common.license` and `versions."<mc>"` (`version`, `src`, optional `subdir`, `licenseFile`, `allowIncompatible`, `postPatch`). Build and verify with `nix build .#<name>-{resourcepack,datapack}-<mc_slug>`.
 - **Feature mixins / modpacks**: add `modules/features/<name>.nix` or `packages/packs/<name>/default.nix`. Both are auto-discovered into `modpackModules`; packs are also exposed under `modpackConfigurations.<name>` and `<name>-{mrpack,zip,server}`. Verify `.zip` and `.server` builds and optionally run `.server.smokeTest` for a full offline server boot check.
 
+## Commit Messages
+
+Use `<scope>: <summary>` with a lowercase imperative summary and no trailing period (wrap body lines at 72 columns):
+
+- **Under `packages/`**: omit the leading `packages/` prefix (`mods/`, `loaders/`, `resourcepacks/`, `datapacks/`, `packs/`, `devel/`). Use `init at <version>` for new packages and `<old> -> <new>` for version bumps.
+- **Everywhere else**: use the path from the repo root without the file extension for single files, or the directory when touching multiple files in one area.
+- **Root files / flake**: use the filename without extension (`flake:`, `README:`, `CONTRIBUTING:`, `AGENTS:`).
+
+Examples:
+
+```text
+mods/sodium: 0.9.4+26.3 -> 0.9.5+26.3
+mods/ferrite-core: init at 9.0.0
+loaders/neoforge: 26.3.0.119 -> 26.3.0.125
+resourcepacks/sodium-translations: 9.5.0 -> 9.6.0
+datapacks/more-matchas-delight: fix 26.3 recipe unlock predicates
+packs/nat: drop controlify and enable Vulkan
+devel/mk-servers-dat: validate empty server IP
+builders/common: set CI=true for NFRT builds
+lib/helpers/NormalizeJar: rewrite
+lib/modpack/mrpack: extract from mkModpack
+modules/features/delight: inherit matcha-flavoured datapack requirements
+scripts/modrinth-utils: rewrite in Python
+tests/test_modpack: split by domain with capability names
+docs/ARCHITECTURE: document deferred options.txt contract
+flake: update lock
+```
+
 ## Before Opening a PR
 
 1. Run `nix fmt` and review the diff.

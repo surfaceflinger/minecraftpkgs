@@ -159,6 +159,7 @@ Prefer the `nix-shell` scripts in `scripts/` over composing manual commands:
 ## Workflow
 
 - Before committing, run `nix fmt` (runs `deadnix`, `statix`, `nixfmt`, `ruff`, `gofmt`, `google-java-format`, `taplo`, and `prettier` via `treefmt-nix`) and `NIXPKGS_ALLOW_UNFREE=1 nix flake check --impure`; review the diff and rebuild affected packages.
+- Commit messages follow `<scope>: <summary>` (lowercase imperative, no trailing period, 72-column wrapped body; see `CONTRIBUTING.md`): omit `packages/` for anything under `packages/` (`mods/sodium: 0.9.4+26.3 -> 0.9.5+26.3`, `mods/ferrite-core: init at 9.0.0`, `packs/nat: ...`, `devel/mk-servers-dat: ...`), use the repo-relative path without extension for everything else (`lib/helpers/NormalizeJar: rewrite`, `builders/common: ...`, `scripts/lock-mod: ...`, `docs/ARCHITECTURE: ...`, `flake: update lock`).
 - Long builds/downloads: run in background, never poll.
 - Never run two Loom lock runs for the same MC version in parallel (`~/.gradle/caches/fabric-loom/<ver>/` races and corrupts split jars); parallelize across different MC versions instead.
 - Keep temp lock workspaces under `~/.cache/` (not `/tmp`, which is a small 2G tmpfs that fills up on `fabric-api`), and preserve `~/.gradle` and `/nix/store` caches.
